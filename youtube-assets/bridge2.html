@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>bridge</title><body>sending...<script>
+(async()=>{const name='zepto-short.mp4';
+const r=await fetch('https://raw.githubusercontent.com/pm-ravikantbhagat/prodscope/8c833f76d2b3ee1d8edb838337aeae25c7857577/youtube-assets/'+name);
+const b=await r.arrayBuffer();
+if(!window.opener){document.body.textContent='fetched '+b.byteLength+' but no opener';return;}
+window.opener.postMessage({kind:'prodscope-file',name,type:'video/mp4',buf:b},'https://www.instagram.com',[b]);
+document.body.textContent='sent '+b.byteLength;})().catch(e=>document.body.textContent='ERR '+e);
+</script>
