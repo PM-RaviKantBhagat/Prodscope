@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>bridge</title><body>sending...<script>
+(async()=>{const name=new URLSearchParams(location.search).get('f')||'zepto-short.mp4';
+const b=await (await fetch(name)).arrayBuffer();
+window.opener.postMessage({kind:'prodscope-file',name,type:name.endsWith('.mp4')?'video/mp4':'image/jpeg',buf:b},'https://www.instagram.com',[b]);
+document.body.textContent='sent '+b.byteLength;})().catch(e=>document.body.textContent='ERR '+e);
+</script>
