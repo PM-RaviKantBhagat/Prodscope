@@ -60,7 +60,7 @@ export default function Home() {
 
       <section className="band">
         <div className="features">
-          <div><h3>200 products, ready to study</h3><p>Find any of them from the search bar or the Categories menu above.</p></div>
+          <div><h3>200 products, ready to study</h3><p>Find any of them from the search bar or the Teardowns menu above, or <Link href="/videos">watch the video teardowns</Link>.</p></div>
           <div><h3>Practise like the interview</h3><p><Link href="/practice">Write your own teardown</Link> for AI feedback, or <Link href="/compare?a=zepto&b=blinkit">compare two products</Link>.</p></div>
           <div><h3>Track your prep</h3><p>Save teardowns and see <Link href="/my">your progress</Link>. No login needed.</p></div>
         </div>

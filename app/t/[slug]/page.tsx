@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import Feedback from "@/components/Feedback";
 import ReportActions from "@/components/ReportActions";
+import VideoEmbed from "@/components/VideoEmbed";
 import { getStore } from "@/lib/store";
+import { CHANNEL_URL, videoFor } from "@/lib/videos";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +52,7 @@ export default async function TeardownPage({ params }: Props) {
   const t = await store.get((await params).slug);
   if (!t) notFound();
   const r = t.report;
+  const video = videoFor(t.slug);
   // Count a page view for the usage dashboard. Never block the page on it.
   await Promise.all([store.bumpCounter("views"), store.bumpCounter(`view:${t.slug}`)]).catch(() => 0);
   // Older live reports were made before some sections existed, so hide sections that are empty.
@@ -74,7 +78,19 @@ export default async function TeardownPage({ params }: Props) {
         <ReportActions slug={t.slug} />
       </header>
 
+      {video && (
+        <section id="video" className="section">
+          <h2>Watch the video teardown</h2>
+          <VideoEmbed id={video.youtubeId} title={video.title} />
+          <div className="video-foot">
+            <span>{video.length} · explained in simple words</span>
+            <span><a href={CHANNEL_URL} target="_blank" rel="noreferrer">Subscribe on YouTube</a> · <Link href="/videos">All video teardowns</Link></span>
+          </div>
+        </section>
+      )}
+
       <nav className="toc">
+        {video && <a href="#video">▶ Video</a>}
         {shown.map(([id, label]) => (
           <a key={id} href={`#${id}`}>{label}</a>
         ))}
