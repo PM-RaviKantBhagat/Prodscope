@@ -50,6 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <span className="brand"><Logo size={24} /> prodscope</span>
             <span>Product teardowns for aspiring PMs.</span>
             <span>Reports are AI-generated from public information and can contain mistakes. Check the assumptions and sources before relying on them.</span>
+            <span>© 2026 Firstbeam Labs &nbsp;·&nbsp; Built by Ravi Kant Bhagat</span>
           </div>
         </footer>
       </body>
