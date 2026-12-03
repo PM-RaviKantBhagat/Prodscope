@@ -6,6 +6,8 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const PRACTICE_PER_PERSON_PER_DAY = Number(process.env.PRACTICE_PER_PERSON_PER_DAY ?? 10);
+// Shared daily cap across everyone, so one busy day cannot use up the whole free AI quota.
+const PRACTICE_TOTAL_PER_DAY = Number(process.env.PRACTICE_TOTAL_PER_DAY ?? 150);
 const FIELDS = ["users", "problem", "money", "northStar", "metrics", "idea"] as const;
 
 export async function POST(req: Request) {
@@ -26,6 +28,12 @@ export async function POST(req: Request) {
   if (!apiKey && (await store.getCounter(`practice:${who}`)) >= PRACTICE_PER_PERSON_PER_DAY) {
     return Response.json(
       { error: `You've used your ${PRACTICE_PER_PERSON_PER_DAY} free feedback checks for today. Add your own Gemini key to keep going, or come back tomorrow.`, code: "quota" },
+      { status: 429 },
+    );
+  }
+  if (!apiKey && (await store.getCounter("practice")) >= PRACTICE_TOTAL_PER_DAY) {
+    return Response.json(
+      { error: "Today's free feedback checks are used up. Add your own Gemini key to keep going, or come back tomorrow.", code: "quota" },
       { status: 429 },
     );
   }

@@ -8,7 +8,10 @@ import { SECTION_ORDER, sectionSlug } from "@/lib/sections";
 import { getGroups } from "@/lib/gallery";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Prodscope: AI product teardowns for aspiring PMs",
   description: "Enter a company and website, get a full product teardown: personas, pain points, journeys, business model, north star and KPI tree.",
   applicationName: "Prodscope",

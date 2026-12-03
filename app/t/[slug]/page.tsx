@@ -5,16 +5,23 @@ import Feedback from "@/components/Feedback";
 import ReportActions from "@/components/ReportActions";
 import VideoEmbed from "@/components/VideoEmbed";
 import { getStore } from "@/lib/store";
+import { trackSource } from "@/lib/track";
 import { CHANNEL_URL, videoFor } from "@/lib/videos";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ utm_source?: string; utm_campaign?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getStore().get((await params).slug);
   if (!t) return { title: "Teardown not found" };
-  return { title: `${t.company} product teardown | Prodscope`, description: t.report.tagline };
+  const title = `${t.company} product teardown | Prodscope`;
+  return {
+    title,
+    description: t.report.tagline,
+    openGraph: { title, description: t.report.tagline, siteName: "Prodscope", type: "article" },
+    twitter: { card: "summary_large_image", title, description: t.report.tagline },
+  };
 }
 
 const SECTIONS = [
@@ -47,14 +54,14 @@ function H({ id, shown, children }: { id: Id; shown: readonly (readonly [Id, str
   );
 }
 
-export default async function TeardownPage({ params }: Props) {
+export default async function TeardownPage({ params, searchParams }: Props) {
   const store = getStore();
   const t = await store.get((await params).slug);
   if (!t) notFound();
   const r = t.report;
   const video = videoFor(t.slug);
   // Count a page view for the usage dashboard. Never block the page on it.
-  await Promise.all([store.bumpCounter("views"), store.bumpCounter(`view:${t.slug}`)]).catch(() => 0);
+  await Promise.all([store.bumpCounter("views"), store.bumpCounter(`view:${t.slug}`), trackSource(await searchParams)]).catch(() => 0);
   // Older live reports were made before some sections existed, so hide sections that are empty.
   const shown = SECTIONS.filter(([id]) => {
     if (id === "simple") return !!r.simpleSummary || list(r.keyNumbers).length > 0;

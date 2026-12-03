@@ -8,6 +8,8 @@ export type Stats = {
   generations: { today: number; week: number; month: number };
   practice: { today: number; week: number; month: number };
   topViewed: { slug: string; company: string; views: number }[];
+  /** Visits that arrived with ?utm_source=...&utm_campaign=..., last 30 days. */
+  sources: { source: string; visits: number }[];
   votes: { up: number; down: number };
   recentFeedback: { slug: string; company: string; vote: string | null; comment: string; createdAt: string }[];
   recentLive: { slug: string; company: string; domain: string; createdAt: string }[];
@@ -159,7 +161,7 @@ function pgStore(url: string): Store {
           COALESCE(SUM(n) FILTER (WHERE day > current_date - 7), 0) AS week,
           COALESCE(SUM(n) FILTER (WHERE day > current_date - 30), 0) AS month
         FROM counters WHERE key = ${key}`;
-      const [views, gens, practice, top, votes, fb, live, totals] = await Promise.all([
+      const [views, gens, practice, top, votes, fb, live, totals, srcs] = await Promise.all([
         window("views"),
         window("generations"),
         window("practice"),
@@ -172,12 +174,15 @@ function pgStore(url: string): Store {
           LEFT JOIN teardowns t ON t.slug = f.slug ORDER BY f.created_at DESC LIMIT 25`,
         sql`SELECT slug, company, domain, created_at FROM teardowns WHERE origin = 'live' ORDER BY created_at DESC LIMIT 15`,
         sql`SELECT COUNT(*) FILTER (WHERE origin = 'curated')::int AS curated, COUNT(*) FILTER (WHERE origin = 'live')::int AS live FROM teardowns`,
+        sql`SELECT substring(key from 5) AS source, SUM(n)::int AS visits FROM counters
+          WHERE key LIKE 'src:%' AND day > current_date - 30 GROUP BY 1 ORDER BY 2 DESC LIMIT 20`,
       ]);
       return {
         views: sums(views),
         generations: sums(gens),
         practice: sums(practice),
         topViewed: top.map((x) => ({ slug: x.slug as string, company: x.company as string, views: x.views as number })),
+        sources: srcs.map((x) => ({ source: x.source as string, visits: x.visits as number })),
         votes: { up: votes[0].up as number, down: votes[0].down as number },
         recentFeedback: fb.map((x) => ({
           slug: x.slug as string,
@@ -284,6 +289,12 @@ function fileStore(): Store {
         generations: win("generations"),
         practice: win("practice"),
         topViewed: top,
+        sources: Object.entries(
+          Object.entries(db.counters).reduce<Record<string, number>>((m, [k, v]) => {
+            if (k.startsWith("src:")) m[k.slice(4, -11)] = (m[k.slice(4, -11)] ?? 0) + v;
+            return m;
+          }, {}),
+        ).map(([source, visits]) => ({ source, visits })).sort((a, b) => b.visits - a.visits).slice(0, 20),
         votes: { up: db.teardowns.reduce((n, t) => n + t.up, 0), down: db.teardowns.reduce((n, t) => n + t.down, 0) },
         recentFeedback: db.feedback.slice(-25).reverse().map((f) => ({
           slug: f.slug, company: db.teardowns.find((t) => t.slug === f.slug)?.company ?? f.slug, vote: f.vote, comment: f.comment, createdAt: f.createdAt,

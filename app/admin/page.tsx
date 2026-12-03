@@ -89,6 +89,15 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       </div>
 
       <section>
+        <h2>Where visitors came from, last 30 days</h2>
+        {s.sources.length === 0 ? <p className="hint">No tracked visits yet. Add ?utm_source=linkedin&amp;utm_campaign=your-post-name to the links you share.</p> : (
+          <table><tbody>
+            {s.sources.map((x) => <tr key={x.source}><td>{x.source}</td><td style={{ textAlign: "right" }}>{x.visits}</td></tr>)}
+          </tbody></table>
+        )}
+      </section>
+
+      <section>
         <h2>Latest feedback</h2>
         {s.recentFeedback.length === 0 ? <p className="hint">No feedback yet.</p> : (
           <div className="table-wrap"><table>
