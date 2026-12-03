@@ -2,6 +2,7 @@ import Link from "next/link";
 import InstallApp from "@/components/InstallApp";
 import TeardownForm from "@/components/TeardownForm";
 import { FREE_PER_PERSON_PER_DAY } from "@/lib/limits";
+import { trackSource } from "@/lib/track";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +32,8 @@ function Preview() {
   );
 }
 
-export default function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ utm_source?: string; utm_campaign?: string }> }) {
+  await trackSource(await searchParams);
   return (
     <>
       <section className="hero" id="start">
