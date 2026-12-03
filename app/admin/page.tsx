@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { ADMIN_COOKIE, adminToken, isAdmin } from "@/lib/admin";
 import { getStore } from "@/lib/store";
+import { countryName, flag, type Row } from "@/lib/analytics";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Dashboard | Prodscope", robots: { index: false } };
@@ -20,6 +21,46 @@ function Stat({ label, w }: { label: string; w: { today: number; week: number; m
       <div className="stat-v">{w.today}</div>
       <div className="hint">today · {w.week} in 7 days · {w.month} in 30 days</div>
     </div>
+  );
+}
+
+
+function RowsTable({ rows, label, render, empty }: { rows: Row[]; label: string; render?: (name: string) => React.ReactNode; empty: string }) {
+  if (rows.length === 0) return <p className="hint">{empty}</p>;
+  const max = Math.max(...rows.map((r) => r.visitors), 1);
+  return (
+    <table>
+      <thead><tr><th>{label}</th><th className="num">People</th><th className="num">Visits</th><th style={{ width: "30%" }}></th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.name}>
+            <td>{render ? render(r.name) : r.name || "Unknown"}</td>
+            <td className="num">{r.visitors}</td>
+            <td className="num hint">{r.visits}</td>
+            <td><div className="bar" style={{ width: `${(r.visitors / max) * 100}%` }} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function Daily({ days }: { days: { day: string; visitors: number }[] }) {
+  // Fill the last 30 days, oldest first, in India time.
+  const byDay = new Map(days.map((d) => [d.day, d.visitors]));
+  const list = Array.from({ length: 30 }, (_, i) => {
+    const d = new Date(Date.now() + 5.5 * 3_600_000 - (29 - i) * 86_400_000).toISOString().slice(0, 10);
+    return { day: d, visitors: byDay.get(d) ?? 0 };
+  });
+  const max = Math.max(...list.map((d) => d.visitors), 1);
+  const label = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
+  return (
+    <>
+      <div className="daily">
+        {list.map((d) => <div key={d.day} title={`${label(d.day)}: ${d.visitors} people`} style={{ height: `${(d.visitors / max) * 100}%` }} />)}
+      </div>
+      <div className="daily-labels"><span>{label(list[0].day)}</span><span>Today</span></div>
+    </>
   );
 }
 
@@ -48,7 +89,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     );
   }
 
-  const s = await getStore().stats();
+  const store = getStore();
+  const [s, v] = await Promise.all([store.stats(), store.visitStats()]);
   return (
     <article className="page wide">
       <div className="admin-head">
@@ -58,6 +100,54 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </div>
         <form method="post" action="/api/admin/logout"><button className="act" type="submit">Log out</button></form>
       </div>
+      <div className="stats">
+        <Stat label="People (unique visitors)" w={v.visitors} />
+        <Stat label="Page visits" w={v.visits} />
+        <div className="stat card">
+          <div className="stat-l">Came back</div>
+          <div className="stat-v">{v.returning}</div>
+          <div className="hint">people who visited on 2 or more days in the last 30 days</div>
+        </div>
+        <div className="stat card">
+          <div className="stat-l">Countries</div>
+          <div className="stat-v">{v.countries.filter((c) => c.name !== "??").length}</div>
+          <div className="hint">in the last 30 days</div>
+        </div>
+      </div>
+
+      <section className="admin-section">
+        <h2>People per day, last 30 days</h2>
+        <Daily days={v.daily} />
+      </section>
+
+      <section className="admin-section">
+        <h2>What people use, last 30 days</h2>
+        <RowsTable rows={v.features} label="Feature" empty="No visits recorded yet." />
+      </section>
+
+      <div className="two admin-section">
+        <section>
+          <h2>Countries</h2>
+          <RowsTable rows={v.countries} label="Country" render={(c) => `${flag(c)} ${countryName(c)}`} empty="No visits recorded yet." />
+        </section>
+        <section>
+          <h2>Cities</h2>
+          <RowsTable rows={v.cities} label="City" render={(c) => (!c || c === "??" ? "Unknown" : c.replace(/, \?\?$/, ""))} empty="No visits recorded yet." />
+        </section>
+      </div>
+
+      <div className="two admin-section">
+        <section>
+          <h2>Where they came from</h2>
+          <RowsTable rows={v.sources} label="Source" render={(x) => x || "Direct or search"} empty="No visits recorded yet." />
+        </section>
+        <section>
+          <h2>Devices</h2>
+          <RowsTable rows={v.devices} label="Device" render={(x) => (x === "mobile" ? "Phone" : x === "desktop" ? "Computer" : "Unknown")} empty="No visits recorded yet." />
+        </section>
+      </div>
+
+      <h2 className="admin-section">Teardowns and feedback</h2>
       <div className="stats">
         <Stat label="Teardown views" w={s.views} />
         <Stat label="New AI teardowns made" w={s.generations} />
@@ -89,7 +179,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       </div>
 
       <section>
-        <h2>Where visitors came from, last 30 days</h2>
+        <h2>Tracked links by campaign, last 30 days</h2>
         {s.sources.length === 0 ? <p className="hint">No tracked visits yet. Add ?utm_source=linkedin&amp;utm_campaign=your-post-name to the links you share.</p> : (
           <table><tbody>
             {s.sources.map((x) => <tr key={x.source}><td>{x.source}</td><td style={{ textAlign: "right" }}>{x.visits}</td></tr>)}
@@ -115,7 +205,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </table></div>
         )}
       </section>
-      <p className="hint">Views count every time a teardown page is opened, including repeat visits. Counting started on 27 Nov 2026.</p>
+      <p className="hint">People are counted by a one-way code made from their network and browser, so no IP address is stored; one person on two devices counts as two. Bots, link previews and your own visits while logged in here are not counted. Location comes from Vercel and is usually right to the city. People tracking started when this dashboard went live; teardown view counts started on 27 Nov 2026.</p>
     </article>
   );
 }
