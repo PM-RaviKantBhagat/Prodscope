@@ -15,6 +15,7 @@ const USE_CASES: UseCase[] = [
   { href: "#start", icon: "🔍", title: "Tear down any product", text: "Enter a company and website. Get personas, journeys, business model, north star and KPI tree.", cta: "Start a teardown", tone: "indigo" },
   { href: "/play", icon: "🎮", title: "Play as the PM", text: "Run Zepto, Spotify or 200 other products. Make the calls. Wrong ones cost a life.", cta: "Start playing", tone: "violet" },
   { href: "/kpi", icon: "🌳", title: "Learn to build KPI trees", text: "Build a product's KPI tree card by card. Full of traps, no lives, and a 3D tree at the end.", cta: "Build a tree", tone: "lime" },
+  { href: "/rca", icon: "🚨", title: "Solve a metric drop", text: "\"Orders fell 15%. Why?\" Dig through real data in 6 steps, the way interviewers expect.", cta: "Solve a case", tone: "red" },
   { href: "/build", icon: "🚀", title: "Build a startup", text: "Take a product from idea to profit. Watch cash, users, trust and team.", cta: "Build one", tone: "pink" },
   { href: "/learn", icon: "🧠", title: "Learn PM skills", text: "Short daily lessons on users, money, metrics and product sense.", cta: "Start a lesson", tone: "amber" },
   { href: "/practice", icon: "✍️", title: "Practise for interviews", text: "Write your own teardown and get AI feedback like a real interview.", cta: "Practise now", tone: "green" },
