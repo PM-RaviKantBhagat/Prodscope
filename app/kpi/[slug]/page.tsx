@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import KpiGame from "@/components/KpiGame";
-import { getTree, randomTreeSlug } from "@/lib/kpi/trees";
+import { getTree, randomTreeSlug, treeList } from "@/lib/kpi/trees";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -18,7 +18,7 @@ export default async function KpiPlay({ params }: Props) {
   if (!tree) notFound();
   return (
     <article className="page kpi-page">
-      <KpiGame key={tree.slug} tree={tree} next={randomTreeSlug(tree.slug)} />
+      <KpiGame key={tree.slug} tree={tree} next={randomTreeSlug(tree.slug)} slugs={treeList().map((t) => t.slug)} />
     </article>
   );
 }

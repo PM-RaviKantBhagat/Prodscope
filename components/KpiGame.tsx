@@ -1,24 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { KpiTree } from "@/lib/kpi/trees";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Decoy, KpiTree } from "@/lib/kpi/trees";
+import { bumpDaily, dailySlug, loadProgress, saveProgress } from "@/lib/kpi/progress";
 import KpiTree3D, { type NodeMeta } from "./KpiTree3D";
 
-type Card = {
-  id: string;
-  text: string;
-  ok: boolean;
-  why: string;
-  hint?: string;
-  how?: string;
-  /** Tree node this card fills when it is right. */
-  node?: string;
+type Option = { id: string; text: string; ok: boolean; why: string; hint?: string; how?: string };
+type Question = {
+  kind: "nsm" | "driver" | "leaf";
+  label: string;
+  ask: string;
+  test: string;
+  options: Option[];
+  node: string;
+  driver?: number;
 };
-type Round = { kind: "nsm" | "drivers" | "leaves"; title: string; prompt: string; need: number; cards: Card[]; driver?: number };
-type Step = { round: number; text: string; ok: boolean };
+type Answer = { q: number; text: string; ok: boolean };
 
-const KEY = "prodscope.kpi.v1";
+const XP_FOR_TRY = [10, 5, 2];
 
 function shuffle<T>(a: T[]): T[] {
   const b = [...a];
@@ -29,145 +29,256 @@ function shuffle<T>(a: T[]): T[] {
   return b;
 }
 
-function buildRounds(t: KpiTree): Round[] {
+/** Picks decoys, preferring the ones used least so far, so the same wrong card doesn't keep coming back. */
+function picker(pool: Decoy[]) {
+  const used = new Map<string, number>();
+  return (n: number, avoid: string[] = []) => {
+    const list = shuffle(pool.filter((d) => !avoid.includes(d.text))).sort((a, b) => (used.get(a.text) ?? 0) - (used.get(b.text) ?? 0));
+    const out = list.slice(0, n);
+    out.forEach((d) => used.set(d.text, (used.get(d.text) ?? 0) + 1));
+    return out;
+  };
+}
+
+/** A first-principles nudge: what to ask yourself about this kind of wrong card. */
+function hintFor(d: Decoy, parent: string | null, company: string): string {
+  const above = parent ? `"${parent}"` : `a ${company} user's experience`;
+  switch (d.type) {
+    case "vanity":
+      return "Could this number go up while users get nothing at all? Then it can't be the answer.";
+    case "money":
+      return "Money follows value. Look for what has to happen for a user first.";
+    case "output":
+      return "Is this something users feel, or something the team does? Pick what users feel.";
+    case "guardrail":
+      return `Good metric, wrong job: it keeps ${company} safe, but pushing it up doesn't grow ${above}.`;
+    default:
+      return parent
+        ? `Run the test: if this went up tomorrow, would ${above} go up at ${company}? Pick the card with the most direct link.`
+        : `Picture one ${company} user. Which number counts the moment they got what they came for?`;
+  }
+}
+
+function buildQuestions(t: KpiTree): Question[] {
   const nsm = t.nsm.text;
-  const rounds: Round[] = [
+  const realTexts = [nsm, ...t.drivers.flatMap((d) => [d.text, ...d.children.map((c) => c.text)])];
+  const toOpt =
+    (parent: string | null) =>
+    (d: Decoy, i: number): Option => ({ id: `x${i}-${d.text}`, text: d.text, ok: false, why: d.why, hint: hintFor(d, parent, t.company) });
+  const pickNsm = picker(t.nsmDecoys);
+  const pickDriver = picker(t.driverDecoys);
+  const pickLeaf = picker([...t.leafDecoys, ...t.driverDecoys.filter((d) => d.type === "guardrail" || d.type === "other")]);
+
+  const qs: Question[] = [
     {
       kind: "nsm",
-      title: "Pick the north star",
-      prompt: `Which one number best shows that ${t.company}'s users are getting value?`,
-      need: 1,
-      cards: shuffle([
-        { id: "nsm", text: nsm, ok: true, why: t.nsm.why, how: "Everything else you build in this tree has to push this one number up.", node: "nsm" },
-        ...t.nsmDecoys.map((d, i) => ({ id: `nd${i}`, text: d.text, ok: false, why: d.why, hint: d.hint })),
-      ]),
-    },
-    {
-      kind: "drivers",
-      title: "Find the drivers",
-      prompt: `Find the ${t.drivers.length} metrics that directly push "${nsm}" up.`,
-      need: t.drivers.length,
-      cards: shuffle([
-        ...t.drivers.map((d, i) => ({ id: `d${i}`, text: d.text, ok: true, why: d.why, how: `When "${d.text}" rises, "${nsm}" rises with it.`, node: `d${i}` })),
-        ...t.driverDecoys.map((d, i) => ({ id: `dd${i}`, text: d.text, ok: false, why: d.why, hint: d.hint })),
+      label: "The north star",
+      ask: `What is the moment a ${t.company} user gets value?`,
+      test: "Pick the number that only grows when users are genuinely better off. Money and downloads come after it.",
+      node: "nsm",
+      options: shuffle([
+        { id: "nsm", text: nsm, ok: true, why: t.nsm.why, how: "This is the top of the tree. Every number below it exists to push it up." },
+        ...pickNsm(2, realTexts).map(toOpt(null)),
       ]),
     },
   ];
   t.drivers.forEach((d, i) => {
-    const siblings = t.drivers.flatMap((o, oi) =>
-      oi === i ? [] : o.children.map((c, ci) => ({ id: `s${oi}-${ci}`, text: c.text, ok: false, why: `This belongs under "${o.text}" instead. ${c.why}`, hint: t.siblingHint })),
-    );
-    rounds.push({
-      kind: "leaves",
+    qs.push({
+      kind: "driver",
+      label: `Driver ${i + 1} of ${t.drivers.length}`,
+      ask: `Which number directly moves "${nsm}"?`,
+      test: "Test each card: if this number goes up, does the north star go up because of it?",
+      node: `d${i}`,
       driver: i,
-      title: `Build the "${d.text}" branch`,
-      prompt: `Which ${d.children.length} metrics move "${d.text}" most directly?`,
-      need: d.children.length,
-      cards: shuffle([
-        ...d.children.map((c, ci) => ({ id: `l${i}-${ci}`, text: c.text, ok: true, why: c.why, how: `${c.text} → ${d.text} → ${nsm}`, node: `d${i}l${ci}` })),
-        ...shuffle(siblings).slice(0, 4),
-        ...shuffle(t.leafDecoys).slice(0, 3).map((x, xi) => ({ id: `ld${i}-${xi}`, text: x.text, ok: false, why: x.why, hint: x.hint })),
+      options: shuffle([
+        { id: `d${i}`, text: d.text, ok: true, why: d.why, how: `${d.text} → ${nsm}` },
+        ...pickDriver(2, realTexts).map(toOpt(nsm)),
       ]),
     });
   });
-  return rounds;
+  t.drivers.forEach((d, i) => {
+    d.children.forEach((c, ci) => {
+      qs.push({
+        kind: "leaf",
+        label: `${d.text}: ${ci + 1} of ${d.children.length}`,
+        ask: `Which number directly moves "${d.text}"?`,
+        test: "Go one level smaller: a number a team could work on this week.",
+        node: `d${i}l${ci}`,
+        driver: i,
+        options: shuffle([
+          { id: `l${i}-${ci}`, text: c.text, ok: true, why: c.why, how: `${c.text} → ${d.text} → ${nsm}` },
+          ...pickLeaf(2, realTexts).map(toOpt(d.text)),
+        ]),
+      });
+    });
+  });
+  return qs;
 }
 
-export default function KpiGame({ tree, next }: { tree: KpiTree; next: string }) {
-  const [rounds, setRounds] = useState<Round[] | null>(null);
-  const [r, setR] = useState(0);
-  const [status, setStatus] = useState<Record<string, "right" | "wrong">>({});
-  const [last, setLast] = useState<Card | null>(null);
+/** First-principles primer, shown before the first game and from "How it works". */
+function Intro({ onStart, company }: { onStart: () => void; company: string }) {
+  return (
+    <div className="kg-intro">
+      <div className="eyebrow">How a KPI tree works</div>
+      <h1>One big number, broken into smaller numbers you can move.</h1>
+      <p className="lede">Start with something simple: a coffee shop.</p>
+      <div className="kg-ex" aria-label="Example: coffee shop KPI tree">
+        <div className="kg-ex-top">☕ Cups sold per week<small>The north star: the moment customers get value</small></div>
+        <div className="kg-ex-row">
+          <div className="kg-ex-col">
+            <b>Customers per week</b>
+            <span>New walk-ins</span>
+            <span>Regulars who come back</span>
+          </div>
+          <div className="kg-ex-x" aria-hidden="true">×</div>
+          <div className="kg-ex-col">
+            <b>Cups per visit</b>
+            <span>Pastry combos</span>
+            <span>Size upgrades</span>
+          </div>
+        </div>
+      </div>
+      <ol className="kg-rules">
+        <li><b>Top:</b> one number that grows only when users get value.</li>
+        <li><b>Middle:</b> the few numbers that make the top number bigger.</li>
+        <li><b>Bottom:</b> numbers a team can work on this week.</li>
+      </ol>
+      <p className="kg-rule-test">The only test you need: <b>&ldquo;If this number goes up, does the one above it go up because of it?&rdquo;</b></p>
+      <button className="kg-next" onClick={onStart}>Build {company}&rsquo;s tree →</button>
+    </div>
+  );
+}
+
+export default function KpiGame({ tree, next, slugs }: { tree: KpiTree; next: string; slugs: string[] }) {
+  const [qs, setQs] = useState<Question[] | null>(null);
+  const [intro, setIntro] = useState(false);
+  const [qi, setQi] = useState(0);
+  const [picked, setPicked] = useState<Record<string, "right" | "wrong">>({});
+  const [last, setLast] = useState<Option | null>(null);
   const [shake, setShake] = useState<string | null>(null);
-  const [steps, setSteps] = useState<Step[]>([]);
+  const [answers, setAnswers] = useState<Answer[]>([]);
   const [meta, setMeta] = useState<Record<string, NodeMeta>>({});
-  const [missesThisNode, setMisses] = useState(0);
-  const [done, setDone] = useState(false);
-  const [startedAt] = useState(() => Date.now());
-  const [secs, setSecs] = useState(0);
-  const feedbackRef = useRef<HTMLDivElement>(null);
+  const [xp, setXp] = useState(0);
+  const [gain, setGain] = useState<{ n: number; key: number } | null>(null);
+  const [streak, setStreak] = useState(0);
+  const [best, setBest] = useState(0);
+  const [toast, setToast] = useState<string | null>(null);
+  const [done, setDone] = useState<null | { stars: number; firstTry: number; isDaily: boolean; dayStreak: number; totalXp: number }>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
 
-  // Shuffled on the client only, so every attempt is different and the server render stays stable.
-  useEffect(() => setRounds(buildRounds(tree)), [tree]);
+  useEffect(() => {
+    setQs(buildQuestions(tree));
+    setIntro(!loadProgress().introSeen);
+  }, [tree]);
 
-  const round = rounds?.[r];
-  const found = round ? round.cards.filter((c) => c.ok && status[c.id] === "right").length : 0;
-  const roundDone = !!round && found >= round.need;
-  const wrong = steps.filter((s) => !s.ok).length;
-  const nsmFound = status["nsm"] === "right";
-  const driversFound = useMemo(() => tree.drivers.map((d, i) => ({ d, i, on: status[`d${i}`] === "right" })), [tree, status]);
+  const q = qs?.[qi];
+  const solved = !!q && q.options.some((o) => o.ok && picked[o.id] === "right");
+  const triesNow = q ? q.options.filter((o) => picked[o.id]).length : 0;
 
-  function tap(c: Card) {
-    if (!round || roundDone || status[c.id]) return;
-    setSteps((s) => [...s, { round: r, text: c.text, ok: c.ok }]);
-    setLast(c);
-    if (c.ok) {
-      setStatus((s) => ({ ...s, [c.id]: "right" }));
-      if (c.node) setMeta((m) => ({ ...m, [c.node!]: { step: Object.keys(m).length + 1, tries: missesThisNode + 1 } }));
-      setMisses(0);
+  function startFromIntro() {
+    const p = loadProgress();
+    saveProgress({ ...p, introSeen: true });
+    setIntro(false);
+  }
+
+  function pick(o: Option) {
+    if (!q || solved || picked[o.id]) return;
+    const tries = triesNow + 1;
+    setAnswers((a) => [...a, { q: qi, text: o.text, ok: o.ok }]);
+    setLast(o);
+    setPicked((p) => ({ ...p, [o.id]: o.ok ? "right" : "wrong" }));
+    if (o.ok) {
+      let earned = XP_FOR_TRY[tries - 1] ?? 1;
+      const s = tries === 1 ? streak + 1 : 0;
+      if (s > 0 && s % 3 === 0) {
+        earned += 5;
+        setToast(`🔥 ${s} in a row! +5 bonus`);
+      }
+      setStreak(s);
+      setBest((b) => Math.max(b, s));
+      setXp((x) => x + earned);
+      setGain({ n: earned, key: Date.now() });
+      setMeta((m) => ({ ...m, [q.node]: { step: Object.keys(m).length + 1, tries } }));
+      const nq = qs![qi + 1];
+      if (q.kind === "leaf" && (!nq || nq.driver !== q.driver)) setToast(`🌿 "${tree.drivers[q.driver!].text}" branch complete!`);
+      if (q.kind === "driver" && nq?.kind === "leaf") setToast("🌳 All drivers found! Now go one level deeper.");
+      setTimeout(() => nextRef.current?.focus(), 50);
     } else {
-      setStatus((s) => ({ ...s, [c.id]: "wrong" }));
-      setMisses((n) => n + 1);
-      setShake(c.id);
-      setTimeout(() => setShake(null), 500);
-      // The cards still in play move around after every miss, so guessing by position doesn't work.
-      setRounds((rs) => {
-        if (!rs) return rs;
-        const cur = rs[r];
-        const idle = shuffle(cur.cards.filter((x) => !status[x.id] && x.id !== c.id));
-        let k = 0;
-        const cards = cur.cards.map((x) => (!status[x.id] && x.id !== c.id ? idle[k++] : x));
-        return rs.map((x, i) => (i === r ? { ...x, cards } : x));
-      });
+      setStreak(0);
+      setShake(o.id);
+      setTimeout(() => setShake(null), 450);
     }
-    requestAnimationFrame(() => feedbackRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   }
 
-  function nextRound() {
-    if (!rounds) return;
-    setLast(null);
-    if (r + 1 < rounds.length) {
-      setR(r + 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    const s = Math.round((Date.now() - startedAt) / 1000);
-    setSecs(s);
-    setDone(true);
+  const finish = useCallback(() => {
+    if (!qs) return;
+    const firstTry = qs.filter((_, i) => answers.find((a) => a.q === i)?.ok).length;
+    const ratio = firstTry / qs.length;
+    const stars = ratio >= 0.8 ? 3 : ratio >= 0.5 ? 2 : 1;
+    const p = loadProgress();
+    const prev = p.trees[tree.slug];
+    const isDaily = dailySlug(slugs) === tree.slug;
+    const daily = isDaily ? bumpDaily(p.daily) : p.daily;
+    const mistakes = answers.filter((a) => !a.ok).length;
+    const saved = {
+      ...p,
+      xp: p.xp + xp,
+      daily,
+      trees: {
+        ...p.trees,
+        [tree.slug]: { stars: Math.max(prev?.stars ?? 0, stars), xp: Math.max(prev?.xp ?? 0, xp), mistakes: prev ? Math.min(prev.mistakes, mistakes) : mistakes, plays: (prev?.plays ?? 0) + 1, at: new Date().toISOString() },
+      },
+    };
+    saveProgress(saved);
+    setDone({ stars, firstTry, isDaily, dayStreak: daily.streak, totalXp: saved.xp });
     window.scrollTo({ top: 0, behavior: "smooth" });
-    try {
-      const all = JSON.parse(localStorage.getItem(KEY) || "{}");
-      const prev = all[tree.slug];
-      all[tree.slug] = { mistakes: prev ? Math.min(prev.mistakes, wrong) : wrong, plays: (prev?.plays ?? 0) + 1, at: new Date().toISOString() };
-      localStorage.setItem(KEY, JSON.stringify(all));
-    } catch {}
+  }, [qs, answers, tree.slug, slugs, xp]);
+
+  function goNext() {
+    if (!qs) return;
+    setLast(null);
+    setToast(null);
+    if (qi + 1 < qs.length) setQi(qi + 1);
+    else finish();
   }
 
-  if (!rounds || !round) return <div className="kg-loading">Shuffling the deck…</div>;
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 2600);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  if (!qs || !q) return <div className="kg-loading">Shuffling the deck…</div>;
+  if (intro) return <Intro onStart={startFromIntro} company={tree.company} />;
 
   if (done) {
-    const taps = steps.length;
+    const mistakes = answers.filter((a) => !a.ok).length;
     return (
       <div className="kg-end">
-        <div className="eyebrow">KPI tree complete</div>
-        <h1>You built {tree.company}&rsquo;s KPI tree.</h1>
-        <div className="kg-stats">
-          <div><b>{taps}</b><span>cards tapped</span></div>
-          <div><b>{wrong}</b><span>wrong turns</span></div>
-          <div><b>{taps ? Math.round(((taps - wrong) / taps) * 100) : 0}%</b><span>accuracy</span></div>
-          <div><b>{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}</b><span>time</span></div>
+        <div className="kg-stars" aria-label={`${done.stars} of 3 stars`}>
+          {[1, 2, 3].map((s) => (
+            <span key={s} className={s <= done.stars ? "on" : ""} style={{ "--s": s } as React.CSSProperties}>★</span>
+          ))}
         </div>
-        <p className="lede">Watch how you built it. Each card appears in the order you found it. The red number shows how many tries it took.</p>
+        <h1>You built {tree.company}&rsquo;s KPI tree!</h1>
+        {done.isDaily && <p className="kg-daily-done">🔥 Today&rsquo;s tree done. Day streak: <b>{done.dayStreak}</b></p>}
+        <div className="kg-stats">
+          <div><b>+{xp}</b><span>points ({done.totalXp} total)</span></div>
+          <div><b>{done.firstTry}/{qs.length}</b><span>right first time</span></div>
+          <div><b>{best}</b><span>best streak</span></div>
+          <div><b>{mistakes}</b><span>wrong picks</span></div>
+        </div>
+        <p className="lede">Here&rsquo;s the tree you built, in the order you found each number. Red badges show where it took more than one try.</p>
         <KpiTree3D tree={tree} meta={meta} />
         <details className="kg-path">
-          <summary>Your full path, including every wrong turn</summary>
+          <summary>Review every question</summary>
           <ol>
-            {rounds.map((rd, i) => (
+            {qs.map((qq, i) => (
               <li key={i}>
-                <b>{rd.title}</b>
+                <b>{qq.ask}</b>
                 <div>
-                  {steps.filter((s) => s.round === i).map((s, j) => (
-                    <span key={j} className={s.ok ? "ok" : "no"}>{s.ok ? "✓" : "✗"} {s.text}</span>
+                  {answers.filter((a) => a.q === i).map((a, j) => (
+                    <span key={j} className={a.ok ? "ok" : "no"}>{a.ok ? "✓" : "✗"} {a.text}</span>
                   ))}
                 </div>
               </li>
@@ -175,74 +286,91 @@ export default function KpiGame({ tree, next }: { tree: KpiTree; next: string })
           </ol>
         </details>
         <div className="hub-go">
-          <Link className="btn" href={`/kpi/${next}`}>Build another tree</Link>
-          <button className="ghost" onClick={() => location.reload()}>Play {tree.company} again</button>
+          <Link className="btn" href={`/kpi/${next}`}>Next tree →</Link>
+          <button className="ghost" onClick={() => location.reload()}>{done.stars < 3 ? "Try for 3 stars" : "Play again"}</button>
           <Link className="btn ghost" href={`/t/${tree.slug}`}>Read the {tree.company} teardown</Link>
         </div>
       </div>
     );
   }
 
+  const foundDrivers = tree.drivers.map((d, i) => ({ d, i, on: !!meta[`d${i}`] }));
+  const curDriver = q.kind === "leaf" ? q.driver! : null;
+
   return (
     <div className="kg">
       <div className="kg-top">
         <Link href="/kpi" className="kg-back">← All products</Link>
-        <span className="kg-count">Round {r + 1} of {rounds.length} · {wrong} wrong so far</span>
+        <div className="kg-hud">
+          <span className={`kg-streak ${streak >= 3 ? "hot" : ""}`} title="Right first time in a row">🔥 {streak}</span>
+          <span className="kg-xp">⭐ {xp}{gain && <i key={gain.key} className="kg-gain">+{gain.n}</i>}</span>
+          <button className="link kg-how-btn" onClick={() => setIntro(true)}>How it works</button>
+        </div>
       </div>
-      <div className="kg-progress" aria-hidden="true"><i style={{ width: `${((r + (roundDone ? 1 : found / round.need)) / rounds.length) * 100}%` }} /></div>
+      <div className="kg-progress" aria-label={`Question ${qi + 1} of ${qs.length}`}>
+        <i style={{ width: `${((qi + (solved ? 1 : 0)) / qs.length) * 100}%` }} />
+      </div>
 
       <div className="kg-tree" aria-label="Your tree so far">
-        <span className={`kg-node nsm ${nsmFound ? "on" : ""}`}>{nsmFound ? tree.nsm.text : "North star ?"}</span>
-        {r >= 1 && (
-          <div className="kg-drivers">
-            {driversFound.map(({ d, i, on }) => (
-              <span key={i} className={`kg-node ${on ? "on" : ""} ${round.driver === i ? "cur" : ""}`}>
-                {on ? d.text : "Driver ?"}
-                {on && r >= 2 && <small>{d.children.filter((_, ci) => status[`l${i}-${ci}`] === "right").length}/{d.children.length}</small>}
-              </span>
+        <span className={`kg-node nsm ${meta.nsm ? "on" : ""} ${q.kind === "nsm" ? "cur" : ""}`}>{meta.nsm ? tree.nsm.text : "North star ?"}</span>
+        <div className="kg-drivers">
+          {foundDrivers.map(({ d, i, on }) => (
+            <span key={i} className={`kg-node ${on ? "on" : ""} ${(q.kind === "driver" && q.driver === i) || curDriver === i ? "cur" : ""}`}>
+              {on ? d.text : "?"}
+              {on && <small>{d.children.filter((_, ci) => meta[`d${i}l${ci}`]).length}/{d.children.length}</small>}
+            </span>
+          ))}
+        </div>
+        {curDriver !== null && (
+          <div className="kg-leaves">
+            {tree.drivers[curDriver].children.map((c, ci) => (
+              <span key={ci} className={`kg-node leaf ${meta[`d${curDriver}l${ci}`] ? "on" : ""}`}>{meta[`d${curDriver}l${ci}`] ? c.text : "?"}</span>
             ))}
           </div>
         )}
       </div>
 
-      <h1 className="kg-title">{tree.company}: {round.title}</h1>
-      <p className="kg-prompt">{round.prompt} <span>{found}/{round.need} found. Cards reshuffle after every miss.</span></p>
+      <div className="kg-q" key={qi}>
+        <div className="kg-label">{q.label} · Question {qi + 1} of {qs.length}</div>
+        <h1 className="kg-title">{q.ask}</h1>
+        <p className="kg-test">💭 {q.test}</p>
 
-      <div className="kg-deck">
-        {round.cards.map((c) => (
-          <button
-            key={c.id}
-            className={`kg-card ${status[c.id] ?? ""} ${shake === c.id ? "shake" : ""}`}
-            onClick={() => tap(c)}
-            disabled={!!status[c.id] || roundDone}
-            aria-label={`${c.text}${status[c.id] === "right" ? ", correct" : status[c.id] === "wrong" ? ", wrong" : ""}`}
-          >
-            <span className="kg-mark" aria-hidden="true">{status[c.id] === "right" ? "✓" : status[c.id] === "wrong" ? "✗" : ""}</span>
-            {c.text}
-          </button>
-        ))}
+        <div className="kg-deck three">
+          {q.options.map((o) => (
+            <button
+              key={o.id}
+              className={`kg-card ${picked[o.id] ?? ""} ${shake === o.id ? "shake" : ""}`}
+              onClick={() => pick(o)}
+              disabled={!!picked[o.id] || solved}
+              aria-label={`${o.text}${picked[o.id] === "right" ? ", correct" : picked[o.id] === "wrong" ? ", wrong" : ""}`}
+            >
+              <span className="kg-mark" aria-hidden="true">{picked[o.id] === "right" ? "✓" : picked[o.id] === "wrong" ? "✗" : ""}</span>
+              {o.text}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div ref={feedbackRef} className={`kg-feedback ${last ? (last.ok ? "ok" : "no") : ""}`} aria-live="polite">
-        {!last && <p className="kg-idle">Tap a card. Wrong picks don&rsquo;t cost anything, but each one tells you why it&rsquo;s wrong.</p>}
+      {toast && <div className="kg-toast" role="status">{toast}</div>}
+
+      <div className={`kg-feedback ${last ? (last.ok ? "ok" : "no") : ""}`} aria-live="polite">
+        {!last && <p className="kg-idle">Pick a card. A wrong pick costs nothing: you&rsquo;ll see why it&rsquo;s wrong and get a hint.</p>}
         {last && !last.ok && (
           <>
-            <b>✗ Not &ldquo;{last.text}&rdquo;</b>
+            <b>✗ Not &ldquo;{last.text}&rdquo;. Try again.</b>
             <p><em>Why:</em> {last.why}</p>
-            {last.hint && <p className="kg-hint"><em>Hint:</em> {last.hint}</p>}
+            {last.hint && <p className="kg-hint">💡 {last.hint}</p>}
           </>
         )}
         {last && last.ok && (
           <>
-            <b>✓ &ldquo;{last.text}&rdquo; is right</b>
+            <b>✓ {triesNow === 1 ? "Right first time!" : "Got it!"}</b>
             <p><em>Why:</em> {last.why}</p>
-            {last.how && <p className="kg-how"><em>How it matters:</em> {last.how}</p>}
+            {last.how && <p className="kg-how"><em>How it rolls up:</em> {last.how}</p>}
+            <button ref={nextRef} className="kg-next" onClick={goNext}>
+              {qi + 1 < qs.length ? "Next question →" : "See your tree in 3D →"}
+            </button>
           </>
-        )}
-        {roundDone && (
-          <button className="kg-next" onClick={nextRound}>
-            {r + 1 < rounds.length ? "Next round →" : "See your tree in 3D →"}
-          </button>
         )}
       </div>
     </div>
