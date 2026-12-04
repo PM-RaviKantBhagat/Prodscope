@@ -1028,3 +1028,42 @@ button.kg-card.right { animation: right-pop .5s cubic-bezier(.2,.8,.2,1.5); }
 @media (prefers-reduced-motion: reduce) {
   .kg-q, .kg-gain, .kg-toast, .kg-stars span, .kg-streak.hot, .kh-daily::after, button.kg-card.right { animation: none !important; }
 }
+
+/* ============ KPI game: product brief and tree walkthrough ============ */
+.kb .eyebrow, .ks .ks-k, .kb-goal b { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: #65a30d; }
+.kb h1 { margin: 4px 0 12px !important; }
+.kb-sec { padding: 14px 0; border-top: 1px solid var(--border); animation: fade-up .5s ease both; }
+.kb-sec:nth-of-type(2) { animation-delay: .08s; } .kb-sec:nth-of-type(3) { animation-delay: .16s; } .kb-sec:nth-of-type(4) { animation-delay: .24s; } .kb-sec:nth-of-type(5) { animation-delay: .32s; }
+.kb-sec h2 { font-size: 17px !important; margin: 0 0 6px !important; letter-spacing: -.01em; }
+.kb-sec p { margin: 0; font-size: 16px; line-height: 1.6; }
+.kb-probs { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.kb-probs li { background: var(--surface); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
+.kb-probs span { color: var(--low); font-weight: 600; font-size: 15px; }
+.kb-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.kb-chips span { background: var(--surface); padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.kb-chips.money { margin-top: 10px; }
+.kb-chips.money span { background: color-mix(in srgb, #f59e0b 16%, var(--bg)); }
+.kb-nums { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.kb-nums div { background: var(--surface); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
+.kb-nums b { font-size: 16px; }
+.kb-nums span { font-size: 13px; color: var(--muted); }
+.kb-goal { margin: 14px 0 4px; padding: 16px 18px; border-radius: 14px; background: color-mix(in srgb, #65a30d 12%, var(--bg)); border: 1px solid color-mix(in srgb, #65a30d 35%, var(--border)); }
+.kb-goal p { margin: 6px 0 0; font-size: 16px; }
+
+.ks { margin-top: 28px; display: grid; gap: 14px; }
+.ks h2 { font-size: 26px !important; margin: 0 !important; letter-spacing: -.03em; }
+.ks p { margin: 4px 0 0; font-size: 15.5px; line-height: 1.6; }
+.ks-block, .ks-line, .ks-interview { background: var(--surface); border-radius: 14px; padding: 16px 18px; }
+.ks-step { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+.ks-n { width: 32px; height: 32px; border-radius: 50%; background: #65a30d; color: #fff; display: grid; place-items: center; font-weight: 800; }
+.ks-big { font-size: 20px !important; font-weight: 800; letter-spacing: -.02em; }
+.ks-branches { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-left: 48px; }
+@media (max-width: 640px) { .ks-branches { margin-left: 0; } }
+.ks-branch { background: var(--bg); border: 1.5px solid color-mix(in srgb, #65a30d 40%, var(--border)); border-radius: 14px; padding: 14px 16px; }
+.ks-branch > b { font-size: 16px; }
+.ks-branch .ks-k { margin-top: 10px; color: var(--muted); }
+.ks-branch ul { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; display: grid; gap: 4px; }
+.ks-line { background: var(--ink); color: var(--on-ink); }
+.ks-line .ks-k { color: #a3e635; }
+.ks-line p { font-size: 17px; font-weight: 600; }
+.ks-interview ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15.5px; }

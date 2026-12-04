@@ -213,6 +213,17 @@ for (const p of products) {
       children: b.children.map((c) => ({ text: title(c.metric), why: clip(c.description, 220) })),
     })),
     guardrails: (r.guardrailMetrics ?? []).map(title),
+    brief: {
+      what: clip(r.simpleSummary || r.overview?.whatItDoes || r.tagline, 420),
+      problems: [...(r.painPoints ?? [])]
+        .sort((a, b) => ["high", "medium", "low"].indexOf(a.severity) - ["high", "medium", "low"].indexOf(b.severity))
+        .slice(0, 2)
+        .map((x) => ({ pain: clip(x.pain, 140), fix: clip(x.howSolved, 180) })),
+      money: clip(r.businessModel?.summary, 300),
+      streams: (r.businessModel?.revenueStreams ?? []).slice(0, 4).map((x) => clip(x.stream, 50)),
+      users: (r.personas ?? []).slice(0, 3).map((x) => clip(x.name, 60)),
+      numbers: (r.keyNumbers ?? []).slice(0, 3).map((x) => ({ label: clip(x.label, 50), value: clip(x.value, 70) })),
+    },
     nsmDecoys,
     driverDecoys,
     leafDecoys,
