@@ -1,71 +1,68 @@
 import Link from "next/link";
 import InstallApp from "@/components/InstallApp";
 import TeardownForm from "@/components/TeardownForm";
+import Tilt3D from "@/components/Tilt3D";
+import Hero3D from "@/components/Hero3D";
 import { FREE_PER_PERSON_PER_DAY } from "@/lib/limits";
 import { trackSource } from "@/lib/track";
 
 export const dynamic = "force-dynamic";
 
-function Preview() {
-  return (
-    <div className="preview" aria-hidden="true">
-      <div className="pv-head">
-        <div className="pv-logo">S</div>
-        <div>
-          <div className="pv-title">Swiggy</div>
-          <div className="pv-sub">Food delivery and quick commerce</div>
-        </div>
-      </div>
-      <div className="pv-nsm">
-        <small>North star metric</small>
-        <b>Weekly orders delivered on time</b>
-      </div>
-      <div className="pv-row">
-        <div className="pv-kpi">Active users<span><i style={{ width: "78%" }} /></span></div>
-        <div className="pv-kpi">Orders / user<span><i style={{ width: "54%" }} /></span></div>
-        <div className="pv-kpi">On-time rate<span><i style={{ width: "88%" }} /></span></div>
-      </div>
-      <div className="pv-chips">
-        <em>Personas</em><em>Pain points</em><em>User journeys</em><em>Business model</em><em>Competitors</em><em>Ideas</em>
-      </div>
-    </div>
-  );
-}
+type UseCase = { href: string; icon: string; title: string; text: string; cta: string; tone: string };
+
+const USE_CASES: UseCase[] = [
+  { href: "#start", icon: "🔍", title: "Tear down any product", text: "Enter a company and website. Get personas, journeys, business model, north star and KPI tree.", cta: "Start a teardown", tone: "indigo" },
+  { href: "/play", icon: "🎮", title: "Play as the PM", text: "Run Zepto, Spotify or 200 other products. Make the calls. Wrong ones cost a life.", cta: "Start playing", tone: "violet" },
+  { href: "/build", icon: "🚀", title: "Build a startup", text: "Take a product from idea to profit. Watch cash, users, trust and team.", cta: "Build one", tone: "pink" },
+  { href: "/learn", icon: "🧠", title: "Learn PM skills", text: "Short daily lessons on users, money, metrics and product sense.", cta: "Start a lesson", tone: "amber" },
+  { href: "/practice", icon: "✍️", title: "Practise for interviews", text: "Write your own teardown and get AI feedback like a real interview.", cta: "Practise now", tone: "green" },
+  { href: "/compare?a=zepto&b=blinkit", icon: "⚖️", title: "Compare two products", text: "Put two products side by side: users, model, metrics and moats.", cta: "Compare", tone: "teal" },
+  { href: "/videos", icon: "🎬", title: "Watch video teardowns", text: "Learn how real products work in short video breakdowns.", cta: "Watch", tone: "red" },
+  { href: "/my", icon: "⭐", title: "Track your progress", text: "Saved teardowns, badges and streaks in one place. No login needed.", cta: "See progress", tone: "blue" },
+];
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ utm_source?: string; utm_campaign?: string }> }) {
   await trackSource(await searchParams);
   return (
     <>
-      <section className="hero" id="start">
+      <section className="usecases" id="use-cases" aria-labelledby="uc-title">
+        <div className="uc-bg" aria-hidden="true" />
+        <div className="uc-intro">
+          <span className="uc-eyebrow">Prodscope · everything for aspiring PMs</span>
+          <h1 id="uc-title">What do you want to do today?</h1>
+          <p className="lede">Pick a goal. Every tool is free, and you don&rsquo;t need an account.</p>
+        </div>
+        <ul className="uc-grid">
+          {USE_CASES.map((u, i) => (
+            <li key={u.href} style={{ "--i": i } as React.CSSProperties}>
+              <Tilt3D className={`uc-card tone-${u.tone}`}>
+                <Link href={u.href} className="uc-link">
+                  <span className="uc-icon" aria-hidden="true">{u.icon}</span>
+                  <h2>{u.title}</h2>
+                  <p>{u.text}</p>
+                  <span className="uc-cta">{u.cta} <span aria-hidden="true">→</span></span>
+                </Link>
+              </Tilt3D>
+            </li>
+          ))}
+        </ul>
+        <div className="uc-foot">
+          <span>200 products ready to study. Find any of them from the search bar above.</span>
+          <InstallApp />
+        </div>
+      </section>
+
+      <section className="hero hero3d" id="start">
         <div>
-          <h1>Tear down any product like a PM.</h1>
+          <span className="uc-eyebrow">AI teardown</span>
+          <h2 className="hero-title">Tear down any product like a PM.</h2>
           <p className="lede">
             Enter a company and its website. Get personas, pain points, user journeys, business model, competitors, a north star
             metric with its KPI tree, and ideas to make it better.
           </p>
           <TeardownForm freePerDay={FREE_PER_PERSON_PER_DAY} />
         </div>
-        <Preview />
-      </section>
-
-      <section className="band play-band">
-        <div>
-          <h2>Learn product by playing it.</h2>
-          <p className="lede">Run Zepto, Spotify or any of 200 products as its PM. Make the calls, lose lives on wrong ones, and win with a full picture of the product.</p>
-          <div className="hub-go">
-            <Link className="btn" href="/play">Start playing</Link>
-            <Link className="btn ghost" href="/build">Build a startup</Link>
-            <InstallApp />
-          </div>
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="features">
-          <div><h3>200 products, ready to study</h3><p>Find any of them from the search bar or the Teardowns menu above, or <Link href="/videos">watch the video teardowns</Link>.</p></div>
-          <div><h3>Practise like the interview</h3><p><Link href="/practice">Write your own teardown</Link> for AI feedback, or <Link href="/compare?a=zepto&b=blinkit">compare two products</Link>.</p></div>
-          <div><h3>Track your prep</h3><p>Save teardowns and see <Link href="/my">your progress</Link>. No login needed.</p></div>
-        </div>
+        <Hero3D />
       </section>
     </>
   );
