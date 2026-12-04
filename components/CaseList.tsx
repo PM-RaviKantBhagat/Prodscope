@@ -9,7 +9,7 @@ import { useLearn } from "./useLearn";
 export default function CaseList() {
   const s = useLearn();
   return (
-    <div className="cl">
+    <div className="cl stagger">
       {CASES.map((c) => {
         const r = s.ready ? s.cases[c.slug] : undefined;
         const status = r?.done ? `Solved · best ${(r.best ?? 0).toFixed(1)}/5` : r && r.current > 0 ? `In progress · step ${r.current + 1} of ${c.steps.length}` : "Not started";

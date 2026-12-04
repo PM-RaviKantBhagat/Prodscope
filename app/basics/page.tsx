@@ -10,7 +10,7 @@ export default function BasicsPage() {
     <article className="page">
       <h1 className="dr-title">The basics</h1>
       <p className="lede">The ideas PM courses and interviews assume you already know. Two minutes each, explained from the job you already do, with a quick self-check.</p>
-      <div className="bl">
+      <div className="bl stagger">
         {BASICS.map((b) => (
           <Link key={b.slug} href={`/basics/${b.slug}`} className="bl-item">
             <span aria-hidden="true">{b.icon}</span>
