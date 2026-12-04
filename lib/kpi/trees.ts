@@ -12,6 +12,14 @@ export type KpiTree = {
   nsm: { text: string; full: string; why: string };
   drivers: Driver[];
   guardrails: string[];
+  brief: {
+    what: string;
+    problems: { pain: string; fix: string }[];
+    money: string;
+    streams: string[];
+    users: string[];
+    numbers: { label: string; value: string }[];
+  };
   nsmDecoys: Decoy[];
   driverDecoys: Decoy[];
   leafDecoys: Decoy[];

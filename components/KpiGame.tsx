@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Decoy, KpiTree } from "@/lib/kpi/trees";
 import { bumpDaily, dailySlug, loadProgress, saveProgress } from "@/lib/kpi/progress";
 import KpiTree3D, { type NodeMeta } from "./KpiTree3D";
+import { ProductBrief, TreeStory } from "./KpiExplain";
 
 type Option = { id: string; text: string; ok: boolean; why: string; hint?: string; how?: string };
 type Question = {
@@ -144,7 +145,7 @@ function Intro({ onStart, company }: { onStart: () => void; company: string }) {
         <li><b>Bottom:</b> numbers a team can work on this week.</li>
       </ol>
       <p className="kg-rule-test">The only test you need: <b>&ldquo;If this number goes up, does the one above it go up because of it?&rdquo;</b></p>
-      <button className="kg-next" onClick={onStart}>Build {company}&rsquo;s tree →</button>
+      <button className="kg-next" onClick={onStart}>Got it: meet {company} →</button>
     </div>
   );
 }
@@ -152,6 +153,7 @@ function Intro({ onStart, company }: { onStart: () => void; company: string }) {
 export default function KpiGame({ tree, next, slugs }: { tree: KpiTree; next: string; slugs: string[] }) {
   const [qs, setQs] = useState<Question[] | null>(null);
   const [intro, setIntro] = useState(false);
+  const [brief, setBrief] = useState(true);
   const [qi, setQi] = useState(0);
   const [picked, setPicked] = useState<Record<string, "right" | "wrong">>({});
   const [last, setLast] = useState<Option | null>(null);
@@ -250,6 +252,7 @@ export default function KpiGame({ tree, next, slugs }: { tree: KpiTree; next: st
 
   if (!qs || !q) return <div className="kg-loading">Shuffling the deck…</div>;
   if (intro) return <Intro onStart={startFromIntro} company={tree.company} />;
+  if (brief) return <ProductBrief tree={tree} onStart={() => { setBrief(false); window.scrollTo({ top: 0 }); }} cta={answers.length ? "Back to the game →" : `Build ${tree.company}'s tree →`} />;
 
   if (done) {
     const mistakes = answers.filter((a) => !a.ok).length;
@@ -270,6 +273,7 @@ export default function KpiGame({ tree, next, slugs }: { tree: KpiTree; next: st
         </div>
         <p className="lede">Here&rsquo;s the tree you built, in the order you found each number. Red badges show where it took more than one try.</p>
         <KpiTree3D tree={tree} meta={meta} />
+        <TreeStory tree={tree} />
         <details className="kg-path">
           <summary>Review every question</summary>
           <ol>
@@ -304,6 +308,7 @@ export default function KpiGame({ tree, next, slugs }: { tree: KpiTree; next: st
         <div className="kg-hud">
           <span className={`kg-streak ${streak >= 3 ? "hot" : ""}`} title="Right first time in a row">🔥 {streak}</span>
           <span className="kg-xp">⭐ {xp}{gain && <i key={gain.key} className="kg-gain">+{gain.n}</i>}</span>
+          <button className="link kg-how-btn" onClick={() => setBrief(true)}>About {tree.company}</button>
           <button className="link kg-how-btn" onClick={() => setIntro(true)}>How it works</button>
         </div>
       </div>
