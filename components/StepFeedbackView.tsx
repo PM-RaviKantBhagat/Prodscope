@@ -10,7 +10,7 @@ const LABEL = { pass: "Strong step", almost: "Almost there", retry: "Not yet" } 
 /** The coach's verdict on one step: score, what worked, the gap, a nudge and a basic to read. */
 export default function StepFeedbackView({ f, background }: { f: Pick<StepFeedback, "score" | "good" | "missing" | "nudge" | "basic">; background: string }) {
   const v = verdictOf(f.score);
-  const basic = f.basic && f.basic !== "none" ? basicBySlug(f.basic) : undefined;
+  const basic = f.score <= 3 && f.basic && f.basic !== "none" ? basicBySlug(f.basic) : undefined;
   return (
     <div className={`sf ${v}`}>
       <div className="sf-top">
