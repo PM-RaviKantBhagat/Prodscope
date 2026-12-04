@@ -73,7 +73,7 @@ export default function Workout({ day, slug, company, oneLiner, cards, question,
       {allDone && (
         <div className="wo-done">
           <b>🎉 Workout complete. +{BONUS} bonus points.</b>
-          <p>Come back tomorrow to keep your streak. Want more today? <Link href="/kpi/random">Build another KPI tree</Link> or <Link href="/play/random">play a product as its PM</Link>.</p>
+          <p>Come back tomorrow to keep your streak. Want more today? <Link href="/rca/random">Solve a metric drop</Link> or <Link href="/kpi/random">build another KPI tree</Link>.</p>
         </div>
       )}
     </div>
