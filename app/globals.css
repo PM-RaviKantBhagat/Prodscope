@@ -1664,3 +1664,25 @@ button.kg-next:not(:disabled):active, a.kg-next.as-link:active { transform: scal
 @media (max-width: 480px) { .h-hero-3d .scene3d { height: 420px; } }
 .h-hero-3d .scene3d { text-align: left; }
 @media (max-width: 480px) { .h-hero-3d .layer.l-badge2 { left: -24px; } }
+
+/* ---------- legal, consent, data controls ---------- */
+.legal { max-width: 760px; }
+.legal h2 { font-size: 20px; margin-top: 28px; }
+.legal li { margin-bottom: 6px; }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; }
+.legal-table th, .legal-table td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+.legal select, .legal textarea { font: inherit; font-weight: 400; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.foot-links a { color: inherit; }
+.cg { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 12px; display: flex; justify-content: center; pointer-events: none; }
+.cg.block { top: 0; align-items: center; background: rgba(0,0,0,.55); backdrop-filter: blur(3px); pointer-events: auto; }
+.cg-box { pointer-events: auto; max-width: 560px; width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.3); display: grid; gap: 10px; animation: pop-in .35s cubic-bezier(.2,.9,.3,1.2) both; }
+.cg-box p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.cg-age { display: flex; gap: 8px; align-items: flex-start; font-size: 14.5px; font-weight: 600; }
+.cg-age input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
+.cg-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.cg-btns .btn:disabled { opacity: .45; }
+.btn.danger, .btn.ghost.danger { color: var(--high); }
+.btn.danger:not(.ghost) { background: var(--high); color: #fff; border: 0; }
+.dc-confirm { background: var(--high-soft); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+.cg:not(.block) .cg-box { padding: 14px; gap: 8px; }
+.cg:not(.block) .cg-box p { font-size: 13.5px; }

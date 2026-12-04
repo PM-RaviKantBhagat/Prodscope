@@ -200,6 +200,25 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       </section>
 
       <section>
+        <h2>Privacy requests, grievances and reports</h2>
+        <p className="hint">Acknowledge within 24 hours and resolve within 15 days. Reply from your own email; delete requests: remove the proof page or sync code they name.</p>
+        {s.requests.length === 0 ? <p className="hint">None yet.</p> : (
+          <div className="table-wrap"><table>
+            <thead><tr><th>Type</th><th>Request</th><th>When</th></tr></thead>
+            <tbody>
+              {s.requests.map((r, i) => (
+                <tr key={i}>
+                  <td>{r.type}</td>
+                  <td>{r.text}</td>
+                  <td className="hint">{new Date(r.createdAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+        )}
+      </section>
+
+      <section>
         <h2>Latest feedback</h2>
         {s.recentFeedback.length === 0 ? <p className="hint">No feedback yet.</p> : (
           <div className="table-wrap"><table>

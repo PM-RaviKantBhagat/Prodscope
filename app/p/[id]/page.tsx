@@ -18,7 +18,7 @@ export default async function PublicProof({ params }: Props) {
   return (
     <article className="page">
       <ProofView p={p} />
-      <p className="pf-foot">Built on <Link href="/">Prodscope</Link>, the practice gym for product thinking.</p>
+      <p className="pf-foot">Built on <Link href="/">Prodscope</Link>, the practice gym for product thinking. Content on this page was written and published by the person named above. <Link href={`/contact?type=report&page=/p/${(await params).id}`}>Report this page</Link></p>
     </article>
   );
 }

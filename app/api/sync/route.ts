@@ -20,6 +20,13 @@ export async function POST(req: Request) {
   if ((await store.getCounter(`sync:${who}`)) >= PER_PERSON) return Response.json({ error: "Too many sync requests today. Try again tomorrow." }, { status: 429 });
   await store.bumpCounter(`sync:${who}`).catch(() => 0);
 
+  if (body.action === "delete") {
+    const code = norm(body.code);
+    if (!CODE.test(code)) return Response.json({ error: "That code doesn't look right." }, { status: 400 });
+    await store.deleteSync(code);
+    return Response.json({ ok: true });
+  }
+
   if (body.action === "pull") {
     const code = norm(body.code);
     if (!CODE.test(code)) return Response.json({ error: "That code doesn't look right. It's 12 letters and numbers, like ABCD-EFGH-JKLM." }, { status: 400 });

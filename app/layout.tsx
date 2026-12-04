@@ -3,6 +3,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import HeaderNav from "@/components/HeaderNav";
 import RegisterSW from "@/components/RegisterSW";
+import ConsentGate from "@/components/ConsentGate";
 import Track from "@/components/Track";
 import AutoSync from "@/components/AutoSync";
 import { gameList } from "@/lib/learn/games";
@@ -42,6 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <RegisterSW />
         <Track />
+        <ConsentGate />
         <AutoSync />
         <header className="topbar">
           <div className="topbar-inner">
@@ -57,7 +59,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <span className="brand"><Logo size={24} /> prodscope</span>
             <span>The practice gym for product thinking.</span>
             <span>Reports are AI-generated from public information and can contain mistakes. Check the assumptions and sources before relying on them.</span>
-            <span>© 2026 Firstbeam Labs &nbsp;·&nbsp; Built by Ravi Kant Bhagat</span>
+            <span className="foot-links"><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <Link href="/contact">Contact and grievances</Link></span>
+            <span>© 2026 Firstbeam Labs &nbsp;·&nbsp; Built by Ravi Kant Bhagat. Independent; not affiliated with any company or course mentioned.</span>
           </div>
         </footer>
       </body>

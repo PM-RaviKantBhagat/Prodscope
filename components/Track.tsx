@@ -2,12 +2,13 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { hasConsent } from "./ConsentGate";
 
 /** Sends one small beacon per page view to /api/track for the private dashboard. */
 export default function Track() {
   const pathname = usePathname();
   useEffect(() => {
-    if (!pathname || pathname.startsWith("/admin")) return;
+    if (!pathname || pathname.startsWith("/admin") || !hasConsent()) return;
     try {
       const source = new URLSearchParams(window.location.search).get("utm_source") ?? "";
       const body = JSON.stringify({ path: pathname, source });

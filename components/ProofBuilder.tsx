@@ -20,6 +20,7 @@ export default function ProofBuilder() {
   const [pub, setPub] = useState<{ id: string; token: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [agree, setAgree] = useState(false);
 
   useEffect(() => {
     try {
@@ -85,6 +86,24 @@ export default function ProofBuilder() {
     }
   }
 
+  async function unpublish() {
+    if (!pub || !window.confirm("Delete your public proof page? The link will stop working.")) return;
+    setBusy(true);
+    try {
+      const res = await fetch("/api/proof", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "delete", id: pub.id, token: pub.token }) });
+      if (!res.ok) throw new Error("Couldn't delete it. Try again.");
+      setPub(null);
+      try {
+        localStorage.setItem(PKEY, JSON.stringify({ name, headline, picked }));
+      } catch {}
+      setMsg("Your public page is deleted.");
+    } catch (e) {
+      setMsg((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const url = pub ? `${typeof window !== "undefined" ? window.location.origin : ""}/p/${pub.id}` : "";
   const enough = s.reps.length >= 3;
 
@@ -115,13 +134,15 @@ export default function ProofBuilder() {
             ))}
           </ul>
         )}
-        <button className="kg-next" onClick={publish} disabled={busy || !name.trim() || !enough}>{busy ? "Publishing…" : pub ? "Update my public page" : "Publish my proof page"}</button>
+        <label className="cg-age"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> I understand this page will be public to anyone with the link. It only contains my own work and no one else&rsquo;s personal or confidential information.</label>
+        <button className="kg-next" onClick={publish} disabled={busy || !name.trim() || !enough || !agree}>{busy ? "Publishing…" : pub ? "Update my public page" : "Publish my proof page"}</button>
         {msg && <p className="hint">{msg}</p>}
         {pub && (
           <div className="pb-link">
             <input readOnly value={url} onFocus={(e) => e.currentTarget.select()} />
             <button className="btn ghost" onClick={() => navigator.clipboard?.writeText(url).then(() => setMsg("Link copied."))}>Copy</button>
             <Link className="btn ghost" href={`/p/${pub.id}`} target="_blank">Open</Link>
+            <button className="btn ghost danger" onClick={unpublish} disabled={busy}>Delete page</button>
           </div>
         )}
         <p className="hint">Only what you see in the preview is published. Your sync code and settings never are.</p>

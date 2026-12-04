@@ -1,5 +1,6 @@
 import { ADMIN_COOKIE, isAdmin } from "@/lib/admin";
 import { isBot, visitFrom } from "@/lib/analytics";
+import { clientId } from "@/lib/limits";
 import { getStore } from "@/lib/store";
 
 export const runtime = "nodejs";
@@ -14,7 +15,11 @@ export async function POST(req: Request) {
     const body = (await req.json().catch(() => ({}))) as { path?: string; source?: string; feature?: string };
     if (typeof body.path !== "string" || !body.path.startsWith("/") || body.path.startsWith("/admin")) return new Response(null, { status: 204 });
     const feature = ["Voice transcript right", "Voice transcript wrong"].includes(String(body.feature)) ? body.feature : undefined;
-    await getStore().addVisit(visitFrom(req.headers, body.path, body.source ?? "", feature));
+    const store = getStore();
+    const who = clientId(req.headers);
+    if ((await store.getCounter(`track:${who}`)) >= 600) return new Response(null, { status: 204 });
+    await store.bumpCounter(`track:${who}`).catch(() => 0);
+    await store.addVisit(visitFrom(req.headers, body.path, body.source ?? "", feature));
   } catch {
     // Tracking must never break the site.
   }
