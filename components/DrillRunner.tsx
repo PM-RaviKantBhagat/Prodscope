@@ -96,7 +96,7 @@ export default function DrillRunner({ move, products }: { move: Move; products: 
         <VoiceInput value={answer} onChange={setAnswer} rows={5} context={`${product.company}. ${prompt}`} placeholder="Tap the mic and think out loud, or type." disabled={busy} />
         {error && <div className="error">{error}</div>}
         {fresh && (
-          <button className="kg-next" onClick={check} disabled={busy || words(answer) < 8}>{busy ? "The coach is reading…" : f ? "Check again →" : "Check my answer →"}</button>
+          <button className="kg-next" onClick={check} disabled={busy || words(answer) < 8}>{busy ? "The coach is reading (10–30 sec)…" : f ? "Check again →" : "Check my answer →"}</button>
         )}
         {f && !fresh && (
           <>

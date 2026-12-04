@@ -179,7 +179,7 @@ export default function CaseRunner({ c }: { c: Case }) {
           {error && <div className="error">{error}</div>}
           {!feedback || answer.trim() !== feedback.answer ? (
             <button className="kg-next" onClick={check} disabled={busy || words(answer) < 8}>
-              {busy ? "The coach is reading…" : feedback ? "Check again →" : "Check this step →"}
+              {busy ? "The coach is reading (10–30 sec)…" : feedback ? "Check again →" : "Check this step →"}
             </button>
           ) : null}
           {words(answer) > 0 && words(answer) < 8 && <p className="hint">Say a little more: a couple of sentences.</p>}
