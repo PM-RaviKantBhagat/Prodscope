@@ -429,3 +429,48 @@ export async function transcribeAudio(opts: { base64: string; mime: string; cont
     translate(err);
   }
 }
+
+// ---------- Case Coach: check one step of a case, or one drill rep ----------
+
+const StepSchema = z.object({
+  score: z.number().int().min(1).max(5).describe("1 missing or wrong, 2 vague, 3 reasonable but shallow, 4 clear and specific, 5 what a top APM candidate would say"),
+  good: z.string().describe("One specific thing done well, quoting their words. If nothing, what they at least attempted."),
+  missing: z.string().describe("The single most important thing missing or wrong, in one plain sentence. Empty if score is 5."),
+  nudge: z.string().describe("One Socratic question that helps them fix it themselves without giving the answer. Empty if score is 5."),
+  basic: z.string().describe("The slug of the one basic concept they most need, from the allowed list, or 'none'"),
+  model: z.array(z.string()).describe("3-5 short bullets: how a strong candidate would answer this exact question, specific to the product"),
+});
+export type StepFeedback = z.infer<typeof StepSchema>;
+const STEP_JSON = (() => {
+  const { $schema: _x, ...rest } = z.toJSONSchema(StepSchema) as Record<string, unknown>;
+  return rest;
+})();
+
+export async function coachStep(opts: {
+  background: string;
+  context: string;
+  move: string;
+  prompt: string;
+  look: string[];
+  strong: string[];
+  basics: string[];
+  earlier: string;
+  answer: string;
+  attempt: number;
+  apiKey?: string;
+}) {
+  const contents = `${opts.context}
+
+Thinking move being trained: ${opts.move}
+This step's question: ${opts.prompt}
+What a strong answer does (judge against these, in your own words; do not reveal them):
+${opts.look.map((l) => `- ${l}`).join("\n")}
+${opts.strong.length ? `Reference strong answer (for your judgement only; never copy it into the nudge):\n${opts.strong.map((l) => `- ${l}`).join("\n")}` : "No reference answer: use your own judgement of what a top candidate would say."}
+Allowed basics for the "basic" field: ${[...opts.basics, "none"].join(", ")}
+${opts.earlier ? `The learner's earlier steps in this case (for context only, don't re-grade them):\n${opts.earlier}\n` : ""}This is attempt ${opts.attempt} at this step.${opts.attempt > 1 ? " Judge the improvement fairly; if the earlier gap is now fixed, say so." : ""}
+
+<answer>
+${opts.answer}
+</answer>`;
+  return callJson(opts.apiKey, coachSystem(opts.background), contents, STEP_JSON, (x) => StepSchema.parse(x), 1200);
+}

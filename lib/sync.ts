@@ -57,7 +57,27 @@ function mergeLearn(a: any, b: any) {
     background: a.background || b.background || "",
     assess: pickNewest(a.assess, b.assess),
     coach: mergeCoach(a.coach, b.coach),
+    cases: mergeCases(a.cases, b.cases),
+    reps: mergeReps(a.reps, b.reps),
   };
+}
+
+/** A finished case beats an unfinished one; otherwise the newer record wins. Best score is kept. */
+function mergeCases(a: Record<string, any> = {}, b: Record<string, any> = {}) {
+  const o: Record<string, any> = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    const c = o[k];
+    const best = Math.max(c?.best ?? 0, v?.best ?? 0);
+    const pick = !c || (v?.done && !c.done) || (!!v?.done === !!c.done && (v?.at ?? "") > (c?.at ?? "")) ? v : c;
+    o[k] = { ...pick, best, done: !!(c?.done || v?.done) };
+  }
+  return o;
+}
+
+function mergeReps(a: any[] = [], b: any[] = []) {
+  const m = new Map<string, any>();
+  for (const r of [...a, ...b]) m.set(r.id, r);
+  return [...m.values()].sort((x, y) => (x.at < y.at ? -1 : 1)).slice(-1500);
 }
 
 /** For each key keep the record with the latest "at". */

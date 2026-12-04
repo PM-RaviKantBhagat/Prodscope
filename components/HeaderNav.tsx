@@ -7,10 +7,14 @@ import StreakPill from "./StreakPill";
 
 /** The practice tools: each one makes you produce an answer and get feedback. */
 const PRACTICE: [string, string, string, string][] = [
-  ["/kpi", "🌳", "KPI trees", "Break a product's goal into numbers a team can move"],
-  ["/rca", "🚨", "Metric drops", "\"Orders fell 15%. Why?\" Find the cause step by step"],
+  ["/train", "🏋️", "Your training", "What to do next, and your level on nine thinking moves"],
+  ["/cases", "🧩", "Cases", "Real PM problems, coached one step at a time"],
+  ["/drills", "🎯", "Drills", "One thinking move at a time, on 200 real products"],
+  ["/basics", "📘", "The basics", "What courses assume you know, explained from your job"],
+  ["/path", "📅", "30-day path", "One idea and one coached question a day"],
+  ["/kpi", "🌳", "KPI tree game", "Build a product's KPI tree card by card"],
+  ["/rca", "🚨", "Metric-drop game", "\"Orders fell 15%. Why?\" Investigate step by step"],
   ["/interview", "🎤", "Mock interview", "An AI interviewer asks, pushes back and scores you"],
-  ["/practice", "✍️", "Write a teardown", "Write your own product analysis and get feedback"],
 ];
 
 export type NavGroup = { section: string; id: string; items: { slug: string; company: string; category: string }[] };
@@ -103,8 +107,7 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
           <div className="hsearch-results" role="listbox">
             {results.length === 0 ? (
               <div className="hs-empty">
-                No teardown for &ldquo;{q.trim()}&rdquo; yet.{" "}
-                <Link href="/library#request" onClick={() => setFocused(false)}>Request one</Link>
+                No teardown for &ldquo;{q.trim()}&rdquo; yet. <Link href="/library" onClick={() => setFocused(false)}>Browse all 200</Link>
               </div>
             ) : (
               results.map((t, i) => (
@@ -182,8 +185,9 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
             </div>
           )}
         </div>
+        <Link href="/train" className="mylink train">Train</Link>
         <StreakPill />
-        <Link href="/my" className="mylink" title="Your skills, portfolio and settings">Progress</Link>
+        <Link href="/my" className="mylink" title="Your skills, proof page and settings">Progress</Link>
       </nav>
     </div>
   );

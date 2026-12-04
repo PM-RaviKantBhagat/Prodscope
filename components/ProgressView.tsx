@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DAYS } from "@/lib/curriculum";
+import MasteryGrid from "./MasteryGrid";
 import SkillBars from "./SkillBars";
 import { patternsOf, useLearn } from "./useLearn";
 
@@ -26,6 +27,11 @@ export default function ProgressView() {
 
   return (
     <div className="pg">
+      <section className="pg-sec">
+        <div className="th-row"><h2>Nine thinking moves</h2><Link href="/proof">Publish your proof page →</Link></div>
+        <p className="hint">Your level on each move, from coached reps in cases and drills. Tap one to drill it.</p>
+        <MasteryGrid reps={s.reps} />
+      </section>
       <section className="pg-sec">
         <h2>Your thinking skills</h2>
         {fin ? (

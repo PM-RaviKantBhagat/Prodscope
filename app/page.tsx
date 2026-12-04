@@ -1,25 +1,28 @@
 import Link from "next/link";
 import InstallApp from "@/components/InstallApp";
 import StartButton from "@/components/StartButton";
-import { WEEKS } from "@/lib/curriculum";
+import { CASES } from "@/lib/cases";
 import { trackSource } from "@/lib/track";
 
 export const dynamic = "force-dynamic";
 
 const LOOP = [
-  { icon: "💡", title: "Learn one idea", text: "A first-principles concept in plain words, with a real Indian product as the example. 2 minutes." },
-  { icon: "✍️", title: "Write your answer first", text: "Before any hints or options, you think and write. That's where the learning happens." },
-  { icon: "🎯", title: "Practise and get feedback", text: "KPI trees, metric drops and an AI interviewer that pushes back and scores you honestly." },
-  { icon: "🔁", title: "Reflect and remember", text: "One line on what you'd do differently. Mistakes come back after 1, 3 and 7 days." },
+  { icon: "🧩", title: "Solve a real case, step by step", text: "Support costs, a metric drop, a referral program. You answer one step at a time, out loud or typed." },
+  { icon: "🎯", title: "The coach checks every step", text: "Before you move on, you see what was strong, the one gap, and a question that helps you fix it yourself." },
+  { icon: "📘", title: "Missing a basic? Learn it in place", text: "CAC, viral coefficient, KPI trees: two minutes, explained from the job you already do. Then retry." },
+  { icon: "🔁", title: "Drill your weakest move", text: "Endless 3-minute reps on 200 real products until each move goes from New to Sharp. Mistakes come back for review." },
 ];
 
 const SKILLS = [
-  ["Clarify the problem", "Who is the user, what hurts, what's the goal, before any solution"],
-  ["Metrics and KPI trees", "Pick a north star and break it into numbers a team can move"],
-  ["Root-cause analysis", "\"Orders fell 15%, why?\" answered step by step"],
-  ["Guesstimates", "Estimate any number with a clear formula"],
-  ["Product sense", "Design and prioritise for real users, with trade-offs"],
-  ["Your story", "Turn your past job into a sharp 'why PM' answer"],
+  ["❓ Clarify the goal", "What success means, for whom, by when"],
+  ["🧍 Pick the user and their job", "One segment, the progress they want, what blocks them"],
+  ["🎯 Choose the metric", "One number that reflects value, plus a guardrail"],
+  ["🧮 Write the equation", "Break any goal into user behaviours, two levels deep"],
+  ["🔎 Check and split the data", "Find where the change really is"],
+  ["🧊 Find the root cause", "Symptom → pattern → the structure behind it"],
+  ["🔁 State product outcomes", "Behaviour changes, not features"],
+  ["📐 Estimate a number", "Formula, assumptions, sanity check"],
+  ["⚖️ Prioritise with trade-offs", "Options, criteria, a choice, what you give up"],
 ];
 
 const BACKGROUNDS = ["Hotels and hospitality", "Sales and business development", "Operations", "Customer success and support", "Marketing", "Analysts and consultants", "Engineers in IT services", "Freshers"];
@@ -31,22 +34,22 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
       <section className="h-hero">
         <div className="h-eyebrow">For people moving into product from non-tech jobs</div>
         <h1>
-          Learn to <span className="h-mark">think</span> like a product manager.
+          The practice gym for <span className="h-mark">product thinking</span>.
         </h1>
         <p className="h-lede">
-          A 30-day training ground, 20 minutes a day. You don&rsquo;t just read about product management: you think, write, practise, and get honest
-          feedback until structured product thinking becomes a habit. At the end you have proof to show recruiters.
+          Courses explain the frameworks. Interviews test whether you can use them on a blank page. Prodscope is where you do the reps: real cases,
+          solved step by step, with a coach that stops you at the exact step where your thinking breaks, until it doesn&rsquo;t.
         </p>
         <div className="h-cta">
           <StartButton />
-          <a className="btn ghost" href="#days">See the 30 days</a>
+          <Link className="btn ghost" href="/cases">See the cases</Link>
         </div>
-        <p className="h-free">Free. No sign-up. Works on your phone.</p>
+        <p className="h-free">Free. No sign-up. Speak or type. Works on your phone.</p>
       </section>
 
       <section className="h-sec">
-        <h2>Every day, the same loop</h2>
-        <p className="h-sub">Reading about PM doesn&rsquo;t change how you think. Doing it, getting corrected and doing it again does.</p>
+        <h2>How a session works</h2>
+        <p className="h-sub">Reading about PM doesn&rsquo;t change how you think. Doing it, getting corrected at the right moment and doing it again does.</p>
         <ol className="h-loop">
           {LOOP.map((s, i) => (
             <li key={s.title}>
@@ -60,8 +63,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
       </section>
 
       <section className="h-sec">
-        <h2>What you&rsquo;ll be able to do</h2>
-        <p className="h-sub">The six skills PM interviews in India actually test. You see your starting level on day 1 and your growth on day 30.</p>
+        <h2>Nine thinking moves</h2>
+        <p className="h-sub">Every PM case and interview is a mix of these. You level up each one from New to Sharp, and can show it on your public proof page.</p>
         <div className="h-skills">
           {SKILLS.map(([t, d]) => (
             <div key={t}><b>{t}</b><span>{d}</span></div>
@@ -69,18 +72,18 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
         </div>
       </section>
 
-      <section className="h-sec" id="days">
-        <h2>The 30 days</h2>
+      <section className="h-sec" id="cases">
+        <h2>Cases to start with</h2>
         <div className="h-weeks">
-          {WEEKS.map((w) => (
-            <div key={w.n} className="h-week">
-              <small>Week {w.n}</small>
-              <b>{w.title}</b>
-              <span>{w.goal}</span>
-            </div>
+          {CASES.map((c) => (
+            <Link key={c.slug} href={`/cases/${c.slug}`} className="h-week">
+              <small>{c.icon} {c.level} · {c.minutes} min</small>
+              <b>{c.title}</b>
+              <span>{c.company}: {c.skills}</span>
+            </Link>
           ))}
         </div>
-        <p className="h-sub">Every seventh day is real fieldwork: talking to users, mining app reviews, watching someone use an app, and writing a one-page spec. Real work you can show recruiters. Proof beats certificates.</p>
+        <p className="h-sub">Plus endless drills on 200 real products, 19 basics explained from your job, a 30-day path, games and AI mock interviews.</p>
       </section>
 
       <section className="h-sec h-who">
@@ -95,14 +98,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
       </section>
 
       <section className="h-sec h-final">
-        <h2>Start with day 1 today.</h2>
+        <h2>Your first case takes 25 minutes.</h2>
         <StartButton />
         <div className="h-more">
           <span>Want to practise something specific?</span>
-          <Link href="/kpi">KPI trees</Link>
-          <Link href="/rca">Metric drops</Link>
+          <Link href="/drills">Drills</Link>
+          <Link href="/basics">The basics</Link>
+          <Link href="/path">30-day path</Link>
           <Link href="/interview">Mock interview</Link>
-          <Link href="/library">Library of 200 teardowns</Link>
+          <Link href="/library">200 teardowns</Link>
         </div>
         <InstallApp />
       </section>

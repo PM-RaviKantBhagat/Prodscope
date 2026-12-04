@@ -14,8 +14,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Prodscope: AI product teardowns for aspiring PMs",
-  description: "Enter a company and website, get a full product teardown: personas, pain points, journeys, business model, north star and KPI tree.",
+  title: "Prodscope: the practice gym for product thinking",
+  description: "Real PM cases solved step by step with an AI coach, endless drills on 200 products, and the basics explained from your own job. Free, voice-first.",
   applicationName: "Prodscope",
   appleWebApp: { capable: true, title: "Prodscope", statusBarStyle: "black" },
   icons: { apple: "/icons/apple-touch-icon.png" },
@@ -55,7 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <footer className="site-footer">
           <div>
             <span className="brand"><Logo size={24} /> prodscope</span>
-            <span>Product teardowns for aspiring PMs.</span>
+            <span>The practice gym for product thinking.</span>
             <span>Reports are AI-generated from public information and can contain mistakes. Check the assumptions and sources before relying on them.</span>
             <span>© 2026 Firstbeam Labs &nbsp;·&nbsp; Built by Ravi Kant Bhagat</span>
           </div>
