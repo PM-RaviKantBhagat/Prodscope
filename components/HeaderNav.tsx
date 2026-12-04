@@ -135,7 +135,7 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
                 <div className="cats-tools">
                   {(menu === "tear"
                     ? [["/videos", "Video teardowns"], ["/compare", "Compare two products"], ["/practice", "Write your own teardown"], ["/my", "My progress and saved"]]
-                    : [["/play/random", "Random game"], ["/kpi", "Build KPI trees"], ["/rca", "Solve a metric drop"], ["/build", "Build a product"], ["/learn", "Skill lessons"], ["/play", "All games and badges"]]
+                    : [["/play/random", "Random game"], ["/kpi", "Build KPI trees"], ["/rca", "Solve a metric drop"], ["/interview", "AI mock interview"], ["/path", "30-day path"], ["/build", "Build a product"], ["/learn", "Skill lessons"], ["/play", "All games and badges"]]
                   ).map(([href, label]) => (
                     <Link key={href} href={href} onClick={close}>{label}</Link>
                   ))}
