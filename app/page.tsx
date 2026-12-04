@@ -3,6 +3,7 @@ import InstallApp from "@/components/InstallApp";
 import TeardownForm from "@/components/TeardownForm";
 import Tilt3D from "@/components/Tilt3D";
 import Hero3D from "@/components/Hero3D";
+import Reveal from "@/components/Reveal";
 import { FREE_PER_PERSON_PER_DAY } from "@/lib/limits";
 import { trackSource } from "@/lib/track";
 
@@ -26,10 +27,17 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
   return (
     <>
       <section className="usecases" id="use-cases" aria-labelledby="uc-title">
-        <div className="uc-bg" aria-hidden="true" />
+        <div className="uc-bg" aria-hidden="true">
+          <i className="orb o1" /><i className="orb o2" /><i className="orb o3" />
+        </div>
         <div className="uc-intro">
           <span className="uc-eyebrow">Prodscope · everything for aspiring PMs</span>
-          <h1 id="uc-title">What do you want to do today?</h1>
+          <h1 id="uc-title" aria-label="What do you want to do today?">
+            {"What do you want to do".split(" ").map((w, i) => (
+              <span key={i} className="word" aria-hidden="true" style={{ "--w": i } as React.CSSProperties}>{w} </span>
+            ))}
+            <span className="word shine" aria-hidden="true" style={{ "--w": 5 } as React.CSSProperties}>today?</span>
+          </h1>
           <p className="lede">Pick a goal. Every tool is free, and you don&rsquo;t need an account.</p>
         </div>
         <ul className="uc-grid">
@@ -52,7 +60,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
         </div>
       </section>
 
-      <section className="hero hero3d" id="start">
+      <Reveal as="section" className="hero hero3d" id="start">
         <div>
           <span className="uc-eyebrow">AI teardown</span>
           <h2 className="hero-title">Tear down any product like a PM.</h2>
@@ -63,7 +71,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
           <TeardownForm freePerDay={FREE_PER_PERSON_PER_DAY} />
         </div>
         <Hero3D />
-      </section>
+      </Reveal>
     </>
   );
 }
