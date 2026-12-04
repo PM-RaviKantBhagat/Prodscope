@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import MyProgress from "@/components/MyProgress";
 import ProgressView from "@/components/ProgressView";
 import SyncPanel from "@/components/SyncPanel";
+import DataControls from "@/components/DataControls";
 import { getNavGroups } from "@/lib/navGroups";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +16,7 @@ export default async function MyPage() {
       <h1>How your thinking is changing</h1>
       <ProgressView />
       <SyncPanel />
+      <DataControls />
       <details className="pg-reading">
         <summary>Your library reading list</summary>
         <MyProgress groups={groups} />

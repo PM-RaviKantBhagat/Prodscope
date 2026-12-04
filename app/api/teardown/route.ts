@@ -19,6 +19,8 @@ function json(event: Event, status = 200) {
 }
 
 export async function POST(req: Request) {
+  // Generating new teardowns from arbitrary websites is switched off for now (cost, and third-party content).
+  if (process.env.ENABLE_TEARDOWN_GENERATION !== "1") return json({ type: "error", message: "New teardowns are paused. Browse the 200 in the library.", code: "input" }, 410);
   let body: { company?: string; url?: string; apiKey?: string; fresh?: boolean };
   try {
     body = await req.json();

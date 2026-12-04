@@ -13,6 +13,8 @@ export type Stats = {
   sources: { source: string; visits: number }[];
   votes: { up: number; down: number };
   recentFeedback: { slug: string; company: string; vote: string | null; comment: string; createdAt: string }[];
+  /** Privacy requests, grievances and content reports, newest first. */
+  requests: { type: string; text: string; createdAt: string }[];
   recentLive: { slug: string; company: string; domain: string; createdAt: string }[];
   totals: { curated: number; live: number };
 };
@@ -54,6 +56,8 @@ export interface Store {
   /** Learner progress saved under a private sync code, to move it between devices. */
   getSync(code: string): Promise<{ data: string; updatedAt: string } | null>;
   putSync(code: string, data: string): Promise<void>;
+  /** Permanently removes saved progress or a proof page (right to erasure). */
+  deleteSync(code: string): Promise<void>;
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -172,6 +176,10 @@ function pgStore(url: string): Store {
       await init();
       await sql`INSERT INTO syncs (code, data) VALUES (${code}, ${data}) ON CONFLICT (code) DO UPDATE SET data = ${data}, updated_at = now()`;
     },
+    async deleteSync(code) {
+      await init();
+      await sql`DELETE FROM syncs WHERE code = ${code}`;
+    },
     async stats() {
       await init();
       const sums = (rows: Record<string, unknown>[]) => ({
@@ -184,7 +192,7 @@ function pgStore(url: string): Store {
           COALESCE(SUM(n) FILTER (WHERE day > current_date - 7), 0) AS week,
           COALESCE(SUM(n) FILTER (WHERE day > current_date - 30), 0) AS month
         FROM counters WHERE key = ${key}`;
-      const [views, gens, practice, top, votes, fb, live, totals, srcs] = await Promise.all([
+      const [views, gens, practice, top, votes, fb, live, totals, srcs, reqs] = await Promise.all([
         window("views"),
         window("generations"),
         window("practice"),
@@ -194,11 +202,12 @@ function pgStore(url: string): Store {
           GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 15`,
         sql`SELECT COALESCE(SUM(up), 0)::int AS up, COALESCE(SUM(down), 0)::int AS down FROM teardowns`,
         sql`SELECT f.slug, t.company, f.vote, f.comment, f.created_at FROM feedback f
-          LEFT JOIN teardowns t ON t.slug = f.slug ORDER BY f.created_at DESC LIMIT 25`,
+          LEFT JOIN teardowns t ON t.slug = f.slug WHERE f.slug NOT LIKE 'request:%' ORDER BY f.created_at DESC LIMIT 25`,
         sql`SELECT slug, company, domain, created_at FROM teardowns WHERE origin = 'live' ORDER BY created_at DESC LIMIT 15`,
         sql`SELECT COUNT(*) FILTER (WHERE origin = 'curated')::int AS curated, COUNT(*) FILTER (WHERE origin = 'live')::int AS live FROM teardowns`,
         sql`SELECT substring(key from 5) AS source, SUM(n)::int AS visits FROM counters
           WHERE key LIKE 'src:%' AND day > current_date - 30 GROUP BY 1 ORDER BY 2 DESC LIMIT 20`,
+        sql`SELECT slug, comment, created_at FROM feedback WHERE slug LIKE 'request:%' ORDER BY created_at DESC LIMIT 50`,
       ]);
       return {
         views: sums(views),
@@ -207,6 +216,7 @@ function pgStore(url: string): Store {
         topViewed: top.map((x) => ({ slug: x.slug as string, company: x.company as string, views: x.views as number })),
         sources: srcs.map((x) => ({ source: x.source as string, visits: x.visits as number })),
         votes: { up: votes[0].up as number, down: votes[0].down as number },
+        requests: reqs.map((x) => ({ type: String(x.slug).slice(8), text: x.comment as string, createdAt: new Date(x.created_at as string).toISOString() })),
         recentFeedback: fb.map((x) => ({
           slug: x.slug as string,
           company: (x.company as string) ?? x.slug,
@@ -222,6 +232,9 @@ function pgStore(url: string): Store {
       await init();
       await sql`INSERT INTO visits (visitor, country, region, city, feature, path, source, device)
         VALUES (${v.visitor}, ${v.country}, ${v.region}, ${v.city}, ${v.feature}, ${v.path}, ${v.source}, ${v.device})`;
+      // Retention: visit records are kept for 12 months at most. Cleaned up now and then.
+      if (Math.random() < 0.02) await sql`DELETE FROM visits WHERE at < now() - interval '365 days'`.catch(() => {});
+      if (Math.random() < 0.02) await sql`DELETE FROM counters WHERE day < current_date - 90`.catch(() => {});
     },
     async visitStats() {
       await init();
@@ -366,6 +379,10 @@ function fileStore(): Store {
       mutate((db) => {
         db.syncs = { ...(db.syncs ?? {}), [code]: { data, updatedAt: new Date().toISOString() } };
       }),
+    deleteSync: (code) =>
+      mutate((db) => {
+        if (db.syncs) delete db.syncs[code];
+      }),
     async stats() {
       const db = await read();
       const sum = (key: string, days: number) => {
@@ -394,7 +411,8 @@ function fileStore(): Store {
           }, {}),
         ).map(([source, visits]) => ({ source, visits })).sort((a, b) => b.visits - a.visits).slice(0, 20),
         votes: { up: db.teardowns.reduce((n, t) => n + t.up, 0), down: db.teardowns.reduce((n, t) => n + t.down, 0) },
-        recentFeedback: db.feedback.slice(-25).reverse().map((f) => ({
+        requests: db.feedback.filter((f) => f.slug.startsWith("request:")).slice(-50).reverse().map((f) => ({ type: f.slug.slice(8), text: f.comment, createdAt: f.createdAt })),
+        recentFeedback: db.feedback.filter((f) => !f.slug.startsWith("request:")).slice(-25).reverse().map((f) => ({
           slug: f.slug, company: db.teardowns.find((t) => t.slug === f.slug)?.company ?? f.slug, vote: f.vote, comment: f.comment, createdAt: f.createdAt,
         })),
         recentLive: db.teardowns.filter((t) => t.origin !== "curated").slice(-15).reverse().map((t) => ({ slug: t.slug, company: t.company, domain: t.domain, createdAt: t.createdAt })),
