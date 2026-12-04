@@ -2,6 +2,7 @@ import { fetchSite, normaliseUrl } from "@/lib/fetchSite";
 import { BadKeyError, BusyError, generateTeardown } from "@/lib/ai";
 import { mockTeardown } from "@/lib/mock";
 import { getStore } from "@/lib/store";
+import { visitFrom } from "@/lib/analytics";
 import { sectionForDomain } from "@/lib/sections";
 import { CACHE_DAYS, FREE_PER_PERSON_PER_DAY, FREE_TOTAL_PER_DAY, clientId, makeSlug } from "@/lib/limits";
 
@@ -99,6 +100,7 @@ export async function POST(req: Request) {
           origin: "live",
         });
         await store.bumpCounter("generations").catch(() => 0);
+        await store.addVisit(visitFrom(req.headers, `/t/${slug}`, "", "Made an AI teardown")).catch(() => {});
         if (useFreeQuota) await Promise.all([store.bumpCounter(`user:${who}`), store.bumpCounter("total")]);
         send({ type: "done", slug });
       } catch (err) {

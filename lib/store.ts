@@ -2,6 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { neon } from "@neondatabase/serverless";
 import type { FeedbackEntry, StoredTeardown } from "./schema";
+import type { Row, Visit, VisitStats } from "./analytics";
 
 export type Stats = {
   views: { today: number; week: number; month: number };
@@ -46,6 +47,10 @@ export interface Store {
   getCounter(key: string): Promise<number>;
   /** Usage numbers for the private admin dashboard. */
   stats(): Promise<Stats>;
+  /** Records one visit or action for the private dashboard. */
+  addVisit(v: Visit): Promise<void>;
+  /** Who visits, from where, and which features they use. */
+  visitStats(): Promise<VisitStats>;
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -66,6 +71,11 @@ function pgStore(url: string): Store {
       id bigserial PRIMARY KEY, slug text NOT NULL, vote text, comment text NOT NULL DEFAULT '',
       created_at timestamptz NOT NULL DEFAULT now())`;
     await sql`CREATE TABLE IF NOT EXISTS counters (key text NOT NULL, day date NOT NULL, n int NOT NULL DEFAULT 0, PRIMARY KEY (key, day))`;
+    await sql`CREATE TABLE IF NOT EXISTS visits (
+      id bigserial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), visitor text NOT NULL,
+      country text NOT NULL DEFAULT '', region text NOT NULL DEFAULT '', city text NOT NULL DEFAULT '',
+      feature text NOT NULL, path text NOT NULL, source text NOT NULL DEFAULT '', device text NOT NULL DEFAULT '')`;
+    await sql`CREATE INDEX IF NOT EXISTS visits_at_idx ON visits (at DESC)`;
   };
   // Two cold starts can race on CREATE TABLE (Postgres error 23505 or 42P07). Retry once; reset on failure.
   const init = () =>
@@ -195,11 +205,64 @@ function pgStore(url: string): Store {
         totals: { curated: totals[0].curated as number, live: totals[0].live as number },
       };
     },
+    async addVisit(v) {
+      await init();
+      await sql`INSERT INTO visits (visitor, country, region, city, feature, path, source, device)
+        VALUES (${v.visitor}, ${v.country}, ${v.region}, ${v.city}, ${v.feature}, ${v.path}, ${v.source}, ${v.device})`;
+    },
+    async visitStats() {
+      await init();
+      // Days are counted in India time, the owner's time zone.
+      const rows = (r: Record<string, unknown>[]): Row[] =>
+        r.map((x) => ({ name: (x.name as string) || "", visitors: Number(x.visitors), visits: Number(x.visits) }));
+      const since = "30 days";
+      const byCountry = sql`SELECT country AS name, COUNT(DISTINCT visitor)::int AS visitors, COUNT(*)::int AS visits
+        FROM visits WHERE at > now() - ${since}::interval GROUP BY 1 ORDER BY 2 DESC, 3 DESC LIMIT 30`;
+      const byFeature = sql`SELECT feature AS name, COUNT(DISTINCT visitor)::int AS visitors, COUNT(*)::int AS visits
+        FROM visits WHERE at > now() - ${since}::interval GROUP BY 1 ORDER BY 2 DESC, 3 DESC LIMIT 30`;
+      const bySource = sql`SELECT source AS name, COUNT(DISTINCT visitor)::int AS visitors, COUNT(*)::int AS visits
+        FROM visits WHERE at > now() - ${since}::interval GROUP BY 1 ORDER BY 2 DESC, 3 DESC LIMIT 30`;
+      const byDevice = sql`SELECT device AS name, COUNT(DISTINCT visitor)::int AS visitors, COUNT(*)::int AS visits
+        FROM visits WHERE at > now() - ${since}::interval GROUP BY 1 ORDER BY 2 DESC, 3 DESC LIMIT 30`;
+      const [totals, ret, daily, countries, cities, features, sources, devices] = await Promise.all([
+        sql`SELECT
+            COUNT(DISTINCT visitor) FILTER (WHERE (at AT TIME ZONE 'Asia/Kolkata')::date = (now() AT TIME ZONE 'Asia/Kolkata')::date)::int AS vt,
+            COUNT(DISTINCT visitor) FILTER (WHERE at > now() - interval '7 days')::int AS vw,
+            COUNT(DISTINCT visitor)::int AS vm,
+            COUNT(*) FILTER (WHERE (at AT TIME ZONE 'Asia/Kolkata')::date = (now() AT TIME ZONE 'Asia/Kolkata')::date)::int AS ct,
+            COUNT(*) FILTER (WHERE at > now() - interval '7 days')::int AS cw,
+            COUNT(*)::int AS cm
+          FROM visits WHERE at > now() - interval '30 days'`,
+        sql`SELECT COUNT(*)::int AS n FROM (SELECT visitor FROM visits WHERE at > now() - interval '30 days'
+          GROUP BY visitor HAVING COUNT(DISTINCT (at AT TIME ZONE 'Asia/Kolkata')::date) > 1) x`,
+        sql`SELECT to_char((at AT TIME ZONE 'Asia/Kolkata')::date, 'YYYY-MM-DD') AS day, COUNT(DISTINCT visitor)::int AS visitors
+          FROM visits WHERE at > now() - interval '30 days' GROUP BY 1 ORDER BY 1`,
+        byCountry,
+        sql`SELECT concat_ws(', ', NULLIF(city, ''), NULLIF(region, ''), country) AS name,
+            COUNT(DISTINCT visitor)::int AS visitors, COUNT(*)::int AS visits
+          FROM visits WHERE at > now() - interval '30 days' GROUP BY 1 ORDER BY 2 DESC, 3 DESC LIMIT 20`,
+        byFeature,
+        bySource,
+        byDevice,
+      ]);
+      const t = totals[0] ?? {};
+      return {
+        visitors: { today: Number(t.vt ?? 0), week: Number(t.vw ?? 0), month: Number(t.vm ?? 0) },
+        visits: { today: Number(t.ct ?? 0), week: Number(t.cw ?? 0), month: Number(t.cm ?? 0) },
+        returning: Number(ret[0]?.n ?? 0),
+        daily: daily.map((x) => ({ day: x.day as string, visitors: Number(x.visitors) })),
+        countries: rows(countries),
+        cities: rows(cities),
+        features: rows(features),
+        sources: rows(sources),
+        devices: rows(devices),
+      };
+    },
   };
 }
 
 // ---------- Local JSON file (development only) ----------
-type FileDb = { teardowns: StoredTeardown[]; feedback: FeedbackEntry[]; counters: Record<string, number> };
+type FileDb = { teardowns: StoredTeardown[]; feedback: FeedbackEntry[]; counters: Record<string, number>; visits?: (Visit & { at: string })[] };
 function fileStore(): Store {
   const file = path.join(process.cwd(), ".data", "db.json");
   let lock: Promise<unknown> = Promise.resolve();
@@ -301,6 +364,41 @@ function fileStore(): Store {
         })),
         recentLive: db.teardowns.filter((t) => t.origin !== "curated").slice(-15).reverse().map((t) => ({ slug: t.slug, company: t.company, domain: t.domain, createdAt: t.createdAt })),
         totals: { curated: db.teardowns.filter((t) => t.origin === "curated").length, live: db.teardowns.filter((t) => t.origin !== "curated").length },
+      };
+    },
+    addVisit: (v) => mutate((db) => void (db.visits ??= []).push({ ...v, at: new Date().toISOString() })),
+    async visitStats() {
+      const all = ((await read()).visits ?? []).filter((v) => Date.now() - Date.parse(v.at) < 30 * 86_400_000);
+      const ist = (iso: string) => new Date(Date.parse(iso) + 5.5 * 3_600_000).toISOString().slice(0, 10);
+      const todayIst = ist(new Date().toISOString());
+      const within = (days: number) => all.filter((v) => Date.now() - Date.parse(v.at) < days * 86_400_000);
+      const uniq = (vs: { visitor: string }[]) => new Set(vs.map((v) => v.visitor)).size;
+      const todays = all.filter((v) => ist(v.at) === todayIst);
+      const group = (key: (v: Visit) => string, limit = 30): Row[] => {
+        const m = new Map<string, { s: Set<string>; n: number }>();
+        for (const v of all) {
+          const k = key(v);
+          const e = m.get(k) ?? { s: new Set(), n: 0 };
+          e.s.add(v.visitor);
+          e.n++;
+          m.set(k, e);
+        }
+        return [...m].map(([name, e]) => ({ name, visitors: e.s.size, visits: e.n })).sort((a, b) => b.visitors - a.visitors || b.visits - a.visits).slice(0, limit);
+      };
+      const days = new Map<string, Set<string>>();
+      for (const v of all) (days.get(ist(v.at)) ?? days.set(ist(v.at), new Set()).get(ist(v.at))!).add(v.visitor);
+      const daysPer = new Map<string, Set<string>>();
+      for (const v of all) (daysPer.get(v.visitor) ?? daysPer.set(v.visitor, new Set()).get(v.visitor)!).add(ist(v.at));
+      return {
+        visitors: { today: uniq(todays), week: uniq(within(7)), month: uniq(all) },
+        visits: { today: todays.length, week: within(7).length, month: all.length },
+        returning: [...daysPer.values()].filter((d) => d.size > 1).length,
+        daily: [...days].map(([day, s]) => ({ day, visitors: s.size })).sort((a, b) => a.day.localeCompare(b.day)),
+        countries: group((v) => v.country),
+        cities: group((v) => [v.city, v.region, v.country].filter(Boolean).join(", "), 20),
+        features: group((v) => v.feature),
+        sources: group((v) => v.source),
+        devices: group((v) => v.device),
       };
     },
   };

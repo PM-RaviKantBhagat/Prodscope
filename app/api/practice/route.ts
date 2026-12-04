@@ -1,5 +1,6 @@
 import { BadKeyError, BusyError, practiceFeedback } from "@/lib/ai";
 import { getStore } from "@/lib/store";
+import { visitFrom } from "@/lib/analytics";
 import { clientId } from "@/lib/limits";
 
 export const runtime = "nodejs";
@@ -40,6 +41,7 @@ export async function POST(req: Request) {
   try {
     const feedback = await practiceFeedback({ company: t.company, reference: t.report, answer, apiKey });
     await Promise.all([store.bumpCounter("practice"), apiKey ? 0 : store.bumpCounter(`practice:${who}`)]).catch(() => 0);
+    await store.addVisit(visitFrom(req.headers, "/practice", "", "Got practice feedback")).catch(() => {});
     return Response.json({ feedback });
   } catch (e) {
     console.error("practice failed", e);
