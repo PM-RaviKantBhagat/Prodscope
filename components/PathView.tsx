@@ -50,7 +50,7 @@ export default function PathView() {
         </div>
       )}
 
-      {s.due.length > 0 && <ReviewQueue items={s.due.slice(0, 6)} />}
+      {s.due.length > 0 && <div id="review"><ReviewQueue items={s.due.slice(0, 6)} /></div>}
 
       <div className="pv-today">
         <div className="pv-today-k">

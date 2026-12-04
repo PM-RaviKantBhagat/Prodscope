@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { MoveId, Rep } from "@/lib/moves";
 
 /** Game progress, kept in this browser only (no login). */
 export type LearnState = {
@@ -25,7 +26,14 @@ export type LearnState = {
   assess: Record<string, AssessRecord>;
   /** The coach's notes on each path day. */
   coach: Record<string, CoachRecord>;
+  /** Case Coach progress, by case slug. */
+  cases: Record<string, CaseRecord>;
+  /** Every coached rep (case steps and drills), for mastery of each thinking move. */
+  reps: Rep[];
 };
+
+export type StepRecord = { answer: string; score: number; tries: number; good?: string; missing?: string; nudge?: string; basic?: string; passed?: boolean };
+export type CaseRecord = { at: string; steps: Record<string, StepRecord>; current: number; done?: boolean; best?: number };
 
 export type AssessRecord = { at: string; skills: { skill: string; score: number; evidence: string }[]; summary: string; strengths: string[]; focus: string; answers: string[] };
 export type CoachRecord = {
@@ -50,7 +58,7 @@ const STEPS = [1, 3, 7];
 
 const KEY = "prodscope.learn";
 const EVENT = "prodscope-learn";
-const empty: LearnState = { xp: 0, days: {}, games: {}, lessons: {}, done: {}, tasks: {}, review: [], pathStart: "", background: "", assess: {}, coach: {} };
+const empty: LearnState = { xp: 0, days: {}, games: {}, lessons: {}, done: {}, tasks: {}, review: [], pathStart: "", background: "", assess: {}, coach: {}, cases: {}, reps: [] };
 export const DAILY_GOAL = 50;
 export const XP_PER_LEVEL = 150;
 
@@ -59,7 +67,7 @@ export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth
 function read(): LearnState {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "null");
-    return v && typeof v.xp === "number" ? { ...empty, ...v, done: v.done ?? {}, tasks: v.tasks ?? {}, review: v.review ?? [], pathStart: v.pathStart ?? "", background: v.background ?? "", assess: v.assess ?? {}, coach: v.coach ?? {} } : empty;
+    return v && typeof v.xp === "number" ? { ...empty, ...v, done: v.done ?? {}, tasks: v.tasks ?? {}, review: v.review ?? [], pathStart: v.pathStart ?? "", background: v.background ?? "", assess: v.assess ?? {}, coach: v.coach ?? {}, cases: v.cases ?? {}, reps: v.reps ?? [] } : empty;
   } catch {
     return empty;
   }
@@ -201,6 +209,61 @@ export function saveCoach(day: number, patch: Partial<CoachRecord>) {
       next.days = { ...next.days, [t]: (next.days[t] ?? 0) + 10 };
     }
     return next;
+  });
+}
+
+const xpFor = (score: number) => (score >= 4 ? 10 : score === 3 ? 6 : 3);
+
+/** Record one coached rep: counts toward mastery of the move, XP and today's streak. */
+export function addRep(move: MoveId, score: number, src: string) {
+  return mutateLearn((cur) => {
+    const t = today();
+    const xp = xpFor(score);
+    const rep: Rep = { id: `${src}:${Date.now()}`, move, score, at: new Date().toISOString(), src };
+    const list = cur.tasks[t] ?? [];
+    return { ...cur, xp: cur.xp + xp, days: { ...cur.days, [t]: (cur.days[t] ?? 0) + xp }, reps: [...cur.reps, rep].slice(-1500), tasks: list.includes("rep") ? cur.tasks : { ...cur.tasks, [t]: [...list, "rep"] } };
+  });
+}
+
+/** Save the state of one step in a case. */
+export function saveCaseStep(slug: string, stepId: string, patch: Partial<StepRecord>, current?: number) {
+  return mutateLearn((cur) => {
+    const prev = cur.cases[slug] ?? { at: new Date().toISOString(), steps: {}, current: 0 };
+    const step = { ...(prev.steps[stepId] ?? { answer: "", score: 0, tries: 0 }), ...patch };
+    return { ...cur, cases: { ...cur.cases, [slug]: { ...prev, at: new Date().toISOString(), steps: { ...prev.steps, [stepId]: step }, current: current ?? prev.current } } };
+  });
+}
+
+export function setCaseCurrent(slug: string, current: number) {
+  return mutateLearn((cur) => {
+    const prev = cur.cases[slug] ?? { at: new Date().toISOString(), steps: {}, current: 0 };
+    return { ...cur, cases: { ...cur.cases, [slug]: { ...prev, current } } };
+  });
+}
+
+/** Finish a case: bonus XP the first time, and keep the best average score. */
+export function finishCase(slug: string, avg: number) {
+  return mutateLearn((cur) => {
+    const prev = cur.cases[slug];
+    if (!prev) return cur;
+    const t = today();
+    const bonus = prev.done ? 0 : 30;
+    return {
+      ...cur,
+      xp: cur.xp + bonus,
+      days: { ...cur.days, [t]: (cur.days[t] ?? 0) + bonus },
+      done: { ...cur.done, [`case:${slug}`]: Math.max(cur.done[`case:${slug}`] ?? 0, Math.round(avg)) },
+      cases: { ...cur.cases, [slug]: { ...prev, done: true, best: Math.max(prev.best ?? 0, avg) } },
+    };
+  });
+}
+
+/** Start a case again from step one (reps already earned are kept). */
+export function resetCase(slug: string) {
+  return mutateLearn((cur) => {
+    const prev = cur.cases[slug];
+    if (!prev) return cur;
+    return { ...cur, cases: { ...cur.cases, [slug]: { ...prev, steps: {}, current: 0, done: prev.done } } };
   });
 }
 
