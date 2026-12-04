@@ -17,6 +17,8 @@ export type LearnState = {
   tasks: Record<string, string[]>;
   /** Things the player got wrong, brought back after 1, 3 and 7 days. */
   review: ReviewItem[];
+  /** Local date the 30-day path was started, or "" if not started. */
+  pathStart: string;
 };
 
 export type ReviewItem = { id: string; q: string; a: string; why?: string; from: string; due: string; step: number };
@@ -24,7 +26,7 @@ const STEPS = [1, 3, 7];
 
 const KEY = "prodscope.learn";
 const EVENT = "prodscope-learn";
-const empty: LearnState = { xp: 0, days: {}, games: {}, lessons: {}, done: {}, tasks: {}, review: [] };
+const empty: LearnState = { xp: 0, days: {}, games: {}, lessons: {}, done: {}, tasks: {}, review: [], pathStart: "" };
 export const DAILY_GOAL = 50;
 export const XP_PER_LEVEL = 150;
 
@@ -33,7 +35,7 @@ export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth
 function read(): LearnState {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "null");
-    return v && typeof v.xp === "number" ? { ...empty, ...v, done: v.done ?? {}, tasks: v.tasks ?? {}, review: v.review ?? [] } : empty;
+    return v && typeof v.xp === "number" ? { ...empty, ...v, done: v.done ?? {}, tasks: v.tasks ?? {}, review: v.review ?? [], pathStart: v.pathStart ?? "" } : empty;
   } catch {
     return empty;
   }
@@ -109,16 +111,81 @@ export function gradeReview(id: string, knew: boolean) {
 
 export const dueReviews = (s: LearnState) => s.review.filter((r) => r.due <= today());
 
-/** Days in a row with any XP, ending today (or yesterday, so a streak isn't lost before you play today). */
+/** Missed days a streak survives. Life happens; one missed day shouldn't wipe out weeks of work. */
+export const STREAK_FREEZES = 2;
+
+/**
+ * Days in a row with any XP, ending today (or yesterday, so a streak isn't lost before you play today).
+ * Up to STREAK_FREEZES single missed days are forgiven along the way.
+ */
 export function streakOf(s: LearnState): number {
+  return streakInfo(s).days;
+}
+
+export function streakInfo(s: LearnState): { days: number; freezesUsed: number } {
   const d = new Date();
   if (!s.days[today(d)]) d.setDate(d.getDate() - 1);
   let n = 0;
-  while (s.days[today(d)]) {
-    n++;
-    d.setDate(d.getDate() - 1);
+  let used = 0;
+  for (;;) {
+    if (s.days[today(d)]) {
+      n++;
+      d.setDate(d.getDate() - 1);
+      continue;
+    }
+    // A single missed day is forgiven if there's activity the day before it and a freeze is left.
+    const before = new Date(d);
+    before.setDate(before.getDate() - 1);
+    if (n > 0 && used < STREAK_FREEZES && s.days[today(before)]) {
+      used++;
+      d.setDate(d.getDate() - 1);
+      continue;
+    }
+    break;
   }
-  return n;
+  return { days: n, freezesUsed: used };
+}
+
+/** Every progress key, for checking what the learner has done: "kpi:zepto", "rca:...", "mock:design", "game:zepto", "lesson:...". */
+export function progressKeys(s: LearnState): string[] {
+  return [
+    ...Object.keys(s.done),
+    ...Object.entries(s.games).filter(([, v]) => v > 0).map(([k]) => `game:${k}`),
+    ...Object.keys(s.lessons).map((k) => `lesson:${k}`),
+  ];
+}
+
+export function startPath() {
+  return mutateLearn((cur) => (cur.pathStart ? cur : { ...cur, pathStart: today() }));
+}
+
+export function tickPathDay(day: number, on: boolean) {
+  return mutateLearn((cur) => {
+    const done = { ...cur.done };
+    if (on) done[`path:${day}`] = 1;
+    else delete done[`path:${day}`];
+    return { ...cur, done };
+  });
+}
+
+/** 0-100 per interview skill, from what the learner has actually done and how mock interviews were scored. */
+export function readinessOf(s: LearnState) {
+  const mock = (m: string) => (s.done[`mock:${m}`] ?? 0) / 5;
+  const kpiStars = Object.entries(s.done).filter(([k]) => k.startsWith("kpi:")).reduce((n, [, v]) => n + v, 0);
+  const rcaCount = Object.keys(s.done).filter((k) => k.startsWith("rca:")).length;
+  const wins = Object.entries(s.games).filter(([k, v]) => !k.startsWith("build:") && v > 0).length;
+  const built = Object.entries(s.games).filter(([k, v]) => k.startsWith("build:") && v > 0).length;
+  const lessons = Object.keys(s.lessons).length;
+  const pct = (x: number) => Math.round(Math.min(1, x) * 100);
+  const skills = [
+    { id: "design", name: "Product sense", value: pct(0.6 * mock("design") + 0.4 * Math.min(1, wins / 5)), how: "Product design mock interviews and Play games", href: "/interview?mode=design" },
+    { id: "metrics", name: "Metrics and KPI trees", value: pct(0.5 * Math.min(1, kpiStars / 15) + 0.5 * mock("metrics")), how: "KPI trees (stars) and metrics mocks", href: "/kpi" },
+    { id: "rca", name: "Root-cause analysis", value: pct(0.5 * Math.min(1, rcaCount / 3) + 0.5 * mock("rca")), how: "Metric-drop cases and RCA mocks", href: "/rca" },
+    { id: "guesstimate", name: "Guesstimates", value: pct(mock("guesstimate")), how: "Guesstimate mock interviews", href: "/interview?mode=guesstimate" },
+    { id: "strategy", name: "Business and strategy", value: pct(0.5 * Math.min(1, built) + 0.5 * Math.min(1, lessons / 6)), how: "Build a startup and skill lessons", href: "/build" },
+    { id: "story", name: "Your story", value: pct(mock("story")), how: "The 'Your PM story' mock interview", href: "/interview?mode=story" },
+  ];
+  return { skills, overall: Math.round(skills.reduce((n, x) => n + x.value, 0) / skills.length) };
 }
 
 export type Badge = { id: string; icon: string; name: string; how: string; got: boolean };
@@ -179,6 +246,7 @@ export function useLearn() {
     ready,
     record,
     streak: streakOf(s),
+    freezesLeft: STREAK_FREEZES - streakInfo(s).freezesUsed,
     level: 1 + Math.floor(s.xp / XP_PER_LEVEL),
     levelXp: s.xp % XP_PER_LEVEL,
     todayXp: s.days[today()] ?? 0,

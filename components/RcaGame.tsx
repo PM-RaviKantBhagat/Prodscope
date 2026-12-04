@@ -33,7 +33,9 @@ export default function RcaGame({ tree, next }: { tree: KpiTree; next: string })
   const [wrong, setWrong] = useState(0);
   const [done, setDone] = useState(false);
 
-  useEffect(() => setC(buildCase(tree)), [tree]);
+  useEffect(() => {
+    setC(buildCase(tree));
+  }, [tree]);
   if (!c) return <div className="kg-loading">Setting up the case…</div>;
 
   const step = c.steps[si];

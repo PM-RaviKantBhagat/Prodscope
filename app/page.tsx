@@ -12,16 +12,17 @@ export const dynamic = "force-dynamic";
 type UseCase = { href: string; icon: string; title: string; text: string; cta: string; tone: string };
 
 const USE_CASES: UseCase[] = [
+  { href: "/path", icon: "🧭", title: "Think like a PM in 30 days", text: "A guided daily path, 15-25 minutes a day: first-principles thinking in weeks 1-2, interview rounds in weeks 3-4. Built for people from hotels, sales, ops, support and other non-tech jobs.", cta: "Start the path", tone: "indigo" },
   { href: "#start", icon: "🔍", title: "Tear down any product", text: "Enter a company and website. Get personas, journeys, business model, north star and KPI tree.", cta: "Start a teardown", tone: "indigo" },
   { href: "/play", icon: "🎮", title: "Play as the PM", text: "Run Zepto, Spotify or 200 other products. Make the calls. Wrong ones cost a life.", cta: "Start playing", tone: "violet" },
-  { href: "/kpi", icon: "🌳", title: "Learn to build KPI trees", text: "Build a product's KPI tree card by card. Full of traps, no lives, and a 3D tree at the end.", cta: "Build a tree", tone: "lime" },
+  { href: "/kpi", icon: "🌳", title: "Learn to build KPI trees", text: "One question at a time: which number moves this one? Earn stars, keep a streak, and see the tree in 3D.", cta: "Build a tree", tone: "lime" },
   { href: "/rca", icon: "🚨", title: "Solve a metric drop", text: "\"Orders fell 15%. Why?\" Dig through real data in 6 steps, the way interviewers expect.", cta: "Solve a case", tone: "red" },
+  { href: "/interview", icon: "🎤", title: "AI mock interview", text: "An AI interviewer asks, pushes back and scores your thinking on 6 skills. Five round types.", cta: "Start an interview", tone: "sky" },
   { href: "/build", icon: "🚀", title: "Build a startup", text: "Take a product from idea to profit. Watch cash, users, trust and team.", cta: "Build one", tone: "pink" },
   { href: "/learn", icon: "🧠", title: "Learn PM skills", text: "Short daily lessons on users, money, metrics and product sense.", cta: "Start a lesson", tone: "amber" },
   { href: "/practice", icon: "✍️", title: "Practise for interviews", text: "Write your own teardown and get AI feedback like a real interview.", cta: "Practise now", tone: "green" },
   { href: "/compare?a=zepto&b=blinkit", icon: "⚖️", title: "Compare two products", text: "Put two products side by side: users, model, metrics and moats.", cta: "Compare", tone: "teal" },
   { href: "/videos", icon: "🎬", title: "Watch video teardowns", text: "Learn how real products work in short video breakdowns.", cta: "Watch", tone: "red" },
-  { href: "/my", icon: "⭐", title: "Track your progress", text: "Saved teardowns, badges and streaks in one place. No login needed.", cta: "See progress", tone: "blue" },
 ];
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ utm_source?: string; utm_campaign?: string }> }) {
@@ -47,6 +48,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
           <span><b>Your 10-minute PM workout</b><small>One idea, one KPI tree, five flashcards and one interview question. New every day.</small></span>
           <span className="wo-banner-go">Start today&rsquo;s →</span>
         </Link>
+
         <ul className="uc-grid">
           {USE_CASES.map((u, i) => (
             <li key={u.href} style={{ "--i": i } as React.CSSProperties}>

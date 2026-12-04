@@ -46,6 +46,7 @@ export default function Workout({ day, slug, company, oneLiner, cards, question,
         <span className={`wo-pill ${s.streak > 0 ? "hot" : ""}`}>🔥 {s.streak} day streak</span>
         <span className="wo-pill">⭐ {s.xp} points</span>
         <span className="wo-pill">Level {s.level}</span>
+        <span className="wo-pill" title="A missed day won't break your streak while you have freezes left">🧊 {s.freezesLeft} streak freezes</span>
       </div>
 
       {s.due.length > 0 && <Review items={s.due.slice(0, 8)} />}
@@ -73,7 +74,7 @@ export default function Workout({ day, slug, company, oneLiner, cards, question,
       {allDone && (
         <div className="wo-done">
           <b>🎉 Workout complete. +{BONUS} bonus points.</b>
-          <p>Come back tomorrow to keep your streak. Want more today? <Link href="/rca/random">Solve a metric drop</Link> or <Link href="/kpi/random">build another KPI tree</Link>.</p>
+          <p>Come back tomorrow to keep your streak. Want more today? Do today&rsquo;s step on your <Link href="/path">30-day path</Link>, or <Link href="/rca/random">solve a metric drop</Link>.</p>
         </div>
       )}
     </div>
@@ -148,7 +149,8 @@ function Question({ q, company, slug, onDone, finished }: { q: { question: strin
         <>
           <div className="wo-model"><b>How a strong candidate approaches it</b><p>{q.hint}</p></div>
           <p className="hint">
-            Go deeper: read the <Link href={`/t/${slug}`}>{company} teardown</Link>.
+            Want real feedback? <Link href={`/interview?company=${encodeURIComponent(company)}&q=${encodeURIComponent(q.question)}`}>Answer it in a mock interview</Link> or read the{" "}
+            <Link href={`/t/${slug}`}>{company} teardown</Link>.
           </p>
         </>
       )}
