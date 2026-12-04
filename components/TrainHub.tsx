@@ -6,7 +6,9 @@ import { basicBySlug } from "@/lib/basics";
 import { CASES } from "@/lib/cases";
 import { DAYS } from "@/lib/curriculum";
 import { LEVELS, masteryOf, moveById, weakestMove } from "@/lib/moves";
+import CountUp from "./CountUp";
 import MasteryGrid from "./MasteryGrid";
+import Tilt3D from "./Tilt3D";
 import { sessionInfo } from "./trainApi";
 import { DAILY_GOAL, useLearn } from "./useLearn";
 
@@ -32,11 +34,11 @@ export default function TrainHub() {
       <section className="th-today">
         <div>
           <div className="dr-k">Today</div>
-          <b>{s.todayXp} XP</b> <span className="hint">of {DAILY_GOAL} daily goal{goalPct >= 100 ? " ✓" : ""}</span>
+          <b><CountUp value={s.todayXp} /> XP</b> <span className="hint">of {DAILY_GOAL} daily goal{goalPct >= 100 ? " ✓" : ""}</span>
           <span className="mg-bar"><i style={{ width: `${goalPct}%` }} /></span>
         </div>
         <div className="th-stats">
-          <span>🔥 <b>{s.streak}</b> day streak</span>
+          <span><span className="flame">🔥</span> <b>{s.streak}</b> day streak</span>
           <span>🧠 <b>{s.reps.length}</b> reps</span>
           <span>🧩 <b>{solved}/{CASES.length}</b> cases</span>
           {session.reps > 0 && <span>⚡ <b>{session.reps}</b> this session</span>}
@@ -49,10 +51,10 @@ export default function TrainHub() {
         </div>
       )}
 
-      <section className="th-next">
+      <section className="th-next stagger">
         <div className="dr-k">Up next</div>
         {nextCase && (
-          <Link href={`/cases/${nextCase.slug}`} className="th-card main">
+          <Tilt3D max={6}><Link href={`/cases/${nextCase.slug}`} className="th-card main">
             <span className="th-i">{nextCase.icon}</span>
             <span>
               <small>{inProgress ? "Continue your case" : "Solve a case"} · {nextCase.minutes} min</small>
@@ -60,7 +62,7 @@ export default function TrainHub() {
               <span>{nextCase.company}: {nextCase.skills}</span>
             </span>
             <span className="th-go">→</span>
-          </Link>
+          </Link></Tilt3D>
         )}
         <Link href={`/drills/${weak.id}`} className="th-card">
           <span className="th-i">{weak.icon}</span>

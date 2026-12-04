@@ -9,7 +9,7 @@ export default function DrillHub() {
   const s = useLearn();
   const weak = s.ready ? weakestMove(s.reps) : null;
   return (
-    <div className="dh">
+    <div className="dh stagger">
       {MOVES.map((m) => {
         const x = masteryOf(s.reps, m.id);
         return (

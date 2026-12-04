@@ -5,6 +5,7 @@ import { useState } from "react";
 import { BASICS, basicBySlug } from "@/lib/basics";
 import { BACKGROUNDS, type Background } from "@/lib/curriculum";
 import { moveById } from "@/lib/moves";
+import { celebrate } from "./celebrate";
 import { addXp, useLearn } from "./useLearn";
 
 /** One basic as a full page, with the bridge from the learner's background and a self-check. */
@@ -32,7 +33,7 @@ export default function BasicPage({ slug }: { slug: string }) {
           {reveal ? (
             <>
               <p className="bc-ans">{b.check.a}</p>
-              {!read ? <button className="kg-next" onClick={() => addXp(5, `basic:${slug}`, 1)}>I got it (+5 XP)</button> : <p className="hint">✓ Learned</p>}
+              {!read ? <button className="kg-next" onClick={() => (addXp(5, `basic:${slug}`, 1), celebrate({ emoji: b.icon, count: 30 }))}>I got it (+5 XP)</button> : <p className="hint">✓ Learned</p>}
             </>
           ) : (
             <button className="btn ghost" onClick={() => setReveal(true)}>Think of your answer, then show mine</button>

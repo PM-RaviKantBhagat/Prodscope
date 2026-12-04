@@ -1,5 +1,8 @@
 import Link from "next/link";
+import Hero3D from "@/components/Hero3D";
 import InstallApp from "@/components/InstallApp";
+import Reveal from "@/components/Reveal";
+import Tilt3D from "@/components/Tilt3D";
 import StartButton from "@/components/StartButton";
 import { CASES } from "@/lib/cases";
 import { trackSource } from "@/lib/track";
@@ -32,6 +35,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
   return (
     <div className="home">
       <section className="h-hero">
+        <div className="h-orbs" aria-hidden="true"><i /><i /><i /></div>
+        <div className="h-hero-text">
         <div className="h-eyebrow">For people moving into product from non-tech jobs</div>
         <h1>
           The practice gym for <span className="h-mark">product thinking</span>.
@@ -45,12 +50,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
           <Link className="btn ghost" href="/cases">See the cases</Link>
         </div>
         <p className="h-free">Free. No sign-up. Speak or type. Works on your phone.</p>
+        </div>
+        <Reveal className="h-hero-3d"><Hero3D /></Reveal>
       </section>
 
       <section className="h-sec">
         <h2>How a session works</h2>
         <p className="h-sub">Reading about PM doesn&rsquo;t change how you think. Doing it, getting corrected at the right moment and doing it again does.</p>
-        <ol className="h-loop">
+        <ol className="h-loop stagger">
           {LOOP.map((s, i) => (
             <li key={s.title}>
               <span className="h-loop-n">{i + 1}</span>
@@ -76,11 +83,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
         <h2>Cases to start with</h2>
         <div className="h-weeks">
           {CASES.map((c) => (
-            <Link key={c.slug} href={`/cases/${c.slug}`} className="h-week">
-              <small>{c.icon} {c.level} · {c.minutes} min</small>
-              <b>{c.title}</b>
-              <span>{c.company}: {c.skills}</span>
-            </Link>
+            <Tilt3D key={c.slug} max={8}>
+              <Link href={`/cases/${c.slug}`} className="h-week">
+                <span className="h-case-i" aria-hidden="true">{c.icon}</span>
+                <small>{c.level} · {c.minutes} min</small>
+                <b>{c.title}</b>
+                <span>{c.company}: {c.skills}</span>
+              </Link>
+            </Tilt3D>
           ))}
         </div>
         <p className="h-sub">Plus endless drills on 200 real products, 19 basics explained from your job, a 30-day path, games and AI mock interviews.</p>

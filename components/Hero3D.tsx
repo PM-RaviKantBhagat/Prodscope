@@ -29,27 +29,26 @@ export default function Hero3D() {
       <div className="scene3d-stack">
         <div className="layer l-base">
           <div className="pv-head">
-            <div className="pv-logo">S</div>
+            <div className="pv-logo">🏨</div>
             <div>
-              <div className="pv-title">Swiggy</div>
-              <div className="pv-sub">Food delivery and quick commerce</div>
+              <div className="pv-title">Support costs are climbing</div>
+              <div className="pv-sub">StayEasy case · Step 3 of 6</div>
             </div>
           </div>
-          <div className="pv-chips">
-            <em>Personas</em><em>Pain points</em><em>Journeys</em><em>Business model</em><em>Competitors</em><em>Ideas</em>
-          </div>
+          <div className="pv-q">Write support cost as an equation of things users do.</div>
+          <div className="pv-ans"><span style={{ width: "92%" }} /><span style={{ width: "78%" }} /><span style={{ width: "60%" }} /></div>
         </div>
         <div className="layer l-nsm">
-          <small>North star metric</small>
-          <b>Weekly orders delivered on time</b>
+          <small>Coach</small>
+          <b>4/5 Strong step. Now split contacts by reason.</b>
         </div>
         <div className="layer l-kpi">
-          <div className="pv-kpi">Active users<span><i style={{ width: "78%" }} /></span></div>
-          <div className="pv-kpi">Orders / user<span><i style={{ width: "54%" }} /></span></div>
-          <div className="pv-kpi">On-time rate<span><i style={{ width: "88%" }} /></span></div>
+          <div className="pv-kpi">🧮 Equation<span><i style={{ width: "78%" }} /></span></div>
+          <div className="pv-kpi">🔎 Data<span><i style={{ width: "54%" }} /></span></div>
+          <div className="pv-kpi">🧊 Root cause<span><i style={{ width: "88%" }} /></span></div>
         </div>
-        <div className="layer l-badge"><span>▶ Play as PM</span></div>
-        <div className="layer l-badge2"><span>★ Interview ready</span></div>
+        <div className="layer l-badge"><span>+10 XP</span></div>
+        <div className="layer l-badge2"><span>🔥 3 in a row</span></div>
         <div className="layer l-spark s1" /><div className="layer l-spark s2" /><div className="layer l-spark s3" />
       </div>
     </div>

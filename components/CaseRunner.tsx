@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { StepFeedback } from "@/lib/ai";
 import { CASES, type Case } from "@/lib/cases";
-import { moveById, weakestMove } from "@/lib/moves";
+import { LEVELS, masteryOf, moveById, weakestMove } from "@/lib/moves";
+import { celebrate, celebrateAt } from "./celebrate";
 import StepFeedbackView, { verdictOf } from "./StepFeedbackView";
 import VoiceInput from "./VoiceInput";
 import { bumpCombo, checkRep, words } from "./trainApi";
@@ -60,7 +61,10 @@ export default function CaseRunner({ c }: { c: Case }) {
       saveCaseStep(c.slug, step.id, { answer: answer.trim(), score: f.score, tries, good: f.good, missing: f.missing, nudge: f.nudge, basic: f.basic, passed: f.score >= 4 });
       const { combo: n } = bumpCombo(f.score >= 4);
       setCombo(n);
-      if (f.score >= 4) setShowStrong(true);
+      if (f.score >= 4) {
+        setShowStrong(true);
+        setTimeout(() => celebrateAt(document.querySelector(".sf-score"), f.score === 5 ? "⭐" : undefined, f.score === 5 ? 44 : 28), 80);
+      }
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -70,15 +74,18 @@ export default function CaseRunner({ c }: { c: Case }) {
 
   function next() {
     if (!step || !sr) return;
-    addRep(step.move, sr.score, `case:${c.slug}:${step.id}`);
+    const before = masteryOf(s.reps, step.move).level;
+    const after = masteryOf(addRep(step.move, sr.score, `case:${c.slug}:${step.id}`).reps, step.move).level;
     if (sr.score < 4) addReview({ id: `case:${c.slug}:${step.id}`, q: `${c.company}: ${step.prompt}`, a: step.strong.join(" "), why: sr.missing, from: `/cases/${c.slug}` });
-    setToast(sr.score >= 4 ? "+10 XP" : sr.score === 3 ? "+6 XP" : "+3 XP");
-    setTimeout(() => setToast(""), 1600);
+    setToast(after > before ? `Level up! ${moveById(step.move)!.icon} ${LEVELS[after].name}` : sr.score >= 4 ? "+10 XP" : sr.score === 3 ? "+6 XP" : "+3 XP");
+    setTimeout(() => setToast(""), after > before ? 2400 : 1600);
+    if (after > before) celebrate({ emoji: moveById(step.move)!.icon, count: 50 });
     const n = idx + 1;
     setCaseCurrent(c.slug, n);
     if (n >= c.steps.length) {
       const scores = c.steps.map((x) => (x.id === step.id ? sr.score : rec?.steps[x.id]?.score ?? 0));
       finishCase(c.slug, scores.reduce((a, b) => a + b, 0) / scores.length);
+      setTimeout(() => celebrate({ emoji: "🎉", count: 70 }), 350);
     }
     top.current?.scrollIntoView({ behavior: "smooth" });
   }
@@ -146,7 +153,7 @@ export default function CaseRunner({ c }: { c: Case }) {
   return (
     <div className="cr">
       {header}
-      {toast && <div className="cr-toast">{toast}</div>}
+      {toast && <div className={`cr-toast ${toast.startsWith("Level") ? "lvl" : ""}`}>{toast}</div>}
       <h1 className="dr-title">{c.icon} {c.title}</h1>
       <p className="cr-like">{c.company} is {c.like}. Skills: {c.skills}.</p>
       {dots}

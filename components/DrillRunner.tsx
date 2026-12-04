@@ -7,6 +7,7 @@ import { basicBySlug } from "@/lib/basics";
 import { drillPrompt } from "@/lib/drills";
 import { LEVELS, MOVES, masteryOf, type Move } from "@/lib/moves";
 import BasicCard from "./BasicCard";
+import { celebrate, celebrateAt } from "./celebrate";
 import StepFeedbackView from "./StepFeedbackView";
 import VoiceInput from "./VoiceInput";
 import { bumpCombo, checkRep, sessionInfo, words } from "./trainApi";
@@ -48,6 +49,7 @@ export default function DrillRunner({ move, products }: { move: Move; products: 
       const fb = await checkRep({ action: "drill", move: move.id, product: product!.slug, seed, background: s.background || "general", answer, attempt: tries });
       setF({ ...fb, answer: answer.trim(), tries });
       setSession(bumpCombo(fb.score >= 4));
+      if (fb.score >= 4) setTimeout(() => celebrateAt(document.querySelector(".sf-score"), fb.score === 5 ? "⭐" : undefined, fb.score === 5 ? 44 : 28), 80);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -57,10 +59,12 @@ export default function DrillRunner({ move, products }: { move: Move; products: 
 
   function nextRep() {
     if (f) {
-      addRep(move.id, f.score, `drill:${move.id}:${product!.slug}`);
+      const before = masteryOf(s.reps, move.id).level;
+      const after = masteryOf(addRep(move.id, f.score, `drill:${move.id}:${product!.slug}`).reps, move.id).level;
       if (f.score < 4) addReview({ id: `drill:${move.id}:${product!.slug}`, q: prompt, a: f.model.join(" "), why: f.missing, from: `/drills/${move.id}` });
-      setToast(f.score >= 4 ? "+10 XP" : f.score === 3 ? "+6 XP" : "+3 XP");
-      setTimeout(() => setToast(""), 1500);
+      setToast(after > before ? `Level up! ${move.icon} ${LEVELS[after].name}` : f.score >= 4 ? "+10 XP" : f.score === 3 ? "+6 XP" : "+3 XP");
+      setTimeout(() => setToast(""), after > before ? 2400 : 1500);
+      if (after > before) celebrate({ emoji: move.icon, count: 50 });
     }
     setProduct(pick(products, product!.slug));
     setSeed(Math.floor(Math.random() * 1000));
@@ -74,7 +78,7 @@ export default function DrillRunner({ move, products }: { move: Move; products: 
 
   return (
     <div className="cr">
-      {toast && <div className="cr-toast">{toast}</div>}
+      {toast && <div className={`cr-toast ${toast.startsWith("Level") ? "lvl" : ""}`}>{toast}</div>}
       <div className="cr-head">
         <Link href="/drills" className="kg-back">← All drills</Link>
         <span className="dr-meta">This session: {session.reps} reps{session.combo >= 2 ? ` · 🔥 ${session.combo} in a row` : ""}</span>

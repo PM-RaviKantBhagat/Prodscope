@@ -7,7 +7,7 @@ import type { Rep } from "@/lib/moves";
 /** The nine thinking moves with the learner's level on each. */
 export default function MasteryGrid({ reps, compact = false }: { reps: Rep[]; compact?: boolean }) {
   return (
-    <div className={`mg ${compact ? "compact" : ""}`}>
+    <div className={`mg stagger ${compact ? "compact" : ""}`}>
       {MOVES.map((m) => {
         const x = masteryOf(reps, m.id);
         return (
