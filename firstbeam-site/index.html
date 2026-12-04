@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firstbeam Labs</title>
+<meta name="description" content="Firstbeam Labs is Ravi Kant Bhagat's one-person product studio. I build simple AI and SaaS tools and share what I learn.">
+<meta property="og:title" content="Firstbeam Labs">
+<meta property="og:description" content="Practical AI and SaaS tools, built through product thinking and experimentation.">
+<meta name="theme-color" content="#000000">
+<meta name="author" content="Ravi Kant Bhagat">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--surface:#f5f5f5;--text:#000;--muted:#666;--line:#e8e8e8;--ink:#000;--on-ink:#fff;--sun:#ff9a1f}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--surface:#121212;--text:#fff;--muted:#a0a0a0;--line:#232323;--ink:#fff;--on-ink:#000;--sun:#ffb547}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+
+/* header */
+.top{background:#000;color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #1a1a1a}
+.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.035em}
+.brand img{width:30px;height:30px;border-radius:8px}
+.brand span{color:#9a9a9a;font-weight:500}
+.top nav{display:flex;gap:4px}
+.top nav a{font-size:15px;font-weight:500;color:#d0d0d0;padding:8px 12px;border-radius:999px}
+.top nav a:hover{background:#1f1f1f;color:#fff}
+@media (max-width:560px){.top nav a.hide-sm{display:none}}
+
+/* hero */
+.hero{background:#000;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:-20%;bottom:-70%;width:80%;height:140%;background:radial-gradient(closest-side,rgba(255,154,31,.24),transparent);pointer-events:none}
+.hero .wrap{position:relative;padding-top:88px;padding-bottom:88px}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.03;letter-spacing:-.045em;margin:0 0 18px;font-weight:800;max-width:12ch}
+.hero p{font-size:clamp(17px,2.2vw,20px);color:#bdbdbd;max-width:38ch;margin:0 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px}
+.btn.light{background:#fff;color:#000}.btn.light:hover{background:#e6e6e6}
+.btn.ghost{color:#fff;border:1px solid #3a3a3a}.btn.ghost:hover{background:#161616}
+.btn.dark{background:var(--ink);color:var(--on-ink)}
+.btn.line{border:1px solid var(--line)}.btn.line:hover{border-color:var(--text)}
+.news{margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:26px}
+.news b{display:block;font-size:21px;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px}
+.news p{color:var(--muted);margin:0;font-size:15px;max-width:52ch}
+.facts{display:flex;gap:36px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid #222}
+.facts b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em}
+.facts span{color:#9a9a9a;font-size:14px}
+
+/* sections */
+section{padding:80px 0}
+@media (max-width:640px){section{padding:56px 0}}
+.kicker{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin:0 0 10px}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;line-height:1.1;margin:0 0 12px;font-weight:800}
+.lead{color:var(--muted);font-size:17px;max-width:54ch;margin:0}
+
+/* flagships */
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface);color:var(--text)}
+.pill.sun{background:#ffb547;color:#000}
+.flags{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.flags{grid-template-columns:1fr}}
+.flagc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:26px;transition:border-color .15s,transform .15s;background:var(--bg)}
+.flagc:hover{border-color:var(--text);transform:translateY(-2px)}
+.fh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.fh img{width:52px;height:52px;border-radius:13px;flex:none;background:var(--line)}
+.fh b{display:block;font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-bottom:4px}
+.flagc p{color:var(--muted);margin:0 0 14px;font-size:15px}
+.flagc ul{list-style:none;padding:0;margin:0 0 18px;flex:1}
+.flagc li{display:flex;gap:10px;font-size:14px;padding:5px 0;border-top:1px solid var(--line)}
+.flagc li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--sun)}
+.flagc em{font-style:normal;font-weight:600;font-size:14px}
+.flagc em::after{content:" \2192"}
+
+/* more */
+.morehead{font-size:14px;font-weight:700;margin:48px 0 12px;display:flex;align-items:center;gap:10px}
+.morehead::after{content:"";flex:1;height:1px;background:var(--line)}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:900px){.more{grid-template-columns:1fr}}
+.card{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid transparent;border-radius:14px;padding:18px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--text);transform:translateY(-2px)}
+.card img{width:40px;height:40px;border-radius:10px;flex:none;background:var(--line)}
+.card b{display:block;font-size:17px;letter-spacing:-.02em}
+.card span{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
+.card em{display:block;font-style:normal;font-weight:600;font-size:13px;margin-top:8px}
+.card em::after{content:" \2192"}
+
+/* about */
+.about{background:var(--surface)}
+.agrid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start}
+@media (max-width:800px){.agrid{grid-template-columns:1fr;gap:32px}}
+.who{display:flex;align-items:center;gap:14px;margin:24px 0 18px}
+.avatar{width:56px;height:56px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;position:relative;flex:none}
+.avatar::after{content:"";position:absolute;right:0;top:0;width:13px;height:13px;border-radius:50%;background:#ff9a1f;border:2px solid var(--surface)}
+.who b{display:block}.who span{color:var(--muted);font-size:14px}
+.about p{font-size:17px;margin:0 0 14px;max-width:56ch}
+.vals{display:grid;gap:12px}
+.val{background:var(--bg);border-radius:14px;padding:18px 20px}
+.val .n{font-size:12px;font-weight:700;color:var(--sun)}
+.val b{display:block;font-size:16px;margin:2px 0}
+.val span{color:var(--muted);font-size:14px}
+
+/* contact */
+.contact{background:#000;color:#fff;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;right:-15%;bottom:-60%;width:60%;height:140%;background:radial-gradient(closest-side,rgba(255,154,31,.22),transparent)}
+.contact .wrap{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact h2{margin:0 0 6px}
+.contact p{color:#bdbdbd;margin:0}
+
+footer{background:#000;color:#8a8a8a;font-size:14px;border-top:1px solid #1a1a1a}
+footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="logo-mark.svg?v=2" alt="Firstbeam Labs">Firstbeam <span>Labs</span></a>
+    <nav><a href="#products">Products</a><a class="hide-sm" href="#writing">Writing</a><a class="hide-sm" href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Simple tools form a curious builder.</h1>
+    <p>I explore real problems, build practical AI tools and share what I learn along the way.</p>
+    <div class="btns">
+      <a class="btn light" href="#products">See my products</a>
+      <a class="btn ghost" href="https://prodscope-ravi-7ad8.vercel.app">Try Prodscope</a>
+    </div>
+    <div class="facts">
+      <div><b>6</b><span>products built</span></div>
+      <div><b>200</b><span>product teardowns</span></div>
+      <div><b>40</b><span>bite-size lessons</span></div>
+      <div><b>Free</b><span>to start</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="products">
+  <div class="wrap">
+    <p class="kicker">Products</p>
+    <h2>Products shaped by real problems.</h2>
+    <p class="lead">A growing collection of experiments across AI, SaaS, learning, careers and productivity.</p>
+
+    <div class="flags">
+      <a class="flagc" href="https://edge-one-one.vercel.app">
+        <div class="fh"><img src="edgeone-logo.svg" alt=""><div><b>EdgeOne CRM</b><span class="pill sun">Flagship</span></div></div>
+        <p>Bookings, clients, team and messages for any service business, in one place.</p>
+        <ul><li>Bookings and calendar</li><li>Client records and messages</li><li>Team roles and simple reports</li></ul>
+        <em>Try the demo</em>
+      </a>
+      <a class="flagc" href="https://bookshelf.ravikantbhagat997.workers.dev">
+        <div class="fh"><img src="https://bookshelf.ravikantbhagat997.workers.dev/icon-512.png" alt="" onerror="this.style.opacity=0"><div><b>Bookshelf</b><span class="pill sun">Flagship</span></div></div>
+        <p>A free, hand-picked library you can read or listen to on your laptop or phone.</p>
+        <ul><li>Read or listen, pick up where you left off</li><li>Natural Indian voices</li><li>Ask the book questions</li></ul>
+        <em>Open Bookshelf</em>
+      </a>
+      <a class="flagc" href="https://prodscope-ravi-7ad8.vercel.app">
+        <div class="fh"><img src="prodscope-mark.svg" alt=""><div><b>Prodscope</b><span class="pill sun">Flagship</span></div></div>
+        <p>Learn how great products work, with AI teardowns of any company in about a minute.</p>
+        <ul><li>200 teardowns in 15 categories</li><li>Compare products, write your own</li><li>Lessons, flashcards and games</li></ul>
+        <em>Open Prodscope</em>
+      </a>
+    </div>
+
+    <h3 class="morehead">More products</h3>
+    <div class="more">
+      <a class="card" href="https://pmlaunchpad.online">
+        <img src="pm-launchpad-logo.svg" alt="">
+        <div><b>PM Launchpad</b><span>Learn PM in simple words and practise real interview questions.</span><em>pmlaunchpad.online</em></div>
+      </a>
+      <a class="card" href="https://www.linkedin.com/in/ravikantbhagat/" target="_blank" rel="noopener">
+        <img src="csm-ultron-logo.svg" alt="">
+        <div><b>CSM Ultron <small class="pill" style="vertical-align:2px;margin-left:4px;background:var(--bg)">Private beta</small></b><span>Job alerts, LinkedIn posts and CV help for senior Customer Success roles.</span><em>Ask me for access</em></div>
+      </a>
+      <a class="card" href="https://faculty-radar.pages.dev/">
+        <img src="worklens-logo.svg" alt="">
+        <div><b>Worklens AI</b><span>See what you are good at and find the right next role.</span><em>Open Worklens AI</em></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <p class="kicker">Writing &amp; insights</p>
+    <h2>Thinking out loud. Learning in public.</h2>
+    <p class="lead">I write about product management, B2B SaaS, AI and what I learn from building.</p>
+    <div class="news">
+      <div>
+        <span class="pill sun">Newsletter</span>
+        <b>This Week in PM</b>
+        <p>Product teardowns, experiments and lessons, in plain words. 1,000+ readers so far.</p>
+      </div>
+      <div class="btns">
+        <a class="btn dark" href="https://www.linkedin.com/newsletters/this-week-in-pm-7525901648691572739/" target="_blank" rel="noopener">Subscribe on LinkedIn</a>
+        <a class="btn line" href="https://www.linkedin.com/newsletters/this-week-in-pm-7525901648691572739/" target="_blank" rel="noopener">Read past issues</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap agrid">
+    <div>
+      <p class="kicker">About</p>
+      <h2>Built by one curious product builder.</h2>
+      <div class="who"><div class="avatar">R</div><div><b>Ravi Kant Bhagat</b><span>Founder · NextLeap PM Fellow · <a href="https://www.linkedin.com/in/ravikantbhagat/" target="_blank" rel="noopener" style="text-decoration:underline">LinkedIn</a> · <a href="https://github.com/PM-RaviKantBhagat" target="_blank" rel="noopener" style="text-decoration:underline">GitHub</a></span></div></div>
+      <p>I’m Ravi. I’ve spent nine years in B2B SaaS, hospitality and operations, working closely with customers in many countries. Now I’m moving into product management through the NextLeap PM Fellowship.</p>
+      <p>Firstbeam Labs is where I practise: I pick a real problem, build a simple tool for it, and learn from what people tell me.</p>
+      <p>Why “Firstbeam”? Ravi means sun, and the first beam of sunlight is the start of something new, just like the first version of a product.</p>
+    </div>
+    <div class="vals">
+      <div class="val"><div class="n">01</div><b>Understand the problem</b><span>Start with people, their needs and the problems worth solving.</span></div>
+      <div class="val"><div class="n">02</div><b>Build with purpose</b><span>Keep each tool focused, simple and useful.</span></div>
+      <div class="val"><div class="n">03</div><b>Learn through experimentation</b><span>Test ideas, listen to feedback and improve what I make.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Have a problem worth exploring?</h2>
+      <p>Send me feedback, ideas or a chance to build something useful together.</p>
+    </div>
+    <div class="btns">
+      <a class="btn light" href="https://www.linkedin.com/in/ravikantbhagat/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/PM-RaviKantBhagat" target="_blank" rel="noopener">See the code on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Firstbeam Labs &nbsp;·&nbsp; Built by Ravi Kant Bhagat</span>
+    <span><a href="/privacy">Privacy and terms</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/ravikantbhagat/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/PM-RaviKantBhagat" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
