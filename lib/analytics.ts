@@ -19,6 +19,11 @@ export type VisitStats = {
   visits: { today: number; week: number; month: number };
   /** Visitors in the last 30 days who also came on an earlier day. */
   returning: number;
+  /**
+   * Of people whose first visit was long enough ago, how many came back:
+   * w1 = any visit on days 1-7 after their first day; w4 = any visit on days 22-28.
+   */
+  retention: { w1: { cohort: number; returned: number }; w4: { cohort: number; returned: number } };
   daily: { day: string; visitors: number }[];
   countries: Row[];
   cities: Row[];
@@ -29,6 +34,12 @@ export type VisitStats = {
 
 export const FEATURES: [RegExp, string][] = [
   [/^\/$/, "Home"],
+  [/^\/today/, "Daily workout"],
+  [/^\/path/, "30-day path"],
+  [/^\/kpi/, "KPI tree game"],
+  [/^\/rca/, "Metric-drop game"],
+  [/^\/interview/, "Mock interview"],
+  [/^\/share/, "Shared result"],
   [/^\/t\//, "Read a teardown"],
   [/^\/compare/, "Compare"],
   [/^\/play\/.+/, "Play a product game"],

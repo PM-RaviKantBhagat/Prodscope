@@ -51,6 +51,9 @@ export interface Store {
   addVisit(v: Visit): Promise<void>;
   /** Who visits, from where, and which features they use. */
   visitStats(): Promise<VisitStats>;
+  /** Learner progress saved under a private sync code, to move it between devices. */
+  getSync(code: string): Promise<{ data: string; updatedAt: string } | null>;
+  putSync(code: string, data: string): Promise<void>;
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -76,6 +79,7 @@ function pgStore(url: string): Store {
       country text NOT NULL DEFAULT '', region text NOT NULL DEFAULT '', city text NOT NULL DEFAULT '',
       feature text NOT NULL, path text NOT NULL, source text NOT NULL DEFAULT '', device text NOT NULL DEFAULT '')`;
     await sql`CREATE INDEX IF NOT EXISTS visits_at_idx ON visits (at DESC)`;
+    await sql`CREATE TABLE IF NOT EXISTS syncs (code text PRIMARY KEY, data text NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())`;
   };
   // Two cold starts can race on CREATE TABLE (Postgres error 23505 or 42P07). Retry once; reset on failure.
   const init = () =>
@@ -159,6 +163,15 @@ function pgStore(url: string): Store {
       const r = await sql`SELECT n FROM counters WHERE key = ${key} AND day = ${today()}`;
       return (r[0]?.n as number) ?? 0;
     },
+    async getSync(code) {
+      await init();
+      const r = await sql`SELECT data, updated_at FROM syncs WHERE code = ${code}`;
+      return r[0] ? { data: r[0].data as string, updatedAt: new Date(r[0].updated_at as string).toISOString() } : null;
+    },
+    async putSync(code, data) {
+      await init();
+      await sql`INSERT INTO syncs (code, data) VALUES (${code}, ${data}) ON CONFLICT (code) DO UPDATE SET data = ${data}, updated_at = now()`;
+    },
     async stats() {
       await init();
       const sums = (rows: Record<string, unknown>[]) => ({
@@ -224,7 +237,19 @@ function pgStore(url: string): Store {
         FROM visits WHERE at > now() - ${since}::interval GROUP BY 1 ORDER BY 2 DESC, 3 DESC LIMIT 30`;
       const byDevice = sql`SELECT device AS name, COUNT(DISTINCT visitor)::int AS visitors, COUNT(*)::int AS visits
         FROM visits WHERE at > now() - ${since}::interval GROUP BY 1 ORDER BY 2 DESC, 3 DESC LIMIT 30`;
-      const [totals, ret, daily, countries, cities, features, sources, devices] = await Promise.all([
+      const retention = sql`WITH v AS (SELECT DISTINCT visitor, (at AT TIME ZONE 'Asia/Kolkata')::date AS d FROM visits WHERE at > now() - interval '100 days'),
+          f AS (SELECT visitor, min(d) AS d0 FROM v GROUP BY visitor),
+          t AS (SELECT (now() AT TIME ZONE 'Asia/Kolkata')::date AS today)
+        SELECT
+          COUNT(*) FILTER (WHERE f.d0 BETWEEN t.today - 37 AND t.today - 8)::int AS w1n,
+          COUNT(*) FILTER (WHERE f.d0 BETWEEN t.today - 37 AND t.today - 8 AND EXISTS (SELECT 1 FROM v WHERE v.visitor = f.visitor AND v.d BETWEEN f.d0 + 1 AND f.d0 + 7))::int AS w1r,
+          COUNT(*) FILTER (WHERE f.d0 BETWEEN t.today - 90 AND t.today - 29)::int AS w4n,
+          COUNT(*) FILTER (WHERE f.d0 BETWEEN t.today - 90 AND t.today - 29 AND EXISTS (SELECT 1 FROM v WHERE v.visitor = f.visitor AND v.d BETWEEN f.d0 + 22 AND f.d0 + 28))::int AS w4r
+        FROM f, t`.catch((e) => {
+        console.error("retention query failed", e);
+        return [] as Record<string, unknown>[];
+      });
+      const [totals, ret, daily, countries, cities, features, sources, devices, rt] = await Promise.all([
         sql`SELECT
             COUNT(DISTINCT visitor) FILTER (WHERE (at AT TIME ZONE 'Asia/Kolkata')::date = (now() AT TIME ZONE 'Asia/Kolkata')::date)::int AS vt,
             COUNT(DISTINCT visitor) FILTER (WHERE at > now() - interval '7 days')::int AS vw,
@@ -244,12 +269,15 @@ function pgStore(url: string): Store {
         byFeature,
         bySource,
         byDevice,
+        retention,
       ]);
       const t = totals[0] ?? {};
+      const r0 = rt[0] ?? {};
       return {
         visitors: { today: Number(t.vt ?? 0), week: Number(t.vw ?? 0), month: Number(t.vm ?? 0) },
         visits: { today: Number(t.ct ?? 0), week: Number(t.cw ?? 0), month: Number(t.cm ?? 0) },
         returning: Number(ret[0]?.n ?? 0),
+        retention: { w1: { cohort: Number(r0.w1n ?? 0), returned: Number(r0.w1r ?? 0) }, w4: { cohort: Number(r0.w4n ?? 0), returned: Number(r0.w4r ?? 0) } },
         daily: daily.map((x) => ({ day: x.day as string, visitors: Number(x.visitors) })),
         countries: rows(countries),
         cities: rows(cities),
@@ -262,7 +290,7 @@ function pgStore(url: string): Store {
 }
 
 // ---------- Local JSON file (development only) ----------
-type FileDb = { teardowns: StoredTeardown[]; feedback: FeedbackEntry[]; counters: Record<string, number>; visits?: (Visit & { at: string })[] };
+type FileDb = { teardowns: StoredTeardown[]; feedback: FeedbackEntry[]; counters: Record<string, number>; visits?: (Visit & { at: string })[]; syncs?: Record<string, { data: string; updatedAt: string }> };
 function fileStore(): Store {
   const file = path.join(process.cwd(), ".data", "db.json");
   let lock: Promise<unknown> = Promise.resolve();
@@ -331,6 +359,13 @@ function fileStore(): Store {
     async getCounter(key) {
       return (await read()).counters[`${key}:${today()}`] ?? 0;
     },
+    async getSync(code) {
+      return (await read()).syncs?.[code] ?? null;
+    },
+    putSync: (code, data) =>
+      mutate((db) => {
+        db.syncs = { ...(db.syncs ?? {}), [code]: { data, updatedAt: new Date().toISOString() } };
+      }),
     async stats() {
       const db = await read();
       const sum = (key: string, days: number) => {
@@ -368,7 +403,8 @@ function fileStore(): Store {
     },
     addVisit: (v) => mutate((db) => void (db.visits ??= []).push({ ...v, at: new Date().toISOString() })),
     async visitStats() {
-      const all = ((await read()).visits ?? []).filter((v) => Date.now() - Date.parse(v.at) < 30 * 86_400_000);
+      const db = await read();
+      const all = (db.visits ?? []).filter((v) => Date.now() - Date.parse(v.at) < 30 * 86_400_000);
       const ist = (iso: string) => new Date(Date.parse(iso) + 5.5 * 3_600_000).toISOString().slice(0, 10);
       const todayIst = ist(new Date().toISOString());
       const within = (days: number) => all.filter((v) => Date.now() - Date.parse(v.at) < days * 86_400_000);
@@ -393,6 +429,20 @@ function fileStore(): Store {
         visitors: { today: uniq(todays), week: uniq(within(7)), month: uniq(all) },
         visits: { today: todays.length, week: within(7).length, month: all.length },
         returning: [...daysPer.values()].filter((d) => d.size > 1).length,
+        retention: (() => {
+          const dayN = (d: string) => Math.floor(Date.parse(`${d}T00:00:00Z`) / 86_400_000);
+          const now = dayN(todayIst);
+          const per = new Map<string, number[]>();
+          for (const v of (db.visits ?? [])) (per.get(v.visitor) ?? per.set(v.visitor, []).get(v.visitor)!).push(dayN(ist(v.at)));
+          const out = { w1: { cohort: 0, returned: 0 }, w4: { cohort: 0, returned: 0 } };
+          for (const ds of per.values()) {
+            const d0 = Math.min(...ds);
+            const age = now - d0;
+            if (age >= 8 && age <= 37) { out.w1.cohort++; if (ds.some((d) => d - d0 >= 1 && d - d0 <= 7)) out.w1.returned++; }
+            if (age >= 29 && age <= 90) { out.w4.cohort++; if (ds.some((d) => d - d0 >= 22 && d - d0 <= 28)) out.w4.returned++; }
+          }
+          return out;
+        })(),
         daily: [...days].map(([day, s]) => ({ day, visitors: s.size })).sort((a, b) => a.day.localeCompare(b.day)),
         countries: group((v) => v.country),
         cities: group((v) => [v.city, v.region, v.country].filter(Boolean).join(", "), 20),
