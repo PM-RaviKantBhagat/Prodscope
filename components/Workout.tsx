@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Card } from "@/lib/cards";
+import Reminder from "./Reminder";
+import ShareBar from "./ShareBar";
 import { WORKOUT_BONUS as BONUS, WORKOUT_TASKS as TASKS, addReview, addXp, gradeReview, markTask, useLearn } from "./useLearn";
 
 type Props = {
@@ -74,9 +76,14 @@ export default function Workout({ day, slug, company, oneLiner, cards, question,
       {allDone && (
         <div className="wo-done">
           <b>🎉 Workout complete. +{BONUS} bonus points.</b>
+          <ShareBar p={{ k: "streak", s: String(s.streak) }} label="Share your streak" />
           <p>Come back tomorrow to keep your streak. Want more today? Do today&rsquo;s step on your <Link href="/path">30-day path</Link>, or <Link href="/rca/random">solve a metric drop</Link>.</p>
         </div>
       )}
+      <div className="wo-extras">
+        <Reminder />
+        <p className="hint">Using another phone or laptop too? <Link href="/my#sync">Back up your streak and sync it</Link>.</p>
+      </div>
     </div>
   );
 }

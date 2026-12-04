@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { KpiTree } from "@/lib/kpi/trees";
 import { buildCase, type RcaCase, type RcaOption, type RcaRow } from "@/lib/rca";
 import { addReview, addXp } from "./useLearn";
+import ShareBar from "./ShareBar";
 
 const XP_FOR_TRY = [10, 5, 2];
 
@@ -95,6 +96,7 @@ export default function RcaGame({ tree, next }: { tree: KpiTree; next: string })
             <li>&ldquo;I&rsquo;d confirm it with data, fix the root cause, and add an alert on &lsquo;{c.culprit.leaf}&rsquo; so we catch it early next time.&rdquo;</li>
           </ol>
         </div>
+        <ShareBar p={{ k: "rca", c: c.company, slug: tree.slug }} label="Share your case" />
         <div className="hub-go">
           <Link className="btn" href={`/rca/${next}`}>Next case →</Link>
           <button className="ghost" onClick={() => location.reload()}>New case for {c.company}</button>

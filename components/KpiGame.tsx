@@ -7,6 +7,7 @@ import { bumpDaily, dailySlug, loadProgress, saveProgress } from "@/lib/kpi/prog
 import { addReview, addXp, markTask } from "./useLearn";
 import KpiTree3D, { type NodeMeta } from "./KpiTree3D";
 import { ProductBrief, TreeStory } from "./KpiExplain";
+import ShareBar from "./ShareBar";
 
 type Option = { id: string; text: string; ok: boolean; why: string; hint?: string; how?: string };
 type Question = {
@@ -279,6 +280,7 @@ export default function KpiGame({ tree, next, slugs }: { tree: KpiTree; next: st
         <p className="lede">Here&rsquo;s the tree you built, in the order you found each number. Red badges show where it took more than one try.</p>
         <KpiTree3D tree={tree} meta={meta} />
         <TreeStory tree={tree} />
+        <ShareBar p={{ k: "kpi", c: tree.company, s: String(done.stars), slug: tree.slug }} label="Share your tree" />
         <details className="kg-path">
           <summary>Review every question</summary>
           <ol>

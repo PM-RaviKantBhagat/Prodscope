@@ -4,6 +4,7 @@ import Logo from "@/components/Logo";
 import HeaderNav from "@/components/HeaderNav";
 import RegisterSW from "@/components/RegisterSW";
 import Track from "@/components/Track";
+import AutoSync from "@/components/AutoSync";
 import { gameList } from "@/lib/learn/games";
 import { SECTION_ORDER, sectionSlug } from "@/lib/sections";
 import { getGroups } from "@/lib/gallery";
@@ -41,6 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <RegisterSW />
         <Track />
+        <AutoSync />
         <header className="topbar">
           <div className="topbar-inner">
             <Link href="/" className="brand">

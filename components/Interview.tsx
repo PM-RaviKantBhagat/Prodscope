@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { InterviewScore, Turn } from "@/lib/ai";
 import { addReview, addXp } from "./useLearn";
+import ShareBar from "./ShareBar";
 
 type Mode = "design" | "metrics" | "rca" | "guesstimate" | "story";
 const MODES: { id: Mode; icon: string; name: string; about: string }[] = [
@@ -156,6 +157,7 @@ export default function Interview({ products, initialCompany, initialQ, initialM
         </div>
         <div className="iv-box model"><b>{mode === "story" ? "Your story, in PM language" : "How a strong candidate would answer"}</b><ul>{score.modelAnswer.map((x) => <li key={x}>{x}</li>)}</ul></div>
         <p className="iv-next">🎯 <b>Practise next:</b> {score.practiseNext}</p>
+        <ShareBar p={{ k: "mock", c: MODES.find((m) => m.id === mode)?.name, s: String(score.overall) }} label="Share your score" />
         <details className="kg-path">
           <summary>Read the full transcript</summary>
           <div className="iv-chat static">{turns.map((t, i) => <div key={i} className={`iv-msg ${t.role}`}>{t.text}</div>)}</div>

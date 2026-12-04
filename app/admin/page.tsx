@@ -108,6 +108,18 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <div className="stat-v">{v.returning}</div>
           <div className="hint">people who visited on 2 or more days in the last 30 days</div>
         </div>
+        {(["w1", "w4"] as const).map((k) => {
+          const r = v.retention[k];
+          return (
+            <div key={k} className="stat card">
+              <div className="stat-l">{k === "w1" ? "Week-1 return rate" : "Week-4 return rate"}</div>
+              <div className="stat-v">{r.cohort ? `${Math.round((r.returned / r.cohort) * 100)}%` : "–"}</div>
+              <div className="hint">
+                {r.returned} of {r.cohort} new people came back {k === "w1" ? "within 7 days of their first visit" : "in their 4th week (days 22-28)"}
+              </div>
+            </div>
+          );
+        })}
         <div className="stat card">
           <div className="stat-l">Countries</div>
           <div className="stat-v">{v.countries.filter((c) => c.name !== "??").length}</div>

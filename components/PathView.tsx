@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import Reminder from "./Reminder";
+import ShareBar from "./ShareBar";
 import { PATH, WEEKS, type PathDay } from "@/lib/path";
 import { addXp, progressKeys, readinessOf, startPath, tickPathDay, today, useLearn } from "./useLearn";
 
@@ -103,6 +105,13 @@ export default function PathView() {
           );
         })}
       </div>
+
+      {started && (
+        <div className="pv-extras">
+          <Reminder />
+          {doneCount > 0 && <ShareBar p={{ k: "path", s: String(doneCount) }} label="Share your progress" />}
+        </div>
+      )}
 
       <section className="pv-ready" id="readiness">
         <div className="pv-ready-h">
