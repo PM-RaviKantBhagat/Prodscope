@@ -2,27 +2,46 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { dailySlug, loadProgress, today, type KpiProgress } from "@/lib/kpi/progress";
 
 type Item = { slug: string; company: string; section: string };
 
-/** Product list for the KPI tree game: search, grouped by category, with ticks for trees already built. */
-export default function KpiHub({ sections }: { sections: { section: string; items: Item[] }[] }) {
+/** Product list for the KPI tree game: today's tree, search, stars for trees already built. */
+export default function KpiHub({ sections, slugs, names }: { sections: { section: string; items: Item[] }[]; slugs: string[]; names: Record<string, string> }) {
   const [q, setQ] = useState("");
-  const [done, setDone] = useState<Record<string, { mistakes: number }>>({});
+  const [p, setP] = useState<KpiProgress | null>(null);
+  const [daily, setDaily] = useState<string | null>(null);
   useEffect(() => {
-    try {
-      setDone(JSON.parse(localStorage.getItem("prodscope.kpi.v1") || "{}"));
-    } catch {}
-  }, []);
+    setP(loadProgress());
+    setDaily(dailySlug(slugs));
+  }, [slugs]);
   const needle = q.trim().toLowerCase();
-  const count = Object.keys(done).length;
+  const built = p ? Object.keys(p.trees).length : 0;
+  const stars = p ? Object.values(p.trees).reduce((n, t) => n + t.stars, 0) : 0;
+  const dailyDone = !!p && p.daily.last === today();
+  const streak = p ? (dailyDone || isYesterday(p.daily.last) ? p.daily.streak : 0) : 0;
+
   return (
     <div className="kh">
+      {daily && (
+        <Link href={`/kpi/${daily}`} className={`kh-daily ${dailyDone ? "done" : ""}`}>
+          <span className="kh-daily-k">{dailyDone ? "✓ Today's tree done" : "Today's tree"}</span>
+          <b>{names[daily]}</b>
+          <span className="kh-daily-s">
+            {streak > 0 ? `🔥 ${streak} day streak. ${dailyDone ? "Come back tomorrow." : "Keep it going."}` : "One new tree every day. Start your streak."}
+          </span>
+          <span className="kh-daily-go">{dailyDone ? "Play again" : "Play now"} →</span>
+        </Link>
+      )}
+      <div className="kh-me">
+        <div><b>⭐ {p?.xp ?? 0}</b><span>points</span></div>
+        <div><b>{built}/200</b><span>trees built</span></div>
+        <div><b>★ {stars}/600</b><span>stars</span></div>
+      </div>
       <div className="kh-bar">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search 200 products, e.g. Zepto" aria-label="Search products" />
-        <Link className="btn" href="/kpi/random">🎲 Random product</Link>
+        <Link className="btn" href="/kpi/random">🎲 Random</Link>
       </div>
-      {count > 0 && <p className="kh-done">You have built {count} of 200 trees.</p>}
       {sections.map((s) => {
         const items = s.items.filter((t) => !needle || t.company.toLowerCase().includes(needle));
         if (!items.length) return null;
@@ -30,16 +49,27 @@ export default function KpiHub({ sections }: { sections: { section: string; item
           <section key={s.section} className="kh-sec">
             <h2>{s.section}</h2>
             <div className="kh-grid">
-              {items.map((t) => (
-                <Link key={t.slug} href={`/kpi/${t.slug}`} className={`kh-item ${done[t.slug] ? "done" : ""}`}>
-                  <span>{t.company}</span>
-                  {done[t.slug] && <small>✓ {done[t.slug].mistakes} wrong</small>}
-                </Link>
-              ))}
+              {items.map((t) => {
+                const sc = p?.trees[t.slug];
+                return (
+                  <Link key={t.slug} href={`/kpi/${t.slug}`} className={`kh-item ${sc ? "done" : ""}`}>
+                    <span>{t.company}</span>
+                    <small className="kh-stars" aria-label={sc ? `${sc.stars} of 3 stars` : "Not played"}>
+                      {[1, 2, 3].map((n) => <i key={n} className={sc && n <= sc.stars ? "on" : ""}>★</i>)}
+                    </small>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         );
       })}
     </div>
   );
+}
+
+function isYesterday(d: string) {
+  const y = new Date();
+  y.setDate(y.getDate() - 1);
+  return d === y.toLocaleDateString("en-CA");
 }

@@ -11,13 +11,12 @@ export default function KpiIndex() {
   return (
     <article className="page wide">
       <div className="eyebrow">Learn to build KPI trees</div>
-      <h1>Build a product&rsquo;s KPI tree, card by card.</h1>
+      <h1>Build any product&rsquo;s KPI tree in 5 minutes.</h1>
       <p className="lede">
-        Pick a product. Find its north star, then the drivers under it, then the metrics under each driver. The decks are full of
-        look-alikes on purpose. There are no lives: be wrong as often as you need, and every wrong card tells you why. At the
-        end, you&rsquo;ll see the whole tree in 3D, built in the order you found it.
+        One question at a time: &ldquo;which number moves this one?&rdquo; Pick from three cards, learn why from every wrong pick,
+        earn points and stars, and watch the tree grow. No lives, no limits. At the end, see the whole tree in 3D.
       </p>
-      <KpiHub sections={sections} />
+      <KpiHub sections={sections} slugs={list.map((t) => t.slug)} names={Object.fromEntries(list.map((t) => [t.slug, t.company]))} />
     </article>
   );
 }
