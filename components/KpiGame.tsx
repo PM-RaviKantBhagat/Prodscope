@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Decoy, KpiTree } from "@/lib/kpi/trees";
 import { bumpDaily, dailySlug, loadProgress, saveProgress } from "@/lib/kpi/progress";
+import { addReview, addXp, markTask } from "./useLearn";
 import KpiTree3D, { type NodeMeta } from "./KpiTree3D";
 import { ProductBrief, TreeStory } from "./KpiExplain";
 
@@ -201,6 +202,8 @@ export default function KpiGame({ tree, next, slugs }: { tree: KpiTree; next: st
       setXp((x) => x + earned);
       setGain({ n: earned, key: Date.now() });
       setMeta((m) => ({ ...m, [q.node]: { step: Object.keys(m).length + 1, tries } }));
+      // Anything that took more than one try comes back for review tomorrow.
+      if (tries > 1) addReview({ id: `kpi:${tree.slug}:${q.node}`, q: `${tree.company}: ${q.ask}`, a: o.text, why: o.why, from: `/kpi/${tree.slug}` });
       const nq = qs![qi + 1];
       if (q.kind === "leaf" && (!nq || nq.driver !== q.driver)) setToast(`🌿 "${tree.drivers[q.driver!].text}" branch complete!`);
       if (q.kind === "driver" && nq?.kind === "leaf") setToast("🌳 All drivers found! Now go one level deeper.");
@@ -232,6 +235,8 @@ export default function KpiGame({ tree, next, slugs }: { tree: KpiTree; next: st
       },
     };
     saveProgress(saved);
+    addXp(xp, `kpi:${tree.slug}`, stars);
+    if (isDaily) markTask("kpi");
     setDone({ stars, firstTry, isDaily, dayStreak: daily.streak, totalXp: saved.xp });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [qs, answers, tree.slug, slugs, xp]);
