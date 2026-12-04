@@ -54,7 +54,27 @@ function mergeLearn(a: any, b: any) {
     tasks,
     review: [...review.values()],
     pathStart: [a.pathStart, b.pathStart].filter(Boolean).sort()[0] ?? "",
+    background: a.background || b.background || "",
+    assess: pickNewest(a.assess, b.assess),
+    coach: mergeCoach(a.coach, b.coach),
   };
+}
+
+/** For each key keep the record with the latest "at". */
+function pickNewest(a: Record<string, any> = {}, b: Record<string, any> = {}) {
+  const o: Record<string, any> = { ...a };
+  for (const [k, v] of Object.entries(b)) if (!o[k] || (v?.at ?? "") > (o[k]?.at ?? "")) o[k] = v;
+  return o;
+}
+
+/** A finished day beats an unfinished one; otherwise the newer record wins. */
+function mergeCoach(a: Record<string, any> = {}, b: Record<string, any> = {}) {
+  const o: Record<string, any> = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    const c = o[k];
+    if (!c || (v?.done && !c.done) || (!!v?.done === !!c.done && (v?.at ?? "") > (c?.at ?? ""))) o[k] = v;
+  }
+  return o;
 }
 
 function mergeKpi(a: any, b: any) {

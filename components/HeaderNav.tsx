@@ -5,6 +5,14 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import StreakPill from "./StreakPill";
 
+/** The practice tools: each one makes you produce an answer and get feedback. */
+const PRACTICE: [string, string, string, string][] = [
+  ["/kpi", "🌳", "KPI trees", "Break a product's goal into numbers a team can move"],
+  ["/rca", "🚨", "Metric drops", "\"Orders fell 15%. Why?\" Find the cause step by step"],
+  ["/interview", "🎤", "Mock interview", "An AI interviewer asks, pushes back and scores you"],
+  ["/practice", "✍️", "Write a teardown", "Write your own product analysis and get feedback"],
+];
+
 export type NavGroup = { section: string; id: string; items: { slug: string; company: string; category: string }[] };
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
@@ -96,7 +104,7 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
             {results.length === 0 ? (
               <div className="hs-empty">
                 No teardown for &ldquo;{q.trim()}&rdquo; yet.{" "}
-                <Link href="/#start" onClick={() => setFocused(false)}>Generate one</Link>
+                <Link href="/library#request" onClick={() => setFocused(false)}>Request one</Link>
               </div>
             ) : (
               results.map((t, i) => (
@@ -119,26 +127,32 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
 
       <nav className="topnav">
         <div className="cats" ref={menuRef}>
+          <button className="cats-btn" aria-expanded={menu === "play"} onClick={() => setMenu(menu === "play" ? null : "play")}>
+            Practice <span aria-hidden="true">{menu === "play" ? "▴" : "▾"}</span>
+          </button>
           <button className="cats-btn" aria-expanded={menu === "tear"} onClick={() => openMenu(menu === "tear" ? null : "tear")}>
-            Teardowns <span aria-hidden="true">{menu === "tear" ? "▴" : "▾"}</span>
+            Library <span aria-hidden="true">{menu === "tear" ? "▴" : "▾"}</span>
           </button>
-          <button className="cats-btn" aria-expanded={menu === "play"} onClick={() => openMenu(menu === "play" ? null : "play")}>
-            ▶ Play <span aria-hidden="true">{menu === "play" ? "▴" : "▾"}</span>
-          </button>
-          {menu && (
-            <div className="mega" role="dialog" aria-label={menu === "tear" ? "Teardowns" : "Play the product"}>
+          {menu === "play" && (
+            <div className="mega practice-menu" role="dialog" aria-label="Practice">
+              {PRACTICE.map(([href, icon, label, sub]) => (
+                <Link key={href} href={href} onClick={close} className="pm-item">
+                  <span aria-hidden="true">{icon}</span>
+                  <b>{label}</b>
+                  <small>{sub}</small>
+                </Link>
+              ))}
+            </div>
+          )}
+          {menu === "tear" && (
+            <div className="mega" role="dialog" aria-label="Library">
               <div className="mega-top">
                 <div>
-                  <b>{menu === "tear" ? "Product teardowns" : "Play the product"}</b>
-                  <span>{menu === "tear" ? "Read a full PM breakdown of any product." : "Run a product as its PM. Wrong calls cost a life."}</span>
+                  <b>Library: 200 product teardowns</b>
+                  <span>Reference for your practice. Read one after you&rsquo;ve tried the thinking yourself.</span>
                 </div>
                 <div className="cats-tools">
-                  {(menu === "tear"
-                    ? [["/videos", "Video teardowns"], ["/compare", "Compare two products"], ["/practice", "Write your own teardown"], ["/my", "My progress and saved"]]
-                    : [["/play/random", "Random game"], ["/kpi", "Build KPI trees"], ["/rca", "Solve a metric drop"], ["/interview", "AI mock interview"], ["/path", "30-day path"], ["/build", "Build a product"], ["/learn", "Skill lessons"], ["/play", "All games and badges"]]
-                  ).map(([href, label]) => (
-                    <Link key={href} href={href} onClick={close}>{label}</Link>
-                  ))}
+                  <Link href="/library" onClick={close}>All products</Link>
                 </div>
               </div>
               <div className={`mega-body ${cat ? "has-cat" : ""}`}>
@@ -158,7 +172,7 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
                     <ul>
                       {cur.items.map((t) => (
                         <li key={t.slug}>
-                          <Link href={menu === "tear" ? `/t/${t.slug}` : `/play/${t.slug}`} onClick={close}>{t.company}</Link>
+                          <Link href={`/t/${t.slug}`} onClick={close}>{t.company}</Link>
                         </li>
                       ))}
                     </ul>
@@ -169,8 +183,7 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
           )}
         </div>
         <StreakPill />
-        <Link href="/my" className="mylink" title="My progress and saved teardowns">★ My progress</Link>
-        <Link href="/#start" className="pill">New teardown</Link>
+        <Link href="/my" className="mylink" title="Your skills, portfolio and settings">Progress</Link>
       </nav>
     </div>
   );

@@ -19,6 +19,30 @@ export type LearnState = {
   review: ReviewItem[];
   /** Local date the 30-day path was started, or "" if not started. */
   pathStart: string;
+  /** Career background, for bridges and coaching (curriculum Background id). */
+  background: string;
+  /** Day-0 and day-30 assessments. */
+  assess: Record<string, AssessRecord>;
+  /** The coach's notes on each path day. */
+  coach: Record<string, CoachRecord>;
+};
+
+export type AssessRecord = { at: string; skills: { skill: string; score: number; evidence: string }[]; summary: string; strengths: string[]; focus: string; answers: string[] };
+export type CoachRecord = {
+  at: string;
+  answer: string;
+  score: number;
+  gapSkill: string;
+  gap: string;
+  nudge?: string;
+  praise?: string;
+  moves?: { move: string; met: string; quote: string }[];
+  retry?: string;
+  fixed?: string;
+  lesson?: string;
+  model?: string[];
+  reflection?: string;
+  done?: boolean;
 };
 
 export type ReviewItem = { id: string; q: string; a: string; why?: string; from: string; due: string; step: number };
@@ -26,7 +50,7 @@ const STEPS = [1, 3, 7];
 
 const KEY = "prodscope.learn";
 const EVENT = "prodscope-learn";
-const empty: LearnState = { xp: 0, days: {}, games: {}, lessons: {}, done: {}, tasks: {}, review: [], pathStart: "" };
+const empty: LearnState = { xp: 0, days: {}, games: {}, lessons: {}, done: {}, tasks: {}, review: [], pathStart: "", background: "", assess: {}, coach: {} };
 export const DAILY_GOAL = 50;
 export const XP_PER_LEVEL = 150;
 
@@ -35,7 +59,7 @@ export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth
 function read(): LearnState {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "null");
-    return v && typeof v.xp === "number" ? { ...empty, ...v, done: v.done ?? {}, tasks: v.tasks ?? {}, review: v.review ?? [], pathStart: v.pathStart ?? "" } : empty;
+    return v && typeof v.xp === "number" ? { ...empty, ...v, done: v.done ?? {}, tasks: v.tasks ?? {}, review: v.review ?? [], pathStart: v.pathStart ?? "", background: v.background ?? "", assess: v.assess ?? {}, coach: v.coach ?? {} } : empty;
   } catch {
     return empty;
   }
@@ -153,6 +177,39 @@ export function progressKeys(s: LearnState): string[] {
     ...Object.entries(s.games).filter(([, v]) => v > 0).map(([k]) => `game:${k}`),
     ...Object.keys(s.lessons).map((k) => `lesson:${k}`),
   ];
+}
+
+export function setBackground(background: string) {
+  return mutateLearn((cur) => ({ ...cur, background }));
+}
+
+export function saveAssessment(kind: "baseline" | "final", a: AssessRecord) {
+  return mutateLearn((cur) => ({ ...cur, assess: { ...cur.assess, [kind]: a } }));
+}
+
+/** Update the coach's notes for one path day. Marking it done also counts toward today's streak. */
+export function saveCoach(day: number, patch: Partial<CoachRecord>) {
+  return mutateLearn((cur) => {
+    const prev = cur.coach[String(day)] ?? ({ at: new Date().toISOString(), answer: "", score: 0, gapSkill: "", gap: "" } as CoachRecord);
+    const next = { ...cur, coach: { ...cur.coach, [String(day)]: { ...prev, ...patch } } };
+    if (patch.done) {
+      const t = today();
+      const list = next.tasks[t] ?? [];
+      if (!list.includes("path")) next.tasks = { ...next.tasks, [t]: [...list, "path"] };
+      next.done = { ...next.done, [`path:${day}`]: 1 };
+      next.xp += 10;
+      next.days = { ...next.days, [t]: (next.days[t] ?? 0) + 10 };
+    }
+    return next;
+  });
+}
+
+/** How often each skill was the biggest gap across the learner's answers, most frequent first. */
+export function patternsOf(s: LearnState) {
+  const recs = Object.values(s.coach).filter((c) => c.gapSkill);
+  const counts = new Map<string, number>();
+  for (const c of recs) counts.set(c.gapSkill, (counts.get(c.gapSkill) ?? 0) + 1);
+  return { total: recs.length, top: [...counts].sort((a, b) => b[1] - a[1]).map(([skill, n]) => ({ skill, n })) };
 }
 
 export function startPath() {

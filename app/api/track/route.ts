@@ -11,9 +11,10 @@ export async function POST(req: Request) {
     const cookie = req.headers.get("cookie") ?? "";
     const admin = cookie.split(";").map((c) => c.trim().split("=")).find(([k]) => k === ADMIN_COOKIE)?.[1];
     if (isBot(ua) || isAdmin(admin)) return new Response(null, { status: 204 });
-    const body = (await req.json().catch(() => ({}))) as { path?: string; source?: string };
+    const body = (await req.json().catch(() => ({}))) as { path?: string; source?: string; feature?: string };
     if (typeof body.path !== "string" || !body.path.startsWith("/") || body.path.startsWith("/admin")) return new Response(null, { status: 204 });
-    await getStore().addVisit(visitFrom(req.headers, body.path, body.source ?? ""));
+    const feature = ["Voice transcript right", "Voice transcript wrong"].includes(String(body.feature)) ? body.feature : undefined;
+    await getStore().addVisit(visitFrom(req.headers, body.path, body.source ?? "", feature));
   } catch {
     // Tracking must never break the site.
   }

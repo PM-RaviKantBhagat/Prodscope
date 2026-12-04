@@ -271,8 +271,7 @@ export default function KpiGame({ tree, next, slugs }: { tree: KpiTree; next: st
         </div>
         <h1>You built {tree.company}&rsquo;s KPI tree!</h1>
         {done.isDaily && <p className="kg-daily-done">🔥 Today&rsquo;s tree done. Day streak: <b>{done.dayStreak}</b></p>}
-        <div className="kg-stats">
-          <div><b>+{xp}</b><span>points ({done.totalXp} total)</span></div>
+        <div className="kg-stats three">
           <div><b>{done.firstTry}/{qs.length}</b><span>right first time</span></div>
           <div><b>{best}</b><span>best streak</span></div>
           <div><b>{mistakes}</b><span>wrong picks</span></div>
@@ -314,7 +313,6 @@ export default function KpiGame({ tree, next, slugs }: { tree: KpiTree; next: st
         <Link href="/kpi" className="kg-back">← All products</Link>
         <div className="kg-hud">
           <span className={`kg-streak ${streak >= 3 ? "hot" : ""}`} title="Right first time in a row">🔥 {streak}</span>
-          <span className="kg-xp">⭐ {xp}{gain && <i key={gain.key} className="kg-gain">+{gain.n}</i>}</span>
           <button className="link kg-how-btn" onClick={() => setBrief(true)}>About {tree.company}</button>
           <button className="link kg-how-btn" onClick={() => setIntro(true)}>How it works</button>
         </div>
