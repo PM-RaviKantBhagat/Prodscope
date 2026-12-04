@@ -1,3 +1,4 @@
+import { dayHash, dayKey } from "@/lib/daily";
 /** Player progress for the KPI tree game, kept in the browser. No login. */
 export type TreeScore = { stars: number; xp: number; mistakes: number; plays: number; at: string };
 export type KpiProgress = {
@@ -32,11 +33,9 @@ export function saveProgress(p: KpiProgress) {
   } catch {}
 }
 
-/** The same product for everyone on a given day. */
-export function dailySlug(slugs: string[], day = today()): string {
-  let h = 2166136261;
-  for (const c of day) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-  return slugs[(h >>> 0) % slugs.length];
+/** The same product for everyone on a given day (India time, matching the daily workout). */
+export function dailySlug(slugs: string[], day = dayKey()): string {
+  return slugs[dayHash(day) % slugs.length];
 }
 
 /** Day streak after finishing today's tree. */

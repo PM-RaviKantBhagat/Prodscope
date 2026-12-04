@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import StreakPill from "./StreakPill";
 
 export type NavGroup = { section: string; id: string; items: { slug: string; company: string; category: string }[] };
 
@@ -167,6 +168,7 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
             </div>
           )}
         </div>
+        <StreakPill />
         <Link href="/my" className="mylink" title="My progress and saved teardowns">★ My progress</Link>
         <Link href="/#start" className="pill">New teardown</Link>
       </nav>

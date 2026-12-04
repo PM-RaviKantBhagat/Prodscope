@@ -41,6 +41,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
           </h1>
           <p className="lede">Pick a goal. Every tool is free, and you don&rsquo;t need an account.</p>
         </div>
+        <Link href="/today" className="wo-banner">
+          <span className="wo-banner-icon" aria-hidden="true">🔥</span>
+          <span><b>Your 10-minute PM workout</b><small>One idea, one KPI tree, five flashcards and one interview question. New every day.</small></span>
+          <span className="wo-banner-go">Start today&rsquo;s →</span>
+        </Link>
         <ul className="uc-grid">
           {USE_CASES.map((u, i) => (
             <li key={u.href} style={{ "--i": i } as React.CSSProperties}>
