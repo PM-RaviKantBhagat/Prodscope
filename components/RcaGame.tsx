@@ -73,8 +73,7 @@ export default function RcaGame({ tree, next }: { tree: KpiTree; next: string })
       <div className="rc-end">
         <div className="eyebrow">Case solved</div>
         <h1>You found why {c.company}&rsquo;s numbers fell.</h1>
-        <div className="kg-stats">
-          <div><b>+{xp}</b><span>points</span></div>
+        <div className="kg-stats three">
           <div><b>{firstTry}/{c.steps.length}</b><span>right first time</span></div>
           <div><b>{wrong}</b><span>wrong turns</span></div>
           <div><b>−{c.drop}%</b><span>{c.metric}</span></div>
@@ -110,7 +109,7 @@ export default function RcaGame({ tree, next }: { tree: KpiTree; next: string })
     <div className="kg rc">
       <div className="kg-top">
         <Link href="/rca" className="kg-back">← All cases</Link>
-        <div className="kg-hud"><span className="kg-xp">⭐ {xp}</span></div>
+        <div className="kg-hud" />
       </div>
       <div className="kg-progress" aria-label={`Step ${si + 1} of ${c.steps.length}`}><i style={{ width: `${((si + (solved ? 1 : 0)) / c.steps.length) * 100}%` }} /></div>
       <div className="rc-case">🚨 <b>{c.company}</b>: {c.metric} is down <b>{c.drop}%</b> this week.</div>

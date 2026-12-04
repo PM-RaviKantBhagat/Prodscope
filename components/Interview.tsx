@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { InterviewScore, Turn } from "@/lib/ai";
 import { addReview, addXp } from "./useLearn";
 import ShareBar from "./ShareBar";
+import VoiceInput from "./VoiceInput";
 
 type Mode = "design" | "metrics" | "rca" | "guesstimate" | "story";
 const MODES: { id: Mode; icon: string; name: string; about: string }[] = [
@@ -42,6 +43,8 @@ export default function Interview({ products, initialCompany, initialQ, initialM
   const [apiKey, setApiKey] = useState("");
   const [score, setScore] = useState<InterviewScore | null>(null);
   const [startedAt, setStartedAt] = useState(0);
+  const [speak, setSpeak] = useState(true);
+  const [listenNext, setListenNext] = useState(0);
   const [now, setNow] = useState(0);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -59,6 +62,19 @@ export default function Interview({ products, initialCompany, initialQ, initialM
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [turns, busy]);
+
+  // Read the interviewer's latest line aloud, like a real call.
+  useEffect(() => {
+    const last = turns[turns.length - 1];
+    if (!speak || !last || last.role !== "interviewer" || typeof window === "undefined" || !window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(last.text);
+    const voices = window.speechSynthesis.getVoices();
+    u.voice = voices.find((v) => v.lang === "en-IN") ?? voices.find((v) => v.lang.startsWith("en")) ?? null;
+    u.rate = 1;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+    return () => window.speechSynthesis.cancel();
+  }, [turns, speak]);
 
   const company = products.find((p) => p.slug === slug)?.company ?? "";
   const answers = turns.filter((t) => t.role === "candidate").length;
@@ -108,6 +124,7 @@ export default function Interview({ products, initialCompany, initialQ, initialM
     const next: Turn[] = [...turns, { role: "candidate", text }];
     setTurns(next);
     setDraft("");
+    setListenNext((n) => n + 1);
     const data = await call("turn", next);
     if (data) {
       setTurns([...next, { role: "interviewer", text: data.reply }]);
@@ -174,8 +191,8 @@ export default function Interview({ products, initialCompany, initialQ, initialM
     return (
       <div className="iv-setup">
         <div className="eyebrow">AI mock interview</div>
-        <h1>Practise the real thing, out loud in writing.</h1>
-        <p className="lede">An AI interviewer asks a question, pushes back like a real one, and scores your thinking honestly on 6 skills interviewers look for. It takes about 15 minutes.</p>
+        <h1>Practise the real thing, out loud.</h1>
+        <p className="lede">An AI interviewer asks a question out loud, you answer by speaking (or typing), it pushes back like a real one, and scores your thinking honestly on 6 skills interviewers look for. About 15 minutes.</p>
         <h2>1. Pick a round</h2>
         <div className="iv-modes">
           {MODES.map((m) => (
@@ -214,7 +231,12 @@ export default function Interview({ products, initialCompany, initialQ, initialM
     <div className="iv">
       <div className="iv-head">
         <span>{MODES.find((m) => m.id === mode)?.icon} {MODES.find((m) => m.id === mode)?.name}{company ? ` · ${company}` : ""}</span>
-        <span className={`iv-timer ${secs > 20 * 60 ? "over" : ""}`}>⏱ {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}</span>
+        <span className="iv-head-r">
+          <button className={`iv-speak ${speak ? "on" : ""}`} onClick={() => { setSpeak(!speak); window.speechSynthesis?.cancel(); }} aria-pressed={speak} title="Read the interviewer's questions aloud">
+            {speak ? "🔊 Voice on" : "🔇 Voice off"}
+          </button>
+          <span className={`iv-timer ${secs > 20 * 60 ? "over" : ""}`}>⏱ {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}</span>
+        </span>
       </div>
       <div className="iv-tip small">💡 {TIPS[mode]}</div>
       <div className="iv-chat">
@@ -230,21 +252,22 @@ export default function Interview({ products, initialCompany, initialQ, initialM
       {error && <div className="error">{error}</div>}
       {needKey && <KeyBox apiKey={apiKey} onChange={saveKey} />}
       <div className="iv-input">
-        <textarea
+        <VoiceInput
+          key={listenNext}
           rows={4}
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={setDraft}
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send();
           }}
-          placeholder="Type your answer as you'd say it. Think out loud."
+          placeholder="Tap the mic and answer out loud, like a real interview. Or type."
           disabled={busy}
         />
         <div className="iv-actions">
           <button onClick={send} disabled={busy || !draft.trim()}>Send</button>
           <button className="ghost" onClick={finish} disabled={busy || answers < 1}>{answers < 3 ? "End early & score" : "End & get my score"}</button>
         </div>
-        <p className="hint">Tip: 3-6 answers gives the fairest score. Ctrl/⌘ + Enter sends.</p>
+        <p className="hint">Aim for about a minute per answer. 3-6 answers gives the fairest score.</p>
       </div>
     </div>
   );
