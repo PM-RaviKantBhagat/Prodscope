@@ -48,8 +48,9 @@ export default function Hero3D() {
           <div className="pv-kpi">Orders / user<span><i style={{ width: "54%" }} /></span></div>
           <div className="pv-kpi">On-time rate<span><i style={{ width: "88%" }} /></span></div>
         </div>
-        <div className="layer l-badge">▶ Play as PM</div>
-        <div className="layer l-badge2">★ Interview ready</div>
+        <div className="layer l-badge"><span>▶ Play as PM</span></div>
+        <div className="layer l-badge2"><span>★ Interview ready</span></div>
+        <div className="layer l-spark s1" /><div className="layer l-spark s2" /><div className="layer l-spark s3" />
       </div>
     </div>
   );
