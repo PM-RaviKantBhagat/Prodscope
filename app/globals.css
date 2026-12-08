@@ -1772,3 +1772,10 @@ button.kg-next:not(:disabled):active, a.kg-next.as-link:active { transform: scal
 .acct-link.login:hover { background: rgba(255,255,255,.12); }
 @media (max-width: 640px) { .acct-link.login { padding: 0 10px; } }
 @media (max-width: 400px) { .streak-pill { display: none; } .acct-link.login, .acct-link.cta { padding: 0 10px; } }
+
+/* ---------- guest preview banner ---------- */
+.guest-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; max-width: 1080px; margin: 16px auto 0; padding: 14px 18px; border-radius: 16px; background: linear-gradient(90deg, rgba(99,102,241,.12), rgba(168,85,247,.12)); border: 1px solid rgba(99,102,241,.3); }
+.guest-banner > span { font-size: 22px; }
+.guest-banner p { flex: 1 1 260px; margin: 0; font-size: 15px; line-height: 22px; }
+.gb-go { display: flex; gap: 8px; }
+@media (max-width: 1112px) { .guest-banner { margin: 12px 16px 0; } }
