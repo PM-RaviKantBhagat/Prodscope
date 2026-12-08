@@ -58,7 +58,15 @@ export interface Store {
   putSync(code: string, data: string): Promise<void>;
   /** Permanently removes saved progress or a proof page (right to erasure). */
   deleteSync(code: string): Promise<void>;
+  /** A learning event: a coached rep, a voice transcription, a proof page published. */
+  addEvent(e: LearnEvent): Promise<void>;
+  /** Learning events from the last N days, oldest first, for the dashboard. */
+  listEvents(days: number): Promise<(LearnEvent & { at: string })[]>;
+  /** Visitors whose first visit falls within the last N days. */
+  newVisitors(days: number): Promise<string[]>;
 }
+
+export type LearnEvent = { visitor: string; name: "rep" | "voice" | "proof"; item: string; move: string; score: number; attempt: number };
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -84,6 +92,10 @@ function pgStore(url: string): Store {
       feature text NOT NULL, path text NOT NULL, source text NOT NULL DEFAULT '', device text NOT NULL DEFAULT '')`;
     await sql`CREATE INDEX IF NOT EXISTS visits_at_idx ON visits (at DESC)`;
     await sql`CREATE TABLE IF NOT EXISTS syncs (code text PRIMARY KEY, data text NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())`;
+    await sql`CREATE TABLE IF NOT EXISTS events (
+      id bigserial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), visitor text NOT NULL, name text NOT NULL,
+      item text NOT NULL DEFAULT '', move text NOT NULL DEFAULT '', score int NOT NULL DEFAULT 0, attempt int NOT NULL DEFAULT 1)`;
+    await sql`CREATE INDEX IF NOT EXISTS events_at_idx ON events (at DESC)`;
   };
   // Two cold starts can race on CREATE TABLE (Postgres error 23505 or 42P07). Retry once; reset on failure.
   const init = () =>
@@ -179,6 +191,23 @@ function pgStore(url: string): Store {
     async deleteSync(code) {
       await init();
       await sql`DELETE FROM syncs WHERE code = ${code}`;
+    },
+    async addEvent(e) {
+      await init();
+      await sql`INSERT INTO events (visitor, name, item, move, score, attempt) VALUES (${e.visitor}, ${e.name}, ${e.item}, ${e.move}, ${e.score}, ${e.attempt})`;
+      if (Math.random() < 0.02) await sql`DELETE FROM events WHERE at < now() - interval '365 days'`.catch(() => {});
+    },
+    async listEvents(days) {
+      await init();
+      const r = await sql`SELECT visitor, name, item, move, score, attempt, at FROM events
+        WHERE at > now() - ${`${days} days`}::interval ORDER BY at LIMIT 100000`;
+      return r.map((x) => ({ visitor: x.visitor as string, name: x.name as LearnEvent["name"], item: x.item as string, move: x.move as string, score: Number(x.score), attempt: Number(x.attempt), at: new Date(x.at as string).toISOString() }));
+    },
+    async newVisitors(days) {
+      await init();
+      const r = await sql`SELECT visitor FROM visits WHERE at > now() - interval '120 days' GROUP BY visitor
+        HAVING min(at) > now() - ${`${days} days`}::interval LIMIT 50000`;
+      return r.map((x) => x.visitor as string);
     },
     async stats() {
       await init();
@@ -303,7 +332,7 @@ function pgStore(url: string): Store {
 }
 
 // ---------- Local JSON file (development only) ----------
-type FileDb = { teardowns: StoredTeardown[]; feedback: FeedbackEntry[]; counters: Record<string, number>; visits?: (Visit & { at: string })[]; syncs?: Record<string, { data: string; updatedAt: string }> };
+type FileDb = { teardowns: StoredTeardown[]; feedback: FeedbackEntry[]; counters: Record<string, number>; visits?: (Visit & { at: string })[]; events?: (LearnEvent & { at: string })[]; syncs?: Record<string, { data: string; updatedAt: string }> };
 function fileStore(): Store {
   const file = path.join(process.cwd(), ".data", "db.json");
   let lock: Promise<unknown> = Promise.resolve();
@@ -383,6 +412,17 @@ function fileStore(): Store {
       mutate((db) => {
         if (db.syncs) delete db.syncs[code];
       }),
+    addEvent: (e) => mutate((db) => void (db.events ??= []).push({ ...e, at: new Date().toISOString() })),
+    async listEvents(days) {
+      const db = await read();
+      return (db.events ?? []).filter((e) => Date.now() - Date.parse(e.at) < days * 86_400_000);
+    },
+    async newVisitors(days) {
+      const db = await read();
+      const first = new Map<string, number>();
+      for (const v of db.visits ?? []) first.set(v.visitor, Math.min(first.get(v.visitor) ?? Infinity, Date.parse(v.at)));
+      return [...first].filter(([, t]) => Date.now() - t < days * 86_400_000).map(([v]) => v);
+    },
     async stats() {
       const db = await read();
       const sum = (key: string, days: number) => {

@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { visitFrom } from "@/lib/analytics";
 import { clientId } from "@/lib/limits";
 import { getStore } from "@/lib/store";
 
@@ -36,5 +37,6 @@ export async function POST(req: Request) {
   const id = randomBytes(8).toString("base64").toLowerCase().replace(/[^a-z0-9]/g, "").padEnd(10, "x").slice(0, 10);
   const token = randomBytes(16).toString("hex");
   await store.putSync(key(id), JSON.stringify({ token, data: body.data }));
+  await store.addEvent({ visitor: visitFrom(req.headers, "/", "").visitor, name: "proof", item: id, move: "", score: 0, attempt: 1 }).catch(() => {});
   return Response.json({ id, token });
 }

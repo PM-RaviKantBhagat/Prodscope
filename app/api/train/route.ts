@@ -4,6 +4,7 @@ import { caseBySlug } from "@/lib/cases";
 import { drillPrompt } from "@/lib/drills";
 import { moveById } from "@/lib/moves";
 import { checkQuota } from "@/lib/quota";
+import { isBot, visitFrom } from "@/lib/analytics";
 import { getStore } from "@/lib/store";
 
 export const runtime = "nodejs";
@@ -35,11 +36,15 @@ export async function POST(req: Request) {
   if (answer.split(/\s+/).length < 8) return Response.json({ error: "Say a bit more first: a few sentences." }, { status: 400 });
 
   let input: Parameters<typeof coachStep>[0];
+  let item = "";
+  let moveId = "";
   if (body.action === "step") {
     const c = caseBySlug(clip(body.case, 80));
     const step = c?.steps.find((s) => s.id === body.step);
     if (!c || !step) return Response.json({ error: "Unknown case step." }, { status: 400 });
     const move = moveById(step.move)!;
+    item = `case:${c.slug}:${step.id}`;
+    moveId = move.id;
     input = {
       background: bg,
       context: `Case: ${c.title} (${c.company}, ${c.like}).\nBrief: ${c.brief}\nData:\n${c.data.map((d) => `- ${d}`).join("\n")}`,
@@ -59,6 +64,8 @@ export async function POST(req: Request) {
     const t = await getStore().get(clip(body.product, 80)).catch(() => null);
     if (!t) return Response.json({ error: "Unknown product." }, { status: 400 });
     const r = t.report;
+    item = `drill:${move.id}:${t.slug}`;
+    moveId = move.id;
     input = {
       background: bg,
       context: `Product: ${r.company}. ${r.simpleSummary}\nBusiness model: ${r.businessModel?.summary ?? ""}\nUse what you know about ${r.company}; reward answers that are specific to it.`,
@@ -76,7 +83,17 @@ export async function POST(req: Request) {
     return Response.json({ error: "Unknown action." }, { status: 400 });
   }
 
-  if (process.env.MOCK_AI === "1") return Response.json({ feedback: mock(answer, attempt, input.basics) });
+  /** Records the rep for the dashboard: who (a one-way code), what, the score and the attempt. Never blocks the answer. */
+  const record = (score: number) => {
+    if (isBot(req.headers.get("user-agent") ?? "")) return;
+    getStore().addEvent({ visitor: visitFrom(req.headers, "/", "").visitor, name: "rep", item, move: moveId, score, attempt }).catch(() => {});
+  };
+
+  if (process.env.MOCK_AI === "1") {
+    const feedback = mock(answer, attempt, input.basics);
+    record(feedback.score);
+    return Response.json({ feedback });
+  }
 
   const q = await checkQuota(req, "train", PER_PERSON, TOTAL, apiKey);
   if (!q.ok) return q.res;
@@ -84,6 +101,7 @@ export async function POST(req: Request) {
     const feedback = await coachStep(input);
     if (!input.basics.includes(feedback.basic)) feedback.basic = "none";
     await q.bump();
+    record(feedback.score);
     return Response.json({ feedback });
   } catch (e) {
     console.error("train failed", e);

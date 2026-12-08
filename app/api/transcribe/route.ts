@@ -1,5 +1,7 @@
 import { BadKeyError, BusyError, transcribeAudio } from "@/lib/ai";
+import { visitFrom } from "@/lib/analytics";
 import { checkQuota } from "@/lib/quota";
+import { getStore } from "@/lib/store";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -21,6 +23,7 @@ export async function POST(req: Request) {
   try {
     const text = await transcribeAudio({ base64: audio, mime, context: String(body.context ?? ""), language: String(body.language ?? "en-IN"), apiKey });
     await q.bump();
+    getStore().addEvent({ visitor: visitFrom(req.headers, "/", "").visitor, name: "voice", item: "", move: "", score: 0, attempt: 1 }).catch(() => {});
     return Response.json({ text });
   } catch (e) {
     console.error("transcribe failed", e);
