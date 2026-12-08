@@ -30,7 +30,16 @@ export default function VerifyRunner() {
         if (j.isNew) celebrate({ emoji: "🎉", count: 60 });
         setTimeout(() => router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/train"), 2200);
       })
-      .catch((e) => setState({ status: "error", msg: (e as Error).message || "This link didn't work." }));
+      .catch(async (e) => {
+        // A used link while already signed in isn't a problem: just carry on.
+        const acc = await loadAccount(true).catch(() => null);
+        if (acc?.user) {
+          setState({ status: "ok", name: acc.user.name, isNew: false });
+          setTimeout(() => router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/train"), 1500);
+          return;
+        }
+        setState({ status: "error", msg: (e as Error).message || "This link didn't work." });
+      });
   }, [params, router, next]);
 
   if (state.status === "busy") return <div className="dr-card af-sent" role="status"><div className="af-sent-i" aria-hidden="true">⏳</div><h2>Signing you in…</h2></div>;
@@ -46,7 +55,7 @@ export default function VerifyRunner() {
   return (
     <div className="dr-card af-sent" role="status">
       <div className="af-sent-i" aria-hidden="true">{state.isNew ? "🎉" : "👋"}</div>
-      <h2>{state.isNew ? `Welcome, ${state.name?.split(" ")[0]}! Your email is confirmed.` : `Welcome back, ${state.name?.split(" ")[0]}.`}</h2>
+      <h2>{state.isNew ? `Welcome, ${state.name?.split(" ")[0]}! Your email is confirmed.` : `You're signed in, ${state.name?.split(" ")[0]}.`}</h2>
       <p>Your progress now saves to your account automatically. Taking you to your training…</p>
       <Link className="kg-next as-link" href={next}>Continue →</Link>
     </div>
