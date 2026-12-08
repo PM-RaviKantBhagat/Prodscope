@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { ADMIN_COOKIE, adminToken, isAdmin } from "@/lib/admin";
 import { getStore } from "@/lib/store";
+import { ownerSignedIn } from "@/lib/adminAccount";
 import { countryName, flag, type Row } from "@/lib/analytics";
 import { learningStats } from "@/lib/learningStats";
 import LearningPanel from "@/components/LearningPanel";
@@ -68,7 +69,8 @@ function Daily({ days }: { days: { day: string; visitors: number }[] }) {
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
   const { e } = await searchParams;
-  if (!adminToken()) {
+  const owner = await ownerSignedIn();
+  if (!owner && !adminToken()) {
     return (
       <article className="page">
         <h1>Dashboard</h1>
@@ -77,11 +79,11 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     );
   }
   const jar = await cookies();
-  if (!isAdmin(jar.get(ADMIN_COOKIE)?.value)) {
+  if (!owner && !isAdmin(jar.get(ADMIN_COOKIE)?.value)) {
     return (
       <article className="page narrow">
         <h1>Dashboard</h1>
-        <p className="lede">This page is private. Enter the admin password.</p>
+        <p className="lede">This page is private. <a href="/login?next=/admin">Sign in with the owner&rsquo;s account</a>, or enter the admin password.</p>
         <form method="post" action="/api/admin/login" className="admin-login">
           <input type="password" name="password" placeholder="Admin password" autoComplete="current-password" required />
           <button className="btn" type="submit">Open dashboard</button>

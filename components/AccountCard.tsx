@@ -48,6 +48,7 @@ export default function AccountCard() {
         </div>
       </div>
       <p className="hint">Your progress saves to your account automatically on every device you sign in on.</p>
+      {user.isAdmin && <Link className="kg-next as-link" href="/admin">📊 Open your product dashboard</Link>}
       {edit ? (
         <div className="af">
           <label className="af-f"><span>Name</span><input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" /></label>
