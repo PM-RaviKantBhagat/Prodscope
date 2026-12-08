@@ -11,6 +11,8 @@ export default function AccountCard() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [msg, setMsg] = useState("");
+  const [pwOpen, setPwOpen] = useState(false);
+  const [pw, setPw] = useState("");
   if (!ready) return null;
   if (!user)
     return (
@@ -31,6 +33,15 @@ export default function AccountCard() {
     await loadAccount(true);
     setEdit(false);
     setMsg("Saved.");
+  }
+  async function savePassword() {
+    const r = await fetch("/api/auth/me", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: pw }) });
+    const j = await r.json();
+    if (!r.ok) return setMsg(j.error);
+    setPw("");
+    setPwOpen(false);
+    await loadAccount(true);
+    setMsg("Password saved. You can now sign in with it.");
   }
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -58,7 +69,14 @@ export default function AccountCard() {
       ) : (
         <div className="ac-btns">
           <button className="btn ghost" onClick={() => { setName(user.name); setPhone(user.phone); setEdit(true); }}>Edit details</button>
+          <button className="btn ghost" onClick={() => setPwOpen(!pwOpen)}>{user.hasPassword ? "Change password" : "Set a password"}</button>
           <button className="btn ghost" onClick={logout}>Sign out</button>
+        </div>
+      )}
+      {pwOpen && (
+        <div className="af">
+          <label className="af-f"><span>New password</span><input type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} maxLength={128} /><small>At least 8 characters.</small></label>
+          <div className="ac-btns"><button className="btn" onClick={savePassword}>Save password</button><button className="btn ghost" onClick={() => setPwOpen(false)}>Cancel</button></div>
         </div>
       )}
       {msg && <p className="hint" role="status">{msg}</p>}

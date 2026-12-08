@@ -1,4 +1,4 @@
-import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 
 export const SESSION_COOKIE = "ps_session";
 export const SESSION_DAYS = 90;
@@ -65,4 +65,31 @@ export function cleanPhone(v: unknown): string | null {
 export function safeNext(v: unknown): string {
   const n = String(v ?? "");
   return n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/api") ? n.slice(0, 200) : "/train";
+}
+
+// ---------- passwords: scrypt, random salt per user; only the hash is stored ----------
+const scryptAsync = (pw: string, salt: Buffer) =>
+  new Promise<Buffer>((res, rej) => scrypt(pw.normalize("NFKC"), salt, 64, { N: 16384, r: 8, p: 1 }, (e, k) => (e ? rej(e) : res(k))));
+
+export async function hashPassword(pw: string): Promise<string> {
+  const salt = randomBytes(16);
+  return `scrypt$${salt.toString("base64")}$${(await scryptAsync(pw, salt)).toString("base64")}`;
+}
+
+export async function checkPassword(pw: string, stored: string): Promise<boolean> {
+  const [kind, salt, hash] = stored.split("$");
+  if (kind !== "scrypt" || !salt || !hash) return false;
+  const k = await scryptAsync(pw, Buffer.from(salt, "base64"));
+  const h = Buffer.from(hash, "base64");
+  return h.length === k.length && timingSafeEqual(h, k);
+}
+
+/** A password rule people can actually remember: 8+ characters, not the email, not a very common one. */
+export function passwordProblem(pw: unknown, email: string): string | null {
+  const p = String(pw ?? "");
+  if (p.length < 8) return "Use at least 8 characters for your password.";
+  if (p.length > 128) return "That password is too long (128 characters max).";
+  if (p.toLowerCase() === email.toLowerCase() || p.toLowerCase() === email.split("@")[0].toLowerCase()) return "Don't use your email as your password.";
+  if (/^(password|12345678|123456789|qwerty123|11111111|iloveyou|prodscope)\d*$/i.test(p)) return "That password is too easy to guess. Try a short phrase.";
+  return null;
 }

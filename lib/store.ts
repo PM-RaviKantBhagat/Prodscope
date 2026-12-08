@@ -67,8 +67,8 @@ export interface Store {
   /** Accounts: created at sign-up, verified by an emailed link. No passwords are stored. */
   getUserByEmail(email: string): Promise<User | null>;
   getUserById(id: string): Promise<User | null>;
-  createUser(u: Pick<User, "id" | "name" | "email" | "phone">): Promise<User>;
-  updateUser(id: string, patch: Partial<Pick<User, "name" | "phone" | "verifiedAt" | "lastLoginAt" | "syncCode">>): Promise<void>;
+  createUser(u: Pick<User, "id" | "name" | "email" | "phone"> & Partial<Pick<User, "passwordHash" | "verifiedAt">>): Promise<User>;
+  updateUser(id: string, patch: Partial<Pick<User, "name" | "phone" | "verifiedAt" | "lastLoginAt" | "syncCode" | "passwordHash">>): Promise<void>;
   deleteUser(id: string): Promise<void>;
   /** One-time sign-in tokens, stored only as a hash. */
   addToken(t: { hash: string; userId: string; expiresAt: string }): Promise<void>;
@@ -77,7 +77,7 @@ export interface Store {
   userStats(): Promise<UserStats>;
 }
 
-export type User = { id: string; name: string; email: string; phone: string; verifiedAt: string | null; createdAt: string; lastLoginAt: string | null; syncCode: string };
+export type User = { id: string; name: string; email: string; phone: string; verifiedAt: string | null; createdAt: string; lastLoginAt: string | null; syncCode: string; passwordHash: string };
 export type UserStats = {
   total: number;
   verified: number;
@@ -93,7 +93,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 function toUser(r: Record<string, unknown>): User {
   const d = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
-  return { id: r.id as string, name: r.name as string, email: r.email as string, phone: (r.phone as string) ?? "", verifiedAt: d(r.verified_at), createdAt: d(r.created_at)!, lastLoginAt: d(r.last_login_at), syncCode: (r.sync_code as string) ?? "" };
+  return { id: r.id as string, name: r.name as string, email: r.email as string, phone: (r.phone as string) ?? "", verifiedAt: d(r.verified_at), createdAt: d(r.created_at)!, lastLoginAt: d(r.last_login_at), syncCode: (r.sync_code as string) ?? "", passwordHash: (r.password_hash as string) ?? "" };
 }
 
 // ---------- Postgres ----------
@@ -127,6 +127,7 @@ function pgStore(url: string): Store {
       verified_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(), last_login_at timestamptz, sync_code text NOT NULL DEFAULT '')`;
     await sql`CREATE TABLE IF NOT EXISTS login_tokens (
       hash text PRIMARY KEY, user_id text NOT NULL, expires_at timestamptz NOT NULL, used_at timestamptz)`;
+    await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash text NOT NULL DEFAULT ''`;
   };
   // Two cold starts can race on CREATE TABLE (Postgres error 23505 or 42P07). Retry once; reset on failure.
   const init = () =>
@@ -240,7 +241,8 @@ function pgStore(url: string): Store {
     },
     async createUser(u) {
       await init();
-      const r = await sql`INSERT INTO users (id, name, email, phone) VALUES (${u.id}, ${u.name}, ${u.email}, ${u.phone}) RETURNING *`;
+      const r = await sql`INSERT INTO users (id, name, email, phone, password_hash, verified_at)
+        VALUES (${u.id}, ${u.name}, ${u.email}, ${u.phone}, ${u.passwordHash ?? ""}, ${u.verifiedAt ?? null}) RETURNING *`;
       return toUser(r[0]);
     },
     async updateUser(id, p) {
@@ -250,6 +252,7 @@ function pgStore(url: string): Store {
       if (p.verifiedAt !== undefined) await sql`UPDATE users SET verified_at = ${p.verifiedAt} WHERE id = ${id}`;
       if (p.lastLoginAt !== undefined) await sql`UPDATE users SET last_login_at = ${p.lastLoginAt} WHERE id = ${id}`;
       if (p.syncCode !== undefined) await sql`UPDATE users SET sync_code = ${p.syncCode} WHERE id = ${id}`;
+      if (p.passwordHash !== undefined) await sql`UPDATE users SET password_hash = ${p.passwordHash} WHERE id = ${id}`;
     },
     async deleteUser(id) {
       await init();
@@ -503,7 +506,7 @@ function fileStore(): Store {
       return (await read()).users?.find((u) => u.id === id) ?? null;
     },
     async createUser(u) {
-      const user: User = { ...u, verifiedAt: null, createdAt: new Date().toISOString(), lastLoginAt: null, syncCode: "" };
+      const user: User = { passwordHash: "", ...u, verifiedAt: u.verifiedAt ?? null, createdAt: new Date().toISOString(), lastLoginAt: null, syncCode: "" };
       await mutate((db) => void (db.users ??= []).push(user));
       return user;
     },
