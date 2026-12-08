@@ -107,7 +107,7 @@ export async function POST(req: Request) {
     console.error("train failed", e);
     if (e instanceof BadKeyError) return Response.json({ error: apiKey ? "That API key didn't work." : "The coach isn't available right now. Try again later.", code: "bad_key" }, { status: 400 });
     if (e instanceof BusyError) return Response.json({ error: "The free AI limit is used up for now. Try again later, or add your own Gemini key in Progress.", code: "quota" }, { status: 429 });
-    return Response.json({ error: "Something went wrong. Please try again." }, { status: 500 });
+    return Response.json({ error: "The AI coach is busy right now. Your answer is kept: wait a few seconds and tap the button again." }, { status: 503 });
   }
 }
 
