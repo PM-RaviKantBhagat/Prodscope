@@ -13,8 +13,8 @@ export default function AuthDone() {
   const router = useRouter();
   const [name, setName] = useState("");
   const isNew = p.get("new") === "1";
-  const raw = p.get("next") ?? "/train";
-  const next = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/train";
+  const raw = p.get("next") ?? "/cases";
+  const next = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/cases";
   useEffect(() => {
     try {
       if (!localStorage.getItem(CONSENT_KEY)) localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: CONSENT_VERSION, at: new Date().toISOString(), adult: true, via: "google" }));

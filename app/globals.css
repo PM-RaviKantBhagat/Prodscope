@@ -1754,3 +1754,17 @@ button.kg-next:not(:disabled):active, a.kg-next.as-link:active { transform: scal
 .af-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); min-height: 36px; min-width: 56px; border: 0; border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .af-note { margin: 0; }
 .af-small { margin: 0; font-size: 12.5px; text-align: center; }
+
+/* ---------- card games: hard mode and investigation board ---------- */
+.kg-hard-badge { font-weight: 800; font-size: 14px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(90deg, #f97316, #ec4899); color: #fff; }
+.kh-hard { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--surface); margin: 12px 0; font-size: 15px; cursor: pointer; }
+.kh-hard input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+.kh-hard b { margin-right: 6px; }
+.rc-board { list-style: none; padding: 0; margin: 10px 0 4px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.rc-board li { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: 12px; background: var(--surface); font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
+.rc-board li span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); font-size: 13px; }
+.rc-board li.cur { outline: 2px solid #6366f1; color: var(--text); }
+.rc-board li.done { background: var(--low-soft); color: var(--low); }
+.rc-board li.done span { background: var(--low); color: #fff; animation: score-pop .45s cubic-bezier(.3,1.8,.5,1) both; }
+@media (max-width: 520px) { .rc-board li { font-size: 10.5px; padding: 6px 2px; } }
+@media (prefers-reduced-motion: reduce) { .rc-board li.done span { animation: none; } }

@@ -49,7 +49,7 @@ export const FEATURES: [RegExp, string][] = [
   [/^\/today/, "Daily workout"],
   [/^\/path/, "30-day path"],
   [/^\/kpi/, "KPI tree game"],
-  [/^\/rca/, "Metric-drop game"],
+  [/^\/rca/, "Root-cause game"],
   [/^\/interview/, "Mock interview"],
   [/^\/share/, "Shared result"],
   [/^\/t\//, "Read a teardown"],

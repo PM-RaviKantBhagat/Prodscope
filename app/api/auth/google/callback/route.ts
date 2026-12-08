@@ -53,7 +53,7 @@ export async function GET(req: Request) {
     // Google has confirmed this email, so an unconfirmed account becomes confirmed.
     // If someone else had started an unconfirmed sign-up with this email, their password is wiped.
     await store.updateUser(user.id, { lastLoginAt: now, ...(user.verifiedAt ? {} : { verifiedAt: now, passwordHash: "" }) });
-    const dest = `/auth/done?next=${encodeURIComponent(saved.next ?? "/train")}${isNew ? "&new=1" : ""}`;
+    const dest = `/auth/done?next=${encodeURIComponent(saved.next ?? "/cases")}${isNew ? "&new=1" : ""}`;
     return back(url.origin, dest, [sessionCookie(makeSession(user.id))]);
   } catch (e) {
     console.error("google sign-in failed", e);

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { CONSENT_KEY, CONSENT_VERSION, LEGAL } from "@/lib/legal";
 
 /** Pages that process your answers or progress. They need consent before use. */
-const GATED = ["/start", "/train", "/cases", "/drills", "/path", "/kpi", "/rca", "/interview", "/proof", "/my", "/graduate", "/play", "/learn", "/practice", "/build", "/today"];
+const GATED = ["/start", "/cases", "/drills", "/kpi", "/rca", "/build", "/proof", "/my"];
 const FREE = ["/privacy", "/terms", "/contact", "/p/", "/admin", "/signup", "/login", "/auth"];
 
 export function hasConsent() {

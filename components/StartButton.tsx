@@ -7,7 +7,7 @@ import { useLearn } from "./useLearn";
 export default function StartButton() {
   const s = useLearn();
   if (s.ready && (s.pathStart || s.assess.baseline || s.reps.length)) {
-    return <Link className="btn h-start" href="/train">Continue training →</Link>;
+    return <Link className="btn h-start" href="/cases">Continue practising →</Link>;
   }
   return <Link className="btn h-start" href="/start">Start free →</Link>;
 }

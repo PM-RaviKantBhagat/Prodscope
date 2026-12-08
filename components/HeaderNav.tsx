@@ -8,11 +8,12 @@ import StreakPill from "./StreakPill";
 
 /** The practice tools: each one makes you produce an answer and get feedback. */
 const PRACTICE: [string, string, string, string][] = [
-  ["/train", "🏋️", "Your training", "What to do next, and your level on nine thinking moves"],
   ["/cases", "🧩", "Cases", "Real PM problems, coached one step at a time"],
   ["/drills", "🎯", "Drills", "One thinking move at a time, on 200 real products"],
   ["/basics", "📘", "The basics", "What courses assume you know, explained from your job"],
-  ["/interview", "🎤", "Mock interview", "An AI interviewer asks, pushes back and scores you"],
+  ["/kpi", "🌳", "KPI tree game", "Build any product's KPI tree, card by card"],
+  ["/rca", "🚨", "Root-cause game", "\"Orders fell 15%. Why?\" Solve it card by card"],
+  ["/build", "🚀", "Build a startup", "Run a startup from idea to profit; every call has a cost"],
 ];
 
 export type NavGroup = { section: string; id: string; items: { slug: string; company: string; category: string }[] };
@@ -132,7 +133,7 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
             Practice <span aria-hidden="true">{menu === "play" ? "▴" : "▾"}</span>
           </button>
           <button className="cats-btn" aria-expanded={menu === "tear"} onClick={() => openMenu(menu === "tear" ? null : "tear")}>
-            Library <span aria-hidden="true">{menu === "tear" ? "▴" : "▾"}</span>
+            Teardowns <span aria-hidden="true">{menu === "tear" ? "▴" : "▾"}</span>
           </button>
           {menu === "play" && (
             <div className="mega practice-menu" role="dialog" aria-label="Practice">
@@ -149,11 +150,12 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
             <div className="mega" role="dialog" aria-label="Library">
               <div className="mega-top">
                 <div>
-                  <b>Library: 200 product teardowns</b>
-                  <span>Reference for your practice. Read one after you&rsquo;ve tried the thinking yourself.</span>
+                  <b>Product teardown library: 200 products</b>
+                  <span>How each product works, makes money and measures success. Read one after you&rsquo;ve tried the thinking yourself.</span>
                 </div>
                 <div className="cats-tools">
-                  <Link href="/library" onClick={close}>All products</Link>
+                  <Link href="/library" onClick={close}>All 200 teardowns</Link>
+                  <Link href="/videos" onClick={close}>▶ Video teardowns</Link>
                 </div>
               </div>
               <div className={`mega-body ${cat ? "has-cat" : ""}`}>
@@ -183,7 +185,6 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
             </div>
           )}
         </div>
-        <Link href="/train" className="mylink train">Train</Link>
         <StreakPill />
         <Link href="/my" className="mylink" title="Your skills, proof page and settings">Progress</Link>
         <AccountLink />
