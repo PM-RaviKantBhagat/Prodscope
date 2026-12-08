@@ -11,10 +11,12 @@ import MasteryGrid from "./MasteryGrid";
 import Tilt3D from "./Tilt3D";
 import { sessionInfo } from "./trainApi";
 import { DAILY_GOAL, useLearn } from "./useLearn";
+import { useAccount } from "./useAccount";
 
 /** The training home: what to do next, your level on each move, and today's progress. */
 export default function TrainHub() {
   const s = useLearn();
+  const acct = useAccount();
   const [session, setSession] = useState({ combo: 0, reps: 0 });
   useEffect(() => setSession(sessionInfo()), []);
   if (!s.ready) return <div className="kg-loading">Loading your training…</div>;
@@ -44,6 +46,14 @@ export default function TrainHub() {
           {session.reps > 0 && <span>⚡ <b>{session.reps}</b> this session</span>}
         </div>
       </section>
+
+      {acct.ready && !acct.user && s.reps.length >= 3 && (
+        <Link href="/signup?next=/train" className="th-save">
+          <span aria-hidden="true">💾</span>
+          <span><b>Save your {s.reps.length} reps.</b> Your progress lives only in this browser. Create a free account to keep it on every device.</span>
+          <span className="th-go">→</span>
+        </Link>
+      )}
 
       {newbie && (
         <div className="th-welcome">

@@ -3,6 +3,7 @@ import MyProgress from "@/components/MyProgress";
 import ProgressView from "@/components/ProgressView";
 import SyncPanel from "@/components/SyncPanel";
 import DataControls from "@/components/DataControls";
+import AccountCard from "@/components/AccountCard";
 import { getNavGroups } from "@/lib/navGroups";
 
 export const dynamic = "force-dynamic";
@@ -14,6 +15,7 @@ export default async function MyPage() {
     <article className="page">
       <div className="eyebrow">Your progress</div>
       <h1>How your thinking is changing</h1>
+      <AccountCard />
       <ProgressView />
       <SyncPanel />
       <DataControls />

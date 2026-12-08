@@ -5,7 +5,7 @@ export const LEGAL = {
   city: "Bengaluru, Karnataka, India",
   /** Set NEXT_PUBLIC_CONTACT_EMAIL in Vercel to show a direct email address as well as the form. */
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
-  updated: "4 December 2026",
+  updated: "8 December 2026",
   minAge: 18,
 };
 
