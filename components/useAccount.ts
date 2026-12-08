@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export type Account = { name: string; email: string; phone: string; verified: boolean; syncCode: string; since: string };
+export type Account = { name: string; email: string; phone: string; verified: boolean; syncCode: string; since: string; isAdmin?: boolean };
 type State = { ready: boolean; user: Account | null };
 
 let cache: State | null = null;

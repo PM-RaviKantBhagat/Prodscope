@@ -8,5 +8,10 @@ export default function AccountLink() {
   const { ready, user } = useAccount();
   if (!ready) return <span className="acct-link ph" aria-hidden="true" />;
   if (!user) return <Link href="/signup" className="acct-link cta">Sign up</Link>;
-  return <Link href="/my" className="acct-link" title={user.email}><span className="acct-av" aria-hidden="true">{user.name.slice(0, 1).toUpperCase()}</span><span className="acct-n">{user.name.split(" ")[0]}</span></Link>;
+  return (
+    <>
+      {user.isAdmin && <Link href="/admin" className="acct-link dash" title="Your private product dashboard">📊<span className="acct-n">Dashboard</span></Link>}
+      <Link href="/my" className="acct-link" title={user.email}><span className="acct-av" aria-hidden="true">{user.name.slice(0, 1).toUpperCase()}</span><span className="acct-n">{user.name.split(" ")[0]}</span></Link>
+    </>
+  );
 }

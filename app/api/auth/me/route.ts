@@ -1,5 +1,6 @@
 import { cleanName, cleanPhone, cookieFrom, readSession, SESSION_COOKIE, sessionCookie } from "@/lib/auth";
 import { getStore } from "@/lib/store";
+import { isOwnerEmail } from "@/lib/adminAccount";
 
 export const runtime = "nodejs";
 const CODE = /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
@@ -13,7 +14,7 @@ async function me(req: Request) {
 /** The signed-in account, or null. */
 export async function GET(req: Request) {
   const u = await me(req);
-  return Response.json({ user: u ? { name: u.name, email: u.email, phone: u.phone, verified: !!u.verifiedAt, syncCode: u.syncCode, since: u.createdAt } : null });
+  return Response.json({ user: u ? { name: u.name, email: u.email, phone: u.phone, verified: !!u.verifiedAt, syncCode: u.syncCode, since: u.createdAt, isAdmin: !!u.verifiedAt && isOwnerEmail(u.email) } : null });
 }
 
 /** Update name, phone, or the sync code that holds this account's progress. */
