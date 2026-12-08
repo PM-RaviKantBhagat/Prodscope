@@ -29,7 +29,7 @@ export default function Privacy() {
         <tbody>
           <tr><td>Your progress: answers, scores, XP, streaks, the background you pick</td><td>To run the training and show your progress</td><td>Only in your browser&rsquo;s storage on your device</td><td>Until you clear it or press &ldquo;Delete my data&rdquo;</td></tr>
           <tr><td>Answers you send to the coach (text, or audio if you use the mic)</td><td>To transcribe speech and generate feedback</td><td>Sent to Google Gemini for processing; not stored by us</td><td>Not kept by us. Google&rsquo;s handling is described below</td></tr>
-          <tr><td>Account (only if you sign up): name, email, optional phone, sign-up and last sign-in dates</td><td>To create and secure your account, confirm your email, send sign-in links, and reach you about your account. Never for marketing without asking separately</td><td>Our database. Sign-in links are stored only as a one-way code and expire in 30 minutes</td><td>Until you delete your account; accounts inactive for 3 years may be deleted</td></tr>
+          <tr><td>Account (only if you sign up): name, email, optional phone, your password stored only as a one-way scrambled hash (we can never read it), sign-up and last sign-in dates. If you use Google, we receive only your name, email and whether Google has verified it</td><td>To create and secure your account, confirm your email, send sign-in links, and reach you about your account. Never for marketing without asking separately</td><td>Our database. Sign-in links are stored only as a one-way code and expire in 30 minutes</td><td>Until you delete your account; accounts inactive for 3 years may be deleted</td></tr>
           <tr><td>Synced progress (if you turn on sync or have an account)</td><td>To move your progress between your devices</td><td>Our database, under a private code only you hold</td><td>Until you delete it; we may remove codes unused for 12 months</td></tr>
           <tr><td>Proof page (only if you publish one): the name, line and answers you choose</td><td>To show the public page you asked for</td><td>Our database; visible to anyone with the link</td><td>Until you delete it</td></tr>
           <tr><td>Visit records: a one-way code made from your network address and browser, page visited, country, region and city, device type, referring campaign</td><td>To understand which features help learners and to prevent abuse</td><td>Our database</td><td>Up to 12 months</td></tr>
@@ -53,6 +53,7 @@ export default function Privacy() {
         <li><b>Vercel</b>: hosts the website and provides approximate location from your network address.</li>
         <li><b>Neon</b>: hosts our database.</li>
         <li><b>Google (Gmail)</b>: sends account emails (confirmation and sign-in links) to the address you give.</li>
+        <li><b>Google Sign-In</b> (only if you choose it): confirms your identity and shares your name and verified email with us. We don&rsquo;t get your Google password or access to your Gmail, Drive or contacts.</li>
         <li><b>Google Fonts</b>: serves the typeface, so your browser contacts Google when pages load. <b>YouTube</b> (privacy-enhanced mode) plays videos on the videos page only when you press play.</li>
       </ul>
       <p>These providers may process data on servers outside India. We use them only for the purposes above.</p>

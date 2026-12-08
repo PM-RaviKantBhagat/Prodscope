@@ -1,4 +1,4 @@
-import { cleanName, cleanPhone, cookieFrom, readSession, SESSION_COOKIE, sessionCookie } from "@/lib/auth";
+import { cleanName, cleanPhone, hashPassword, passwordProblem, cookieFrom, readSession, SESSION_COOKIE, sessionCookie } from "@/lib/auth";
 import { getStore } from "@/lib/store";
 import { isOwnerEmail } from "@/lib/adminAccount";
 
@@ -14,15 +14,20 @@ async function me(req: Request) {
 /** The signed-in account, or null. */
 export async function GET(req: Request) {
   const u = await me(req);
-  return Response.json({ user: u ? { name: u.name, email: u.email, phone: u.phone, verified: !!u.verifiedAt, syncCode: u.syncCode, since: u.createdAt, isAdmin: !!u.verifiedAt && isOwnerEmail(u.email) } : null });
+  return Response.json({ user: u ? { name: u.name, email: u.email, phone: u.phone, verified: !!u.verifiedAt, syncCode: u.syncCode, since: u.createdAt, isAdmin: !!u.verifiedAt && isOwnerEmail(u.email), hasPassword: !!u.passwordHash } : null });
 }
 
 /** Update name, phone, or the sync code that holds this account's progress. */
 export async function PATCH(req: Request) {
   const u = await me(req);
   if (!u) return Response.json({ error: "Please sign in again." }, { status: 401 });
-  const body = (await req.json().catch(() => ({}))) as { name?: string; phone?: string; syncCode?: string };
-  const patch: { name?: string; phone?: string; syncCode?: string } = {};
+  const body = (await req.json().catch(() => ({}))) as { name?: string; phone?: string; syncCode?: string; password?: string };
+  const patch: { name?: string; phone?: string; syncCode?: string; passwordHash?: string } = {};
+  if (body.password !== undefined) {
+    const err = passwordProblem(body.password, u.email);
+    if (err) return Response.json({ error: err }, { status: 400 });
+    patch.passwordHash = await hashPassword(String(body.password));
+  }
   if (body.name !== undefined) {
     const n = cleanName(body.name);
     if (!n) return Response.json({ error: "Please enter your name." }, { status: 400 });
