@@ -89,7 +89,7 @@ export default function StartFlow({ kind = "baseline" }: { kind?: "baseline" | "
           {i < qs.length - 1 && <button className="link" onClick={() => setStep(step + 1)}>Skip</button>}
         </div>
         {kind === "baseline" && step === 1 && (
-          <p className="hint">Prefer to skip the check? <Link href="/train" onClick={() => startPath()}>Go straight to training</Link>. You can take it later.</p>
+          <p className="hint">Prefer to skip the check? <Link href="/cases" onClick={() => startPath()}>Go straight to training</Link>. You can take it later.</p>
         )}
       </div>
     );
@@ -113,7 +113,7 @@ export default function StartFlow({ kind = "baseline" }: { kind?: "baseline" | "
         className="kg-next"
         onClick={() => {
           startPath();
-          router.push(kind === "final" ? "/my" : "/train");
+          router.push(kind === "final" ? "/my" : "/cases");
         }}
       >
         {kind === "final" ? "See your full progress →" : "Start day 1 →"}

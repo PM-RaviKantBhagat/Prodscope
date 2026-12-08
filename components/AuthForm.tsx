@@ -25,7 +25,7 @@ function GoogleButton({ next, label }: { next: string; label: string }) {
 export default function AuthForm({ mode: start, google }: { mode: "signup" | "login"; google: boolean }) {
   const params = useSearchParams();
   const router = useRouter();
-  const next = params.get("next") ?? "/train";
+  const next = params.get("next") ?? "/cases";
   const [mode, setMode] = useState<Mode>(start);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

@@ -37,3 +37,10 @@ export function sessionInfo() {
     return { combo: 0, reps: 0 };
   }
 }
+
+/** Tell the private dashboard a game was finished (no personal data; counted like a page visit). */
+export function trackGame(feature: "KPI tree finished" | "Root-cause case solved" | "Startup game finished", path: string) {
+  try {
+    fetch("/api/track", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ path, feature }) }).catch(() => {});
+  } catch {}
+}

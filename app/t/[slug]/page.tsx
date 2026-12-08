@@ -91,7 +91,7 @@ export default async function TeardownPage({ params, searchParams }: Props) {
           <VideoEmbed id={video.youtubeId} title={video.title} />
           <div className="video-foot">
             <span>{video.length} · explained in simple words</span>
-            <span><a href={CHANNEL_URL} target="_blank" rel="noreferrer">Subscribe on YouTube</a></span>
+            <span><a href={CHANNEL_URL} target="_blank" rel="noreferrer">Subscribe on YouTube</a> · <Link href="/videos">All video teardowns</Link></span>
           </div>
         </section>
       )}

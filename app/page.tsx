@@ -93,7 +93,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
             </Tilt3D>
           ))}
         </div>
-        <p className="h-sub">Plus endless drills on 200 real products, 19 basics explained from your job, and AI mock interviews.</p>
+        <p className="h-sub">Plus endless drills on 200 real products, 19 basics explained from your job, the KPI tree and root-cause card games, Build a startup, and a library of 200 product teardowns with video teardowns.</p>
       </section>
 
       <section className="h-sec h-who">
@@ -114,7 +114,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
           <span>Want to practise something specific?</span>
           <Link href="/drills">Drills</Link>
           <Link href="/basics">The basics</Link>
-          <Link href="/interview">Mock interview</Link>
+          <Link href="/kpi">KPI tree game</Link>
+          <Link href="/rca">Root-cause game</Link>
+          <Link href="/build">Build a startup</Link>
+          <Link href="/videos">Video teardowns</Link>
           <Link href="/library">200 teardowns</Link>
         </div>
         <InstallApp />

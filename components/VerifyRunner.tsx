@@ -13,7 +13,7 @@ export default function VerifyRunner() {
   const router = useRouter();
   const [state, setState] = useState<{ status: "busy" | "ok" | "error"; msg?: string; name?: string; isNew?: boolean }>({ status: "busy" });
   const ran = useRef(false);
-  const next = params.get("next") ?? "/train";
+  const next = params.get("next") ?? "/cases";
 
   useEffect(() => {
     if (ran.current) return;
@@ -28,14 +28,14 @@ export default function VerifyRunner() {
         await loadAccount(true);
         setState({ status: "ok", name: j.name, isNew: j.isNew });
         if (j.isNew) celebrate({ emoji: "🎉", count: 60 });
-        setTimeout(() => router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/train"), 2200);
+        setTimeout(() => router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/cases"), 2200);
       })
       .catch(async (e) => {
         // A used link while already signed in isn't a problem: just carry on.
         const acc = await loadAccount(true).catch(() => null);
         if (acc?.user) {
           setState({ status: "ok", name: acc.user.name, isNew: false });
-          setTimeout(() => router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/train"), 1500);
+          setTimeout(() => router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/cases"), 1500);
           return;
         }
         setState({ status: "error", msg: (e as Error).message || "This link didn't work." });

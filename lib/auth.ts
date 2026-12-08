@@ -64,7 +64,7 @@ export function cleanPhone(v: unknown): string | null {
 /** Only allow redirects within this site. */
 export function safeNext(v: unknown): string {
   const n = String(v ?? "");
-  return n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/api") ? n.slice(0, 200) : "/train";
+  return n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/api") ? n.slice(0, 200) : "/cases";
 }
 
 // ---------- passwords: scrypt, random salt per user; only the hash is stored ----------

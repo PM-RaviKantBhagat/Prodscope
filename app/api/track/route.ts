@@ -14,7 +14,7 @@ export async function POST(req: Request) {
     if (isBot(ua) || isAdmin(admin)) return new Response(null, { status: 204 });
     const body = (await req.json().catch(() => ({}))) as { path?: string; source?: string; feature?: string };
     if (typeof body.path !== "string" || !body.path.startsWith("/") || body.path.startsWith("/admin")) return new Response(null, { status: 204 });
-    const feature = ["Voice transcript right", "Voice transcript wrong"].includes(String(body.feature)) ? body.feature : undefined;
+    const feature = ["Voice transcript right", "Voice transcript wrong", "KPI tree finished", "Root-cause case solved", "Startup game finished"].includes(String(body.feature)) ? body.feature : undefined;
     const store = getStore();
     const who = clientId(req.headers);
     if ((await store.getCounter(`track:${who}`)) >= 600) return new Response(null, { status: 204 });
