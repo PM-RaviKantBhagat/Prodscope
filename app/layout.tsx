@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import HeaderNav from "@/components/HeaderNav";
+import GuestBanner from "@/components/GuestBanner";
 import RegisterSW from "@/components/RegisterSW";
 import AccountSync from "@/components/AccountSync";
 import ConsentGate from "@/components/ConsentGate";
@@ -55,7 +56,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <HeaderNav groups={groups} playGroups={playGroups} />
           </div>
         </header>
-        <main>{children}</main>
+        <main>
+          <GuestBanner />
+          {children}
+        </main>
         <footer className="site-footer">
           <div>
             <span className="brand"><Logo size={24} /> prodscope</span>
