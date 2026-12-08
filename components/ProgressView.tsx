@@ -41,47 +41,12 @@ export default function ProgressView() {
           </>
         ) : base ? (
           <>
-            <p className="hint">Your starting point from {new Date(base.at).toLocaleDateString()}. Take the graduation check after day 30 to see how far you&rsquo;ve come.</p>
+            <p className="hint">Your starting point from {new Date(base.at).toLocaleDateString()}. Your levels on the nine moves above show how far you&rsquo;ve come since.</p>
             <SkillBars now={base.skills} />
             <p className="pg-focus"><b>Your first focus:</b> {base.focus}</p>
-            {done >= 25 && <Link className="kg-next as-link" href="/graduate">Take the graduation check →</Link>}
           </>
         ) : (
           <p>You haven&rsquo;t taken the starting check yet. <Link href="/start">Take it now (5 minutes)</Link>.</p>
-        )}
-      </section>
-
-      <section className="pg-sec">
-        <h2>Patterns the coach sees</h2>
-        {pat.total < 3 ? (
-          <p className="hint">After a few days, the coach will show which gap shows up most often in your answers. That&rsquo;s the habit to work on.</p>
-        ) : (
-          <ul className="pg-pat">
-            {pat.top.map((p) => (
-              <li key={p.skill}>
-                <span>{p.skill}</span>
-                <span className="pg-pat-bar"><i style={{ width: `${(p.n / pat.total) * 100}%` }} /></span>
-                <b>{p.n}×</b>
-              </li>
-            ))}
-          </ul>
-        )}
-        {pat.total >= 3 && <p className="hint">How often each skill was your biggest gap, across {pat.total} answers.</p>}
-      </section>
-
-      <section className="pg-sec">
-        <h2>Your daily scores</h2>
-        {scored.length === 0 ? (
-          <p className="hint">Your first answers on the <Link href="/path">path</Link> will show up here.</p>
-        ) : (
-          <div className="pg-days">
-            {scored.map(({ d, r }) => (
-              <Link key={d.day} href={`/path/${d.day}`} className="pg-day" title={`Day ${d.day}: ${d.title}`}>
-                <i style={{ height: `${(r!.score / 5) * 100}%` }} className={r!.score >= 4 ? "good" : r!.score === 3 ? "mid" : "low"} />
-                <small>{d.day}</small>
-              </Link>
-            ))}
-          </div>
         )}
       </section>
 

@@ -12,9 +12,6 @@ const PRACTICE: [string, string, string, string][] = [
   ["/cases", "🧩", "Cases", "Real PM problems, coached one step at a time"],
   ["/drills", "🎯", "Drills", "One thinking move at a time, on 200 real products"],
   ["/basics", "📘", "The basics", "What courses assume you know, explained from your job"],
-  ["/path", "📅", "30-day path", "One idea and one coached question a day"],
-  ["/kpi", "🌳", "KPI tree game", "Build a product's KPI tree card by card"],
-  ["/rca", "🚨", "Metric-drop game", "\"Orders fell 15%. Why?\" Investigate step by step"],
   ["/interview", "🎤", "Mock interview", "An AI interviewer asks, pushes back and scores you"],
 ];
 

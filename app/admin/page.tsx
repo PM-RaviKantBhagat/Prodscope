@@ -112,7 +112,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <form method="post" action="/api/admin/logout"><button className="act" type="submit">Log out</button></form>
       </div>
       <nav className="lp-nav" aria-label="Dashboard sections">
-        <a href="#success">Success</a><a href="#accounts">Accounts</a><a href="#cases">Cases</a><a href="#skills">Thinking moves</a><a href="#traffic">Traffic</a><a href="#features">Features</a><a href="#content">Content</a><a href="#requests">Requests</a>
+        <a href="#success">Success</a><a href="#accounts">Accounts</a><a href="#cases">Cases</a><a href="#skills">Thinking moves</a><a href="#traffic">Traffic</a><a href="#features">Features</a><a href="#requests">Requests</a>
       </nav>
 
       <LearningPanel l={l} />
@@ -188,64 +188,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <div className="two admin-section">
         <section>
           <h2>Countries</h2>
-          <RowsTable rows={v.countries} label="Country" render={(c) => `${flag(c)} ${countryName(c)}`} empty="No visits recorded yet." />
+          <RowsTable rows={v.countries.slice(0, 10)} label="Country" render={(c) => `${flag(c)} ${countryName(c)}`} empty="No visits recorded yet." />
         </section>
-        <section>
-          <h2>Cities</h2>
-          <RowsTable rows={v.cities} label="City" render={(c) => (!c || c === "??" ? "Unknown" : c.replace(/, \?\?$/, ""))} empty="No visits recorded yet." />
-        </section>
-      </div>
-
-      <div className="two admin-section">
         <section>
           <h2>Where they came from</h2>
-          <RowsTable rows={v.sources} label="Source" render={(x) => x || "Direct or search"} empty="No visits recorded yet." />
-        </section>
-        <section>
-          <h2>Devices</h2>
-          <RowsTable rows={v.devices} label="Device" render={(x) => (x === "mobile" ? "Phone" : x === "desktop" ? "Computer" : "Unknown")} empty="No visits recorded yet." />
+          <RowsTable rows={v.sources.slice(0, 10)} label="Source" render={(x) => x || "Direct or search"} empty="No visits recorded yet." />
         </section>
       </div>
-
-      <h2 id="content" className="admin-section">Teardowns and feedback</h2>
-      <div className="stats">
-        <Stat label="Teardown views" w={s.views} />
-        <Stat label="New AI teardowns made" w={s.generations} />
-        <Stat label="Practice feedback given" w={s.practice} />
-        <div className="stat card">
-          <div className="stat-l">Votes</div>
-          <div className="stat-v">👍 {s.votes.up} · 👎 {s.votes.down}</div>
-          <div className="hint">{s.totals.curated} curated and {s.totals.live} AI teardowns in the library</div>
-        </div>
-      </div>
-
-      <div className="two">
-        <section>
-          <h2>Most viewed, last 30 days</h2>
-          {s.topViewed.length === 0 ? <p className="hint">No views yet.</p> : (
-            <table><tbody>
-              {s.topViewed.map((t) => <tr key={t.slug}><td><Link href={`/t/${t.slug}`}>{t.company}</Link></td><td style={{ textAlign: "right" }}>{t.views}</td></tr>)}
-            </tbody></table>
-          )}
-        </section>
-        <section>
-          <h2>Newest AI teardowns</h2>
-          {s.recentLive.length === 0 ? <p className="hint">None yet.</p> : (
-            <table><tbody>
-              {s.recentLive.map((t) => <tr key={t.slug}><td><Link href={`/t/${t.slug}`}>{t.company}</Link></td><td className="hint">{t.domain}</td><td className="hint">{new Date(t.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</td></tr>)}
-            </tbody></table>
-          )}
-        </section>
-      </div>
-
-      <section>
-        <h2>Tracked links by campaign, last 30 days</h2>
-        {s.sources.length === 0 ? <p className="hint">No tracked visits yet. Add ?utm_source=linkedin&amp;utm_campaign=your-post-name to the links you share.</p> : (
-          <table><tbody>
-            {s.sources.map((x) => <tr key={x.source}><td>{x.source}</td><td style={{ textAlign: "right" }}>{x.visits}</td></tr>)}
-          </tbody></table>
-        )}
-      </section>
 
       <section id="requests">
         <h2>Privacy requests, grievances and reports</h2>
@@ -266,25 +215,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         )}
       </section>
 
-      <section>
-        <h2>Latest feedback</h2>
-        {s.recentFeedback.length === 0 ? <p className="hint">No feedback yet.</p> : (
-          <div className="table-wrap"><table>
-            <thead><tr><th>Teardown</th><th>Vote</th><th>Comment</th><th>When</th></tr></thead>
-            <tbody>
-              {s.recentFeedback.map((f, i) => (
-                <tr key={i}>
-                  <td><Link href={`/t/${f.slug}`}>{f.company}</Link></td>
-                  <td>{f.vote === "up" ? "👍" : f.vote === "down" ? "👎" : ""}</td>
-                  <td>{f.comment}</td>
-                  <td className="hint">{new Date(f.createdAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table></div>
-        )}
-      </section>
-      <p className="hint">People are counted by a one-way code made from their network and browser, so no IP address is stored; one person on two devices counts as two. Bots, link previews and your own visits while logged in here are not counted. Location comes from Vercel and is usually right to the city. People tracking started when this dashboard went live; teardown view counts started on 27 Nov 2026.</p>
+      <p className="hint">People are counted by a one-way code made from their network and browser, so no IP address is stored; one person on two devices counts as two. Bots, link previews and your own visits while logged in here are not counted. Location comes from Vercel and is usually right to the city.</p>
     </article>
   );
 }

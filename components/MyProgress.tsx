@@ -61,7 +61,6 @@ export default function MyProgress({ groups }: { groups: NavGroup[] }) {
                   );
                 })}
               </ul>
-              <Link className="act" href={`/cards/category/${g.id}`}>Flashcards for this category</Link>
             </details>
           );
         })}
