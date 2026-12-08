@@ -16,9 +16,7 @@ export default function ReportActions({ slug }: { slug: string }) {
       <button className={`act ${isStudied ? "on" : ""}`} onClick={() => toggle("studied", slug)} aria-pressed={isStudied}>
         {isStudied ? "✓ Studied" : "Mark as studied"}
       </button>
-      <Link className="act" href={`/cards/${slug}`}>Flashcards</Link>
-      <Link className="act" href={`/compare?a=${slug}`}>Compare</Link>
-      <Link className="act" href={`/practice?p=${slug}`}>Write your own</Link>
+      <Link className="act" href="/drills">Practise on this product →</Link>
     </div>
   );
 }

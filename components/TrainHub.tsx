@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { basicBySlug } from "@/lib/basics";
 import { CASES } from "@/lib/cases";
-import { DAYS } from "@/lib/curriculum";
 import { LEVELS, masteryOf, moveById, weakestMove } from "@/lib/moves";
 import CountUp from "./CountUp";
 import MasteryGrid from "./MasteryGrid";
+import ReviewQueue from "./ReviewQueue";
 import Tilt3D from "./Tilt3D";
 import { sessionInfo } from "./trainApi";
 import { DAILY_GOAL, useLearn } from "./useLearn";
@@ -26,7 +26,6 @@ export default function TrainHub() {
   const weak = moveById(weakestMove(s.reps))!;
   const wm = masteryOf(s.reps, weak.id);
   const basic = basicBySlug(weak.basics[0]);
-  const nextDay = DAYS.find((d) => !s.coach[String(d.day)]?.done);
   const solved = CASES.filter((c) => s.cases[c.slug]?.done).length;
   const goalPct = Math.min(100, Math.round((s.todayXp / DAILY_GOAL) * 100));
   const newbie = !s.reps.length && !Object.keys(s.cases).length;
@@ -83,28 +82,6 @@ export default function TrainHub() {
           </span>
           <span className="th-go">→</span>
         </Link>
-        {s.due.length > 0 && (
-          <Link href="/path#review" className="th-card">
-            <span className="th-i">🔁</span>
-            <span>
-              <small>Review · 1 min each</small>
-              <b>{s.due.length} thing{s.due.length === 1 ? "" : "s"} to remember</b>
-              <span>Your past gaps, back at the right time so they stick.</span>
-            </span>
-            <span className="th-go">→</span>
-          </Link>
-        )}
-        {nextDay && (
-          <Link href={`/path/${nextDay.day}`} className="th-card">
-            <span className="th-i">📅</span>
-            <span>
-              <small>30-day path · Day {nextDay.day}</small>
-              <b>{nextDay.title}</b>
-              <span>One idea from your world, one question, coached.</span>
-            </span>
-            <span className="th-go">→</span>
-          </Link>
-        )}
         {basic && (
           <Link href={`/basics/${basic.slug}`} className="th-card">
             <span className="th-i">{basic.icon}</span>
@@ -117,6 +94,8 @@ export default function TrainHub() {
           </Link>
         )}
       </section>
+
+      {s.due.length > 0 && <section id="review"><ReviewQueue items={s.due.slice(0, 6)} /></section>}
 
       <section>
         <div className="th-row"><div className="dr-k">Your nine thinking moves</div><Link href="/proof" className="hint">Your proof page →</Link></div>
