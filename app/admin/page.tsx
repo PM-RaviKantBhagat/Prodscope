@@ -98,6 +98,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     store.listEvents(90).catch(() => []),
     store.newVisitors(30).catch(() => []),
   ]);
+  const u = await store.userStats().catch(() => null);
   const l = learningStats(events, fresh);
   return (
     <article className="page wide">
@@ -109,10 +110,39 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <form method="post" action="/api/admin/logout"><button className="act" type="submit">Log out</button></form>
       </div>
       <nav className="lp-nav" aria-label="Dashboard sections">
-        <a href="#success">Success</a><a href="#cases">Cases</a><a href="#skills">Thinking moves</a><a href="#traffic">Traffic</a><a href="#features">Features</a><a href="#content">Content</a><a href="#requests">Requests</a>
+        <a href="#success">Success</a><a href="#accounts">Accounts</a><a href="#cases">Cases</a><a href="#skills">Thinking moves</a><a href="#traffic">Traffic</a><a href="#features">Features</a><a href="#content">Content</a><a href="#requests">Requests</a>
       </nav>
 
       <LearningPanel l={l} />
+
+      <section id="accounts" className="admin-section">
+        <h2>Accounts</h2>
+        {!u ? <p className="hint">Accounts couldn&rsquo;t be loaded.</p> : (
+          <>
+            <div className="lp-grid">
+              <div className="lp-kpi card"><div className="stat-l">Sign-ups</div><div className="lp-v">{u.total}</div><div className="hint">{u.week} in the last 7 days</div></div>
+              <div className="lp-kpi card"><div className="stat-l">Email confirmed</div><div className="lp-v">{u.total ? Math.round((u.verified / u.total) * 100) : 0}%</div><div className="hint">{u.verified} of {u.total} clicked the link</div></div>
+              <div className="lp-kpi card"><div className="stat-l">Signed in, last 7 days</div><div className="lp-v">{u.activeWeek}</div><div className="hint">accounts with a sign-in this week</div></div>
+              <div className="lp-kpi card"><div className="stat-l">Shared a phone number</div><div className="lp-v">{u.withPhone}</div><div className="hint">optional at sign-up</div></div>
+            </div>
+            <p className="hint">Personal data: use only to run and support accounts. Don&rsquo;t export or message people for marketing without separate consent.</p>
+            {u.recent.length === 0 ? <p className="hint">No sign-ups yet.</p> : (
+              <div className="table-wrap"><table>
+                <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Confirmed</th><th>Signed up</th><th>Last sign-in</th></tr></thead>
+                <tbody>
+                  {u.recent.map((x) => (
+                    <tr key={x.email}>
+                      <td>{x.name}</td><td>{x.email}</td><td>{x.phone || "–"}</td><td>{x.verified ? "✓ Yes" : "· Not yet"}</td>
+                      <td className="hint">{new Date(x.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" })}</td>
+                      <td className="hint">{x.lastLoginAt ? new Date(x.lastLoginAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" }) : "–"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table></div>
+            )}
+          </>
+        )}
+      </section>
 
       <h2 id="traffic" className="admin-section">Traffic</h2>
       <p className="hint">Everyone who visited after agreeing to the privacy notice, learners or not.</p>

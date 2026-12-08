@@ -3,6 +3,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import HeaderNav from "@/components/HeaderNav";
 import RegisterSW from "@/components/RegisterSW";
+import AccountSync from "@/components/AccountSync";
 import ConsentGate from "@/components/ConsentGate";
 import Track from "@/components/Track";
 import AutoSync from "@/components/AutoSync";
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <RegisterSW />
         <Track />
         <ConsentGate />
+        <AccountSync />
         <AutoSync />
         <header className="topbar">
           <div className="topbar-inner">

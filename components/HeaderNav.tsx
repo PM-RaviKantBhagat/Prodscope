@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AccountLink from "./AccountLink";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import StreakPill from "./StreakPill";
@@ -188,6 +189,7 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
         <Link href="/train" className="mylink train">Train</Link>
         <StreakPill />
         <Link href="/my" className="mylink" title="Your skills, proof page and settings">Progress</Link>
+        <AccountLink />
       </nav>
     </div>
   );

@@ -16,7 +16,7 @@ export default function Privacy() {
 
       <h2>1. The short version</h2>
       <ul>
-        <li>No account, no name, no phone number needed. Your progress stays in your own browser unless you choose to sync it or publish a proof page.</li>
+        <li>You can use Prodscope without an account; your progress then stays in your own browser. If you create a free account, we keep your name, email and (only if you give it) phone number, plus your progress, so it works on every device.</li>
         <li>When you ask the coach to check an answer, the text (or a short voice recording) is sent to Google&rsquo;s Gemini AI to produce feedback. We don&rsquo;t keep your answers on our servers.</li>
         <li>We count visits with a one-way code instead of storing your IP address.</li>
         <li>You can delete everything at any time from <Link href="/my">Progress</Link>, or ask us to through the <Link href="/contact">contact form</Link>.</li>
@@ -29,7 +29,8 @@ export default function Privacy() {
         <tbody>
           <tr><td>Your progress: answers, scores, XP, streaks, the background you pick</td><td>To run the training and show your progress</td><td>Only in your browser&rsquo;s storage on your device</td><td>Until you clear it or press &ldquo;Delete my data&rdquo;</td></tr>
           <tr><td>Answers you send to the coach (text, or audio if you use the mic)</td><td>To transcribe speech and generate feedback</td><td>Sent to Google Gemini for processing; not stored by us</td><td>Not kept by us. Google&rsquo;s handling is described below</td></tr>
-          <tr><td>Synced progress (only if you turn on sync)</td><td>To move your progress between your devices</td><td>Our database, under a private code only you hold</td><td>Until you delete it; we may remove codes unused for 12 months</td></tr>
+          <tr><td>Account (only if you sign up): name, email, optional phone, sign-up and last sign-in dates</td><td>To create and secure your account, confirm your email, send sign-in links, and reach you about your account. Never for marketing without asking separately</td><td>Our database. Sign-in links are stored only as a one-way code and expire in 30 minutes</td><td>Until you delete your account; accounts inactive for 3 years may be deleted</td></tr>
+          <tr><td>Synced progress (if you turn on sync or have an account)</td><td>To move your progress between your devices</td><td>Our database, under a private code only you hold</td><td>Until you delete it; we may remove codes unused for 12 months</td></tr>
           <tr><td>Proof page (only if you publish one): the name, line and answers you choose</td><td>To show the public page you asked for</td><td>Our database; visible to anyone with the link</td><td>Until you delete it</td></tr>
           <tr><td>Visit records: a one-way code made from your network address and browser, page visited, country, region and city, device type, referring campaign</td><td>To understand which features help learners and to prevent abuse</td><td>Our database</td><td>Up to 12 months</td></tr>
           <tr><td>Daily usage counters built from a one-way code</td><td>Fair-use limits on free AI checks and spam protection</td><td>Our database</td><td>Up to 90 days</td></tr>
@@ -42,7 +43,7 @@ export default function Privacy() {
       <h2>3. Consent</h2>
       <p>
         We ask for your consent before you start practising. You can withdraw it at any time by pressing &ldquo;Delete my data&rdquo; in <Link href="/my">Progress</Link>,
-        which removes your progress from this device and, if you used them, your synced progress and proof page from our servers. Withdrawing consent doesn&rsquo;t affect
+        which removes your account, your progress on this device and, if you used them, your synced progress and proof page from our servers. Withdrawing consent doesn&rsquo;t affect
         processing that happened before.
       </p>
 
@@ -51,6 +52,7 @@ export default function Privacy() {
         <li><b>Google (Gemini API)</b>: transcribes voice answers and generates coach feedback. Google processes this under its own terms. Depending on the plan in use, Google may keep prompts for a limited time and, on free plans, may use them to improve its services. Please don&rsquo;t include personal details you wouldn&rsquo;t want shared in your answers.</li>
         <li><b>Vercel</b>: hosts the website and provides approximate location from your network address.</li>
         <li><b>Neon</b>: hosts our database.</li>
+        <li><b>Google (Gmail)</b>: sends account emails (confirmation and sign-in links) to the address you give.</li>
         <li><b>Google Fonts</b>: serves the typeface, so your browser contacts Google when pages load. <b>YouTube</b> (privacy-enhanced mode) plays videos on the videos page only when you press play.</li>
       </ul>
       <p>These providers may process data on servers outside India. We use them only for the purposes above.</p>
@@ -86,7 +88,7 @@ export default function Privacy() {
       </p>
 
       <h2>9. Cookies and storage</h2>
-      <p>We don&rsquo;t use advertising or tracking cookies. Your progress uses your browser&rsquo;s local storage on your own device. The only cookie is a login cookie for the site owner&rsquo;s private dashboard.</p>
+      <p>We don&rsquo;t use advertising or tracking cookies. Your progress uses your browser&rsquo;s local storage on your own device. We use two strictly necessary cookies: a sign-in cookie if you have an account (secure, not readable by scripts, lasts up to 90 days), and a login cookie for the site owner&rsquo;s private dashboard.</p>
 
       <h2>10. Changes</h2>
       <p>If we change this policy in a way that matters, we&rsquo;ll update the date above and ask for your consent again where needed.</p>

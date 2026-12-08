@@ -64,11 +64,37 @@ export interface Store {
   listEvents(days: number): Promise<(LearnEvent & { at: string })[]>;
   /** Visitors whose first visit falls within the last N days. */
   newVisitors(days: number): Promise<string[]>;
+  /** Accounts: created at sign-up, verified by an emailed link. No passwords are stored. */
+  getUserByEmail(email: string): Promise<User | null>;
+  getUserById(id: string): Promise<User | null>;
+  createUser(u: Pick<User, "id" | "name" | "email" | "phone">): Promise<User>;
+  updateUser(id: string, patch: Partial<Pick<User, "name" | "phone" | "verifiedAt" | "lastLoginAt" | "syncCode">>): Promise<void>;
+  deleteUser(id: string): Promise<void>;
+  /** One-time sign-in tokens, stored only as a hash. */
+  addToken(t: { hash: string; userId: string; expiresAt: string }): Promise<void>;
+  /** Marks the token used and returns its user id, if it exists, is unused and hasn't expired. */
+  useToken(hash: string): Promise<string | null>;
+  userStats(): Promise<UserStats>;
 }
+
+export type User = { id: string; name: string; email: string; phone: string; verifiedAt: string | null; createdAt: string; lastLoginAt: string | null; syncCode: string };
+export type UserStats = {
+  total: number;
+  verified: number;
+  withPhone: number;
+  week: number;
+  activeWeek: number;
+  recent: { name: string; email: string; phone: string; verified: boolean; createdAt: string; lastLoginAt: string | null }[];
+};
 
 export type LearnEvent = { visitor: string; name: "rep" | "voice" | "proof"; item: string; move: string; score: number; attempt: number };
 
 const today = () => new Date().toISOString().slice(0, 10);
+
+function toUser(r: Record<string, unknown>): User {
+  const d = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
+  return { id: r.id as string, name: r.name as string, email: r.email as string, phone: (r.phone as string) ?? "", verifiedAt: d(r.verified_at), createdAt: d(r.created_at)!, lastLoginAt: d(r.last_login_at), syncCode: (r.sync_code as string) ?? "" };
+}
 
 // ---------- Postgres ----------
 function pgStore(url: string): Store {
@@ -96,6 +122,11 @@ function pgStore(url: string): Store {
       id bigserial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), visitor text NOT NULL, name text NOT NULL,
       item text NOT NULL DEFAULT '', move text NOT NULL DEFAULT '', score int NOT NULL DEFAULT 0, attempt int NOT NULL DEFAULT 1)`;
     await sql`CREATE INDEX IF NOT EXISTS events_at_idx ON events (at DESC)`;
+    await sql`CREATE TABLE IF NOT EXISTS users (
+      id text PRIMARY KEY, name text NOT NULL, email text NOT NULL UNIQUE, phone text NOT NULL DEFAULT '',
+      verified_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(), last_login_at timestamptz, sync_code text NOT NULL DEFAULT '')`;
+    await sql`CREATE TABLE IF NOT EXISTS login_tokens (
+      hash text PRIMARY KEY, user_id text NOT NULL, expires_at timestamptz NOT NULL, used_at timestamptz)`;
   };
   // Two cold starts can race on CREATE TABLE (Postgres error 23505 or 42P07). Retry once; reset on failure.
   const init = () =>
@@ -196,6 +227,58 @@ function pgStore(url: string): Store {
       await init();
       await sql`INSERT INTO events (visitor, name, item, move, score, attempt) VALUES (${e.visitor}, ${e.name}, ${e.item}, ${e.move}, ${e.score}, ${e.attempt})`;
       if (Math.random() < 0.02) await sql`DELETE FROM events WHERE at < now() - interval '365 days'`.catch(() => {});
+    },
+    async getUserByEmail(email) {
+      await init();
+      const r = await sql`SELECT * FROM users WHERE email = ${email}`;
+      return r[0] ? toUser(r[0]) : null;
+    },
+    async getUserById(id) {
+      await init();
+      const r = await sql`SELECT * FROM users WHERE id = ${id}`;
+      return r[0] ? toUser(r[0]) : null;
+    },
+    async createUser(u) {
+      await init();
+      const r = await sql`INSERT INTO users (id, name, email, phone) VALUES (${u.id}, ${u.name}, ${u.email}, ${u.phone}) RETURNING *`;
+      return toUser(r[0]);
+    },
+    async updateUser(id, p) {
+      await init();
+      if (p.name !== undefined) await sql`UPDATE users SET name = ${p.name} WHERE id = ${id}`;
+      if (p.phone !== undefined) await sql`UPDATE users SET phone = ${p.phone} WHERE id = ${id}`;
+      if (p.verifiedAt !== undefined) await sql`UPDATE users SET verified_at = ${p.verifiedAt} WHERE id = ${id}`;
+      if (p.lastLoginAt !== undefined) await sql`UPDATE users SET last_login_at = ${p.lastLoginAt} WHERE id = ${id}`;
+      if (p.syncCode !== undefined) await sql`UPDATE users SET sync_code = ${p.syncCode} WHERE id = ${id}`;
+    },
+    async deleteUser(id) {
+      await init();
+      await sql`DELETE FROM login_tokens WHERE user_id = ${id}`;
+      await sql`DELETE FROM users WHERE id = ${id}`;
+    },
+    async addToken(t) {
+      await init();
+      await sql`INSERT INTO login_tokens (hash, user_id, expires_at) VALUES (${t.hash}, ${t.userId}, ${t.expiresAt})`;
+      if (Math.random() < 0.05) await sql`DELETE FROM login_tokens WHERE expires_at < now() - interval '7 days'`.catch(() => {});
+    },
+    async useToken(hash) {
+      await init();
+      const r = await sql`UPDATE login_tokens SET used_at = now() WHERE hash = ${hash} AND used_at IS NULL AND expires_at > now() RETURNING user_id`;
+      return (r[0]?.user_id as string) ?? null;
+    },
+    async userStats() {
+      await init();
+      const [t, recent] = await Promise.all([
+        sql`SELECT COUNT(*)::int AS total, COUNT(verified_at)::int AS verified, COUNT(*) FILTER (WHERE phone <> '')::int AS phone,
+            COUNT(*) FILTER (WHERE created_at > now() - interval '7 days')::int AS week,
+            COUNT(*) FILTER (WHERE last_login_at > now() - interval '7 days')::int AS active FROM users`,
+        sql`SELECT name, email, phone, verified_at, created_at, last_login_at FROM users ORDER BY created_at DESC LIMIT 100`,
+      ]);
+      const x = t[0] ?? {};
+      return {
+        total: Number(x.total ?? 0), verified: Number(x.verified ?? 0), withPhone: Number(x.phone ?? 0), week: Number(x.week ?? 0), activeWeek: Number(x.active ?? 0),
+        recent: recent.map((u) => ({ name: u.name as string, email: u.email as string, phone: u.phone as string, verified: !!u.verified_at, createdAt: new Date(u.created_at as string).toISOString(), lastLoginAt: u.last_login_at ? new Date(u.last_login_at as string).toISOString() : null })),
+      };
     },
     async listEvents(days) {
       await init();
@@ -332,7 +415,7 @@ function pgStore(url: string): Store {
 }
 
 // ---------- Local JSON file (development only) ----------
-type FileDb = { teardowns: StoredTeardown[]; feedback: FeedbackEntry[]; counters: Record<string, number>; visits?: (Visit & { at: string })[]; events?: (LearnEvent & { at: string })[]; syncs?: Record<string, { data: string; updatedAt: string }> };
+type FileDb = { teardowns: StoredTeardown[]; feedback: FeedbackEntry[]; counters: Record<string, number>; visits?: (Visit & { at: string })[]; events?: (LearnEvent & { at: string })[]; users?: User[]; tokens?: { hash: string; userId: string; expiresAt: string; usedAt?: string }[]; syncs?: Record<string, { data: string; updatedAt: string }> };
 function fileStore(): Store {
   const file = path.join(process.cwd(), ".data", "db.json");
   let lock: Promise<unknown> = Promise.resolve();
@@ -413,6 +496,49 @@ function fileStore(): Store {
         if (db.syncs) delete db.syncs[code];
       }),
     addEvent: (e) => mutate((db) => void (db.events ??= []).push({ ...e, at: new Date().toISOString() })),
+    async getUserByEmail(email) {
+      return (await read()).users?.find((u) => u.email === email) ?? null;
+    },
+    async getUserById(id) {
+      return (await read()).users?.find((u) => u.id === id) ?? null;
+    },
+    async createUser(u) {
+      const user: User = { ...u, verifiedAt: null, createdAt: new Date().toISOString(), lastLoginAt: null, syncCode: "" };
+      await mutate((db) => void (db.users ??= []).push(user));
+      return user;
+    },
+    updateUser: (id, p) =>
+      mutate((db) => {
+        const u = db.users?.find((x) => x.id === id);
+        if (u) Object.assign(u, p);
+      }),
+    deleteUser: (id) =>
+      mutate((db) => {
+        db.users = (db.users ?? []).filter((u) => u.id !== id);
+        db.tokens = (db.tokens ?? []).filter((t) => t.userId !== id);
+      }),
+    addToken: (t) => mutate((db) => void (db.tokens ??= []).push(t)),
+    async useToken(hash) {
+      let id: string | null = null;
+      await mutate((db) => {
+        const t = db.tokens?.find((x) => x.hash === hash && !x.usedAt && Date.parse(x.expiresAt) > Date.now());
+        if (t) {
+          t.usedAt = new Date().toISOString();
+          id = t.userId;
+        }
+      });
+      return id;
+    },
+    async userStats() {
+      const us = (await read()).users ?? [];
+      const wk = (d: string | null) => !!d && Date.now() - Date.parse(d) < 7 * 86_400_000;
+      return {
+        total: us.length, verified: us.filter((u) => u.verifiedAt).length, withPhone: us.filter((u) => u.phone).length,
+        week: us.filter((u) => wk(u.createdAt)).length, activeWeek: us.filter((u) => wk(u.lastLoginAt)).length,
+        recent: [...us].reverse().slice(0, 100).map((u) => ({ name: u.name, email: u.email, phone: u.phone, verified: !!u.verifiedAt, createdAt: u.createdAt, lastLoginAt: u.lastLoginAt })),
+      };
+    },
+
     async listEvents(days) {
       const db = await read();
       return (db.events ?? []).filter((e) => Date.now() - Date.parse(e.at) < days * 86_400_000);
