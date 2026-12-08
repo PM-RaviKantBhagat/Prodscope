@@ -3,11 +3,17 @@
 import Link from "next/link";
 import { useAccount } from "./useAccount";
 
-/** Header link: "Sign up" for guests, the first name for signed-in people. */
+/** Header link: "Log in" and "Sign up" for guests, the first name for signed-in people. */
 export default function AccountLink() {
   const { ready, user } = useAccount();
   if (!ready) return <span className="acct-link ph" aria-hidden="true" />;
-  if (!user) return <Link href="/signup" className="acct-link cta">Sign up</Link>;
+  if (!user)
+    return (
+      <>
+        <Link href="/login" className="acct-link login">Log in</Link>
+        <Link href="/signup" className="acct-link cta">Sign up</Link>
+      </>
+    );
   return (
     <>
       {user.isAdmin && <Link href="/admin" className="acct-link dash" title="Your private product dashboard">📊<span className="acct-n">Dashboard</span></Link>}

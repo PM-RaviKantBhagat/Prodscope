@@ -1768,3 +1768,7 @@ button.kg-next:not(:disabled):active, a.kg-next.as-link:active { transform: scal
 .rc-board li.done span { background: var(--low); color: #fff; animation: score-pop .45s cubic-bezier(.3,1.8,.5,1) both; }
 @media (max-width: 520px) { .rc-board li { font-size: 10.5px; padding: 6px 2px; } }
 @media (prefers-reduced-motion: reduce) { .rc-board li.done span { animation: none; } }
+.acct-link.login { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+.acct-link.login:hover { background: rgba(255,255,255,.12); }
+@media (max-width: 640px) { .acct-link.login { padding: 0 10px; } }
+@media (max-width: 400px) { .streak-pill { display: none; } .acct-link.login, .acct-link.cta { padding: 0 10px; } }
