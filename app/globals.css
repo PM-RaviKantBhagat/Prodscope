@@ -1686,3 +1686,28 @@ button.kg-next:not(:disabled):active, a.kg-next.as-link:active { transform: scal
 .dc-confirm { background: var(--high-soft); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
 .cg:not(.block) .cg-box { padding: 14px; gap: 8px; }
 .cg:not(.block) .cg-box p { font-size: 13.5px; }
+
+/* ---------- product dashboard ---------- */
+.lp-nav { position: sticky; top: 64px; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; background: var(--bg); border-bottom: 1px solid var(--border); margin-top: 12px; }
+.lp-nav a { flex: none; padding: 8px 14px; min-height: 36px; border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; }
+.lp-nav a:hover, .lp-nav a:focus-visible { background: color-mix(in srgb, #6366f1 14%, var(--surface)); }
+.lp h3 { font-size: 16px; margin: 0 0 8px; }
+.lp-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: 16px 0; }
+.lp-kpi { display: grid; gap: 4px; align-content: start; }
+.lp-kpi.big { grid-column: 1 / -1; background: linear-gradient(135deg, color-mix(in srgb, #6366f1 12%, var(--bg)), color-mix(in srgb, #16a34a 10%, var(--bg))); }
+.lp-v { font-size: 32px; line-height: 40px; font-weight: 800; letter-spacing: -0.02em; }
+.lp-kpi.big .lp-v { font-size: 40px; line-height: 52px; }
+.lp-st { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 999px; justify-self: start; margin-top: 4px; }
+.lp-st.good { background: var(--low-soft); color: var(--low); }
+.lp-st.watch { background: var(--med-soft); color: var(--med); }
+.lp-st.low { background: var(--high-soft); color: var(--high); }
+.lp-st.none { background: var(--surface); color: var(--muted); }
+.lp-row { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 12px; }
+@media (min-width: 840px) { .lp-row { grid-template-columns: 1.4fr 1fr; } }
+.lp-card { margin-bottom: 12px; }
+.lp-daily div { background: linear-gradient(180deg, #16a34a, #0d9488); }
+.lp-steps { display: flex; align-items: flex-end; gap: 3px; height: 32px; min-width: 120px; }
+.lp-steps span { flex: 1; height: 100%; display: flex; align-items: flex-end; background: var(--surface); border-radius: 3px; }
+.lp-steps i { display: block; width: 100%; background: linear-gradient(180deg, #6366f1, #a855f7); border-radius: 3px; }
+.lp-empty { margin: 12px 0; display: grid; gap: 4px; }
+.admin-head .act { white-space: nowrap; }

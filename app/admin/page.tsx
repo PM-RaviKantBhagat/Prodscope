@@ -4,6 +4,8 @@ import { cookies } from "next/headers";
 import { ADMIN_COOKIE, adminToken, isAdmin } from "@/lib/admin";
 import { getStore } from "@/lib/store";
 import { countryName, flag, type Row } from "@/lib/analytics";
+import { learningStats } from "@/lib/learningStats";
+import LearningPanel from "@/components/LearningPanel";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Dashboard | Prodscope", robots: { index: false } };
@@ -90,16 +92,30 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   }
 
   const store = getStore();
-  const [s, v] = await Promise.all([store.stats(), store.visitStats()]);
+  const [s, v, events, fresh] = await Promise.all([
+    store.stats(),
+    store.visitStats(),
+    store.listEvents(90).catch(() => []),
+    store.newVisitors(30).catch(() => []),
+  ]);
+  const l = learningStats(events, fresh);
   return (
     <article className="page wide">
       <div className="admin-head">
         <div>
           <div className="eyebrow">Private</div>
-          <h1>Usage dashboard</h1>
+          <h1>Product dashboard</h1>
         </div>
         <form method="post" action="/api/admin/logout"><button className="act" type="submit">Log out</button></form>
       </div>
+      <nav className="lp-nav" aria-label="Dashboard sections">
+        <a href="#success">Success</a><a href="#cases">Cases</a><a href="#skills">Thinking moves</a><a href="#traffic">Traffic</a><a href="#features">Features</a><a href="#content">Content</a><a href="#requests">Requests</a>
+      </nav>
+
+      <LearningPanel l={l} />
+
+      <h2 id="traffic" className="admin-section">Traffic</h2>
+      <p className="hint">Everyone who visited after agreeing to the privacy notice, learners or not.</p>
       <div className="stats">
         <Stat label="People (unique visitors)" w={v.visitors} />
         <Stat label="Page visits" w={v.visits} />
@@ -132,8 +148,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <Daily days={v.daily} />
       </section>
 
-      <section className="admin-section">
-        <h2>What people use, last 30 days</h2>
+      <section id="features" className="admin-section">
+        <h2>Which parts of Prodscope people use, last 30 days</h2>
         <RowsTable rows={v.features} label="Feature" empty="No visits recorded yet." />
       </section>
 
@@ -159,7 +175,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </section>
       </div>
 
-      <h2 className="admin-section">Teardowns and feedback</h2>
+      <h2 id="content" className="admin-section">Teardowns and feedback</h2>
       <div className="stats">
         <Stat label="Teardown views" w={s.views} />
         <Stat label="New AI teardowns made" w={s.generations} />
@@ -199,7 +215,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         )}
       </section>
 
-      <section>
+      <section id="requests">
         <h2>Privacy requests, grievances and reports</h2>
         <p className="hint">Acknowledge within 24 hours and resolve within 15 days. Reply from your own email; delete requests: remove the proof page or sync code they name.</p>
         {s.requests.length === 0 ? <p className="hint">None yet.</p> : (

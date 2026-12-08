@@ -34,6 +34,18 @@ export type VisitStats = {
 
 export const FEATURES: [RegExp, string][] = [
   [/^\/$/, "Home"],
+  [/^\/start/, "Onboarding"],
+  [/^\/train/, "Training hub"],
+  [/^\/cases\/.+/, "Solve a case"],
+  [/^\/cases/, "Case list"],
+  [/^\/drills\/.+/, "Drill a move"],
+  [/^\/drills/, "Drill list"],
+  [/^\/basics/, "Basics"],
+  [/^\/proof/, "Proof builder"],
+  [/^\/p\//, "Public proof page"],
+  [/^\/graduate/, "Final assessment"],
+  [/^\/library/, "Library"],
+  [/^\/(privacy|terms|contact)/, "Legal and contact"],
   [/^\/today/, "Daily workout"],
   [/^\/path/, "30-day path"],
   [/^\/kpi/, "KPI tree game"],
