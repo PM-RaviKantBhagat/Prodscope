@@ -30,14 +30,14 @@ export async function GET(req: Request) {
       headers: { "content-type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
         code,
-        client_id: process.env.GOOGLE_CLIENT_ID!,
-        client_secret: process.env.GOOGLE_CLIENT_SECRET!,
+        client_id: process.env.GOOGLE_CLIENT_ID!.trim(),
+        client_secret: process.env.GOOGLE_CLIENT_SECRET!.trim(),
         redirect_uri: redirectUri(url.origin),
         grant_type: "authorization_code",
         code_verifier: saved.verifier,
       }),
     }).then((r) => r.json());
-    if (!tok.access_token) throw new Error("no token");
+    if (!tok.access_token) throw new Error(`no token: ${tok.error ?? "?"} ${tok.error_description ?? ""}`.trim());
     const info = await fetch("https://openidconnect.googleapis.com/v1/userinfo", { headers: { authorization: `Bearer ${tok.access_token}` } }).then((r) => r.json());
     const email = cleanEmail(info.email);
     if (!email || info.email_verified !== true) return back(url.origin, "/login?e=google-email");
