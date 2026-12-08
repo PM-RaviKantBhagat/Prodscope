@@ -52,15 +52,72 @@ async function resolveModels(ai: GoogleGenAI, cacheKey: string): Promise<string[
     if (match) (match[2] ? lite : flash).push({ id, version: Number(match[1]) });
   }
   const byNewest = (a: { version: number }, b: { version: number }) => b.version - a.version;
-  const chosen = [...flash.sort(byNewest), ...lite.sort(byNewest)].map((m) => m.id).slice(0, 4);
+  // Interleave: newest Flash, newest Flash-Lite (fast, less crowded), then the next of each.
+  const f = flash.sort(byNewest);
+  const l = lite.sort(byNewest);
+  const chosen = [f[0], l[0], f[1], l[1], f[2]].filter(Boolean).map((m) => m!.id);
   if (!chosen.length) throw new Error("No Gemini Flash model is available for this API key.");
   modelCache.set(cacheKey, chosen);
   return chosen;
 }
 
-/** Errors worth retrying on another model: out of quota, model not found, or overloaded. */
+/** Errors worth retrying on another model: out of quota, model not found, overloaded, or our own timeout. */
 function isRetryable(err: unknown) {
-  return err instanceof ApiError && [429, 404, 500, 503].includes(err.status);
+  if (err instanceof ApiError) return [429, 404, 500, 503, 504].includes(err.status);
+  return err instanceof Error && (err.name === "AbortError" || /abort|timeout|timed out/i.test(err.message));
+}
+
+/** Models that just failed (overloaded or slow) sit out for a few minutes, so the next request goes straight to one that works. */
+const cooldown = new Map<string, number>();
+const COOLDOWN_MS = 3 * 60_000;
+function order(models: string[]) {
+  const now = Date.now();
+  return [...models].sort((a, b) => Number((cooldown.get(a) ?? 0) > now) - Number((cooldown.get(b) ?? 0) > now));
+}
+
+/** Faster answers: little or no hidden "thinking". Newer models use a level, 2.x models a token budget. */
+function thinkingFor(model: string) {
+  const v = Number(model.match(/gemini-(\d+(?:\.\d+)?)/)?.[1] ?? 0);
+  if (v >= 3) return { thinkingLevel: "LOW" as never };
+  if (v >= 2.5) return { thinkingBudget: model.includes("lite") ? 0 : 512 };
+  return undefined;
+}
+
+/**
+ * One generateContent call with a hard time limit per model, a total deadline, and fallbacks.
+ * If a model rejects the thinking setting, it's retried once without it.
+ */
+async function generateWithFallback(ai: GoogleGenAI, models: string[], req: { contents: unknown; config: Record<string, unknown> }, label: string, totalMs = 50_000, perModelMs = 22_000) {
+  const deadline = Date.now() + totalMs;
+  let lastErr: unknown = null;
+  for (const model of order(models)) {
+    const left = deadline - Date.now();
+    if (left < 4_000) break;
+    for (const withThinking of [true, false]) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), Math.min(perModelMs, left));
+      try {
+        const thinking = withThinking ? thinkingFor(model) : undefined;
+        const res = await ai.models.generateContent({
+          model,
+          contents: req.contents as never,
+          config: { ...req.config, ...(thinking ? { thinkingConfig: thinking } : {}), abortSignal: ctrl.signal, httpOptions: { timeout: Math.min(perModelMs, left) } },
+        });
+        cooldown.delete(model);
+        return res;
+      } catch (e) {
+        lastErr = e;
+        if (withThinking && e instanceof ApiError && e.status === 400 && /think/i.test(e.message)) continue;
+        if (!isRetryable(e)) throw e;
+        cooldown.set(model, Date.now() + COOLDOWN_MS);
+        console.error(`${label} failed on ${model}: ${(e as Error).message.slice(0, 200)}`);
+        break;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  }
+  throw lastErr ?? new Error("No model answered in time.");
 }
 
 export class BadKeyError extends Error {}
@@ -289,18 +346,15 @@ async function callJson<T>(apiKey: string | undefined, system: string, contents:
   const ai = new GoogleGenAI({ apiKey: key });
   try {
     const models = await resolveModels(ai, apiKey ? "user" : "server");
-    let lastErr: unknown = null;
-    for (const model of models) {
+    // A rare bad JSON reply gets one more try within the same deadline.
+    for (let tries = 0; ; tries++) {
+      const res = await generateWithFallback(ai, models, { contents, config: { systemInstruction: system, responseMimeType: "application/json", responseJsonSchema: schema, maxOutputTokens } }, "ai");
       try {
-        const res = await ai.models.generateContent({ model, contents, config: { systemInstruction: system, responseMimeType: "application/json", responseJsonSchema: schema, maxOutputTokens } });
         return parse(JSON.parse(res.text ?? ""));
       } catch (e) {
-        lastErr = e;
-        if (e instanceof ApiError && !isRetryable(e)) throw e;
-        console.error(`interview failed on ${model}: ${(e as Error).message.slice(0, 300)}`);
+        if (tries >= 1) throw e;
       }
     }
-    throw lastErr ?? new Error("No model answered.");
   } catch (err) {
     translate(err);
   }
@@ -399,32 +453,26 @@ export async function transcribeAudio(opts: { base64: string; mime: string; cont
   const ai = new GoogleGenAI({ apiKey: key });
   try {
     const models = await resolveModels(ai, opts.apiKey ? "user" : "server");
-    let lastErr: unknown = null;
-    for (const model of models) {
-      try {
-        const res = await ai.models.generateContent({
-          model,
-          contents: [
-            {
-              role: "user",
-              parts: [
-                { inlineData: { mimeType: opts.mime, data: opts.base64 } },
-                {
-                  text: `Transcribe this spoken answer exactly as said, in ${opts.language === "hi-IN" ? "the language spoken (Hindi, English or Hinglish; write Hindi words in Roman script)" : "English"}. The speaker is in India and is answering a product management practice question. Context, to spell names and terms correctly: ${opts.context.slice(0, 600)}. Add normal punctuation. Remove only "um" and "uh". Do not summarise, correct or add anything. Return only the transcript text.`,
-                },
-              ],
-            },
-          ],
-          config: { maxOutputTokens: 2000 },
-        });
-        return (res.text ?? "").trim();
-      } catch (e) {
-        lastErr = e;
-        if (e instanceof ApiError && !isRetryable(e)) throw e;
-        console.error(`transcribe failed on ${model}: ${(e as Error).message.slice(0, 300)}`);
-      }
-    }
-    throw lastErr ?? new Error("No model could transcribe.");
+    const res = await generateWithFallback(
+      ai,
+      models,
+      {
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { inlineData: { mimeType: opts.mime, data: opts.base64 } },
+              {
+                text: `Transcribe this spoken answer exactly as said, in ${opts.language === "hi-IN" ? "the language spoken (Hindi, English or Hinglish; write Hindi words in Roman script)" : "English"}. The speaker is in India and is answering a product management practice question. Context, to spell names and terms correctly: ${opts.context.slice(0, 600)}. Add normal punctuation. Remove only "um" and "uh". Do not summarise, correct or add anything. Return only the transcript text.`,
+              },
+            ],
+          },
+        ],
+        config: { maxOutputTokens: 2000 },
+      },
+      "transcribe",
+    );
+    return (res.text ?? "").trim();
   } catch (err) {
     translate(err);
   }
