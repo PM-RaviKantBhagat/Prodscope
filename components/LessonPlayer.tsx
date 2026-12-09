@@ -5,11 +5,13 @@ import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { lessonKey } from "@/lib/path/shared";
 import type { Card, Lesson } from "@/lib/path/schema";
 import { celebrate } from "./celebrate";
+import SqlCard from "./SqlCard";
+import { runSql, sameResult, sqlReady } from "./sqlEngine";
 import { addReview, addXp } from "./useLearn";
 
 type Verdict = "right" | "close" | "wrong";
 /** pick/spot: chosen index. order: original step indexes in the chosen order. sort: bucket per item. tree: chosen option indexes. */
-type Answer = number | number[];
+type Answer = number | number[] | string;
 type Result = { verdict: Verdict; why: string; correct?: string };
 
 const shuffled = (n: number, avoidIdentity = false) => {
@@ -32,6 +34,7 @@ function correctText(c: Card): string {
     case "sort": return c.items.map((x) => `${x.text} → ${c.buckets[x.bucket]}`).join("; ");
     case "spot": return `The weak line: ${c.lines[c.wrong]}`;
     case "tree": return c.correct.map((i) => c.options[i]).join(", ");
+    case "sql": return c.solution;
   }
 }
 
@@ -60,6 +63,12 @@ function grade(c: Card, a: Answer): Result {
       const ok = pick.size === c.correct.length && c.correct.every((i) => pick.has(i));
       return { verdict: ok ? "right" : "wrong", why: c.why, correct: ok ? undefined : `True drivers: ${correctText(c)}` };
     }
+    case "sql": {
+      const got = runSql(a as string);
+      if ("error" in got) return { verdict: "wrong", why: `Your query returned an error: ${got.error}`, correct: `One correct query: ${c.solution}. ${c.why}` };
+      const ok = sameResult(got, runSql(c.solution), /\border\s+by\b/i.test(c.solution));
+      return { verdict: ok ? "right" : "wrong", why: ok ? c.why : `Your result doesn't match the expected result (both are shown under your query). ${c.why}`, correct: ok ? undefined : `One correct query: ${c.solution}` };
+    }
   }
 }
 
@@ -68,10 +77,11 @@ const ready = (c: Card, a: Answer | null) => {
   if (c.type === "order") return (a as number[]).length === c.steps.length;
   if (c.type === "sort") return (a as number[]).every((b) => b >= 0);
   if (c.type === "tree") return (a as number[]).length > 0;
+  if (c.type === "sql") return typeof a === "string" && a.trim().length > 0 && sqlReady();
   return true;
 };
 
-const initial = (c: Card): Answer | null => (c.type === "order" || c.type === "tree" ? [] : c.type === "sort" ? c.items.map(() => -1) : null);
+const initial = (c: Card): Answer | null => (c.type === "order" || c.type === "tree" ? [] : c.type === "sort" ? c.items.map(() => -1) : c.type === "sql" ? c.starter ?? "" : null);
 
 const HINT: Record<Card["type"], string> = {
   pick: "Choose the best answer.",
@@ -79,6 +89,7 @@ const HINT: Record<Card["type"], string> = {
   sort: "Put each item in a group.",
   spot: "Tap the weak line.",
   tree: "Select every true driver.",
+  sql: "Write a query, run it to see the result, then press Check.",
 };
 
 export default function LessonPlayer({ lesson, segmentTitle, unitTitle, next }: { lesson: Lesson; segmentTitle: string; unitTitle: string; next: { id: string; title: string } | null }) {
@@ -303,6 +314,8 @@ function CardView({ card, perm, answer, setAnswer, checked }: { card: Card; perm
           })}
         </div>
       );
+    case "sql":
+      return <SqlCard solution={card.solution} query={typeof answer === "string" ? answer : ""} setQuery={(q) => setAnswer(q)} checked={checked} />;
     case "tree":
       return (
         <div>

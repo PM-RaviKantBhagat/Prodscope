@@ -10,6 +10,7 @@ const why = z.string().min(15);
  * sort: drop each item into one of 2-4 buckets.
  * spot: tap the one weak line.
  * tree: choose every true driver of a metric.
+ * sql: write a query against the sample database; graded by comparing results with the solution.
  */
 export const CardSchema = z.discriminatedUnion("type", [
   z.object({
@@ -26,6 +27,14 @@ export const CardSchema = z.discriminatedUnion("type", [
     why,
   }),
   z.object({ type: z.literal("spot"), prompt: z.string(), lines: z.array(z.string()).min(3).max(5), wrong: z.number().int().min(0).max(4), why }),
+  z.object({
+    type: z.literal("sql"),
+    prompt: z.string(),
+    /** A correct query. The learner's result must match its result (row order counts only if it has ORDER BY). */
+    solution: z.string().regex(/^\s*(select|with)\b/i),
+    starter: z.string().optional(),
+    why,
+  }),
   z.object({ type: z.literal("tree"), prompt: z.string(), root: z.string(), options: z.array(z.string()).min(4).max(6), correct: z.array(z.number().int().min(0).max(5)).min(2).max(4), why }),
 ]);
 
