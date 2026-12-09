@@ -1,0 +1,894 @@
+{
+  "segment": 2,
+  "units": [
+    {
+      "id": "s02-u1",
+      "lessons": [
+        {
+          "id": "s02-u1-l1",
+          "title": "Who is the user?",
+          "teach": [
+            "Every product decision starts with a person. \"Users\" is too vague to design for, so a PM names one specific group and what they are trying to get done.",
+            "A useful user description says who they are, the situation they are in and what they want. \"People who order food\" is weak. \"Office workers ordering lunch at their desk with 30 minutes to eat\" is strong."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which is the most useful user definition for a new Swiggy feature?",
+              "options": [
+                { "text": "Everyone who uses Swiggy", "grade": "weak", "why": "Too broad to design for. A student at midnight and a family on Sunday need very different things." },
+                { "text": "Office workers ordering lunch at their desk with 30 minutes to eat", "grade": "best", "why": "It names a group, their situation and a constraint (time) you can actually design for." },
+                { "text": "Users aged 25 to 35", "grade": "okay", "why": "Age is a start, but what people do and the situation they are in matter more than demographics." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Sort each description: does it say who the user is, or what they do and need?",
+              "buckets": ["Who they are", "What they do or need"],
+              "items": [
+                { "text": "Aged 22 to 28", "bucket": 0 },
+                { "text": "Orders groceries after 10 pm", "bucket": 1 },
+                { "text": "Lives in a tier-2 city", "bucket": 0 },
+                { "text": "Compares prices on three apps before buying", "bucket": 1 },
+                { "text": "Pays rent through the app every month", "bucket": 1 }
+              ],
+              "why": "Who someone is helps you find them. What they do and need is what your product decisions rest on, so strong user definitions lean on behaviour."
+            },
+            {
+              "type": "spot",
+              "prompt": "A PM describes the target user for Groww. Tap the weak line.",
+              "lines": [
+                "First-time investors aged 21 to 30",
+                "They have ₹2,000 to ₹5,000 a month they could invest",
+                "They are afraid of losing money because markets feel confusing",
+                "Honestly, anyone with a smartphone could use the app"
+              ],
+              "wrong": 3,
+              "why": "\"Anyone could use it\" is not a user definition. It hides the real choice: who are you designing for first?"
+            },
+            {
+              "type": "pick",
+              "prompt": "Rapido has riders and captains (the drivers). Who is \"the user\"?",
+              "options": [
+                { "text": "Only riders, because they pay", "grade": "weak", "why": "Without captains, riders get no rides. Both sides are users with different needs." },
+                { "text": "Riders and captains, each with different needs", "grade": "best", "why": "A two-sided product has at least two user groups. A feature that helps one side can hurt the other." },
+                { "text": "Only captains, because they do the work", "grade": "weak", "why": "Captains earn only if riders book. Ignoring riders breaks the other half of the marketplace." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do PMs pick one user group to focus on first?",
+              "options": [
+                { "text": "Because the other users don't matter", "grade": "weak", "why": "They do matter, just not first. Focus is about order, not importance." },
+                { "text": "Because designing for everyone usually means designing well for no one", "grade": "best", "why": "Focus lets you solve one group's problem deeply. Once that works, you expand to the next group." },
+                { "text": "Because investors require it", "grade": "weak", "why": "Focus is a product choice that makes the work better, not an investor rule." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Meesho wants more first-time online shoppers from small towns. What matters most about this user?",
+              "options": [
+                { "text": "They prefer English menus", "grade": "weak", "why": "Many first-time shoppers in small towns prefer their own language, so this is likely wrong." },
+                { "text": "They may be new to online payments and worry about being cheated", "grade": "best", "why": "Trust is the real barrier for first-time buyers. That is why cash on delivery and easy returns matter so much." },
+                { "text": "They want the latest fashion trends", "grade": "okay", "why": "Possibly, but for a first purchase, trust and price usually come before trends." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put these steps in the order a PM should follow.",
+              "steps": ["Pick one user group", "Describe their situation", "Find what they are struggling with", "Only then think of solutions"],
+              "why": "User first, problem second, solution last. Most weak answers in interviews start at the last step."
+            },
+            {
+              "type": "pick",
+              "prompt": "A hotel's front desk sees long check-in queues every Friday evening. Which user should the PM focus on?",
+              "options": [
+                { "text": "All hotel guests", "grade": "weak", "why": "Too broad. Guests checking in on a Tuesday morning don't have this problem." },
+                { "text": "Business travellers arriving on Friday evening after a flight", "grade": "best", "why": "A specific time, situation and likely need: they are tired and want to reach their room fast." },
+                { "text": "The front desk staff", "grade": "okay", "why": "Staff feel the pressure too, but the queue is felt first by the arriving guests." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s02-u1-l2",
+          "title": "What is the real problem?",
+          "teach": [
+            "A problem is what gets in the user's way, described from their side. \"There's no chatbot\" is a solution in disguise. \"I can't find out where my order is\" is a problem.",
+            "A good problem statement says who struggles, with what, and why it matters: how often it happens and how much it hurts."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which of these is a real problem, not a solution in disguise?",
+              "options": [
+                { "text": "Zomato needs an AI chatbot", "grade": "weak", "why": "That is a solution. What would the chatbot fix, and for whom?" },
+                { "text": "Users can't tell whether their order will arrive before their meeting starts", "grade": "best", "why": "It names a struggle from the user's side, and it leaves room for many possible fixes." },
+                { "text": "The app needs a dark mode", "grade": "weak", "why": "Also a solution. The problem might be eye strain at night, which could have other fixes too." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Problem or solution?",
+              "buckets": ["Problem", "Solution"],
+              "items": [
+                { "text": "Add a reorder button", "bucket": 1 },
+                { "text": "Ordering the same lunch every day takes 8 taps", "bucket": 0 },
+                { "text": "Send price-drop alerts", "bucket": 1 },
+                { "text": "Users miss deals because they check prices only once", "bucket": 0 },
+                { "text": "Customers don't trust products without photos from real buyers", "bucket": 0 }
+              ],
+              "why": "Problems describe the struggle. Solutions describe what we would build. Keep them apart so you don't fall for the first idea."
+            },
+            {
+              "type": "pick",
+              "prompt": "A quick-commerce PM has three problems on the list. Which should come first?",
+              "options": [
+                { "text": "5% of orders arrive with a missing item, and those customers order much less the next month", "grade": "best", "why": "It happens often, it hurts, and it is tied to a business result: lost repeat orders." },
+                { "text": "A few users dislike the font", "grade": "weak", "why": "Real, but it affects few people and barely changes behaviour." },
+                { "text": "Some users want more ice cream flavours", "grade": "okay", "why": "A real request, but smaller in impact than orders that arrive broken." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak line in this problem statement.",
+              "lines": [
+                "First-time Groww investors",
+                "drop off at the KYC step",
+                "because the app needs a better design",
+                "and about 30% of them never come back"
+              ],
+              "wrong": 2,
+              "why": "\"Needs a better design\" is a vague solution, not a cause. A strong statement says why they drop off: confusing documents, fear of sharing details, or a slow upload."
+            },
+            {
+              "type": "order",
+              "prompt": "Build a problem statement for CarDekho. Put the parts in order.",
+              "steps": [
+                "Who: first-time car buyers",
+                "Struggle: can't compare the true cost of owning two cars",
+                "Why: insurance, fuel and service costs are spread across many pages",
+                "Impact: they leave to ask friends and often buy elsewhere"
+              ],
+              "why": "Who, struggle, why, impact. That order makes the statement easy to agree on and easy to test ideas against."
+            },
+            {
+              "type": "pick",
+              "prompt": "Users of a shopping app say \"I want more filters.\" What should the PM do first?",
+              "options": [
+                { "text": "Add 10 new filters", "grade": "weak", "why": "That takes the request literally without knowing what went wrong." },
+                { "text": "Ask what they were trying to find when the filters failed them", "grade": "best", "why": "The request points to a problem (they can't find the right item). Understand that first." },
+                { "text": "Ignore it, users don't know what they want", "grade": "weak", "why": "Users know their pain very well, even if their suggested fix isn't the best one." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What makes a problem worth solving?",
+              "options": [
+                { "text": "It happens often and hurts a lot for many users", "grade": "best", "why": "Frequency, pain and reach together tell you how much value a fix would create." },
+                { "text": "The CEO mentioned it", "grade": "okay", "why": "A useful signal, but still check how often it happens and how much it hurts." },
+                { "text": "A competitor solved it", "grade": "weak", "why": "Copying skips the question of whether your users have the problem at all." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A client tells your sales team \"Your price is too high.\" What is the real problem a PM would dig into?",
+              "options": [
+                { "text": "Lower the price", "grade": "weak", "why": "That is a solution, and an expensive one, before you know the cause." },
+                { "text": "Whether they don't see enough value for the price, or truly can't afford it", "grade": "best", "why": "\"Too expensive\" often means \"not worth it to me yet.\" The fixes for those two causes are very different." },
+                { "text": "Offer a one-time discount", "grade": "weak", "why": "It may close one deal, but it doesn't tell you why the price feels too high." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s02-u1-l3",
+          "title": "What does the business want?",
+          "teach": [
+            "Every product has to create value for users and for the business. A PM links the user problem to a business goal: more users, more usage, more revenue, lower cost or better retention.",
+            "If you can't say which business goal a fix moves, it is hard to argue for building it."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Which business goal does each idea mainly serve?",
+              "buckets": ["Grow revenue", "Cut cost", "Keep users coming back"],
+              "items": [
+                { "text": "Ads from brands on a grocery app's home screen", "bucket": 0 },
+                { "text": "A help bot that answers \"where is my order?\"", "bucket": 1 },
+                { "text": "Daily streak reminders in a learning app", "bucket": 2 },
+                { "text": "A small platform fee on every order", "bucket": 0 },
+                { "text": "A weekly portfolio summary email from an investing app", "bucket": 2 }
+              ],
+              "why": "Most ideas touch more than one goal, but naming the main one keeps the team clear about what success looks like."
+            },
+            {
+              "type": "pick",
+              "prompt": "Zepto users say \"items go out of stock before I check out.\" Which business goal does fixing this move most directly?",
+              "options": [
+                { "text": "Completed orders and revenue", "grade": "best", "why": "Out-of-stock items mean abandoned carts and lost sales, so the fix shows up in completed orders." },
+                { "text": "Brand awareness", "grade": "weak", "why": "These users already know the brand. The loss happens at checkout." },
+                { "text": "Hiring", "grade": "weak", "why": "Nothing to do with hiring. Stay close to the user's moment of failure." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A new feature delights users but costs ₹30 per order, while each order earns ₹20. What is the issue?",
+              "options": [
+                { "text": "No issue, users love it", "grade": "weak", "why": "Every order loses ₹10, so more usage means bigger losses." },
+                { "text": "It loses money on every order, so growth makes the losses bigger", "grade": "best", "why": "User value without business value doesn't last. Fix the cost or the price before scaling." },
+                { "text": "Users will pay more later", "grade": "okay", "why": "Maybe, but that is an assumption to test, not a plan." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "A PM pitches an idea. Tap the line with no business link.",
+              "lines": [
+                "Problem: 40% of new users never place a second order",
+                "Goal: raise 30-day retention",
+                "Idea: ₹50 off the second order",
+                "Also, it would be a fun feature to build"
+              ],
+              "wrong": 3,
+              "why": "\"Fun to build\" isn't a reason. Every line in a pitch should connect to the user problem or the business goal."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which of these is a business outcome, not a feature?",
+              "options": [
+                { "text": "Launch a referral program", "grade": "weak", "why": "That is something you build, an output. It might or might not move an outcome." },
+                { "text": "Increase monthly orders by 10%", "grade": "best", "why": "An outcome is a change in a number the business cares about. Features are bets on moving it." },
+                { "text": "Redesign the home page", "grade": "weak", "why": "Also an output. Ask what result the redesign is meant to change." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Connect the chain from user problem to business result.",
+              "steps": [
+                "User problem: can't find a cab when it rains",
+                "User outcome: gets a ride within 5 minutes",
+                "Business outcome: more completed rides",
+                "Business result: more revenue"
+              ],
+              "why": "A good PM can draw a straight line from a user's struggle to the company's numbers. If a link is missing, the case is weak."
+            },
+            {
+              "type": "pick",
+              "prompt": "Showing more ads in a free app raises revenue this month. What should the PM watch?",
+              "options": [
+                { "text": "Nothing, revenue is up", "grade": "weak", "why": "Short-term revenue can hide long-term damage." },
+                { "text": "Whether users open the app less often because of the ads", "grade": "best", "why": "That is a guardrail. Revenue today can cost retention tomorrow." },
+                { "text": "The colours of the ads", "grade": "weak", "why": "A detail. The real risk is users leaving." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "CRED rewards members for paying credit card bills. What does the business get out of it?",
+              "options": [
+                { "text": "Nothing, it is a giveaway", "grade": "weak", "why": "Rewards cost money, so there has to be a business reason." },
+                { "text": "A large base of creditworthy members it can earn from through other products, like loans and shopping", "grade": "best", "why": "Bill payments bring the right users in regularly. The money is made on what they do next." },
+                { "text": "Higher interest from banks", "grade": "weak", "why": "That isn't how the model works. Follow where users go after the reward." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s02-u1-l4",
+          "title": "Problem statements that work",
+          "teach": [
+            "A strong problem statement has four parts: who, what they struggle with, why it happens, and the impact on them and on the business.",
+            "Write it before any solution. It is what your team agrees on, and the test every idea must pass."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which is the strongest problem statement for airport pickups on a ride app?",
+              "options": [
+                { "text": "We need a better airport experience", "grade": "weak", "why": "No user, no cause, no impact. Nobody can test an idea against it." },
+                { "text": "Travellers landing at night wait 20+ minutes for a cab because few drivers wait at the airport, and 1 in 5 cancel and take a prepaid taxi", "grade": "best", "why": "Who, struggle, cause and impact are all there, with numbers you can track." },
+                { "text": "Add surge pricing at airports", "grade": "weak", "why": "That is a solution. It may help, but only after the problem is clear." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak line in this problem statement.",
+              "lines": [
+                "Who: small shop owners who sell on credit",
+                "Struggle: they forget which customers owe them money",
+                "Why: they track credit in paper notebooks that get lost",
+                "Impact: our app should have more features"
+              ],
+              "wrong": 3,
+              "why": "Impact should describe the cost to the user and the business, such as money lost to unpaid credit each month. \"More features\" is not impact."
+            },
+            {
+              "type": "sort",
+              "prompt": "Sort each part of this problem statement about an online coaching app.",
+              "buckets": ["Who", "Struggle", "Why", "Impact"],
+              "items": [
+                { "text": "Class 12 students in small towns", "bucket": 0 },
+                { "text": "Can't get doubts answered after live classes", "bucket": 1 },
+                { "text": "Teachers can't reply to thousands of questions", "bucket": 2 },
+                { "text": "They fall behind and some cancel their subscription", "bucket": 3 }
+              ],
+              "why": "Once the four parts are clear, ideas are easy to judge: does this one remove the cause and reduce the impact?"
+            },
+            {
+              "type": "pick",
+              "prompt": "Which phrase is a red flag in a problem statement?",
+              "options": [
+                { "text": "\"The app should have...\"", "grade": "best", "why": "It sneaks a solution into the problem. Rewrite it as what the user can't do today." },
+                { "text": "\"...because...\"", "grade": "weak", "why": "\"Because\" is good. It explains the cause." },
+                { "text": "\"Users...\"", "grade": "okay", "why": "Fine, as long as you say which users." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Two PMs disagree. One wants a loyalty program, the other wants faster delivery. What settles it best?",
+              "options": [
+                { "text": "The more senior PM decides", "grade": "weak", "why": "Seniority isn't a reason. The team needs a shared test." },
+                { "text": "Agree on the problem statement first, then judge both ideas against it", "grade": "best", "why": "Most debates about solutions are really disagreements about the problem." },
+                { "text": "Build both", "grade": "weak", "why": "That doubles the cost and still doesn't tell you which one matters." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How would you know the airport pickup problem is solved?",
+              "options": [
+                { "text": "Night-time wait at the airport falls below 10 minutes, and cancellations drop", "grade": "best", "why": "It measures the user's struggle and the business impact named in the statement." },
+                { "text": "Drivers say they like the change", "grade": "okay", "why": "A useful signal from one side, but not the user outcome you set out to fix." },
+                { "text": "The feature launched on time", "grade": "weak", "why": "Launching is an output. It doesn't prove the problem went away." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "A support lead writes a problem statement. Tap the weak line.",
+              "lines": [
+                "Who: customers whose UPI payment fails",
+                "Struggle: money is debited but the order fails",
+                "Why: the refund takes days and nobody explains it",
+                "Impact: everyone is unhappy"
+              ],
+              "wrong": 3,
+              "why": "Too vague. Say what actually happens: tickets per day, repeat contacts, or users who stop paying by UPI."
+            },
+            {
+              "type": "pick",
+              "prompt": "When should you rewrite a problem statement?",
+              "options": [
+                { "text": "Never, once written it is fixed", "grade": "weak", "why": "It is your best current understanding, not a contract." },
+                { "text": "When research shows the user or the cause is different from what you thought", "grade": "best", "why": "Updating it on new evidence is good practice. Keep the team on the latest version." },
+                { "text": "Every week, just in case", "grade": "weak", "why": "Change it when the evidence changes, not on a timer." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s02-u1-l5",
+          "title": "The problem-first gate",
+          "teach": [
+            "The most common mistake in PM interviews and in real jobs is jumping to a solution. The problem-first gate is a habit: no solution until the user, problem and goal are written down.",
+            "When an idea arrives first, and it often will, turn it into a question: \"What problem would this solve, and for whom?\""
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "An interviewer says \"Design a feature for Blinkit.\" Put your first moves in order.",
+              "steps": ["Ask which goal Blinkit cares about right now", "Pick one user group", "Find their biggest struggle", "Then suggest features"],
+              "why": "Goal, user, problem, then solutions. Interviewers notice when you do this, and they notice even more when you skip it."
+            },
+            {
+              "type": "spot",
+              "prompt": "A candidate is answering. Tap the line that breaks the problem-first gate.",
+              "lines": [
+                "Let me clarify the goal: more orders or bigger baskets?",
+                "I'll focus on families doing a weekly stock-up",
+                "Let's add an AI recipe planner",
+                "Their struggle is remembering everything they need"
+              ],
+              "wrong": 2,
+              "why": "The solution arrived before the struggle was found. Move it after the problem and it may still be a good idea."
+            },
+            {
+              "type": "pick",
+              "prompt": "Your CEO says \"We need a WhatsApp bot.\" What is the best first response?",
+              "options": [
+                { "text": "Great, let's build it", "grade": "weak", "why": "You may build the wrong thing quickly." },
+                { "text": "What would customers be able to do that they can't today? Let's check that's their biggest struggle", "grade": "best", "why": "It respects the idea and turns it into a problem you can check." },
+                { "text": "Bots are a bad idea", "grade": "weak", "why": "Dismissing an idea without checking is no better than accepting it blindly." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "When should each question be asked?",
+              "buckets": ["Before choosing a solution", "After choosing a solution"],
+              "items": [
+                { "text": "Which goal matters most right now?", "bucket": 0 },
+                { "text": "Which design looks cleaner?", "bucket": 1 },
+                { "text": "Why does this problem happen?", "bucket": 0 },
+                { "text": "How long will it take to build?", "bucket": 1 },
+                { "text": "Who struggles with this most?", "bucket": 0 }
+              ],
+              "why": "Questions about goals, users and causes come first. Questions about design and effort only make sense once you know what you are building."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do interviewers care so much about this habit?",
+              "options": [
+                { "text": "It shows you solve the right problem before spending engineers' time", "grade": "best", "why": "Building the wrong thing is the most expensive mistake a product team can make." },
+                { "text": "It makes answers longer", "grade": "weak", "why": "Longer isn't better. The point is solving the right thing." },
+                { "text": "It is a rule from a framework", "grade": "okay", "why": "It does appear in frameworks, but the reason behind it is cost: wrong builds waste months." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A teammate says \"Let's add voice search to Meesho.\" What is the best reframe?",
+              "options": [
+                { "text": "Who struggles to search today, and why? Maybe shoppers who aren't comfortable typing", "grade": "best", "why": "It turns the idea into a user and a problem you can check." },
+                { "text": "Voice is trendy, let's do it", "grade": "weak", "why": "Trends aren't problems. Find who it helps first." },
+                { "text": "Ask engineering how long it would take", "grade": "okay", "why": "Useful later. First check whether the problem is real and big." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Check this answer. Tap the line that doesn't fit.",
+              "lines": [
+                "Goal: more first-time investors complete their first SIP",
+                "User: salaried 23-year-olds new to investing",
+                "Problem: they don't know which fund to pick and fear losing money",
+                "Solution: launch a crypto trading section"
+              ],
+              "wrong": 3,
+              "why": "The solution doesn't address the stated problem (choosing a fund and fear of loss). A good solution follows from the problem."
+            },
+            {
+              "type": "pick",
+              "prompt": "Turn it around: what would almost guarantee a feature fails?",
+              "options": [
+                { "text": "Building it before checking that anyone has the problem", "grade": "best", "why": "This is inversion: imagine failure, then avoid its cause. Unchecked problems are the top cause." },
+                { "text": "Testing it with 5 users first", "grade": "weak", "why": "Testing early lowers the risk of failure." },
+                { "text": "Writing a problem statement", "grade": "weak", "why": "That is the protection, not the risk." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02-u2",
+      "lessons": [
+        {
+          "id": "s02-u2-l1",
+          "title": "The why ladder",
+          "teach": [
+            "Users often ask for a solution. Asking \"why?\" a few times climbs from the request to the real need.",
+            "Stop when you reach something you can't break down further, a basic need like saving time, feeling safe or earning money."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Climb the why ladder for \"I want dark mode.\" Put the steps in order.",
+              "steps": [
+                "\"I want dark mode\"",
+                "Why? \"The screen hurts my eyes at night\"",
+                "Why at night? \"I read market news in bed before sleeping\"",
+                "Real need: comfortable reading in low light"
+              ],
+              "why": "Each why moves one step closer to the need. The need opens up more options than the request did."
+            },
+            {
+              "type": "pick",
+              "prompt": "A delivery partner asks for a bigger bag. After a few whys, what is the likely real need?",
+              "options": [
+                { "text": "Fewer trips per shift, so they earn more per hour", "grade": "best", "why": "Partners are paid per delivery. A bigger bag is one way to carry more per trip, and batching orders might be another." },
+                { "text": "A nicer-looking bag", "grade": "weak", "why": "Possible, but unlikely to be the root. Keep asking why." },
+                { "text": "A different uniform", "grade": "weak", "why": "Unrelated to the request. Stay on their actual struggle." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "When should you stop asking why?",
+              "options": [
+                { "text": "When you reach a need you can't break down further, like saving time or earning money", "grade": "best", "why": "That is the root. Going further usually adds nothing useful for product decisions." },
+                { "text": "After exactly five whys", "grade": "okay", "why": "Five is a rule of thumb, not a rule. Sometimes it takes two, sometimes six." },
+                { "text": "When the user gets annoyed", "grade": "okay", "why": "Fair point on manners, so ask gently. But the aim is reaching the root need." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the step where this ladder jumps too far.",
+              "lines": [
+                "Request: \"Add a scheduled delivery option\"",
+                "Why? \"I'm not home in the afternoon\"",
+                "Why? \"I work in an office all day\"",
+                "So the answer is drone delivery"
+              ],
+              "wrong": 3,
+              "why": "The ladder found the need (getting orders when they are home) and then leapt to an extreme solution without checking simpler ones."
+            },
+            {
+              "type": "pick",
+              "prompt": "A business client asks for an Excel export. Where does the why ladder most likely end?",
+              "options": [
+                { "text": "They need to show their boss weekly numbers in a meeting", "grade": "best", "why": "The real need is reporting to leadership. A shareable weekly report might serve it better than Excel." },
+                { "text": "They love Excel", "grade": "weak", "why": "Maybe, but that is rarely the root. Ask what they do with the file." },
+                { "text": "They want more features", "grade": "weak", "why": "Too vague to act on. Find the specific job the export does for them." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Surface request or real need?",
+              "buckets": ["Surface request", "Real need"],
+              "items": [
+                { "text": "Add a chatbot", "bucket": 0 },
+                { "text": "Get a refund without calling anyone", "bucket": 1 },
+                { "text": "Add more payment options", "bucket": 0 },
+                { "text": "Pay the way I already trust", "bucket": 1 },
+                { "text": "Feel sure my money is safe", "bucket": 1 }
+              ],
+              "why": "Requests name a fix. Needs describe what the person wants to achieve, and they usually have more than one possible fix."
+            },
+            {
+              "type": "pick",
+              "prompt": "A hotel guest asks for late checkout. A few whys later: \"My flight is at 9 pm and I have nowhere to wait.\" What is the best fix?",
+              "options": [
+                { "text": "A paid day-use lounge with luggage storage and a shower", "grade": "best", "why": "It solves the real need (somewhere comfortable to wait) without blocking the room, and it may earn revenue." },
+                { "text": "Always say no to late checkouts", "grade": "weak", "why": "That ignores a real need and annoys the guest." },
+                { "text": "Give everyone free late checkout", "grade": "okay", "why": "It meets the need, but it blocks rooms for guests who are arriving." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why not just build what users ask for?",
+              "options": [
+                { "text": "Users know their pain well but aren't always best at designing the fix", "grade": "best", "why": "Respect the pain, question the solution. That is the PM's job." },
+                { "text": "Users are always wrong", "grade": "weak", "why": "They are usually right about the problem. They just may not know the best fix." },
+                { "text": "Building requests is too cheap", "grade": "weak", "why": "Cost isn't the issue. Building the wrong fix is." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s02-u2-l2",
+          "title": "Say vs do",
+          "teach": [
+            "A request is what users say. A need is what they are trying to get done. The same need can be met in many ways, so understanding it gives you more options.",
+            "Watch what people do, not only what they say. Behaviour is stronger evidence than opinions or predictions."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Users say they would pay for premium features. When it launches, only 1% do. What does this teach?",
+              "options": [
+                { "text": "What people do is stronger evidence than what they say", "grade": "best", "why": "People are bad at predicting their own behaviour. Test with real choices where you can." },
+                { "text": "Users lie", "grade": "weak", "why": "They usually aren't lying. Predicting your own future behaviour is just hard." },
+                { "text": "Premium plans never work", "grade": "weak", "why": "Too broad a lesson. This one didn't meet a strong enough need." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Is each one something users said, or something they did?",
+              "buckets": ["What users said", "What users did"],
+              "items": [
+                { "text": "Survey: 70% want a healthy food section", "bucket": 0 },
+                { "text": "The healthy section gets 2% of clicks", "bucket": 1 },
+                { "text": "Reviews ask for faster delivery", "bucket": 0 },
+                { "text": "Users switch apps when delivery time shows over 40 minutes", "bucket": 1 }
+              ],
+              "why": "Both are useful. When they disagree, trust behaviour, then go back and ask why."
+            },
+            {
+              "type": "pick",
+              "prompt": "Food delivery users say they want \"cheaper delivery.\" Data shows a small group orders 4+ times a week. What is a need-based option?",
+              "options": [
+                { "text": "Free delivery for everyone", "grade": "weak", "why": "Expensive, and it gives money away to people who order rarely." },
+                { "text": "A membership with free delivery for frequent users", "grade": "best", "why": "It meets the need (lower cost for regulars) and gives the business predictable repeat orders." },
+                { "text": "Ignore the feedback", "grade": "weak", "why": "Price complaints from heavy users are worth acting on." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "The need is \"know my order is safe.\" Which of these does NOT serve that need?",
+              "options": [
+                { "text": "A bigger discount on the next order", "grade": "best", "why": "Right, this one doesn't help. A discount doesn't make anyone feel their order is safe." },
+                { "text": "Live order tracking", "grade": "weak", "why": "This does serve the need: seeing where the order is builds confidence." },
+                { "text": "A tamper-proof seal on packages", "grade": "weak", "why": "This does serve the need: it shows nobody opened the order." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You are deciding whether to launch a pharmacy section. Which is the strongest evidence?",
+              "options": [
+                { "text": "8 of 10 users said they would \"definitely\" use it", "grade": "okay", "why": "Encouraging, but it is a prediction, not behaviour." },
+                { "text": "6 of 10 users already order medicines from another app every month", "grade": "best", "why": "Existing behaviour shows a real, repeating need." },
+                { "text": "Our CEO uses a pharmacy app", "grade": "weak", "why": "One person's habit, and not a typical user." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Go from a request to the right option. Put the steps in order.",
+              "steps": ["Hear the request", "Ask why until you find the need", "List several ways to meet the need", "Pick the one that best fits the user and the business"],
+              "why": "Listing several options is what separates PM thinking from order-taking."
+            },
+            {
+              "type": "pick",
+              "prompt": "Warehouse staff ask for more scanners. You watch them for an hour: they walk about 2 km per shift because fast-selling items are stored at the back. What is the real fix?",
+              "options": [
+                { "text": "Move fast-selling items near the packing stations", "grade": "best", "why": "Watching revealed the real cause (walking), which the request didn't mention." },
+                { "text": "Buy more scanners", "grade": "weak", "why": "It answers the request but not the cause of the delay." },
+                { "text": "Hire more staff", "grade": "okay", "why": "It helps with speed, but it doesn't fix the walking problem." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do PMs watch users instead of only surveying them?",
+              "options": [
+                { "text": "People can't always explain their habits, but you can see them", "grade": "best", "why": "Much of what people do is automatic. Watching catches what they would never think to mention." },
+                { "text": "Surveys are not allowed", "grade": "weak", "why": "Surveys are fine. They just measure opinions, not behaviour." },
+                { "text": "Watching is always cheaper", "grade": "weak", "why": "Often it isn't. It is better evidence, not cheaper evidence." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s02-u2-l3",
+          "title": "Hidden assumptions",
+          "teach": [
+            "Every plan rests on things we believe but haven't checked. These are assumptions, and the riskiest ones can sink the whole idea.",
+            "Find them by asking: \"What must be true for this to work?\""
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Plan: launch 10-minute medicine delivery. Which is a hidden assumption?",
+              "options": [
+                { "text": "People need medicines urgently often enough to pay for speed", "grade": "best", "why": "The whole plan depends on this, and nobody has checked it yet." },
+                { "text": "Medicines are sold in India", "grade": "weak", "why": "That is a known fact, not an assumption." },
+                { "text": "Phones can place orders", "grade": "weak", "why": "Also known. Look for beliefs that could turn out false." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Fact we know, or assumption we need to test?",
+              "buckets": ["Fact we know", "Assumption to test"],
+              "items": [
+                { "text": "Our app has 2 lakh monthly users (from our data)", "bucket": 0 },
+                { "text": "Users will pay ₹49 for faster delivery", "bucket": 1 },
+                { "text": "UPI is widely used in big cities", "bucket": 0 },
+                { "text": "Restaurants will accept lower commission for more orders", "bucket": 1 },
+                { "text": "Older users will use voice search", "bucket": 1 }
+              ],
+              "why": "Facts come with a source. Assumptions are beliefs about what people will do, and they need testing."
+            },
+            {
+              "type": "pick",
+              "prompt": "Plan: unlimited free delivery for ₹99 a month. Which assumption is riskiest?",
+              "options": [
+                { "text": "Enough users order often enough to find it worth ₹99, and the orders still make money", "grade": "best", "why": "If this is wrong, the plan either fails to sell or loses money. Test it first." },
+                { "text": "Users will like the plan's name", "grade": "okay", "why": "Naming matters a little, but it won't sink the plan." },
+                { "text": "The payment page works", "grade": "weak", "why": "Engineering can check this easily. It isn't the big unknown." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the assumption that is stated as if it were a fact.",
+              "lines": [
+                "We have 50,000 sellers on the platform (from our dashboard)",
+                "Sellers struggle to write product descriptions (from 12 interviews)",
+                "All sellers will happily pay for AI-written descriptions",
+                "Our AI can write descriptions in Hindi (tested on 200 products)"
+              ],
+              "wrong": 2,
+              "why": "The others have sources. \"All sellers will happily pay\" is a guess about behaviour and needs a test."
+            },
+            {
+              "type": "pick",
+              "prompt": "How do you test \"users will pay ₹49 for faster delivery\" cheaply?",
+              "options": [
+                { "text": "Show the option to a small group and count how many choose it", "grade": "best", "why": "Real choices from real users, at low cost and low risk." },
+                { "text": "Build the full fast-delivery fleet first", "grade": "weak", "why": "Very expensive if the assumption turns out wrong." },
+                { "text": "Ask in a survey", "grade": "okay", "why": "Cheap, but what people say they'll pay and what they actually pay differ." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the steps for testing assumptions in order.",
+              "steps": ["List what must be true", "Rank by risk: how likely it's wrong and how bad that would be", "Test the riskiest one first, cheaply", "Decide: go ahead, change the plan or stop"],
+              "why": "Testing the riskiest assumption first saves the most time and money."
+            },
+            {
+              "type": "pick",
+              "prompt": "Two assumptions: A, \"users want this feature\" (unknown). B, \"our servers can handle it\" (engineering has done this many times). Which do you test first?",
+              "options": [
+                { "text": "A, because it is both uncertain and fatal if wrong", "grade": "best", "why": "Risk = uncertainty x damage. A scores high on both." },
+                { "text": "B, because tech problems are scary", "grade": "weak", "why": "B is low-risk: the team has done it before." },
+                { "text": "Neither, just launch", "grade": "weak", "why": "Launching on an untested key assumption is how products fail." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A team plans an AI shopping assistant. Which assumption is most likely to be wrong?",
+              "options": [
+                { "text": "Users trust the AI's suggestions enough to buy from them", "grade": "best", "why": "Trust decides whether anyone uses it, and it is often lower than teams expect." },
+                { "text": "AI models exist", "grade": "weak", "why": "That is a known fact, not an assumption." },
+                { "text": "The assistant can understand mixed Hindi and English", "grade": "okay", "why": "Also worth testing, but trust decides whether anyone tries it at all." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s02-u2-l4",
+          "title": "Testing ideas cheaply",
+          "teach": [
+            "You don't need to build a product to test an idea. A fake button, a waitlist page, a person doing the work behind the scenes or a small pilot can answer the big question in days.",
+            "Pick the cheapest test whose result would change your decision."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Cheap test or expensive test?",
+              "buckets": ["Cheap test", "Expensive test"],
+              "items": [
+                { "text": "A \"Coming soon: pharmacy\" button that counts taps", "bucket": 0 },
+                { "text": "Building a full pharmacy warehouse", "bucket": 1 },
+                { "text": "Hand-delivering medicines to 50 users for a week", "bucket": 0 },
+                { "text": "Hiring 200 delivery staff", "bucket": 1 },
+                { "text": "A landing page with a waitlist", "bucket": 0 }
+              ],
+              "why": "Cheap tests check demand before you spend on building. Expensive steps come after the evidence."
+            },
+            {
+              "type": "pick",
+              "prompt": "What does a \"fake door\" test measure?",
+              "options": [
+                { "text": "How many people show real interest by trying to use something before it exists", "grade": "best", "why": "A tap on a button for a feature that isn't built yet is behaviour, not opinion." },
+                { "text": "How good the design is", "grade": "weak", "why": "It tests demand, not design quality." },
+                { "text": "Server speed", "grade": "weak", "why": "Unrelated. It is a demand test." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "To test an AI trip planner, a person plans trips behind the scenes for 20 users. What is this, and why do it?",
+              "options": [
+                { "text": "A \"Wizard of Oz\" test: it checks whether people value the result before you build the AI", "grade": "best", "why": "If people don't value great plans made by a human, an AI version won't help." },
+                { "text": "Cheating the users", "grade": "weak", "why": "It is a standard method. Be honest with testers about how it works where it matters." },
+                { "text": "A normal beta test", "grade": "okay", "why": "Close, but the key point is that a human fakes the system." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A good test is designed so that...",
+              "options": [
+                { "text": "Its result could change your decision", "grade": "best", "why": "If no result would change what you do, the test is a waste of time." },
+                { "text": "It confirms what you already believe", "grade": "weak", "why": "That is confirmation, not testing." },
+                { "text": "It takes at least 3 months", "grade": "weak", "why": "Longer isn't better. Fast tests mean faster learning." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that ruins this test plan.",
+              "lines": [
+                "Hypothesis: office workers will pre-order lunch by 11 am",
+                "Test: show a pre-order option to 5% of lunch users",
+                "Success: 8% of them use it within two weeks",
+                "If it fails, we'll launch it anyway"
+              ],
+              "wrong": 3,
+              "why": "If failure doesn't change the plan, the test means nothing. Decide in advance what you will do with each result."
+            },
+            {
+              "type": "order",
+              "prompt": "Plan a one-city pilot. Put the steps in order.",
+              "steps": ["Pick one city and a clear success metric", "Run it for a fixed time", "Compare with a similar city that didn't get it", "Decide to scale, change or stop"],
+              "why": "A comparison city tells you what would have happened anyway, so you don't credit the pilot for a festival or the weather."
+            },
+            {
+              "type": "pick",
+              "prompt": "Your fake door got lots of taps, but almost nobody joined the waitlist. What is the best reading?",
+              "options": [
+                { "text": "Curiosity is high but commitment is low. Find out why before building", "grade": "best", "why": "Each step asks for more commitment. The drop shows where interest stops." },
+                { "text": "Build it, people tapped", "grade": "weak", "why": "Taps alone can be curiosity. The waitlist was the stronger signal." },
+                { "text": "Run it longer", "grade": "okay", "why": "Maybe, but first understand the drop between tapping and joining." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A hotel wants to test a ₹500 airport pickup add-on. What is the best first test?",
+              "options": [
+                { "text": "Offer it in booking confirmations for 2 weeks using a partner taxi, and count bookings", "grade": "best", "why": "Real bookings, no investment in cars, and a clear answer in two weeks." },
+                { "text": "Buy 10 cars first", "grade": "weak", "why": "A big spend before knowing if guests want it." },
+                { "text": "Ask guests at checkout whether they would have wanted it", "grade": "okay", "why": "Useful context, but buying behaviour beats opinion." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s02-u2-l5",
+          "title": "Evidence vs opinion",
+          "teach": [
+            "In a debate, the strongest argument is evidence, not seniority or confidence. PMs keep asking: \"How do we know?\"",
+            "Evidence comes in grades: what users did is strong, what users said is medium, and what we believe is weak."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Evidence or opinion?",
+              "buckets": ["Evidence", "Opinion"],
+              "items": [
+                { "text": "Checkout drop-off rose from 20% to 35% after the redesign", "bucket": 0 },
+                { "text": "I think the new design looks cleaner", "bucket": 1 },
+                { "text": "8 of 10 users in testing couldn't find the coupon box", "bucket": 0 },
+                { "text": "Our competitor's app is better", "bucket": 1 },
+                { "text": "Support tickets about coupons tripled this week", "bucket": 0 }
+              ],
+              "why": "Evidence can be checked by someone else. Opinions can be useful starting points, but they need checking."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is the strongest evidence that office users want group ordering?",
+              "options": [
+                { "text": "30% of weekday lunch orders already have 4+ meals going to one office address", "grade": "best", "why": "Users are already doing it the hard way. That is strong behavioural evidence." },
+                { "text": "Users said yes in a survey", "grade": "okay", "why": "Helpful, but it is a stated preference." },
+                { "text": "Our designer likes the idea", "grade": "weak", "why": "An opinion from inside the team." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A VP says \"Users hate long forms.\" What is the best response?",
+              "options": [
+                { "text": "Let's check form drop-off data to see where users actually leave", "grade": "best", "why": "Respectful and evidence-based. The data might agree, or show a different step is the problem." },
+                { "text": "You're the VP, so yes", "grade": "weak", "why": "Seniority isn't evidence." },
+                { "text": "No they don't", "grade": "weak", "why": "Countering an opinion with another opinion moves nothing forward." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the claim in this pitch that most needs evidence.",
+              "lines": [
+                "We get 1 lakh orders a day (dashboard)",
+                "35% of customers order again within a month (dashboard)",
+                "Everyone will love this feature",
+                "Refund tickets are about 2,000 a day (support data)"
+              ],
+              "wrong": 2,
+              "why": "Every other line has a source. \"Everyone will love it\" is a prediction with nothing behind it."
+            },
+            {
+              "type": "pick",
+              "prompt": "One user complains loudly on social media. What should you do?",
+              "options": [
+                { "text": "Check whether it is one case or a pattern, using data and support tickets", "grade": "best", "why": "Loud isn't the same as common. Size the problem before reacting." },
+                { "text": "Change the product immediately", "grade": "weak", "why": "Reacting to one voice can hurt the many users who are fine." },
+                { "text": "Ignore social media", "grade": "weak", "why": "Complaints can be an early warning. Check them, don't dismiss them." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Order these from strongest to weakest evidence.",
+              "steps": ["What users did (behaviour data)", "What users told you about their past in interviews", "What a survey predicts they will do", "What we personally believe"],
+              "why": "The closer evidence is to real behaviour, the more weight it deserves."
+            },
+            {
+              "type": "pick",
+              "prompt": "There is no data yet for a brand-new idea. What now?",
+              "options": [
+                { "text": "Write down your assumptions clearly and design a small test", "grade": "best", "why": "No data is normal for new ideas. Make the bet visible and cheap to check." },
+                { "text": "Don't try anything new", "grade": "weak", "why": "Then nothing new ever gets built." },
+                { "text": "Go with your gut", "grade": "okay", "why": "Sometimes you have to, but call it a bet and keep its cost small." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "An AI tool summarises 500 app reviews and says \"users want dark mode.\" What should you check?",
+              "options": [
+                { "text": "Read a sample of the reviews yourself to check the summary is right", "grade": "best", "why": "AI summaries can miss things or overweight a few loud reviews. Spot-check the source." },
+                { "text": "Nothing, the AI read everything", "grade": "weak", "why": "Reading everything doesn't guarantee summarising it correctly." },
+                { "text": "Ask a second AI tool", "grade": "okay", "why": "A second summary can share the same mistakes. Reading the source is the real check." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

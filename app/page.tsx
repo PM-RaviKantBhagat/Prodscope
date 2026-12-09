@@ -47,7 +47,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
         </p>
         <div className="h-cta">
           <StartButton />
-          <Link className="btn ghost" href="/cases">See the cases</Link>
+          <Link className="btn ghost" href="/path">Start the PM path</Link>
         </div>
         <p className="h-free">Free. No sign-up. Speak or type. Works on your phone.</p>
         </div>
@@ -112,6 +112,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ u
         <StartButton />
         <div className="h-more">
           <span>Want to practise something specific?</span>
+          <Link href="/path">The PM path</Link>
           <Link href="/drills">Drills</Link>
           <Link href="/basics">The basics</Link>
           <Link href="/kpi">KPI tree game</Link>

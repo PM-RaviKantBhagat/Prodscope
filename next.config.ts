@@ -17,8 +17,6 @@ const config: NextConfig = {
   async redirects() {
     const to = (source: string, destination: string) => ({ source, destination, permanent: false });
     return [
-      to("/path/:rest*", "/cases"),
-      to("/path", "/cases"),
       to("/today", "/cases"),
       to("/train", "/cases"),
       to("/graduate", "/cases"),
