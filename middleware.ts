@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * anything with real content needs a signed-in, email-confirmed account.
  * Sessions are only issued after the email is confirmed (or Google confirmed it).
  */
-const CONTENT = [/^\/(cases|drills|basics|kpi|rca|build|t)\/.+/, /^\/(start|my|proof)(\/|$)/];
+const CONTENT = [/^\/(cases|drills|basics|kpi|rca|build|t|path)\/.+/, /^\/(start|my|proof)(\/|$)/];
 const API = [/^\/api\/(train|coach|transcribe)(\/|$)/, /^\/api\/proof$/];
 
 const b64url = (buf: ArrayBuffer) => {
@@ -43,5 +43,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/cases/:path+", "/drills/:path+", "/basics/:path+", "/kpi/:path+", "/rca/:path+", "/build/:path+", "/t/:path+", "/start", "/my/:path*", "/proof/:path*", "/api/train/:path*", "/api/coach/:path*", "/api/transcribe/:path*", "/api/proof"],
+  matcher: ["/path/:path+", "/cases/:path+", "/drills/:path+", "/basics/:path+", "/kpi/:path+", "/rca/:path+", "/build/:path+", "/t/:path+", "/start", "/my/:path*", "/proof/:path*", "/api/train/:path*", "/api/coach/:path*", "/api/transcribe/:path*", "/api/proof"],
 };

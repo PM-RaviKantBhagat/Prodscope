@@ -8,6 +8,7 @@ import StreakPill from "./StreakPill";
 
 /** The practice tools: each one makes you produce an answer and get feedback. */
 const PRACTICE: [string, string, string, string][] = [
+  ["/path", "🛤️", "The PM path", "Five-minute lessons from basics to AI PM, one a day"],
   ["/cases", "🧩", "Cases", "Real PM problems, coached one step at a time"],
   ["/drills", "🎯", "Drills", "One thinking move at a time, on 200 real products"],
   ["/basics", "📘", "The basics", "What courses assume you know, explained from your job"],
@@ -185,6 +186,7 @@ export default function HeaderNav({ groups, playGroups }: { groups: NavGroup[]; 
             </div>
           )}
         </div>
+        <Link href="/path" className="mylink" title="Your daily lessons">Path</Link>
         <StreakPill />
         <Link href="/my" className="mylink" title="Your skills, proof page and settings">Progress</Link>
         <AccountLink />
