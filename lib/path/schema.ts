@@ -35,6 +35,8 @@ export const LessonSchema = z.object({
   /** 1-3 short teaching cards shown before the exercises. */
   teach: z.array(z.string()).min(1).max(3),
   cards: z.array(CardSchema).min(6).max(10),
+  /** Optional link to a practice tool on the site, shown when the lesson is finished. */
+  practice: z.object({ href: z.string().regex(/^\/[a-z0-9/-]*$/), label: z.string() }).optional(),
 });
 
 export const UnitContentSchema = z.object({ id: z.string().regex(/^s\d{2}-u\d$/), lessons: z.array(LessonSchema).min(1).max(6) });

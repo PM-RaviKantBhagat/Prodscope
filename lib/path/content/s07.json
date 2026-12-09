@@ -1,0 +1,3701 @@
+{
+  "segment": 7,
+  "units": [
+    {
+      "id": "s07-u1",
+      "lessons": [
+        {
+          "id": "s07-u1-l1",
+          "title": "Output, outcome, impact",
+          "teach": [
+            "Three levels: outputs are what we ship, outcomes are how user behaviour changes, impact is what the business gets (revenue, profit, retention).",
+            "Teams control outputs, influence outcomes, and hope for impact. Good PMs plan from impact backwards."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Output, outcome or impact?",
+              "buckets": [
+                "Output",
+                "Outcome",
+                "Impact"
+              ],
+              "items": [
+                {
+                  "text": "Launched one-tap reorder",
+                  "bucket": 0
+                },
+                {
+                  "text": "Users reorder twice as often",
+                  "bucket": 1
+                },
+                {
+                  "text": "Monthly revenue up 6%",
+                  "bucket": 2
+                },
+                {
+                  "text": "Shipped a new onboarding flow",
+                  "bucket": 0
+                },
+                {
+                  "text": "More new users finish setup",
+                  "bucket": 1
+                }
+              ],
+              "why": "Outputs lead to outcomes, which lead to impact. Each level is a step further from what the team directly controls."
+            },
+            {
+              "type": "order",
+              "prompt": "Plan backwards like a PM. Put these in order.",
+              "steps": [
+                "Impact the business needs: more repeat revenue",
+                "Outcome that drives it: customers order again within 30 days",
+                "Problem blocking it: reordering takes too many steps",
+                "Output to try: a reorder button on past orders"
+              ],
+              "why": "Start from impact and work down to the output. Planning from the feature upwards often leads to features that move nothing."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which level does a product team have the most direct control over?",
+              "options": [
+                {
+                  "text": "Outputs",
+                  "grade": "best",
+                  "why": "The team decides what to ship. Whether users change behaviour is less certain."
+                },
+                {
+                  "text": "Impact",
+                  "grade": "weak",
+                  "why": "Revenue depends on many things outside one team's control."
+                },
+                {
+                  "text": "Outcomes",
+                  "grade": "okay",
+                  "why": "Teams influence outcomes strongly, but users decide whether to change behaviour."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is \"increase revenue\" a weak goal for a single feature team?",
+              "options": [
+                {
+                  "text": "Too many things affect revenue, so the team can't tell if its work helped",
+                  "grade": "best",
+                  "why": "Give teams an outcome they can move and measure, which then feeds revenue."
+                },
+                {
+                  "text": "Revenue doesn't matter",
+                  "grade": "weak",
+                  "why": "It matters a lot. It's just too far from one team's work."
+                },
+                {
+                  "text": "Revenue is hard to measure",
+                  "grade": "weak",
+                  "why": "Revenue is easy to measure. The issue is linking it to one team."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the goal that is written as an output, not an outcome.",
+              "lines": [
+                "More first-time Groww users complete their first SIP",
+                "Fewer Swiggy orders are cancelled after placing",
+                "Build a referral page for Zepto",
+                "More Rapido riders book a second ride within 7 days"
+              ],
+              "wrong": 2,
+              "why": "\"Build a referral page\" names what to ship. The outcome would be \"more new users come through referrals\"."
+            },
+            {
+              "type": "pick",
+              "prompt": "A feature moved its outcome, but revenue didn't change. What could explain it?",
+              "options": [
+                {
+                  "text": "The outcome wasn't strongly linked to revenue, or other factors pulled revenue down",
+                  "grade": "best",
+                  "why": "Check the link between the outcome and impact, and what else changed at the same time."
+                },
+                {
+                  "text": "The feature definitely failed",
+                  "grade": "weak",
+                  "why": "It succeeded at its outcome. The question is the link to impact."
+                },
+                {
+                  "text": "Revenue data is always wrong",
+                  "grade": "weak",
+                  "why": "Assume the data is right until you find a reason it isn't."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which outcome would most likely lead to more revenue for a subscription app like Spotify?",
+              "options": [
+                {
+                  "text": "More free users upgrade to paid, and fewer paid users cancel",
+                  "grade": "best",
+                  "why": "Subscription revenue = paying subscribers x price. Upgrades add, cancellations subtract."
+                },
+                {
+                  "text": "More users change their profile picture",
+                  "grade": "weak",
+                  "why": "Little link to paying."
+                },
+                {
+                  "text": "More users visit the help page",
+                  "grade": "weak",
+                  "why": "That may even signal problems."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u1-l2",
+          "title": "Leading vs lagging",
+          "teach": [
+            "Lagging indicators show results after the fact, like monthly revenue or churn. Leading indicators move earlier and predict them, like how many new users finish setup this week.",
+            "PMs watch leading indicators to act early, and use lagging ones to confirm the result."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Leading or lagging indicator?",
+              "buckets": [
+                "Leading",
+                "Lagging"
+              ],
+              "items": [
+                {
+                  "text": "Quarterly revenue",
+                  "bucket": 1
+                },
+                {
+                  "text": "Share of new users who place an order in their first week",
+                  "bucket": 0
+                },
+                {
+                  "text": "Annual churn",
+                  "bucket": 1
+                },
+                {
+                  "text": "Thumbnail click-through rate on a new video",
+                  "bucket": 0
+                },
+                {
+                  "text": "Number of users adding items to cart today",
+                  "bucket": 0
+                }
+              ],
+              "why": "Leading indicators change first and give you time to act. Lagging ones confirm what already happened."
+            },
+            {
+              "type": "pick",
+              "prompt": "You launch a feature to reduce churn. Churn is measured monthly. What do you watch in week one?",
+              "options": [
+                {
+                  "text": "A leading indicator, like how often users open the app or use the feature",
+                  "grade": "best",
+                  "why": "Behaviour that predicts staying shows up long before monthly churn does."
+                },
+                {
+                  "text": "Wait a month for churn data",
+                  "grade": "okay",
+                  "why": "You will need it, but you'd lose weeks of chances to adjust."
+                },
+                {
+                  "text": "Revenue",
+                  "grade": "weak",
+                  "why": "Even more lagging than churn."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What makes a good leading indicator?",
+              "options": [
+                {
+                  "text": "It moves early and reliably predicts the lagging result you care about",
+                  "grade": "best",
+                  "why": "If it doesn't predict the result, it's just an early number."
+                },
+                {
+                  "text": "It changes every minute",
+                  "grade": "weak",
+                  "why": "Speed alone isn't enough. It must predict the outcome."
+                },
+                {
+                  "text": "It's easy to make go up",
+                  "grade": "weak",
+                  "why": "Easy-to-move numbers are often vanity metrics."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "For a learning app, tap the line that is NOT a good leading indicator of paid renewals.",
+              "lines": [
+                "Lessons completed per user in week one",
+                "Share of users with a 7-day streak",
+                "Number of times the app icon was shown in the store",
+                "Share of users who return in week two"
+              ],
+              "wrong": 2,
+              "why": "Store impressions tell you about discovery, not about whether current users will keep paying."
+            },
+            {
+              "type": "order",
+              "prompt": "For a food delivery app, order these from most leading to most lagging.",
+              "steps": [
+                "Users who browse restaurants today",
+                "Users who place an order today",
+                "Users who order again within 30 days",
+                "Quarterly revenue"
+              ],
+              "why": "Each step happens later and depends on the ones before it."
+            },
+            {
+              "type": "pick",
+              "prompt": "A leading indicator went up, but the lagging result didn't follow. What should you do?",
+              "options": [
+                {
+                  "text": "Re-check whether the leading indicator really predicts the result",
+                  "grade": "best",
+                  "why": "The link may be weaker than assumed. Indicators should be tested, not trusted forever."
+                },
+                {
+                  "text": "Celebrate the leading indicator",
+                  "grade": "weak",
+                  "why": "It only matters if it predicts the result."
+                },
+                {
+                  "text": "Ignore both",
+                  "grade": "weak",
+                  "why": "The mismatch is useful information."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do PMs use both kinds of indicators?",
+              "options": [
+                {
+                  "text": "Leading ones guide day-to-day decisions; lagging ones confirm the real result",
+                  "grade": "best",
+                  "why": "You need early signals to act and final results to know you were right."
+                },
+                {
+                  "text": "Because there are always two dashboards",
+                  "grade": "weak",
+                  "why": "Not the reason. Each answers a different question."
+                },
+                {
+                  "text": "Lagging ones are more accurate, so only use those",
+                  "grade": "okay",
+                  "why": "They are the final truth, but too slow to steer by alone."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u1-l3",
+          "title": "Vanity vs useful metrics",
+          "teach": [
+            "A vanity metric looks impressive but doesn't help you decide anything, like total sign-ups since launch.",
+            "A useful metric reflects real value, can go down as well as up, and tells you what to do next."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Vanity or useful?",
+              "buckets": [
+                "Vanity",
+                "Useful"
+              ],
+              "items": [
+                {
+                  "text": "Total downloads since launch",
+                  "bucket": 0
+                },
+                {
+                  "text": "Share of new users active after 30 days",
+                  "bucket": 1
+                },
+                {
+                  "text": "Page views on the home page",
+                  "bucket": 0
+                },
+                {
+                  "text": "Orders per active customer per month",
+                  "bucket": 1
+                },
+                {
+                  "text": "Social media followers",
+                  "bucket": 0
+                }
+              ],
+              "why": "Cumulative totals only go up, so they hide problems. Rates and per-user measures show what's really happening."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is \"total registered users\" a weak headline metric?",
+              "options": [
+                {
+                  "text": "It never goes down, even if most users have stopped using the product",
+                  "grade": "best",
+                  "why": "It can grow while the product is quietly dying. Active users tell the truth."
+                },
+                {
+                  "text": "It's hard to count",
+                  "grade": "weak",
+                  "why": "It's easy to count. That's part of why it's popular."
+                },
+                {
+                  "text": "Investors don't care about it",
+                  "grade": "okay",
+                  "why": "Some do, but experienced ones look at active users and retention."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which test tells you whether a metric is useful?",
+              "options": [
+                {
+                  "text": "If it changed, would you do something different?",
+                  "grade": "best",
+                  "why": "A metric earns its place by driving decisions."
+                },
+                {
+                  "text": "Is it a big number?",
+                  "grade": "weak",
+                  "why": "Size doesn't make a metric useful."
+                },
+                {
+                  "text": "Does the CEO like it?",
+                  "grade": "weak",
+                  "why": "Popularity isn't usefulness."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "A startup's investor update. Tap the vanity metric.",
+              "lines": [
+                "Weekly active users: 42,000 (up 9%)",
+                "Month-2 retention: 38%",
+                "Total app installs ever: 1.2 million",
+                "Revenue per active user: ₹85 per month"
+              ],
+              "wrong": 2,
+              "why": "Lifetime installs can't fall. Compare it with weekly actives and you see most installs aren't active."
+            },
+            {
+              "type": "pick",
+              "prompt": "A video app's total watch time is up 20%. What should you check before celebrating?",
+              "options": [
+                {
+                  "text": "Whether more people are watching, or the same people watching longer, and whether they come back",
+                  "grade": "best",
+                  "why": "Breaking a total into parts shows whether growth is healthy."
+                },
+                {
+                  "text": "Nothing, up is good",
+                  "grade": "weak",
+                  "why": "A total can rise for unhealthy reasons, like autoplay nobody watches."
+                },
+                {
+                  "text": "The colour of the play button",
+                  "grade": "weak",
+                  "why": "Not relevant to understanding the change."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is the most useful version of \"engagement\" for a fintech app like Groww?",
+              "options": [
+                {
+                  "text": "Share of users who invest at least once a month",
+                  "grade": "best",
+                  "why": "It reflects the core value: investing, not just opening the app."
+                },
+                {
+                  "text": "App opens per day",
+                  "grade": "okay",
+                  "why": "Some signal, but opening without investing may just be checking prices."
+                },
+                {
+                  "text": "Time spent in the app",
+                  "grade": "weak",
+                  "why": "More time could even mean confusion."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do teams still report vanity metrics?",
+              "options": [
+                {
+                  "text": "They look good and are easy to grow, so they feel like progress",
+                  "grade": "best",
+                  "why": "That's exactly the trap. Good PMs gently replace them with useful ones."
+                },
+                {
+                  "text": "They are always the most accurate",
+                  "grade": "weak",
+                  "why": "Accuracy isn't the issue. Usefulness is."
+                },
+                {
+                  "text": "Useful metrics don't exist",
+                  "grade": "weak",
+                  "why": "They do: retention, active users, conversion and more."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u1-l4",
+          "title": "What makes a good metric",
+          "teach": [
+            "A good metric reflects real value to users, is clearly defined, moves when the product changes, and can be influenced by the team.",
+            "Write the exact definition: who counts, what counts, over what time. \"Active user\" means nothing until you define active."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which is the clearest definition of an active user for a food delivery app?",
+              "options": [
+                {
+                  "text": "A user who placed at least one order in the last 28 days",
+                  "grade": "best",
+                  "why": "Clear action, clear time window, tied to value."
+                },
+                {
+                  "text": "Anyone who opened the app",
+                  "grade": "okay",
+                  "why": "Clear, but opening isn't the value. Ordering is."
+                },
+                {
+                  "text": "Users who are engaged",
+                  "grade": "weak",
+                  "why": "Too vague. What does engaged mean?"
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Rate or count?",
+              "buckets": [
+                "Count",
+                "Rate"
+              ],
+              "items": [
+                {
+                  "text": "Orders today",
+                  "bucket": 0
+                },
+                {
+                  "text": "Share of carts that become orders",
+                  "bucket": 1
+                },
+                {
+                  "text": "New sign-ups this week",
+                  "bucket": 0
+                },
+                {
+                  "text": "Share of sign-ups who finish KYC",
+                  "bucket": 1
+                }
+              ],
+              "why": "Counts show size. Rates show efficiency and quality. You usually need both."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the problem with this metric definition.",
+              "lines": [
+                "Metric: delivery speed",
+                "Measured: average time from order to doorstep",
+                "Window: every week",
+                "Who: all orders, including those cancelled before delivery"
+              ],
+              "wrong": 3,
+              "why": "Cancelled orders have no delivery time, so including them breaks the measure. Definitions need care."
+            },
+            {
+              "type": "pick",
+              "prompt": "Delivery times are mostly 25 minutes, but a few take 3 hours. Which measure describes the typical customer best?",
+              "options": [
+                {
+                  "text": "The median, or the share delivered within 30 minutes",
+                  "grade": "best",
+                  "why": "A few extreme cases pull the average up. The median and a threshold show the typical experience."
+                },
+                {
+                  "text": "The average",
+                  "grade": "okay",
+                  "why": "Useful, but distorted by the 3-hour outliers."
+                },
+                {
+                  "text": "The longest delivery",
+                  "grade": "weak",
+                  "why": "Shows the worst case, not the typical one."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should a team be able to influence its metric?",
+              "options": [
+                {
+                  "text": "Otherwise their work can't move it, and the metric can't guide their choices",
+                  "grade": "best",
+                  "why": "Metrics outside a team's reach cause frustration and no learning."
+                },
+                {
+                  "text": "So they always hit target",
+                  "grade": "weak",
+                  "why": "Influence doesn't guarantee success. It makes learning possible."
+                },
+                {
+                  "text": "It doesn't matter",
+                  "grade": "weak",
+                  "why": "It matters a lot for accountability and learning."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the steps for choosing a metric in order.",
+              "steps": [
+                "Name the value users should get",
+                "Find the behaviour that shows they got it",
+                "Define it exactly: who, what, when",
+                "Check it moves when the product changes"
+              ],
+              "why": "Value first, then behaviour, then a precise definition, then a check that it's sensitive."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which metric best shows value for a ride app like Rapido?",
+              "options": [
+                {
+                  "text": "Completed rides per week",
+                  "grade": "best",
+                  "why": "A completed ride is when both rider and captain get value."
+                },
+                {
+                  "text": "Ride searches per week",
+                  "grade": "okay",
+                  "why": "Shows demand, but a search with no ride delivered no value."
+                },
+                {
+                  "text": "App installs per week",
+                  "grade": "weak",
+                  "why": "Says nothing about rides actually happening."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u1-l5",
+          "title": "Metrics for different products",
+          "teach": [
+            "What \"success\" means depends on how the product creates value and makes money. A marketplace, a subscription and a payments app need different metrics.",
+            "Start from the core action that delivers value, then count how often it happens and how well."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Match each product to the metric that best reflects its value.",
+              "buckets": [
+                "Completed transactions",
+                "Retained subscribers",
+                "Time well spent"
+              ],
+              "items": [
+                {
+                  "text": "A food delivery marketplace",
+                  "bucket": 0
+                },
+                {
+                  "text": "A music subscription",
+                  "bucket": 1
+                },
+                {
+                  "text": "A ride-hailing app",
+                  "bucket": 0
+                },
+                {
+                  "text": "A video streaming subscription",
+                  "bucket": 1
+                },
+                {
+                  "text": "A short-video feed funded by ads",
+                  "bucket": 2
+                }
+              ],
+              "why": "Marketplaces win on completed transactions, subscriptions on keeping payers, ad-funded feeds on attention that users find worthwhile."
+            },
+            {
+              "type": "pick",
+              "prompt": "For a two-sided marketplace like Urban Company, why track both sides?",
+              "options": [
+                {
+                  "text": "Without enough service providers, customers wait; without customers, providers leave",
+                  "grade": "best",
+                  "why": "Each side's health depends on the other, so you need metrics for both."
+                },
+                {
+                  "text": "Only customers pay, so only they matter",
+                  "grade": "weak",
+                  "why": "Providers deliver the value. Lose them and the marketplace fails."
+                },
+                {
+                  "text": "Tracking more is always better",
+                  "grade": "weak",
+                  "why": "Not always. Here it's needed because both sides drive value."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What is the core value action for a payments app like PhonePe?",
+              "options": [
+                {
+                  "text": "A successful payment",
+                  "grade": "best",
+                  "why": "Everything else supports the moment money moves successfully."
+                },
+                {
+                  "text": "Opening the app",
+                  "grade": "weak",
+                  "why": "Opening alone delivers no value."
+                },
+                {
+                  "text": "Viewing offers",
+                  "grade": "weak",
+                  "why": "A side activity, not the core value."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "For a B2B software product sold on yearly contracts, tap the weakest success metric.",
+              "lines": [
+                "Share of customer accounts using the product weekly",
+                "Renewal rate at contract end",
+                "Revenue kept and grown from existing customers",
+                "Number of page views on the pricing page"
+              ],
+              "wrong": 3,
+              "why": "Pricing page views are a marketing signal. For B2B software, usage and renewals show real value."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why might \"time spent\" be a bad goal for a banking app?",
+              "options": [
+                {
+                  "text": "Users want to finish tasks quickly; more time may mean confusion",
+                  "grade": "best",
+                  "why": "For task-based products, less time to complete the task is better."
+                },
+                {
+                  "text": "Time is hard to measure",
+                  "grade": "weak",
+                  "why": "It's easy to measure. It's just the wrong goal here."
+                },
+                {
+                  "text": "Banks don't use metrics",
+                  "grade": "weak",
+                  "why": "They use many. Just not this one as a success goal."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Find the metric for any product. Put the steps in order.",
+              "steps": [
+                "Name who gets value",
+                "Name the core action where they get it",
+                "Count how often it happens per user",
+                "Check quality, like whether it succeeded"
+              ],
+              "why": "Who, what action, how often, how well. This works for almost any product."
+            },
+            {
+              "type": "pick",
+              "prompt": "For an edtech app, which metric best reflects learning value?",
+              "options": [
+                {
+                  "text": "Share of students who finish lessons and improve on test scores",
+                  "grade": "best",
+                  "why": "Completion plus improvement reflects real learning, not just activity."
+                },
+                {
+                  "text": "Videos started",
+                  "grade": "weak",
+                  "why": "Starting isn't learning."
+                },
+                {
+                  "text": "App downloads",
+                  "grade": "weak",
+                  "why": "A vanity metric for this purpose."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07-u2",
+      "lessons": [
+        {
+          "id": "s07-u2-l1",
+          "title": "What a north star is",
+          "teach": [
+            "A north star metric is the one number that best captures the value users get from your product. When it grows in a healthy way, the business grows too.",
+            "It aligns every team: each one can ask, \"does our work move the north star?\""
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which is the best north star for a food delivery app?",
+              "options": [
+                {
+                  "text": "Orders delivered on time per week",
+                  "grade": "best",
+                  "why": "It reflects value to customers, restaurants and riders, and drives revenue."
+                },
+                {
+                  "text": "App downloads",
+                  "grade": "weak",
+                  "why": "A vanity metric. Downloads don't mean anyone got food."
+                },
+                {
+                  "text": "Revenue",
+                  "grade": "okay",
+                  "why": "Important, but it's a result. A north star should capture user value that leads to revenue."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good or poor north star?",
+              "buckets": [
+                "Good north star",
+                "Poor north star"
+              ],
+              "items": [
+                {
+                  "text": "Nights booked (for a stay booking app)",
+                  "bucket": 0
+                },
+                {
+                  "text": "Total registered users",
+                  "bucket": 1
+                },
+                {
+                  "text": "Weekly listening time by active users (for a music app)",
+                  "bucket": 0
+                },
+                {
+                  "text": "Number of features shipped",
+                  "bucket": 1
+                },
+                {
+                  "text": "Completed rides per week (for a ride app)",
+                  "bucket": 0
+                }
+              ],
+              "why": "Good north stars count the moment users get value. Poor ones count activity, size or output."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why have one north star rather than ten equal metrics?",
+              "options": [
+                {
+                  "text": "It gives every team the same direction when they make trade-offs",
+                  "grade": "best",
+                  "why": "Ten equal goals pull in ten directions. One shared goal aligns decisions."
+                },
+                {
+                  "text": "Other metrics don't matter",
+                  "grade": "weak",
+                  "why": "They do, as inputs and guardrails."
+                },
+                {
+                  "text": "It's easier to make a dashboard",
+                  "grade": "weak",
+                  "why": "The reason is alignment, not dashboards."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that would make this a weak north star.",
+              "lines": [
+                "It measures the moment users get real value",
+                "It tends to lead to revenue over time",
+                "Every team can see how their work moves it",
+                "It can only go up, never down"
+              ],
+              "wrong": 3,
+              "why": "A metric that can't fall can't warn you. Good north stars can drop when value drops."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is a good north star for a stock investing app like Zerodha or Groww?",
+              "options": [
+                {
+                  "text": "Number of users who invest or trade each month",
+                  "grade": "best",
+                  "why": "It captures users actively getting value, and links to revenue."
+                },
+                {
+                  "text": "Daily app opens",
+                  "grade": "okay",
+                  "why": "Shows interest, but checking prices isn't the core value."
+                },
+                {
+                  "text": "Number of stocks listed",
+                  "grade": "weak",
+                  "why": "Every app lists roughly the same stocks. It isn't user value."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "How to choose a north star. Put the steps in order.",
+              "steps": [
+                "Find the core value users get",
+                "Find the action that shows they got it",
+                "Make it countable over a period",
+                "Check it leads to revenue and can go down"
+              ],
+              "why": "Value, action, measurement, sanity check."
+            },
+            {
+              "type": "pick",
+              "prompt": "In an interview you're asked for Instagram's north star. What should you do first?",
+              "options": [
+                {
+                  "text": "Say who the users are and what value they get, then pick a metric that captures it",
+                  "grade": "best",
+                  "why": "Interviewers want the reasoning, not just a number."
+                },
+                {
+                  "text": "Say \"daily active users\" immediately",
+                  "grade": "okay",
+                  "why": "Not wrong, but without reasoning it sounds memorised."
+                },
+                {
+                  "text": "Say \"revenue\"",
+                  "grade": "weak",
+                  "why": "Revenue is a result, not the user value."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u2-l2",
+          "title": "North star by business model",
+          "teach": [
+            "The right north star depends on how the business makes money. A marketplace counts transactions, a subscription counts engaged payers, ad-funded apps count valuable attention.",
+            "Work it out from first principles: who pays, for what, and how often?"
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Blinkit earns from orders. Which north star fits?",
+              "options": [
+                {
+                  "text": "Orders delivered per week",
+                  "grade": "best",
+                  "why": "Each delivered order is value for the customer and revenue for the business."
+                },
+                {
+                  "text": "Products in the catalogue",
+                  "grade": "weak",
+                  "why": "Supply matters, but it isn't user value by itself."
+                },
+                {
+                  "text": "Time spent browsing",
+                  "grade": "weak",
+                  "why": "Quick commerce wants fast checkout, not long browsing."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Spotify earns from subscriptions and ads. Which north star fits?",
+              "options": [
+                {
+                  "text": "Time spent listening by active users",
+                  "grade": "best",
+                  "why": "Listening is the value; it drives both ad revenue and willingness to pay."
+                },
+                {
+                  "text": "Number of songs uploaded",
+                  "grade": "weak",
+                  "why": "Supply, not listener value."
+                },
+                {
+                  "text": "Number of playlists created",
+                  "grade": "okay",
+                  "why": "A useful input, but listening is the value itself."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Match each business model to its typical north star.",
+              "buckets": [
+                "Transactions completed",
+                "Paying users retained",
+                "Engaged attention"
+              ],
+              "items": [
+                {
+                  "text": "Commission marketplace",
+                  "bucket": 0
+                },
+                {
+                  "text": "Monthly subscription",
+                  "bucket": 1
+                },
+                {
+                  "text": "Free app funded by ads",
+                  "bucket": 2
+                },
+                {
+                  "text": "Payments app earning per transaction",
+                  "bucket": 0
+                }
+              ],
+              "why": "Follow the money back to the user action that creates it."
+            },
+            {
+              "type": "spot",
+              "prompt": "A PM proposes north stars. Tap the mismatch.",
+              "lines": [
+                "Uber: completed trips per week",
+                "Airbnb: nights booked",
+                "Netflix: hours watched by subscribers",
+                "Razorpay: number of website visitors"
+              ],
+              "wrong": 3,
+              "why": "Razorpay earns from processing payments. Something like successful payment volume fits far better."
+            },
+            {
+              "type": "pick",
+              "prompt": "CRED earns mainly from what members do after paying bills (shopping, loans). What might its north star count?",
+              "options": [
+                {
+                  "text": "Members who complete a valuable action each month, like paying a bill or using another CRED product",
+                  "grade": "best",
+                  "why": "It captures regular engagement from the right users, which feeds every revenue line."
+                },
+                {
+                  "text": "Total app downloads",
+                  "grade": "weak",
+                  "why": "Vanity. Doesn't show value or revenue potential."
+                },
+                {
+                  "text": "Number of rewards shown",
+                  "grade": "weak",
+                  "why": "An output, not member value."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is \"revenue\" usually not used as the north star?",
+              "options": [
+                {
+                  "text": "It's a lagging result; the north star should capture the user value that causes it",
+                  "grade": "best",
+                  "why": "Chasing revenue directly can hurt users. Chasing user value tends to grow revenue sustainably."
+                },
+                {
+                  "text": "Revenue isn't important",
+                  "grade": "weak",
+                  "why": "It's very important. It's just the result, not the lever."
+                },
+                {
+                  "text": "Revenue is secret",
+                  "grade": "weak",
+                  "why": "Not the reason."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Work out a north star from first principles. Put the questions in order.",
+              "steps": [
+                "Who pays, and for what?",
+                "What user action creates that payment?",
+                "When does the user get value from that action?",
+                "How do we count it per week or month?"
+              ],
+              "why": "Money, action, value, measurement."
+            }
+          ]
+        },
+        {
+          "id": "s07-u2-l3",
+          "title": "L1 and L2 metrics",
+          "teach": [
+            "A north star is too big for one team to move directly. So it's broken into L1 metrics (the main drivers) and L2 metrics (drivers of each L1).",
+            "Each team owns a few L1 or L2 metrics it can actually move."
+          ],
+          "cards": [
+            {
+              "type": "tree",
+              "prompt": "Which of these are direct drivers (L1) of weekly orders for a food delivery app?",
+              "root": "Weekly orders",
+              "options": [
+                "Weekly active customers",
+                "Orders per active customer",
+                "Number of office buildings in the city",
+                "App store rating",
+                "Restaurant logo quality"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "why": "Orders = active customers x orders per customer. The others may have small effects but aren't direct drivers."
+            },
+            {
+              "type": "pick",
+              "prompt": "Weekly active customers is an L1 metric. Which is a good L2 under it?",
+              "options": [
+                {
+                  "text": "New customers + returning customers",
+                  "grade": "best",
+                  "why": "Active customers split cleanly into new and returning, and different teams can own each."
+                },
+                {
+                  "text": "Delivery time",
+                  "grade": "okay",
+                  "why": "It affects whether customers return, but it's a driver one level further down."
+                },
+                {
+                  "text": "Number of restaurants",
+                  "grade": "weak",
+                  "why": "A supply metric, not a split of active customers."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "North star, L1 or L2? (Food delivery)",
+              "buckets": [
+                "North star",
+                "L1",
+                "L2"
+              ],
+              "items": [
+                {
+                  "text": "Orders delivered per week",
+                  "bucket": 0
+                },
+                {
+                  "text": "Active customers",
+                  "bucket": 1
+                },
+                {
+                  "text": "Orders per active customer",
+                  "bucket": 1
+                },
+                {
+                  "text": "New customers this week",
+                  "bucket": 2
+                },
+                {
+                  "text": "Returning customers this week",
+                  "bucket": 2
+                }
+              ],
+              "why": "Each level breaks the one above it into parts that teams can own."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why split the north star into levels?",
+              "options": [
+                {
+                  "text": "So each team has a metric it can move and see the effect of",
+                  "grade": "best",
+                  "why": "Small, owned metrics make progress visible and teams accountable."
+                },
+                {
+                  "text": "To make reports longer",
+                  "grade": "weak",
+                  "why": "The goal is ownership, not length."
+                },
+                {
+                  "text": "Because the north star is wrong",
+                  "grade": "weak",
+                  "why": "It isn't wrong. It's just too big to move directly."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "A metric tree for a ride app. Tap the line that isn't a real driver of the line above it.",
+              "lines": [
+                "North star: completed rides per week",
+                "L1: ride requests per week",
+                "L1: share of requests that become completed rides",
+                "L1: number of app screens"
+              ],
+              "wrong": 3,
+              "why": "Completed rides = requests x completion rate. App screens don't drive either directly."
+            },
+            {
+              "type": "pick",
+              "prompt": "Orders per active customer is falling. Which team most likely owns fixing it?",
+              "options": [
+                {
+                  "text": "The retention or engagement team",
+                  "grade": "best",
+                  "why": "Frequency is about getting existing customers to come back more often."
+                },
+                {
+                  "text": "The new-user acquisition team",
+                  "grade": "weak",
+                  "why": "They own bringing in new customers, not how often existing ones order."
+                },
+                {
+                  "text": "Finance",
+                  "grade": "weak",
+                  "why": "Finance tracks it but doesn't own the product levers."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the levels in order from top to bottom.",
+              "steps": [
+                "North star: orders delivered per week",
+                "L1: active customers",
+                "L2: returning customers",
+                "Input: customers who used one-tap reorder"
+              ],
+              "why": "Each level is narrower and closer to what a single feature can change."
+            }
+          ]
+        },
+        {
+          "id": "s07-u2-l4",
+          "title": "Input metrics teams can move",
+          "teach": [
+            "Input metrics are the actions and experiences a team can change directly: delivery time, search success, setup completion.",
+            "Teams move inputs; inputs move L1 and L2 metrics; those move the north star."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Input metric a team can move directly, or a result further up?",
+              "buckets": [
+                "Input metric",
+                "Result metric"
+              ],
+              "items": [
+                {
+                  "text": "Share of searches that find a result",
+                  "bucket": 0
+                },
+                {
+                  "text": "Monthly revenue",
+                  "bucket": 1
+                },
+                {
+                  "text": "Average delivery time",
+                  "bucket": 0
+                },
+                {
+                  "text": "Annual customer retention",
+                  "bucket": 1
+                },
+                {
+                  "text": "Share of new users who finish setup",
+                  "bucket": 0
+                }
+              ],
+              "why": "Inputs are close to the product and change within days. Results take longer and depend on many inputs."
+            },
+            {
+              "type": "pick",
+              "prompt": "A search team wants more orders. Which input metric should it own?",
+              "options": [
+                {
+                  "text": "Share of searches that lead to adding an item to the cart",
+                  "grade": "best",
+                  "why": "Directly shaped by search quality, and clearly linked to orders."
+                },
+                {
+                  "text": "Total orders",
+                  "grade": "okay",
+                  "why": "The goal, but too many other teams affect it to judge search by it."
+                },
+                {
+                  "text": "Number of search engineers",
+                  "grade": "weak",
+                  "why": "That's a team size, not a metric of user value."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are input metrics useful for weekly decisions?",
+              "options": [
+                {
+                  "text": "They react quickly to changes, so teams learn fast",
+                  "grade": "best",
+                  "why": "Fast feedback lets teams try, learn and adjust every week."
+                },
+                {
+                  "text": "They're always higher numbers",
+                  "grade": "weak",
+                  "why": "Size doesn't matter. Speed and control do."
+                },
+                {
+                  "text": "They replace the north star",
+                  "grade": "weak",
+                  "why": "They feed it. They don't replace it."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the input metric that a delivery app's rider team could NOT move directly.",
+              "lines": [
+                "Average time for a rider to reach the restaurant",
+                "Share of orders assigned to a rider within 1 minute",
+                "Share of riders active during peak hours",
+                "Number of restaurants on the platform"
+              ],
+              "wrong": 3,
+              "why": "Restaurant count is owned by the restaurant or supply team, not the rider team."
+            },
+            {
+              "type": "order",
+              "prompt": "Trace the chain from a team's work to the north star.",
+              "steps": [
+                "Team improves search results",
+                "Input: more searches find a matching item",
+                "L2: more browsing sessions become orders",
+                "North star: more orders delivered"
+              ],
+              "why": "Every team should be able to draw this chain for its work."
+            },
+            {
+              "type": "pick",
+              "prompt": "A team moved its input metric a lot, but the L1 metric above didn't change. What now?",
+              "options": [
+                {
+                  "text": "Check whether the input really drives the L1, or whether something else offset it",
+                  "grade": "best",
+                  "why": "The assumed link might be weak. Test it before investing more."
+                },
+                {
+                  "text": "Keep pushing the input",
+                  "grade": "weak",
+                  "why": "If it doesn't drive results, more effort is wasted."
+                },
+                {
+                  "text": "Drop metrics altogether",
+                  "grade": "weak",
+                  "why": "The mismatch is a useful lesson, not a reason to stop measuring."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which input metric best fits a KYC team at an investing app?",
+              "options": [
+                {
+                  "text": "Share of users who start KYC and finish it within one day",
+                  "grade": "best",
+                  "why": "Directly shaped by the KYC flow, and it unlocks investing."
+                },
+                {
+                  "text": "Monthly investment volume",
+                  "grade": "okay",
+                  "why": "Related, but far beyond the KYC team's direct control."
+                },
+                {
+                  "text": "Number of mutual funds listed",
+                  "grade": "weak",
+                  "why": "Not something KYC affects."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u2-l5",
+          "title": "When a north star misleads",
+          "teach": [
+            "Any single number can be pushed up in ways that hurt users. If a north star rewards the wrong behaviour, teams will follow it anyway.",
+            "Pair the north star with guardrails, and revisit it when the business changes."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A video app's north star is \"minutes watched\". A team adds aggressive autoplay. What is the risk?",
+              "options": [
+                {
+                  "text": "Minutes rise while users feel worse and some leave",
+                  "grade": "best",
+                  "why": "The number goes up without real value. Guardrails like satisfaction or retention catch this."
+                },
+                {
+                  "text": "No risk, minutes are up",
+                  "grade": "weak",
+                  "why": "The metric was gamed, not earned."
+                },
+                {
+                  "text": "Servers might slow down",
+                  "grade": "okay",
+                  "why": "Possible, but the bigger risk is harming users."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the change that games the north star \"orders per week\".",
+              "lines": [
+                "Faster delivery so customers order more often",
+                "Better restaurant choice in weak areas",
+                "Splitting one order into three separate orders",
+                "Saved addresses for quicker checkout"
+              ],
+              "wrong": 2,
+              "why": "Splitting inflates the count without any extra value. A good definition and guardrails prevent it."
+            },
+            {
+              "type": "pick",
+              "prompt": "When should a company revisit its north star?",
+              "options": [
+                {
+                  "text": "When its strategy or business model changes",
+                  "grade": "best",
+                  "why": "A new strategy may mean a different measure of value."
+                },
+                {
+                  "text": "Every week",
+                  "grade": "weak",
+                  "why": "Changing too often removes the alignment it's meant to create."
+                },
+                {
+                  "text": "Never",
+                  "grade": "weak",
+                  "why": "Businesses change. The north star should be reviewed occasionally."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Healthy growth of \"rides per week\" or gamed growth?",
+              "buckets": [
+                "Healthy growth",
+                "Gamed growth"
+              ],
+              "items": [
+                {
+                  "text": "Shorter wait times bring riders back",
+                  "bucket": 0
+                },
+                {
+                  "text": "Counting cancelled rides as completed",
+                  "bucket": 1
+                },
+                {
+                  "text": "New cities launched with enough drivers",
+                  "bucket": 0
+                },
+                {
+                  "text": "Paying drivers to take fake rides",
+                  "bucket": 1
+                }
+              ],
+              "why": "Healthy growth creates more real value. Gamed growth only changes the number."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is a good guardrail for a north star of \"orders per week\"?",
+              "options": [
+                {
+                  "text": "Share of orders with a complaint or refund",
+                  "grade": "best",
+                  "why": "If orders rise but complaints rise faster, growth isn't healthy."
+                },
+                {
+                  "text": "Number of orders",
+                  "grade": "weak",
+                  "why": "That's the north star itself, not a guardrail."
+                },
+                {
+                  "text": "Number of app updates",
+                  "grade": "weak",
+                  "why": "An output, not a check on quality."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does a good definition protect a north star?",
+              "options": [
+                {
+                  "text": "It closes loopholes, like counting cancelled or duplicate actions",
+                  "grade": "best",
+                  "why": "Precise definitions make it hard to grow the number without real value."
+                },
+                {
+                  "text": "It makes the number bigger",
+                  "grade": "weak",
+                  "why": "Often it makes the number smaller, but more honest."
+                },
+                {
+                  "text": "It isn't needed",
+                  "grade": "weak",
+                  "why": "Loose definitions are how metrics get gamed."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Set up a north star safely. Put the steps in order.",
+              "steps": [
+                "Choose a metric that captures real user value",
+                "Define it precisely to close loopholes",
+                "Add 2-3 guardrails for quality and trust",
+                "Review it when strategy changes"
+              ],
+              "why": "Value, precision, guardrails, review."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07-u3",
+      "lessons": [
+        {
+          "id": "s07-u3-l1",
+          "title": "Start from the outcome",
+          "teach": [
+            "A KPI tree starts with one business outcome at the top, then asks again and again: \"what numbers make this number?\"",
+            "Each branch splits a metric into parts that add up or multiply to it, until you reach things a team can change."
+          ],
+          "practice": {
+            "href": "/kpi",
+            "label": "Practise on a real company's KPI tree"
+          },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "What goes at the top of a KPI tree?",
+              "options": [
+                {
+                  "text": "The business outcome you care about, like revenue or orders",
+                  "grade": "best",
+                  "why": "Start from the result, then break it down into what drives it."
+                },
+                {
+                  "text": "A feature you want to build",
+                  "grade": "weak",
+                  "why": "Features come at the end, as ways to move the bottom of the tree."
+                },
+                {
+                  "text": "Every metric you track",
+                  "grade": "weak",
+                  "why": "A tree has one root and grows from there."
+                }
+              ]
+            },
+            {
+              "type": "tree",
+              "prompt": "Which metrics directly make up revenue for a food delivery app?",
+              "root": "Revenue",
+              "options": [
+                "Number of orders",
+                "Revenue per order",
+                "Number of restaurant photos",
+                "Brand awareness",
+                "Number of employees"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "why": "Revenue = orders x revenue per order. The others may matter indirectly, but they aren't parts of the equation."
+            },
+            {
+              "type": "order",
+              "prompt": "Build a tree for Zepto. Put the levels in order from top to bottom.",
+              "steps": [
+                "Revenue",
+                "Orders x revenue per order",
+                "Orders = active customers x orders per customer",
+                "Active customers = new + returning customers"
+              ],
+              "why": "Each line breaks the one above into parts. That is the whole method."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the branch that doesn't belong in this tree.",
+              "lines": [
+                "Orders = active customers x orders per customer",
+                "Active customers = new customers + returning customers",
+                "Orders per customer = how often each customer orders",
+                "Orders = number of dark stores + app rating"
+              ],
+              "wrong": 3,
+              "why": "Dark stores and rating may influence orders, but they don't add up to orders. Tree branches must form a real equation."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why build a KPI tree before choosing what to work on?",
+              "options": [
+                {
+                  "text": "It shows which parts drive the outcome, so you can pick the branch with the biggest opportunity",
+                  "grade": "best",
+                  "why": "The tree turns a vague goal into specific places to look."
+                },
+                {
+                  "text": "It looks impressive in presentations",
+                  "grade": "weak",
+                  "why": "That's a side effect, not the purpose."
+                },
+                {
+                  "text": "It replaces talking to users",
+                  "grade": "weak",
+                  "why": "It tells you where to look; users tell you why."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "When do you stop breaking a branch down?",
+              "options": [
+                {
+                  "text": "When you reach a metric a team can directly change",
+                  "grade": "best",
+                  "why": "That's where work can start. Going further adds little."
+                },
+                {
+                  "text": "After exactly three levels",
+                  "grade": "okay",
+                  "why": "Often about right, but depth depends on the problem."
+                },
+                {
+                  "text": "Never, keep going",
+                  "grade": "weak",
+                  "why": "Endless trees become unusable."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "In a PM interview, a KPI tree is most useful for:",
+              "options": [
+                {
+                  "text": "Metric questions and root cause questions, to show structured thinking",
+                  "grade": "best",
+                  "why": "It shows you can break a big number into parts and reason about each."
+                },
+                {
+                  "text": "Behavioural questions",
+                  "grade": "weak",
+                  "why": "Those need stories, not trees."
+                },
+                {
+                  "text": "Salary negotiation",
+                  "grade": "weak",
+                  "why": "Not relevant there."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u3-l2",
+          "title": "Multiply and add",
+          "teach": [
+            "Branches combine in two ways. Some multiply: orders = customers x orders per customer. Some add: customers = new + returning.",
+            "Use multiply for \"how many x how much\", and add for \"different groups that sum to a total\"."
+          ],
+          "practice": {
+            "href": "/kpi",
+            "label": "Practise on a real company's KPI tree"
+          },
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Does each split multiply or add?",
+              "buckets": [
+                "Multiply (x)",
+                "Add (+)"
+              ],
+              "items": [
+                {
+                  "text": "Revenue = orders, revenue per order",
+                  "bucket": 0
+                },
+                {
+                  "text": "Customers = new, returning",
+                  "bucket": 1
+                },
+                {
+                  "text": "Completed rides = ride requests, completion rate",
+                  "bucket": 0
+                },
+                {
+                  "text": "Orders = app orders, website orders",
+                  "bucket": 1
+                },
+                {
+                  "text": "Ad revenue = impressions, price per impression",
+                  "bucket": 0
+                }
+              ],
+              "why": "Quantity x rate multiplies. Separate groups that make a whole add."
+            },
+            {
+              "type": "tree",
+              "prompt": "Ad revenue for a video app. Pick its direct multiplying drivers.",
+              "root": "Ad revenue",
+              "options": [
+                "Ad impressions",
+                "Price per 1,000 impressions",
+                "Number of video creators",
+                "Video resolution",
+                "Number of comments"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "why": "Ad revenue = impressions x price per impression. The other options may influence these, but sit lower in the tree."
+            },
+            {
+              "type": "tree",
+              "prompt": "Which groups add up to monthly active users?",
+              "root": "Monthly active users",
+              "options": [
+                "New users this month",
+                "Returning users from earlier months",
+                "Users who uninstalled",
+                "App store visitors",
+                "Resurrected users who came back after a break"
+              ],
+              "correct": [
+                0,
+                1,
+                4
+              ],
+              "why": "Active users this month = new + returning + resurrected. Uninstalled users and store visitors aren't active users."
+            },
+            {
+              "type": "pick",
+              "prompt": "Completed rides = requests x completion rate. Requests rose 10% but completion fell 10%. What happened to completed rides?",
+              "options": [
+                {
+                  "text": "Roughly flat (slightly down): 1.1 x 0.9 = 0.99",
+                  "grade": "best",
+                  "why": "In a multiplying tree, gains in one branch can be cancelled by losses in another."
+                },
+                {
+                  "text": "Up 10%",
+                  "grade": "weak",
+                  "why": "That ignores the drop in completion rate."
+                },
+                {
+                  "text": "Down 20%",
+                  "grade": "weak",
+                  "why": "Multiply, don't subtract: 1.1 x 0.9 = 0.99."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the split that mixes add and multiply incorrectly.",
+              "lines": [
+                "Revenue = orders x average order value",
+                "Orders = new-customer orders + repeat-customer orders",
+                "Average order value = items per order x price per item",
+                "Orders = customers + orders per customer"
+              ],
+              "wrong": 3,
+              "why": "Customers and orders per customer multiply, not add. Adding them gives a meaningless number."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does it matter whether branches multiply or add?",
+              "options": [
+                {
+                  "text": "It tells you how a change in one branch affects the total",
+                  "grade": "best",
+                  "why": "In a product, a 10% gain in any branch lifts the total 10%. In a sum, it depends on that branch's share."
+                },
+                {
+                  "text": "It doesn't matter",
+                  "grade": "weak",
+                  "why": "It changes how you size opportunities."
+                },
+                {
+                  "text": "Only for finance teams",
+                  "grade": "weak",
+                  "why": "PMs use this to choose where to focus."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Build a tree for Spotify's subscription revenue, top to bottom.",
+              "steps": [
+                "Subscription revenue",
+                "Paying subscribers x average price",
+                "Paying subscribers = last month's + new paid - cancelled",
+                "New paid = free users x free-to-paid conversion rate"
+              ],
+              "why": "Revenue multiplies, subscribers add and subtract, new payers multiply again."
+            }
+          ]
+        },
+        {
+          "id": "s07-u3-l3",
+          "title": "Down to what teams can change",
+          "teach": [
+            "The top of a KPI tree is lagging and hard to move directly. Each level down gets more leading and closer to what a feature can change.",
+            "The bottom of a good tree is a set of input metrics, each owned by a team."
+          ],
+          "practice": {
+            "href": "/kpi",
+            "label": "Practise on a real company's KPI tree"
+          },
+          "cards": [
+            {
+              "type": "tree",
+              "prompt": "Which inputs drive \"share of carts that become orders\" on a quick-commerce app?",
+              "root": "Cart-to-order conversion",
+              "options": [
+                "Payment success rate",
+                "Items still in stock at checkout",
+                "Delivery fee shown at checkout",
+                "Number of employees at head office",
+                "Weather in another country"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "why": "Payment failures, out-of-stock items and surprise fees all stop carts from becoming orders. The others don't."
+            },
+            {
+              "type": "tree",
+              "prompt": "Which inputs drive \"orders per active customer\" for food delivery?",
+              "root": "Orders per active customer",
+              "options": [
+                "Delivery time",
+                "Restaurant choice nearby",
+                "Ease of reordering",
+                "Total company headcount",
+                "Logo colour"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "why": "Faster delivery, more choice and easy reordering make customers order more often."
+            },
+            {
+              "type": "order",
+              "prompt": "Order from most lagging (top) to most leading (bottom).",
+              "steps": [
+                "Revenue",
+                "Orders",
+                "Cart-to-order conversion",
+                "Payment success rate"
+              ],
+              "why": "Payment success changes daily and a payments team can fix it. Revenue moves last."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is a good bottom-level input for Uber's \"completed trips\" tree?",
+              "options": [
+                {
+                  "text": "Average time to match a rider with a driver",
+                  "grade": "best",
+                  "why": "Specific, measurable daily, and a matching team can move it."
+                },
+                {
+                  "text": "Completed trips",
+                  "grade": "weak",
+                  "why": "That's the top of the tree, not an input."
+                },
+                {
+                  "text": "Brand love",
+                  "grade": "weak",
+                  "why": "Too vague to measure or own."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the leaf that no team could own.",
+              "lines": [
+                "Search: share of searches with a result",
+                "Payments: payment success rate",
+                "Supply: share of popular items in stock",
+                "General happiness of the internet"
+              ],
+              "wrong": 3,
+              "why": "Leaves must be measurable and ownable. Vague ideas can't guide a team."
+            },
+            {
+              "type": "sort",
+              "prompt": "Which team would own each input for a food delivery app?",
+              "buckets": [
+                "Customer app team",
+                "Delivery team",
+                "Restaurant team"
+              ],
+              "items": [
+                {
+                  "text": "Share of searches that lead to a cart",
+                  "bucket": 0
+                },
+                {
+                  "text": "Time for a rider to reach the restaurant",
+                  "bucket": 1
+                },
+                {
+                  "text": "Share of restaurants open at peak hours",
+                  "bucket": 2
+                },
+                {
+                  "text": "Checkout completion rate",
+                  "bucket": 0
+                },
+                {
+                  "text": "Food preparation time",
+                  "bucket": 2
+                }
+              ],
+              "why": "Mapping leaves to teams turns a tree into an operating plan."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is a tree with owned leaves more useful than a list of metrics?",
+              "options": [
+                {
+                  "text": "It shows how each team's number connects to the company goal",
+                  "grade": "best",
+                  "why": "Teams see why their work matters, and leaders see where gaps are."
+                },
+                {
+                  "text": "It has more metrics",
+                  "grade": "weak",
+                  "why": "More isn't the point. Connection is."
+                },
+                {
+                  "text": "Lists can't be shared",
+                  "grade": "weak",
+                  "why": "They can. They just don't show relationships."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u3-l4",
+          "title": "KPI trees for different businesses",
+          "teach": [
+            "The method is the same everywhere, but the first split depends on the business model: orders for marketplaces, subscribers for subscriptions, impressions for ads.",
+            "Start by writing the revenue equation for the model, then break each part down."
+          ],
+          "practice": {
+            "href": "/kpi/groww",
+            "label": "Try Groww's KPI tree in the game"
+          },
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Match each company to the first split of its revenue tree.",
+              "buckets": [
+                "Orders x revenue per order",
+                "Subscribers x price",
+                "Transactions x fee per transaction"
+              ],
+              "items": [
+                {
+                  "text": "Swiggy Instamart",
+                  "bucket": 0
+                },
+                {
+                  "text": "Netflix",
+                  "bucket": 1
+                },
+                {
+                  "text": "Razorpay",
+                  "bucket": 2
+                },
+                {
+                  "text": "Blinkit",
+                  "bucket": 0
+                },
+                {
+                  "text": "A paid news app",
+                  "bucket": 1
+                }
+              ],
+              "why": "Write the revenue equation for the business model first. The rest of the tree follows from it."
+            },
+            {
+              "type": "tree",
+              "prompt": "Brokerage revenue for an investing app like Groww. Pick its direct drivers.",
+              "root": "Brokerage revenue",
+              "options": [
+                "Number of trading users",
+                "Trades per user",
+                "Brokerage per trade",
+                "Number of blog posts",
+                "Office rent"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "why": "Revenue = trading users x trades per user x brokerage per trade."
+            },
+            {
+              "type": "tree",
+              "prompt": "Completed rides for Rapido. Pick the direct drivers.",
+              "root": "Completed rides",
+              "options": [
+                "Ride requests",
+                "Share of requests that get a captain",
+                "Share of matched rides not cancelled",
+                "Number of bike brands",
+                "Captain uniform colour"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "why": "Completed rides = requests x match rate x share not cancelled."
+            },
+            {
+              "type": "pick",
+              "prompt": "Meesho earns mostly from ads and services to sellers rather than high commission. What might its tree start with?",
+              "options": [
+                {
+                  "text": "Orders (which attract sellers) and seller spending on ads and services",
+                  "grade": "best",
+                  "why": "Order volume brings sellers; seller spend is the revenue. Follow the actual money."
+                },
+                {
+                  "text": "Subscribers x price",
+                  "grade": "weak",
+                  "why": "That's a subscription model, which isn't Meesho's main model."
+                },
+                {
+                  "text": "Number of app screens",
+                  "grade": "weak",
+                  "why": "Not part of any revenue equation."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the wrong first split.",
+              "lines": [
+                "Spotify Premium: paying subscribers x average price",
+                "Uber: completed trips x revenue per trip",
+                "YouTube ads: impressions x price per impression",
+                "Netflix: number of shows x show length"
+              ],
+              "wrong": 3,
+              "why": "Netflix earns from subscriptions. Shows drive subscriptions, but they aren't the revenue equation."
+            },
+            {
+              "type": "order",
+              "prompt": "Build any company's tree. Put the steps in order.",
+              "steps": [
+                "Identify how it makes money",
+                "Write the revenue equation",
+                "Break each part into its drivers",
+                "Stop at inputs a team can change"
+              ],
+              "why": "Model, equation, drivers, inputs. You can now practise this on 200 real products in the KPI tree game."
+            },
+            {
+              "type": "pick",
+              "prompt": "An interviewer asks for Airbnb's KPI tree. What is the best first branch?",
+              "options": [
+                {
+                  "text": "Nights booked x average fee per night",
+                  "grade": "best",
+                  "why": "Airbnb takes a fee on bookings, so nights and fee per night make up revenue."
+                },
+                {
+                  "text": "Number of hosts + number of guests",
+                  "grade": "okay",
+                  "why": "Both matter as drivers, but adding them doesn't give revenue."
+                },
+                {
+                  "text": "App downloads",
+                  "grade": "weak",
+                  "why": "Not part of the revenue equation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u3-l5",
+          "title": "Which branch first?",
+          "teach": [
+            "A KPI tree is a map for choosing where to focus. Look for the branch with the biggest gap, the most room to improve, or the sharpest recent change.",
+            "When a metric drops, walk down the tree to find which branch moved. That is how root cause analysis starts."
+          ],
+          "practice": {
+            "href": "/kpi/zepto",
+            "label": "Try Zepto's KPI tree in the game"
+          },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Orders fell 10%. Active customers are flat; orders per customer fell 10%. Where do you look next?",
+              "options": [
+                {
+                  "text": "Orders per customer: what is making existing customers order less often?",
+                  "grade": "best",
+                  "why": "The drop sits entirely in that branch. Go one level deeper there."
+                },
+                {
+                  "text": "Active customers",
+                  "grade": "weak",
+                  "why": "That branch didn't move, so it isn't the cause."
+                },
+                {
+                  "text": "Everything at once",
+                  "grade": "weak",
+                  "why": "The tree has already told you where to look."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Revenue dropped. Walk the tree in the right order.",
+              "steps": [
+                "Check revenue = orders x revenue per order: which moved?",
+                "Orders moved: split into active customers and orders per customer",
+                "Active customers moved: split into new and returning",
+                "Returning customers fell: look for the cause"
+              ],
+              "why": "Each step halves the search space. This is the start of every good RCA answer."
+            },
+            {
+              "type": "pick",
+              "prompt": "Checkout conversion is 60% while competitors are near 75%. Search success is already high. Where is the bigger opportunity?",
+              "options": [
+                {
+                  "text": "Checkout conversion: the gap to the benchmark is large",
+                  "grade": "best",
+                  "why": "A big gap to a realistic benchmark signals room to improve."
+                },
+                {
+                  "text": "Search success",
+                  "grade": "weak",
+                  "why": "Already high, so further gains are small."
+                },
+                {
+                  "text": "Neither, both are fine",
+                  "grade": "weak",
+                  "why": "15 points below competitors is a real gap."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Orders = customers x orders per customer. A 10% lift in either branch gives the same 10% lift in orders. How do you choose?",
+              "options": [
+                {
+                  "text": "Pick the branch where a 10% lift is easier and cheaper to achieve",
+                  "grade": "best",
+                  "why": "Same impact, so effort and confidence decide."
+                },
+                {
+                  "text": "Always pick customers",
+                  "grade": "weak",
+                  "why": "No rule says new customers are always better."
+                },
+                {
+                  "text": "Pick at random",
+                  "grade": "weak",
+                  "why": "Effort and confidence should guide the choice."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "An RCA answer using a KPI tree. Tap the step that skips the tree.",
+              "lines": [
+                "Orders fell 15% this week",
+                "New customers are flat, returning customers fell 20%",
+                "Returning customers in Pune fell most, starting Tuesday",
+                "So we should launch a new loyalty programme"
+              ],
+              "wrong": 3,
+              "why": "The tree pointed to Pune from Tuesday. Find what happened there before choosing a fix."
+            },
+            {
+              "type": "sort",
+              "prompt": "Good reason to prioritise a branch, or not?",
+              "buckets": [
+                "Good reason",
+                "Weak reason"
+              ],
+              "items": [
+                {
+                  "text": "It dropped sharply last week",
+                  "bucket": 0
+                },
+                {
+                  "text": "It's far below a realistic benchmark",
+                  "bucket": 0
+                },
+                {
+                  "text": "Our team finds it the most fun",
+                  "bucket": 1
+                },
+                {
+                  "text": "Small changes there have big effects on the root",
+                  "bucket": 0
+                },
+                {
+                  "text": "A competitor talked about it on LinkedIn",
+                  "bucket": 1
+                }
+              ],
+              "why": "Size of gap, size of effect and recent change are evidence. Fun and gossip aren't."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is the KPI tree such a common tool in PM interviews?",
+              "options": [
+                {
+                  "text": "It shows structured, first-principles thinking on metrics, RCA and prioritisation",
+                  "grade": "best",
+                  "why": "One tool covers several interview rounds. Practise it until it's automatic."
+                },
+                {
+                  "text": "Interviewers like diagrams",
+                  "grade": "okay",
+                  "why": "They do, but they're really checking your structure."
+                },
+                {
+                  "text": "It's the only framework that exists",
+                  "grade": "weak",
+                  "why": "There are many. This one is just very versatile."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07-u4",
+      "lessons": [
+        {
+          "id": "s07-u4-l1",
+          "title": "The AARRR funnel",
+          "teach": [
+            "AARRR is a simple map of the user journey: Acquisition (they arrive), Activation (they get first value), Retention (they come back), Referral (they bring others), Revenue (they pay).",
+            "Acquisition is a count of people. Activation and retention are rates: what share of people reach each step."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put the AARRR stages in order.",
+              "steps": [
+                "Acquisition",
+                "Activation",
+                "Retention",
+                "Referral",
+                "Revenue"
+              ],
+              "why": "Arrive, get value, come back, tell others, pay. Referral and revenue can happen in either order in real products."
+            },
+            {
+              "type": "sort",
+              "prompt": "Which stage does each metric measure?",
+              "buckets": [
+                "Acquisition",
+                "Activation",
+                "Retention"
+              ],
+              "items": [
+                {
+                  "text": "New installs from Instagram ads this week",
+                  "bucket": 0
+                },
+                {
+                  "text": "Share of new users who place a first order within 2 days",
+                  "bucket": 1
+                },
+                {
+                  "text": "Share of users still ordering after 30 days",
+                  "bucket": 2
+                },
+                {
+                  "text": "Sign-ups from Google search",
+                  "bucket": 0
+                },
+                {
+                  "text": "Share of new users who complete KYC and invest once",
+                  "bucket": 1
+                }
+              ],
+              "why": "Acquisition counts arrivals. Activation measures first value. Retention measures coming back."
+            },
+            {
+              "type": "pick",
+              "prompt": "An app gets lots of installs, but only 10% of new users ever use the core feature. Which stage is the problem?",
+              "options": [
+                {
+                  "text": "Activation",
+                  "grade": "best",
+                  "why": "People arrive but don't reach first value. More installs would just pour into a leaky step."
+                },
+                {
+                  "text": "Acquisition",
+                  "grade": "weak",
+                  "why": "Installs are high. Getting more won't fix the drop after."
+                },
+                {
+                  "text": "Referral",
+                  "grade": "weak",
+                  "why": "Users who never got value won't refer anyone."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why fix retention before spending heavily on acquisition?",
+              "options": [
+                {
+                  "text": "If users don't stay, every rupee spent bringing them in is lost",
+                  "grade": "best",
+                  "why": "Filling a leaky bucket is expensive. Fix the leak first."
+                },
+                {
+                  "text": "Acquisition is always wasteful",
+                  "grade": "weak",
+                  "why": "It's needed. Just more efficient once retention is healthy."
+                },
+                {
+                  "text": "Retention is easier",
+                  "grade": "weak",
+                  "why": "Not necessarily easier, but it makes acquisition pay off."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the metric placed in the wrong AARRR stage.",
+              "lines": [
+                "Acquisition: new sign-ups per week",
+                "Activation: share who finish their first lesson",
+                "Retention: share who return in week 4",
+                "Referral: total app downloads"
+              ],
+              "wrong": 3,
+              "why": "Downloads are acquisition. Referral would be invites sent or new users who came through invites."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is the best way to read a funnel?",
+              "options": [
+                {
+                  "text": "Find the step with the biggest drop, then find out why",
+                  "grade": "best",
+                  "why": "The biggest leak is usually the biggest opportunity."
+                },
+                {
+                  "text": "Focus on the top, since it's the biggest number",
+                  "grade": "weak",
+                  "why": "Size at the top doesn't show where users are lost."
+                },
+                {
+                  "text": "Look only at revenue",
+                  "grade": "weak",
+                  "why": "Revenue hides where in the journey the problem is."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "For a free-to-paid app, what most directly feeds Revenue in AARRR?",
+              "options": [
+                {
+                  "text": "Retained users who find enough value to upgrade",
+                  "grade": "best",
+                  "why": "People rarely pay for something they've stopped using."
+                },
+                {
+                  "text": "New installs",
+                  "grade": "okay",
+                  "why": "Needed, but installs alone don't pay."
+                },
+                {
+                  "text": "App store rating",
+                  "grade": "weak",
+                  "why": "Helps discovery, not directly payment."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u4-l2",
+          "title": "Activation and the aha moment",
+          "teach": [
+            "The aha moment is when a new user first feels the product's value, like the first delivery arriving fast, or a first investment going through.",
+            "Activation measures how many new users reach that moment, and how fast. Shortening the path to aha is one of the highest-impact things a PM can do."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "What is a likely aha moment for a new Blinkit user?",
+              "options": [
+                {
+                  "text": "Their first order arrives in minutes",
+                  "grade": "best",
+                  "why": "That's the core promise, felt for the first time."
+                },
+                {
+                  "text": "They create an account",
+                  "grade": "weak",
+                  "why": "A step, not value."
+                },
+                {
+                  "text": "They see the home screen",
+                  "grade": "weak",
+                  "why": "Seeing isn't experiencing the value."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Step on the way, or the aha moment itself?",
+              "buckets": [
+                "Step on the way",
+                "Aha moment"
+              ],
+              "items": [
+                {
+                  "text": "Uploading PAN for KYC",
+                  "bucket": 0
+                },
+                {
+                  "text": "First SIP goes through",
+                  "bucket": 1
+                },
+                {
+                  "text": "Entering a pickup location",
+                  "bucket": 0
+                },
+                {
+                  "text": "First ride arrives in under 5 minutes",
+                  "bucket": 1
+                },
+                {
+                  "text": "Choosing a language",
+                  "bucket": 0
+                }
+              ],
+              "why": "Steps are friction. The aha moment is value. Cut steps to reach value faster."
+            },
+            {
+              "type": "order",
+              "prompt": "Improve activation. Put the steps in order.",
+              "steps": [
+                "Define the aha moment from data on users who stay",
+                "Map every step from sign-up to aha",
+                "Find where most new users drop off",
+                "Remove or simplify that step and measure again"
+              ],
+              "why": "Define, map, find the leak, fix and measure."
+            },
+            {
+              "type": "pick",
+              "prompt": "How can data help you find the aha moment?",
+              "options": [
+                {
+                  "text": "Compare users who stayed with users who left: what did stayers do early that leavers didn't?",
+                  "grade": "best",
+                  "why": "Early actions common among retained users point to the aha moment. Then test it."
+                },
+                {
+                  "text": "Ask the CEO",
+                  "grade": "weak",
+                  "why": "A guess. Data and user research are better."
+                },
+                {
+                  "text": "Pick the first screen",
+                  "grade": "weak",
+                  "why": "The first screen is rarely where value is felt."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the change least likely to improve activation for an investing app.",
+              "lines": [
+                "Let users start with ₹100 instead of ₹1,000",
+                "Pre-fill KYC details from the user's documents",
+                "Show a short guide to picking a first fund",
+                "Add a long welcome video before sign-up"
+              ],
+              "wrong": 3,
+              "why": "A long video adds a step before any value. The others shorten or ease the path."
+            },
+            {
+              "type": "pick",
+              "prompt": "Correlation warning: users who add a profile photo stay longer. Should you force everyone to add one?",
+              "options": [
+                {
+                  "text": "Not yet. Test it, because the photo may just be a sign of already-keen users",
+                  "grade": "best",
+                  "why": "Correlation isn't cause. An experiment shows whether forcing it helps."
+                },
+                {
+                  "text": "Yes, it clearly causes retention",
+                  "grade": "weak",
+                  "why": "It may not cause anything. Forcing it could even hurt sign-ups."
+                },
+                {
+                  "text": "Remove photos completely",
+                  "grade": "weak",
+                  "why": "No reason to do that."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which activation metric is best for a ride app?",
+              "options": [
+                {
+                  "text": "Share of new sign-ups who complete a first ride within 7 days",
+                  "grade": "best",
+                  "why": "Clear aha moment, clear time window, a rate you can improve."
+                },
+                {
+                  "text": "Total sign-ups",
+                  "grade": "weak",
+                  "why": "That's acquisition."
+                },
+                {
+                  "text": "Number of times the app was opened",
+                  "grade": "okay",
+                  "why": "Some signal, but opening isn't getting a ride."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u4-l3",
+          "title": "Cohorts",
+          "teach": [
+            "A cohort is a group of users who started at the same time, like everyone who signed up in January. You track each cohort separately over time.",
+            "Cohorts show whether the product is getting better: if newer cohorts keep more users than older ones, recent changes are working."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Why look at cohorts instead of total active users?",
+              "options": [
+                {
+                  "text": "Totals mix old and new users, hiding whether newer users stay better or worse",
+                  "grade": "best",
+                  "why": "A growing total can hide falling retention if acquisition is growing fast."
+                },
+                {
+                  "text": "Totals are always wrong",
+                  "grade": "weak",
+                  "why": "They're right, just mixed."
+                },
+                {
+                  "text": "Cohorts are bigger numbers",
+                  "grade": "weak",
+                  "why": "They're usually smaller. They're clearer, not bigger."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "January cohort: 40% still active after 1 month. March cohort: 52%. What does that suggest?",
+              "options": [
+                {
+                  "text": "Something changed between January and March that helps new users stay",
+                  "grade": "best",
+                  "why": "Newer cohorts retaining better is a good sign. Find what caused it and do more."
+                },
+                {
+                  "text": "Nothing, it's random",
+                  "grade": "okay",
+                  "why": "Possible with small cohorts, but 12 points is worth investigating."
+                },
+                {
+                  "text": "March users are worse",
+                  "grade": "weak",
+                  "why": "They're staying more, which is better."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Is each a cohort question or a total question?",
+              "buckets": [
+                "Cohort question",
+                "Total question"
+              ],
+              "items": [
+                {
+                  "text": "How many users were active today?",
+                  "bucket": 1
+                },
+                {
+                  "text": "Of users who joined in Diwali week, how many still order?",
+                  "bucket": 0
+                },
+                {
+                  "text": "Do users who joined after the new onboarding stay longer?",
+                  "bucket": 0
+                },
+                {
+                  "text": "What was total revenue this month?",
+                  "bucket": 1
+                }
+              ],
+              "why": "Cohort questions follow a group over time. Total questions take a snapshot."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the wrong conclusion from cohort data.",
+              "lines": [
+                "Each new cohort keeps more users after 30 days than the last",
+                "So the onboarding changes seem to be helping",
+                "The festival-week cohort dropped faster than usual",
+                "So festivals always bring bad users, and we should stop festival marketing"
+              ],
+              "wrong": 3,
+              "why": "One cohort dropping is a clue to investigate, not proof of a rule. Maybe offers attracted deal-hunters; maybe something else."
+            },
+            {
+              "type": "order",
+              "prompt": "Read a cohort table. Put the steps in order.",
+              "steps": [
+                "Pick a time point, like day 30",
+                "Compare that column across cohorts",
+                "Spot cohorts that are better or worse",
+                "Match them to what changed when they joined"
+              ],
+              "why": "Same time point, compare groups, find outliers, link to events."
+            },
+            {
+              "type": "pick",
+              "prompt": "Users acquired through a big discount retain worse than others. What is the most useful action?",
+              "options": [
+                {
+                  "text": "Measure each channel by its cohort's retention, not just sign-ups",
+                  "grade": "best",
+                  "why": "Cheap sign-ups who leave can cost more than fewer users who stay."
+                },
+                {
+                  "text": "Stop all discounts",
+                  "grade": "okay",
+                  "why": "Maybe, but first compare cost per retained user across channels."
+                },
+                {
+                  "text": "Ignore it",
+                  "grade": "weak",
+                  "why": "It's important for spending marketing money well."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which tool would you use to build a simple cohort table from order data?",
+              "options": [
+                {
+                  "text": "SQL or a spreadsheet: group users by sign-up month, count who is active each later month",
+                  "grade": "best",
+                  "why": "You'll practise this exact query in the data and SQL segment."
+                },
+                {
+                  "text": "A survey",
+                  "grade": "weak",
+                  "why": "Surveys measure opinions, not behaviour over time."
+                },
+                {
+                  "text": "Guessing",
+                  "grade": "weak",
+                  "why": "Cohorts are about real data."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u4-l4",
+          "title": "Retention curves",
+          "teach": [
+            "A retention curve shows what share of a cohort is still active over time. Every product's curve drops at first.",
+            "What matters is whether it flattens. A curve that levels off means a group of users found lasting value. A curve that keeps falling to zero means they didn't."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which retention curve is the best sign?",
+              "options": [
+                {
+                  "text": "Drops to 35% by week 4, then stays flat",
+                  "grade": "best",
+                  "why": "A flat tail means a loyal group found real value. Now grow that group."
+                },
+                {
+                  "text": "Starts at 60% in week 1 and falls steadily to 2% by week 12",
+                  "grade": "weak",
+                  "why": "No flattening: users don't find lasting value."
+                },
+                {
+                  "text": "Drops to 10% by week 1, then flattens at 10%",
+                  "grade": "okay",
+                  "why": "A small loyal group exists, but early activation needs work."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Does each change mainly lift the early drop or raise the flat tail?",
+              "buckets": [
+                "Reduces early drop",
+                "Raises the long-term tail"
+              ],
+              "items": [
+                {
+                  "text": "Simpler onboarding to the first order",
+                  "bucket": 0
+                },
+                {
+                  "text": "A membership that rewards regular orders",
+                  "bucket": 1
+                },
+                {
+                  "text": "A welcome guide on day one",
+                  "bucket": 0
+                },
+                {
+                  "text": "Personalised weekly picks for loyal users",
+                  "bucket": 1
+                }
+              ],
+              "why": "Activation work shrinks the early drop. Habit and loyalty work lifts the tail."
+            },
+            {
+              "type": "pick",
+              "prompt": "What does a retention curve that never flattens usually mean?",
+              "options": [
+                {
+                  "text": "The product hasn't found a group that gets lasting value yet",
+                  "grade": "best",
+                  "why": "Often called not yet having product-market fit for that group."
+                },
+                {
+                  "text": "Marketing is weak",
+                  "grade": "weak",
+                  "why": "Marketing brings people in; the curve shows whether they stay."
+                },
+                {
+                  "text": "The app is too fast",
+                  "grade": "weak",
+                  "why": "Not a typical cause."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the wrong way to read retention.",
+              "lines": [
+                "Compare curves for different cohorts",
+                "Check where the curve flattens",
+                "Use the right time unit for the product, like weeks for food delivery",
+                "Use daily retention for a tax-filing app used once a year"
+              ],
+              "wrong": 3,
+              "why": "Retention must match natural usage frequency. A yearly product looks terrible on a daily curve."
+            },
+            {
+              "type": "order",
+              "prompt": "Diagnose a falling curve. Put the steps in order.",
+              "steps": [
+                "Find when most users drop off",
+                "Compare those who stayed with those who left",
+                "Talk to users who left about why",
+                "Try a fix for the biggest reason and track new cohorts"
+              ],
+              "why": "When, who, why, then fix and watch the next cohorts."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which time unit suits retention for a quick-commerce app?",
+              "options": [
+                {
+                  "text": "Weekly",
+                  "grade": "best",
+                  "why": "People typically shop for groceries every few days or weekly."
+                },
+                {
+                  "text": "Yearly",
+                  "grade": "weak",
+                  "why": "Far too slow for a frequent-use product."
+                },
+                {
+                  "text": "Hourly",
+                  "grade": "weak",
+                  "why": "Nobody orders groceries every hour."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is retention often called the most important metric for a consumer app?",
+              "options": [
+                {
+                  "text": "It shows whether people find lasting value, which drives growth and revenue over time",
+                  "grade": "best",
+                  "why": "Without retention, growth depends on endlessly buying new users."
+                },
+                {
+                  "text": "It's the easiest to measure",
+                  "grade": "weak",
+                  "why": "Not especially easy. Just very telling."
+                },
+                {
+                  "text": "Investors require it by law",
+                  "grade": "weak",
+                  "why": "No law, but investors look at it closely."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u4-l5",
+          "title": "Funnels vs loops",
+          "teach": [
+            "A funnel is linear: users go in the top and some come out the bottom. You must keep pouring in new users.",
+            "A loop feeds itself: users' actions bring in more users or more value. Referrals, content that others find, and sellers that attract buyers are loops."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Funnel or loop?",
+              "buckets": [
+                "Funnel",
+                "Loop"
+              ],
+              "items": [
+                {
+                  "text": "Paid ads lead to sign-ups lead to purchases",
+                  "bucket": 0
+                },
+                {
+                  "text": "Users invite friends, who invite their friends",
+                  "bucket": 1
+                },
+                {
+                  "text": "More buyers attract more sellers, which attract more buyers",
+                  "bucket": 1
+                },
+                {
+                  "text": "A one-off email campaign",
+                  "bucket": 0
+                },
+                {
+                  "text": "Users post reviews that bring new users from search",
+                  "bucket": 1
+                }
+              ],
+              "why": "Funnels end. Loops feed their own start, so growth compounds."
+            },
+            {
+              "type": "order",
+              "prompt": "Put Meesho's reseller loop in order.",
+              "steps": [
+                "A reseller shares products with friends on WhatsApp",
+                "Friends buy through the app",
+                "Some friends start reselling too",
+                "They share products with their own friends"
+              ],
+              "why": "Each turn of the loop brings new users who start the loop again."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is the viral coefficient (K)?",
+              "options": [
+                {
+                  "text": "New users each user brings in: invites sent per user x share of invites that convert",
+                  "grade": "best",
+                  "why": "If K is above 1, each user brings in more than one more, and growth feeds itself."
+                },
+                {
+                  "text": "The number of app updates per month",
+                  "grade": "weak",
+                  "why": "Unrelated to growth loops."
+                },
+                {
+                  "text": "Total users divided by employees",
+                  "grade": "weak",
+                  "why": "Not a growth measure."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Each user sends 4 invites and 10% of invites become users. What is K, and what does it mean?",
+              "options": [
+                {
+                  "text": "0.4: referrals add users but growth still needs other channels",
+                  "grade": "best",
+                  "why": "4 x 0.1 = 0.4. Below 1, the loop helps but doesn't sustain growth on its own."
+                },
+                {
+                  "text": "4: growth is explosive",
+                  "grade": "weak",
+                  "why": "Multiply by the conversion rate: 4 x 0.1 = 0.4."
+                },
+                {
+                  "text": "40: every user brings 40",
+                  "grade": "weak",
+                  "why": "Check the maths: 4 x 10% = 0.4."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the claim that is wrong about loops.",
+              "lines": [
+                "Loops can compound growth over time",
+                "Marketplaces often grow through two-sided loops",
+                "How fast a loop turns matters as well as its strength",
+                "Once you have a loop, acquisition spend is never needed"
+              ],
+              "wrong": 3,
+              "why": "Most loops have K below 1, so paid and other channels still matter. Loops make them more efficient."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does a loop's speed matter, not just its strength?",
+              "options": [
+                {
+                  "text": "A loop that turns weekly compounds far faster than one that turns yearly",
+                  "grade": "best",
+                  "why": "Cycle time multiplies the effect. Faster loops grow faster."
+                },
+                {
+                  "text": "It doesn't matter",
+                  "grade": "weak",
+                  "why": "It matters a lot for compounding."
+                },
+                {
+                  "text": "Slow loops are always better",
+                  "grade": "weak",
+                  "why": "Slower means less growth in the same time."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which feature would best strengthen a loop for a recipe app?",
+              "options": [
+                {
+                  "text": "Users can share a recipe card that opens in the app for friends",
+                  "grade": "best",
+                  "why": "Each share can bring in a new user who shares again."
+                },
+                {
+                  "text": "A new font",
+                  "grade": "weak",
+                  "why": "Doesn't bring anyone new."
+                },
+                {
+                  "text": "A paid TV ad",
+                  "grade": "okay",
+                  "why": "Brings users in, but that's a funnel, not a loop."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07-u5",
+      "lessons": [
+        {
+          "id": "s07-u5-l1",
+          "title": "Guardrail metrics",
+          "teach": [
+            "A guardrail metric is one you watch to make sure it doesn't get worse while you push your main metric up.",
+            "Good guardrails protect user trust, quality and long-term health: complaints, refunds, cancellations, app crashes."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Your goal is more orders from a new discount banner. Which is the best guardrail?",
+              "options": [
+                {
+                  "text": "Profit per order",
+                  "grade": "best",
+                  "why": "Discounts can raise orders while losing money on each one."
+                },
+                {
+                  "text": "Number of orders",
+                  "grade": "weak",
+                  "why": "That's the main metric, not a guardrail."
+                },
+                {
+                  "text": "Banner colour",
+                  "grade": "weak",
+                  "why": "A design detail, not a health check."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "For a push to raise sign-ups, main metric or guardrail?",
+              "buckets": [
+                "Main metric",
+                "Guardrail"
+              ],
+              "items": [
+                {
+                  "text": "Sign-ups per day",
+                  "bucket": 0
+                },
+                {
+                  "text": "Share of sign-ups that are spam or fake",
+                  "bucket": 1
+                },
+                {
+                  "text": "Day-7 retention of new users",
+                  "bucket": 1
+                },
+                {
+                  "text": "Unsubscribe rate from welcome emails",
+                  "bucket": 1
+                }
+              ],
+              "why": "The main metric is what you're pushing. Guardrails show if you're pushing it the wrong way."
+            },
+            {
+              "type": "pick",
+              "prompt": "A test raises orders 5% but raises refunds 20%. What do you do?",
+              "options": [
+                {
+                  "text": "Don't ship as is; find out why refunds rose",
+                  "grade": "best",
+                  "why": "The guardrail broke. Shipping would trade trust for a short-term gain."
+                },
+                {
+                  "text": "Ship, orders are up",
+                  "grade": "weak",
+                  "why": "Ignoring the guardrail defeats its purpose."
+                },
+                {
+                  "text": "Stop measuring refunds",
+                  "grade": "weak",
+                  "why": "That hides the problem."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak guardrail for a faster-delivery project.",
+              "lines": [
+                "Share of orders with missing or damaged items",
+                "Rider safety incidents",
+                "Customer complaints about wrong orders",
+                "Number of new app icons designed"
+              ],
+              "wrong": 3,
+              "why": "Speed can come at the cost of accuracy and safety. Icons don't measure any of that."
+            },
+            {
+              "type": "order",
+              "prompt": "Set guardrails before a launch. Put the steps in order.",
+              "steps": [
+                "Write the main metric and target",
+                "Ask what could get worse if we push it",
+                "Choose 2-3 guardrails with limits",
+                "Agree in advance what happens if a limit is crossed"
+              ],
+              "why": "Decide limits before you see results, so you don't argue them away later."
+            },
+            {
+              "type": "pick",
+              "prompt": "How many guardrails is sensible for one launch?",
+              "options": [
+                {
+                  "text": "A few (2-3) focused on the biggest risks",
+                  "grade": "best",
+                  "why": "Too many and something always moves by chance; too few and real harm slips by."
+                },
+                {
+                  "text": "As many as possible",
+                  "grade": "weak",
+                  "why": "With many metrics, some move by chance and you'll never ship."
+                },
+                {
+                  "text": "None",
+                  "grade": "weak",
+                  "why": "That leaves the main metric free to cause harm."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "An AI support bot is meant to cut support costs. Which guardrail matters most?",
+              "options": [
+                {
+                  "text": "Share of users whose problem is actually solved, and satisfaction scores",
+                  "grade": "best",
+                  "why": "Cutting costs by leaving users stuck isn't a win."
+                },
+                {
+                  "text": "Number of bot messages sent",
+                  "grade": "weak",
+                  "why": "More messages could mean more confusion."
+                },
+                {
+                  "text": "Bot response speed only",
+                  "grade": "okay",
+                  "why": "Speed matters, but fast wrong answers are worse."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u5-l2",
+          "title": "What could get worse?",
+          "teach": [
+            "Counter-metrics come from asking: if this number goes up, what else might go down? Think about each actor: users, partners, the company.",
+            "This is second-order thinking applied to metrics."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A ride app raises surge prices to get more drivers out. What could get worse?",
+              "options": [
+                {
+                  "text": "Riders find it too expensive and switch apps",
+                  "grade": "best",
+                  "why": "Helping one side can hurt the other in a marketplace."
+                },
+                {
+                  "text": "Nothing, more drivers is good",
+                  "grade": "weak",
+                  "why": "Riders pay the surge, so their side may suffer."
+                },
+                {
+                  "text": "Drivers earn too much",
+                  "grade": "okay",
+                  "why": "That's the aim, not the risk."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which actor might be hurt by each change?",
+              "buckets": [
+                "Customers",
+                "Partners (restaurants, drivers, sellers)",
+                "The company"
+              ],
+              "items": [
+                {
+                  "text": "Cutting restaurant commission to add restaurants",
+                  "bucket": 2
+                },
+                {
+                  "text": "Promising 10-minute delivery everywhere",
+                  "bucket": 1
+                },
+                {
+                  "text": "Adding more ads in the feed",
+                  "bucket": 0
+                },
+                {
+                  "text": "Heavy discounts to grow orders",
+                  "bucket": 2
+                },
+                {
+                  "text": "Stricter seller rules to cut fake products",
+                  "bucket": 1
+                }
+              ],
+              "why": "Every metric push has costs for someone. Naming them is how you pick counter-metrics."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the counter-metric that doesn't match the change.",
+              "lines": [
+                "Change: shorter checkout. Watch: payment errors",
+                "Change: more push notifications. Watch: notification opt-outs",
+                "Change: auto-play next video. Watch: user satisfaction",
+                "Change: faster delivery. Watch: app download size"
+              ],
+              "wrong": 3,
+              "why": "Download size has nothing to do with delivery speed. Watch order accuracy or rider safety instead."
+            },
+            {
+              "type": "pick",
+              "prompt": "More push notifications raise app opens this week. Which counter-metric should you watch?",
+              "options": [
+                {
+                  "text": "Notification opt-outs and uninstalls",
+                  "grade": "best",
+                  "why": "Too many pushes can annoy users into turning them off or leaving."
+                },
+                {
+                  "text": "App opens",
+                  "grade": "weak",
+                  "why": "That's the main metric."
+                },
+                {
+                  "text": "Number of designers",
+                  "grade": "weak",
+                  "why": "That has nothing to do with notifications."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Find counter-metrics. Put the steps in order.",
+              "steps": [
+                "State the change and its main metric",
+                "List every actor it touches",
+                "For each actor, ask what could get worse",
+                "Pick the most likely and most harmful as counter-metrics"
+              ],
+              "why": "Change, actors, risks, choice."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do interviewers like candidates who mention counter-metrics?",
+              "options": [
+                {
+                  "text": "It shows they think about trade-offs and side effects, not just the headline number",
+                  "grade": "best",
+                  "why": "Second-order thinking is a mark of senior judgment."
+                },
+                {
+                  "text": "It makes answers longer",
+                  "grade": "weak",
+                  "why": "Length isn't the point."
+                },
+                {
+                  "text": "It's a memorised framework",
+                  "grade": "weak",
+                  "why": "It's useful because it's real judgment."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A quick-commerce app raises its minimum order value to cut delivery costs. Main counter-metric?",
+              "options": [
+                {
+                  "text": "Orders per customer and abandoned carts",
+                  "grade": "best",
+                  "why": "Customers with small baskets may order less or leave."
+                },
+                {
+                  "text": "Delivery cost per order",
+                  "grade": "weak",
+                  "why": "That's the main metric here."
+                },
+                {
+                  "text": "Number of products listed",
+                  "grade": "weak",
+                  "why": "Not directly affected."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u5-l3",
+          "title": "When metrics get gamed",
+          "teach": [
+            "When a number becomes a target, people find ways to hit it that don't create real value. Teams, partners and users can all do this.",
+            "Protect against it with precise definitions, guardrails, and by checking quality, not just quantity."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Support agents are rewarded for closing tickets fast. What might happen?",
+              "options": [
+                {
+                  "text": "Tickets get closed before problems are solved",
+                  "grade": "best",
+                  "why": "The number improves while customers suffer. Pair speed with resolution and satisfaction."
+                },
+                {
+                  "text": "Customers become happier",
+                  "grade": "weak",
+                  "why": "Not if tickets close unsolved."
+                },
+                {
+                  "text": "Nothing changes",
+                  "grade": "weak",
+                  "why": "Incentives always change behaviour."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Real improvement or gaming?",
+              "buckets": [
+                "Real improvement",
+                "Gaming the metric"
+              ],
+              "items": [
+                {
+                  "text": "Sellers improve product photos to raise conversion",
+                  "bucket": 0
+                },
+                {
+                  "text": "Sellers post fake reviews to raise ratings",
+                  "bucket": 1
+                },
+                {
+                  "text": "Drivers accept rides then cancel to keep acceptance rate up",
+                  "bucket": 1
+                },
+                {
+                  "text": "Faster restaurant prep cuts delivery time",
+                  "bucket": 0
+                }
+              ],
+              "why": "Real improvements create value. Gaming creates numbers."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the metric most likely to be gamed.",
+              "lines": [
+                "Share of orders delivered on time (checked by GPS)",
+                "Customer-reported satisfaction after delivery",
+                "Number of tickets marked resolved by the agent themselves",
+                "Refund rate from verified complaints"
+              ],
+              "wrong": 2,
+              "why": "When the person being measured also records the result, gaming is easy. Independent checks help."
+            },
+            {
+              "type": "pick",
+              "prompt": "Best protection against gaming?",
+              "options": [
+                {
+                  "text": "Pair each target with a quality check that's hard to fake",
+                  "grade": "best",
+                  "why": "Gaming one number usually shows up in another."
+                },
+                {
+                  "text": "Hide the metric from teams",
+                  "grade": "weak",
+                  "why": "Then nobody can use it to improve."
+                },
+                {
+                  "text": "Remove all targets",
+                  "grade": "okay",
+                  "why": "Reduces gaming but also removes focus."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Respond to suspected gaming. Put the steps in order.",
+              "steps": [
+                "Notice the metric moved without a clear real reason",
+                "Check quality signals around it",
+                "Find where the incentive leads to shortcuts",
+                "Change the definition or the incentive"
+              ],
+              "why": "Look, check, understand, fix."
+            },
+            {
+              "type": "pick",
+              "prompt": "Click-through rate on notifications doubled after a change to the wording. What should you check?",
+              "options": [
+                {
+                  "text": "Whether users who clicked did anything useful after, or felt misled",
+                  "grade": "best",
+                  "why": "Clickbait wording can raise clicks while hurting trust."
+                },
+                {
+                  "text": "Nothing, clicks are up",
+                  "grade": "weak",
+                  "why": "Clicks alone can be gamed by misleading copy."
+                },
+                {
+                  "text": "The time of sending only",
+                  "grade": "okay",
+                  "why": "Useful, but trust and later behaviour matter more."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does this matter for AI features too?",
+              "options": [
+                {
+                  "text": "AI systems trained to push one number can find unwanted shortcuts, just like people",
+                  "grade": "best",
+                  "why": "A recommender tuned only for clicks may push clickbait. Guardrails apply to models too."
+                },
+                {
+                  "text": "AI can't game metrics",
+                  "grade": "weak",
+                  "why": "Models optimise exactly what you measure, loopholes included."
+                },
+                {
+                  "text": "It doesn't apply",
+                  "grade": "weak",
+                  "why": "It applies strongly. You'll see this in the ML for PMs segment."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u5-l4",
+          "title": "Quality vs quantity",
+          "teach": [
+            "Counting how much happens (orders, rides, sessions) is easy. Checking how well it happens (on time, correct, satisfied) takes more effort, but protects the product.",
+            "Strong metric sets pair a quantity metric with a quality metric."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Quantity or quality metric?",
+              "buckets": [
+                "Quantity",
+                "Quality"
+              ],
+              "items": [
+                {
+                  "text": "Orders per day",
+                  "bucket": 0
+                },
+                {
+                  "text": "Share of orders delivered complete and on time",
+                  "bucket": 1
+                },
+                {
+                  "text": "Rides per week",
+                  "bucket": 0
+                },
+                {
+                  "text": "Average ride rating",
+                  "bucket": 1
+                },
+                {
+                  "text": "Searches per user",
+                  "bucket": 0
+                }
+              ],
+              "why": "Quantity shows size; quality shows whether the experience was good."
+            },
+            {
+              "type": "pick",
+              "prompt": "Searches per user went up. Good or bad?",
+              "options": [
+                {
+                  "text": "Unclear: it could mean more interest, or that users can't find what they want",
+                  "grade": "best",
+                  "why": "Check search success: did searches end in a click or purchase?"
+                },
+                {
+                  "text": "Always good",
+                  "grade": "weak",
+                  "why": "Repeated searching can signal frustration."
+                },
+                {
+                  "text": "Always bad",
+                  "grade": "weak",
+                  "why": "It could also mean more browsing interest."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which pair gives the clearest picture for a delivery app?",
+              "options": [
+                {
+                  "text": "Orders delivered and share delivered on time and complete",
+                  "grade": "best",
+                  "why": "How many plus how well."
+                },
+                {
+                  "text": "Orders delivered and app downloads",
+                  "grade": "weak",
+                  "why": "Both are quantities."
+                },
+                {
+                  "text": "Only customer ratings",
+                  "grade": "okay",
+                  "why": "Quality alone hides whether you're growing."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the quality metric that is weakest on its own.",
+              "lines": [
+                "Share of orders with a verified complaint",
+                "Share of deliveries within the promised time",
+                "Refund rate",
+                "Average star rating from the 2% of users who leave one"
+              ],
+              "wrong": 3,
+              "why": "Very few users rate, and they skew towards extremes. Pair it with behaviour-based quality measures."
+            },
+            {
+              "type": "order",
+              "prompt": "Add a quality check to a quantity goal. Put the steps in order.",
+              "steps": [
+                "Start with the quantity goal",
+                "Ask what a good outcome looks like for the user",
+                "Find a measurable signal of that",
+                "Track both together on the same dashboard"
+              ],
+              "why": "Side-by-side tracking stops quantity from crowding out quality."
+            },
+            {
+              "type": "pick",
+              "prompt": "For an AI chatbot, which is a quality metric?",
+              "options": [
+                {
+                  "text": "Share of conversations where the user's issue was resolved without a human",
+                  "grade": "best",
+                  "why": "It measures whether the bot actually helped."
+                },
+                {
+                  "text": "Number of conversations",
+                  "grade": "weak",
+                  "why": "That counts volume, not whether it helped."
+                },
+                {
+                  "text": "Average message length",
+                  "grade": "weak",
+                  "why": "Longer answers aren't necessarily better."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do quality metrics often lag behind quantity metrics in dashboards?",
+              "options": [
+                {
+                  "text": "They're harder to define and measure, so teams skip them",
+                  "grade": "best",
+                  "why": "Effort is the barrier. Good PMs make the effort."
+                },
+                {
+                  "text": "They don't matter",
+                  "grade": "weak",
+                  "why": "They protect long-term health."
+                },
+                {
+                  "text": "They're always the same",
+                  "grade": "weak",
+                  "why": "They change, sometimes quickly."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s07-u5-l5",
+          "title": "Defining success for a feature",
+          "teach": [
+            "Before building, write down how you'll know the feature worked: one primary metric, a target, a time frame, and 2-3 guardrails.",
+            "This is one of the most common PM interview questions: \"How would you measure the success of feature X?\""
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Answer \"How would you measure success of feature X?\" Put the steps in order.",
+              "steps": [
+                "State the feature's goal for users and the business",
+                "Pick one primary metric that shows that goal",
+                "Add supporting metrics and 2-3 guardrails",
+                "Say how you'd test it and what result means success"
+              ],
+              "why": "Goal, primary metric, supporting and guardrails, test and threshold."
+            },
+            {
+              "type": "pick",
+              "prompt": "Swiggy adds group ordering for offices. Best primary metric?",
+              "options": [
+                {
+                  "text": "Share of office orders placed as group orders, and orders per office",
+                  "grade": "best",
+                  "why": "It measures adoption and the business goal: more orders from offices."
+                },
+                {
+                  "text": "Number of times the feature button is seen",
+                  "grade": "weak",
+                  "why": "Seeing isn't using."
+                },
+                {
+                  "text": "Total Swiggy orders",
+                  "grade": "okay",
+                  "why": "The ultimate goal, but too broad to judge one feature."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Same feature. Which is the best guardrail?",
+              "options": [
+                {
+                  "text": "Delivery time and complaints for large group orders",
+                  "grade": "best",
+                  "why": "Big orders can be slower and more error-prone. Protect the experience."
+                },
+                {
+                  "text": "Number of group orders",
+                  "grade": "weak",
+                  "why": "That's a main metric."
+                },
+                {
+                  "text": "Number of offices in India",
+                  "grade": "weak",
+                  "why": "Not something the feature affects."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "For a new \"save for later\" button on Myntra, sort each metric.",
+              "buckets": [
+                "Primary",
+                "Supporting",
+                "Guardrail"
+              ],
+              "items": [
+                {
+                  "text": "Share of saved items bought within 14 days",
+                  "bucket": 0
+                },
+                {
+                  "text": "Share of users who save at least one item",
+                  "bucket": 1
+                },
+                {
+                  "text": "Overall conversion rate of product pages",
+                  "bucket": 2
+                },
+                {
+                  "text": "Items saved per user",
+                  "bucket": 1
+                }
+              ],
+              "why": "Primary shows the goal (buying later), supporting shows adoption, guardrail checks it doesn't reduce buying now."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak part of this success plan.",
+              "lines": [
+                "Goal: help first-time investors make a second investment",
+                "Primary metric: share who invest again within 30 days",
+                "Guardrail: complaints about mis-sold products",
+                "Success: we'll know it when we see it"
+              ],
+              "wrong": 3,
+              "why": "Set a target in advance, like \"from 25% to 32%\", so the result can't be argued later."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why set the target before launch?",
+              "options": [
+                {
+                  "text": "So you judge the result honestly, not by moving the goalposts",
+                  "grade": "best",
+                  "why": "After launch, it's tempting to call any result a success."
+                },
+                {
+                  "text": "Targets are a formality",
+                  "grade": "weak",
+                  "why": "They are what makes the result meaningful."
+                },
+                {
+                  "text": "So you can change it later",
+                  "grade": "weak",
+                  "why": "That defeats the purpose."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You've finished the Metrics and KPI trees segment. What is the best next practice?",
+              "options": [
+                {
+                  "text": "Build KPI trees for a few real companies in the game, then define success for one feature you use daily",
+                  "grade": "best",
+                  "why": "Practice on real products turns these lessons into a habit you can show in interviews."
+                },
+                {
+                  "text": "Memorise metric definitions",
+                  "grade": "okay",
+                  "why": "Helpful, but applying them is what interviewers test."
+                },
+                {
+                  "text": "Skip practice",
+                  "grade": "weak",
+                  "why": "Practice is where it sticks."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
