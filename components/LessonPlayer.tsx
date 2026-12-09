@@ -208,6 +208,7 @@ export default function LessonPlayer({ lesson, segmentTitle, unitTitle, next }: 
           </div>
           {summary.reviews > 0 && <p className="lp-note">Cards you missed come back for review tomorrow, then after 3 and 7 days.</p>}
           <div className="lp-actions">
+            {lesson.practice && <Link className="btn ghost lp-practice" href={lesson.practice.href}>🌳 {lesson.practice.label}</Link>}
             {next ? <Link className="btn" href={`/path/${next.id}`}>Next: {next.title}</Link> : <Link className="btn" href="/path">Back to the path</Link>}
             <Link className="btn ghost" href="/path">See the path</Link>
           </div>
