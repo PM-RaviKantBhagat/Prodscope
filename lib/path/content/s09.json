@@ -1,0 +1,1567 @@
+{
+  "segment": 9,
+  "units": [
+    {
+      "id": "s09-u1",
+      "lessons": [
+        {
+          "id": "s09-u1-l1",
+          "title": "Clarify the metric first",
+          "teach": [
+            "Root cause analysis (RCA) answers \"why did this number change?\" It is one of the most common PM interview rounds in India.",
+            "Step one is always to clarify: which metric exactly, how it's measured, compared with what, and over what period. Many \"drops\" disappear once the question is clear."
+          ],
+          "practice": { "href": "/rca", "label": "Try the root-cause game" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Interviewer: \"Swiggy's orders dropped 20%.\" What is the best first response?",
+              "options": [
+                { "text": "Clarify: which orders, in which period, compared with what, and measured how?", "grade": "best", "why": "You can't find a cause until you know exactly what changed. Interviewers reward this." },
+                { "text": "It's probably a competitor's discount", "grade": "weak", "why": "A guess before any facts. This is the most common RCA mistake." },
+                { "text": "Let's launch a discount to win orders back", "grade": "weak", "why": "A fix before a diagnosis." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good clarifying question, or a jump to a cause?",
+              "buckets": ["Clarifying question", "Jumping to a cause"],
+              "items": [
+                { "text": "Is this week-on-week or year-on-year?", "bucket": 0 },
+                { "text": "It must be the new app update", "bucket": 1 },
+                { "text": "Are cancelled orders counted?", "bucket": 0 },
+                { "text": "Is it all cities or just some?", "bucket": 0 },
+                { "text": "Zomato probably launched an offer", "bucket": 1 }
+              ],
+              "why": "Clarify first. Causes come after you know the shape of the change."
+            },
+            {
+              "type": "pick",
+              "prompt": "Orders are down 20% compared with last week. Last week was Diwali. What does that suggest?",
+              "options": [
+                { "text": "The comparison may be unfair; compare with a normal week or with last year's same week", "grade": "best", "why": "Festivals inflate numbers. The \"drop\" may just be a return to normal." },
+                { "text": "There's definitely a serious problem", "grade": "weak", "why": "Not until you compare like with like." },
+                { "text": "Ignore Diwali", "grade": "weak", "why": "Festivals are a key factor in Indian product metrics." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "A candidate's clarifying questions. Tap the one that isn't clarifying.",
+              "lines": [
+                "How exactly is an order counted: placed or delivered?",
+                "Over what period did the drop happen?",
+                "What are we comparing it with?",
+                "Shall we offer free delivery to fix it?"
+              ],
+              "wrong": 3,
+              "why": "That's a solution. Clarifying questions define the problem."
+            },
+            {
+              "type": "pick",
+              "prompt": "How many clarifying questions should you ask in an interview?",
+              "options": [
+                { "text": "A few focused ones (2-4) that change how you'd approach the problem", "grade": "best", "why": "Enough to define the problem, not so many that you stall." },
+                { "text": "As many as possible", "grade": "weak", "why": "Too many feels like avoiding the problem." },
+                { "text": "None, just start", "grade": "weak", "why": "Skipping clarification risks solving the wrong problem." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the opening of an RCA answer in order.",
+              "steps": ["Restate the problem in your own words", "Ask clarifying questions about the metric and period", "State any assumptions you'll make", "Lay out how you'll investigate"],
+              "why": "Restate, clarify, assume, plan. It shows structure before you dive in."
+            },
+            {
+              "type": "pick",
+              "prompt": "The interviewer says \"Assume whatever you like.\" What should you do?",
+              "options": [
+                { "text": "State clear, reasonable assumptions out loud and move on", "grade": "best", "why": "Interviewers want to see you make sensible calls, not wait for perfect information." },
+                { "text": "Keep asking for details", "grade": "weak", "why": "They've told you to assume. Do it." },
+                { "text": "Say you can't answer without data", "grade": "weak", "why": "That ends the interview badly. Make assumptions." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u1-l2",
+          "title": "Sudden or gradual?",
+          "teach": [
+            "The shape of a change is a strong clue. A sudden drop on one day usually points to a single event: a release, an outage, a policy change.",
+            "A gradual slide over weeks usually points to slower forces: a competitor, changing user habits, or declining quality."
+          ],
+          "practice": { "href": "/rca", "label": "Try the root-cause game" },
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Which kind of cause does each pattern suggest?",
+              "buckets": ["Single event", "Slow-building force"],
+              "items": [
+                { "text": "Orders fell 25% overnight on Tuesday", "bucket": 0 },
+                { "text": "Weekly active users slipped 2% every week for two months", "bucket": 1 },
+                { "text": "Payments dropped sharply at 3 pm and stayed low", "bucket": 0 },
+                { "text": "Ratings drifted down over a quarter", "bucket": 1 }
+              ],
+              "why": "Sudden changes have a trigger moment. Gradual ones have a trend behind them."
+            },
+            {
+              "type": "pick",
+              "prompt": "Sign-ups dropped 40% starting at 11 am today. What is the first thing to check?",
+              "options": [
+                { "text": "Anything that changed around 11 am: a release, an outage, a broken page", "grade": "best", "why": "A sharp step down at a specific time almost always has a specific trigger." },
+                { "text": "Long-term market trends", "grade": "weak", "why": "Markets don't change at 11 am." },
+                { "text": "Competitors' annual reports", "grade": "weak", "why": "Too slow and too broad for a sudden drop." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Retention has slowly declined for 3 months. Which cause fits best?",
+              "options": [
+                { "text": "A competitor steadily winning users with a better offer", "grade": "best", "why": "Slow forces create slow trends." },
+                { "text": "A server outage last night", "grade": "weak", "why": "An outage causes a sudden dip, not a 3-month slide." },
+                { "text": "A typo in yesterday's email", "grade": "weak", "why": "Far too small and too recent." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the cause that doesn't fit a sudden one-day drop.",
+              "lines": [
+                "A new app version with a broken checkout",
+                "A payment provider outage",
+                "A city-wide internet shutdown",
+                "Users slowly getting bored over a year"
+              ],
+              "wrong": 3,
+              "why": "Boredom builds slowly. It can't explain a one-day step."
+            },
+            {
+              "type": "order",
+              "prompt": "Check timing and shape. Put the steps in order.",
+              "steps": ["Plot the metric daily over the last few months", "See if the change is a sudden step or a slow slope", "Find the exact start date", "List what happened on or before that date"],
+              "why": "The start date is your best lead. Everything that changed then is a suspect."
+            },
+            {
+              "type": "pick",
+              "prompt": "Orders dip every Monday and recover by Friday. Is this a problem?",
+              "options": [
+                { "text": "Probably not; it's a weekly pattern. Compare Monday with past Mondays", "grade": "best", "why": "Regular patterns aren't drops. Compare like with like." },
+                { "text": "Yes, Mondays are broken", "grade": "weak", "why": "It repeats every week, so it's normal behaviour." },
+                { "text": "Shut down on Mondays", "grade": "weak", "why": "Weekly patterns are normal; closing would only lose orders." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why ask \"sudden or gradual?\" early in an interview?",
+              "options": [
+                { "text": "It halves the list of likely causes in one question", "grade": "best", "why": "Efficient questions show structured thinking." },
+                { "text": "It's a polite question", "grade": "weak", "why": "It's useful, not just polite." },
+                { "text": "Interviewers always ask it first", "grade": "weak", "why": "You ask it, because it narrows the search." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u1-l3",
+          "title": "Is the data broken?",
+          "teach": [
+            "Before hunting for a real-world cause, check that the drop is real. Tracking bugs, changed definitions and delayed data cause many false alarms.",
+            "If the data is broken, the \"drop\" isn't a product problem at all."
+          ],
+          "practice": { "href": "/rca", "label": "Try the root-cause game" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "App orders dropped 30% overnight, but revenue in the finance system is flat. What is the likely cause?",
+              "options": [
+                { "text": "A tracking or reporting bug in the orders dashboard", "grade": "best", "why": "Real orders would show up in revenue. Two sources disagreeing points to a data problem." },
+                { "text": "Customers stopped ordering", "grade": "weak", "why": "Then revenue would have dropped too." },
+                { "text": "A competitor's offer", "grade": "weak", "why": "That would also hit revenue." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Data problem or real-world problem?",
+              "buckets": ["Data problem", "Real-world problem"],
+              "items": [
+                { "text": "A new app version stopped sending the \"order placed\" event", "bucket": 0 },
+                { "text": "A payment provider was down for 3 hours", "bucket": 1 },
+                { "text": "The definition of \"active user\" changed last week", "bucket": 0 },
+                { "text": "Yesterday's data hasn't fully loaded yet", "bucket": 0 },
+                { "text": "Heavy rain stopped deliveries in Mumbai", "bucket": 1 }
+              ],
+              "why": "Data problems change the number without changing what users did. Rule them out first."
+            },
+            {
+              "type": "order",
+              "prompt": "Check the data. Put the steps in order.",
+              "steps": ["Compare with a second source, like finance or the database", "Check for tracking changes in recent releases", "Check whether the metric's definition changed", "Check whether the data is complete for the period"],
+              "why": "Cross-check, then look for anything that changed how the number is counted."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that points to a data problem.",
+              "lines": [
+                "The drop is only in iOS, starting the day version 7.2 was released",
+                "Support tickets about failed orders are normal",
+                "Revenue and delivery counts are both normal",
+                "Order events from iOS 7.2 are missing in the analytics tool"
+              ],
+              "wrong": 3,
+              "why": "Missing events plus normal revenue and deliveries means orders happened but weren't tracked."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do interviewers like candidates who check data issues first?",
+              "options": [
+                { "text": "In real jobs, many alarming drops turn out to be tracking bugs", "grade": "best", "why": "It shows practical experience and saves teams from chasing ghosts." },
+                { "text": "It avoids answering the question", "grade": "weak", "why": "Do it briefly, then move on to real causes." },
+                { "text": "Data is always wrong", "grade": "weak", "why": "Usually it's right. You just check before trusting a big surprise." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "In an interview, the interviewer says \"The data is correct.\" What now?",
+              "options": [
+                { "text": "Accept it and move on to slicing the data and finding real causes", "grade": "best", "why": "You've shown the habit; now go deeper." },
+                { "text": "Argue that it might still be wrong", "grade": "weak", "why": "Accept the constraint and move on." },
+                { "text": "Stop the analysis", "grade": "weak", "why": "The real investigation starts now." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A metric's definition changed last week. How do you compare before and after fairly?",
+              "options": [
+                { "text": "Recalculate the old period with the new definition, or the new period with the old one", "grade": "best", "why": "Compare like with like, or the change in definition looks like a change in users." },
+                { "text": "Just compare the numbers as they are", "grade": "weak", "why": "That mixes two different measures." },
+                { "text": "Stop tracking the metric", "grade": "weak", "why": "Fix the comparison instead." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u1-l4",
+          "title": "Internal or external?",
+          "teach": [
+            "Causes come from inside the company (a release, a price change, an outage, a policy) or outside it (a competitor, a festival, weather, a regulation).",
+            "Check internal causes first: they're easier to find and you can fix them yourself."
+          ],
+          "practice": { "href": "/rca", "label": "Try the root-cause game" },
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Internal or external cause?",
+              "buckets": ["Internal", "External"],
+              "items": [
+                { "text": "A new app version with a slower checkout", "bucket": 0 },
+                { "text": "A competitor's big festive sale", "bucket": 1 },
+                { "text": "Raising the delivery fee", "bucket": 0 },
+                { "text": "Monsoon flooding in a city", "bucket": 1 },
+                { "text": "A new government rule on online payments", "bucket": 1 }
+              ],
+              "why": "Internal causes are things the company did. External ones happened in the world around it."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why check internal causes first?",
+              "options": [
+                { "text": "They're easy to list from release notes and change logs, and you can reverse them", "grade": "best", "why": "Fast to check and within your control." },
+                { "text": "External causes never happen", "grade": "weak", "why": "They do, often. Just check internal ones first." },
+                { "text": "Interviewers don't like external causes", "grade": "weak", "why": "Both matter. Order is about efficiency." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Rapido rides fell 15% across all cities on the day it changed its pricing. Most likely cause?",
+              "options": [
+                { "text": "The pricing change", "grade": "best", "why": "Same day, all cities, a change the company made: a strong internal lead." },
+                { "text": "Bad weather", "grade": "weak", "why": "Weather rarely hits every city on the same day." },
+                { "text": "A cricket match", "grade": "okay", "why": "Possible, but it wouldn't explain the timing as well as the price change." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the internal cause in this list.",
+              "lines": [
+                "Competitor launched 10-minute delivery in Pune",
+                "Heavy rain across Mumbai",
+                "We removed cash on delivery for new users",
+                "A long weekend"
+              ],
+              "wrong": 2,
+              "why": "Removing cash on delivery is a company decision, and it could hit first-time buyers hard."
+            },
+            {
+              "type": "order",
+              "prompt": "Check internal causes. Put the steps in order.",
+              "steps": ["List releases and changes from the days before the drop", "Check price, fee and policy changes", "Check outages and performance", "Check marketing changes, like paused campaigns"],
+              "why": "Product, pricing, reliability, marketing: the usual internal suspects."
+            },
+            {
+              "type": "pick",
+              "prompt": "A competitor launched a big sale the same week your orders dropped. How do you confirm it's the cause?",
+              "options": [
+                { "text": "Check if the drop is concentrated where the competitor is strong, and among price-sensitive users", "grade": "best", "why": "A real cause leaves a pattern in the data. Look for it." },
+                { "text": "Assume it is", "grade": "weak", "why": "Timing alone isn't proof." },
+                { "text": "Ask the competitor", "grade": "weak", "why": "They won't tell you, and you don't need them to." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which external factor is especially important for Indian consumer apps?",
+              "options": [
+                { "text": "Festivals and seasons, like Diwali, IPL and the monsoon", "grade": "best", "why": "They shift orders, spending and deliveries in big, predictable ways." },
+                { "text": "Daylight saving time", "grade": "weak", "why": "India doesn't use daylight saving time." },
+                { "text": "Snowfall in Delhi", "grade": "weak", "why": "Very rare, so not a common factor." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u1-l5",
+          "title": "The full RCA order",
+          "teach": [
+            "A strong RCA answer follows a clear order: clarify, check the data, find where the drop is, list internal then external causes, form a hypothesis, test it, then fix and prevent.",
+            "Say the order out loud at the start. It shows the interviewer your plan before you dive in."
+          ],
+          "practice": { "href": "/rca/random", "label": "Play a random root-cause case" },
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put the full RCA process in order.",
+              "steps": ["Clarify the metric and period", "Check the data is correct", "Slice the data to find where the drop is", "Check internal, then external causes", "Form a hypothesis, confirm it, and fix it"],
+              "why": "This order works for almost any metric drop, in interviews and real jobs."
+            },
+            {
+              "type": "spot",
+              "prompt": "A candidate's plan. Tap the step in the wrong place.",
+              "lines": [
+                "First, clarify what changed and when",
+                "Then launch a fix right away",
+                "Then check the data is correct",
+                "Then find which users and cities are affected"
+              ],
+              "wrong": 1,
+              "why": "Fixing comes last, after you know the cause."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is a hypothesis in RCA?",
+              "options": [
+                { "text": "A specific, testable guess, like \"the iOS update broke checkout for older phones\"", "grade": "best", "why": "Specific enough to check against data quickly." },
+                { "text": "\"Something went wrong\"", "grade": "weak", "why": "Too vague to test." },
+                { "text": "The final answer", "grade": "weak", "why": "It's a guess to test, not a conclusion." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which RCA step is each action?",
+              "buckets": ["Clarify", "Find where", "Find why"],
+              "items": [
+                { "text": "Confirm the drop is week-on-week", "bucket": 0 },
+                { "text": "See the drop is only on Android", "bucket": 1 },
+                { "text": "Find the Android update broke the payment page", "bucket": 2 },
+                { "text": "Check it's only in Delhi", "bucket": 1 },
+                { "text": "Ask if cancelled orders count", "bucket": 0 }
+              ],
+              "why": "Clarify the what, locate the where, then explain the why."
+            },
+            {
+              "type": "pick",
+              "prompt": "You found and fixed the cause. What is the final step?",
+              "options": [
+                { "text": "Prevent it happening again, for example with an alert or a release check", "grade": "best", "why": "Interviewers love candidates who think beyond the one-off fix." },
+                { "text": "Celebrate and move on", "grade": "weak", "why": "Without prevention, it may happen again." },
+                { "text": "Blame the team responsible", "grade": "weak", "why": "Good teams fix systems, not blame people." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How long should an RCA answer in an interview usually take?",
+              "options": [
+                { "text": "About 10-15 minutes, with the interviewer giving you data as you ask", "grade": "best", "why": "Typical for a round. Ask for data, don't just talk." },
+                { "text": "Under one minute", "grade": "weak", "why": "Too short to show structure." },
+                { "text": "As long as possible", "grade": "weak", "why": "Long isn't better. Structured is." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What do interviewers score most in an RCA round?",
+              "options": [
+                { "text": "A clear, ordered approach and good questions, even more than finding the exact cause", "grade": "best", "why": "Structure shows how you'd work on real problems." },
+                { "text": "Guessing the answer fast", "grade": "weak", "why": "Lucky guesses without structure score poorly." },
+                { "text": "Using as many frameworks as possible", "grade": "weak", "why": "One clear approach beats a pile of frameworks." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09-u2",
+      "lessons": [
+        {
+          "id": "s09-u2-l1",
+          "title": "Slice by platform and version",
+          "teach": [
+            "Slicing means splitting the metric by groups to see where the change really is. If only one group dropped, the cause lives there.",
+            "Platform (Android, iOS, web) and app version are often the fastest slices, because releases go out by platform and version."
+          ],
+          "practice": { "href": "/rca", "label": "Try the root-cause game" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Orders dropped 12%. Android is down 25%, iOS and web are flat. What next?",
+              "options": [
+                { "text": "Slice Android by app version and check recent Android releases", "grade": "best", "why": "The drop lives in Android. Go one level deeper there." },
+                { "text": "Look at iOS", "grade": "weak", "why": "iOS is flat, so the cause isn't there." },
+                { "text": "Check competitors", "grade": "weak", "why": "A competitor would affect all platforms." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Within Android, only users on the newest app version dropped. What does that suggest?",
+              "options": [
+                { "text": "The new version likely has a bug or a change that hurt ordering", "grade": "best", "why": "One version dropping while others don't points straight at that release." },
+                { "text": "Users on new phones are unhappy", "grade": "weak", "why": "App version and phone model are different slices." },
+                { "text": "Seasonality", "grade": "weak", "why": "Seasonality would hit every version." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which slice would you check for each clue?",
+              "buckets": ["Platform or version", "Geography", "User type"],
+              "items": [
+                { "text": "A release went out yesterday", "bucket": 0 },
+                { "text": "Heavy rain is in the news", "bucket": 1 },
+                { "text": "A welcome offer for new users ended", "bucket": 2 },
+                { "text": "A competitor launched in two cities", "bucket": 1 },
+                { "text": "An iOS update changed notification permissions", "bucket": 0 }
+              ],
+              "why": "Match the slice to the clue. Each clue suggests where to look first."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the conclusion that doesn't follow from this data.",
+              "lines": [
+                "Android orders down 20%; iOS flat",
+                "The drop started the day Android version 9.1 went live",
+                "Users on Android 9.0 are flat",
+                "So the cause must be a competitor's new offer"
+              ],
+              "wrong": 3,
+              "why": "A competitor would hit all platforms and versions. The data points to version 9.1."
+            },
+            {
+              "type": "order",
+              "prompt": "Slice to the cause. Put the steps in order.",
+              "steps": ["Split by platform", "Split the affected platform by app version", "Split the affected version by funnel step", "Find the screen where users now fail"],
+              "why": "Each slice narrows the search until the cause is obvious."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are platform slices often the first to check?",
+              "options": [
+                { "text": "Releases go out per platform and version, and they're a very common cause of sudden drops", "grade": "best", "why": "Fast to check, and frequently the answer." },
+                { "text": "Platforms are the only slice that matters", "grade": "weak", "why": "Many slices matter. This one is just quick." },
+                { "text": "Interviewers require it", "grade": "weak", "why": "It's useful, not required." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Everything is down by about the same amount on every platform and version. What does that suggest?",
+              "options": [
+                { "text": "The cause is probably not a release; look at shared factors like pricing, outages or external events", "grade": "best", "why": "An even drop everywhere points to something everyone shares." },
+                { "text": "Every release broke at once", "grade": "weak", "why": "Very unlikely that every release broke at the same time." },
+                { "text": "The data is definitely wrong", "grade": "okay", "why": "Worth checking, but shared causes are more common." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u2-l2",
+          "title": "Slice by place and time",
+          "teach": [
+            "Geography shows whether a drop is local (one city, one area) or national. Local drops point to local causes: weather, a local competitor, a supply problem.",
+            "Time of day and day of week can reveal causes too: a drop only at lunch hour points to something about lunch."
+          ],
+          "practice": { "href": "/rca/swiggy-instamart", "label": "Try Swiggy Instamart's root-cause case" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Orders are down 10% nationally, but almost all of it is in Chennai. What next?",
+              "options": [
+                { "text": "Look for Chennai-specific causes: weather, local events, a competitor, supply or delivery problems there", "grade": "best", "why": "A local drop needs a local cause." },
+                { "text": "Check the national pricing change", "grade": "okay", "why": "Worth a look, but it would hit all cities." },
+                { "text": "Ignore Chennai", "grade": "weak", "why": "Chennai is where the drop is." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Local cause or national cause?",
+              "buckets": ["Likely local", "Likely national"],
+              "items": [
+                { "text": "Floods in one city", "bucket": 0 },
+                { "text": "A broken app release", "bucket": 1 },
+                { "text": "A regional festival", "bucket": 0 },
+                { "text": "A nationwide payment network outage", "bucket": 1 },
+                { "text": "A dark store closed for repairs", "bucket": 0 }
+              ],
+              "why": "Match the size of the cause to the size of the drop."
+            },
+            {
+              "type": "pick",
+              "prompt": "Food orders fell only between 7 pm and 10 pm. What might explain it?",
+              "options": [
+                { "text": "Something at dinner time: an India cricket match, fewer restaurants open, or a rider shortage at night", "grade": "best", "why": "A time-of-day pattern points to time-specific causes." },
+                { "text": "A broken app release", "grade": "weak", "why": "A release would usually hit all hours." },
+                { "text": "Lower prices", "grade": "weak", "why": "Lower prices would raise orders, not drop them." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the slice that would help least for a delivery app's drop in Pune.",
+              "lines": [
+                "Orders by area within Pune",
+                "Orders by dark store in Pune",
+                "Orders by hour of day in Pune",
+                "Orders by the user's favourite colour"
+              ],
+              "wrong": 3,
+              "why": "Slices should match plausible causes. Colour preference isn't one."
+            },
+            {
+              "type": "order",
+              "prompt": "Narrow down a local drop. Put the steps in order.",
+              "steps": ["Find which city", "Find which areas within the city", "Find which stores or restaurants in those areas", "Find what changed for them"],
+              "why": "Zoom in step by step until the cause is specific."
+            },
+            {
+              "type": "pick",
+              "prompt": "Blinkit orders dropped in one area of Bengaluru. Area store data shows many popular items out of stock. Likely cause?",
+              "options": [
+                { "text": "A supply problem at that dark store", "grade": "best", "why": "Users can't buy what isn't in stock, so orders fall there." },
+                { "text": "Users in that area stopped liking groceries", "grade": "weak", "why": "The stock data gives a much simpler explanation." },
+                { "text": "A national marketing change", "grade": "weak", "why": "That wouldn't affect one area only." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is geography a strong slice for Indian apps in particular?",
+              "options": [
+                { "text": "Cities differ a lot in weather, festivals, language, competition and supply", "grade": "best", "why": "Local differences mean local causes are common." },
+                { "text": "All cities behave the same", "grade": "weak", "why": "They really don't." },
+                { "text": "Maps look good in presentations", "grade": "weak", "why": "Looks aren't the point; local causes are." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u2-l3",
+          "title": "Slice by user type",
+          "teach": [
+            "New and returning users, paying and free users, heavy and light users often react differently. Slicing by user type shows who the drop affects.",
+            "If only new users dropped, look at acquisition and onboarding. If only loyal users dropped, look at what changed for them."
+          ],
+          "practice": { "href": "/rca", "label": "Try the root-cause game" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Orders fell 10%. Returning users are flat; new users' first orders fell 40%. Where do you look?",
+              "options": [
+                { "text": "Acquisition and onboarding: ads, offers and the first-order experience", "grade": "best", "why": "Only new users are affected, so look at what new users experience." },
+                { "text": "Loyalty programme", "grade": "weak", "why": "Returning users are fine, so loyalty isn't the issue." },
+                { "text": "All users equally", "grade": "weak", "why": "The data shows only new users changed." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which user group would each change most likely hit?",
+              "buckets": ["New users", "Loyal heavy users"],
+              "items": [
+                { "text": "A welcome discount ended", "bucket": 0 },
+                { "text": "A membership benefit was removed", "bucket": 1 },
+                { "text": "Sign-up now needs extra verification", "bucket": 0 },
+                { "text": "Reorder shortcut disappeared in the redesign", "bucket": 1 }
+              ],
+              "why": "Changes to the start of the journey hit new users; changes to habits hit loyal users."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the slice that mixes up user types.",
+              "lines": [
+                "New users: placed a first order this month",
+                "Returning users: ordered before this month",
+                "Members: pay for the membership",
+                "Happy users: users we think are happy"
+              ],
+              "wrong": 3,
+              "why": "Slices must be clearly defined from data, not from guesses about feelings."
+            },
+            {
+              "type": "pick",
+              "prompt": "Paid members' orders are flat, but free users' orders dropped sharply after a delivery fee rise. What does this show?",
+              "options": [
+                { "text": "The fee rise hurt price-sensitive free users, while members (who don't pay delivery) were protected", "grade": "best", "why": "The slice explains both the drop and who it affects." },
+                { "text": "Members are leaving", "grade": "weak", "why": "Members are flat." },
+                { "text": "It's random", "grade": "weak", "why": "The pattern lines up clearly with the fee change." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Investigate a drop in new users. Put the steps in order.",
+              "steps": ["Check whether fewer people arrived (acquisition)", "Check whether fewer of them signed up", "Check whether fewer made a first order", "Find the step where the drop is"],
+              "why": "Walk the new user funnel to find the leaking step."
+            },
+            {
+              "type": "pick",
+              "prompt": "New user arrivals are normal, but sign-ups halved after a new OTP provider went live. Likely cause?",
+              "options": [
+                { "text": "OTPs aren't arriving reliably, so people can't complete sign-up", "grade": "best", "why": "Arrivals are fine; the drop starts at the OTP step, right after the change." },
+                { "text": "Ads got worse", "grade": "weak", "why": "Arrivals are normal, so ads are working." },
+                { "text": "The product is less popular", "grade": "weak", "why": "The timing points to a specific technical change." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why combine slices, like \"new users on Android in Delhi\"?",
+              "options": [
+                { "text": "Sometimes the drop only shows clearly when two slices meet", "grade": "best", "why": "A small change spread across groups can be sharp in one combination." },
+                { "text": "To make the analysis longer", "grade": "weak", "why": "Combine only when one slice isn't enough." },
+                { "text": "Never combine slices", "grade": "weak", "why": "Combining is often what finds the cause." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u2-l4",
+          "title": "Slice by funnel step",
+          "teach": [
+            "Splitting a drop by funnel step shows exactly where users stop: opening the app, searching, adding to cart, paying, or getting the order.",
+            "The step with the new, bigger drop-off is where the cause is."
+          ],
+          "practice": { "href": "/rca", "label": "Try the root-cause game" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "App opens are normal, add-to-cart is normal, but payment success fell from 95% to 80%. Where is the problem?",
+              "options": [
+                { "text": "At payment: check the payment provider, payment methods and errors", "grade": "best", "why": "Every step before payment is normal, so the problem starts at payment." },
+                { "text": "At app open", "grade": "weak", "why": "Opens are normal." },
+                { "text": "In marketing", "grade": "weak", "why": "Marketing affects the top, which is normal." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a quick-commerce funnel in order.",
+              "steps": ["Open the app", "Search or browse", "Add to cart", "Pay", "Receive the order"],
+              "why": "Know the funnel to know which step to check."
+            },
+            {
+              "type": "sort",
+              "prompt": "Which funnel step would each cause hit?",
+              "buckets": ["Search or browse", "Payment", "Delivery"],
+              "items": [
+                { "text": "Search returning no results for common items", "bucket": 0 },
+                { "text": "UPI provider timing out", "bucket": 1 },
+                { "text": "Rider shortage in the evening", "bucket": 2 },
+                { "text": "Product images not loading", "bucket": 0 },
+                { "text": "Card payments being declined", "bucket": 1 }
+              ],
+              "why": "Each cause leaves its mark on a specific step."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the step that most likely holds the cause.",
+              "lines": [
+                "App opens: normal",
+                "Searches: normal",
+                "Searches that find a result: down from 85% to 60%",
+                "Payment success of placed orders: normal"
+              ],
+              "wrong": 2,
+              "why": "Search success dropped. Check the search system or the catalogue."
+            },
+            {
+              "type": "pick",
+              "prompt": "Search success dropped the day the catalogue was updated. What is a likely cause?",
+              "options": [
+                { "text": "Product names or categories changed, so common searches no longer match", "grade": "best", "why": "A catalogue update that breaks search terms would show exactly this pattern." },
+                { "text": "Users forgot how to type", "grade": "weak", "why": "Not plausible as a cause of a sudden search drop." },
+                { "text": "Payment issues", "grade": "weak", "why": "Payment comes after search; this drop starts earlier." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is funnel slicing powerful with a KPI tree?",
+              "options": [
+                { "text": "The tree shows which metric moved; the funnel shows which user step caused it", "grade": "best", "why": "Together they take you from the number to the exact moment users fail." },
+                { "text": "They're the same thing", "grade": "weak", "why": "Related, but they answer different questions." },
+                { "text": "It isn't", "grade": "weak", "why": "It's one of the most useful combinations in RCA." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Every step dropped by roughly the same share. What does that suggest?",
+              "options": [
+                { "text": "Fewer people are arriving at the top; look at traffic and acquisition", "grade": "best", "why": "If rates at each step are unchanged, fewer people entered the funnel." },
+                { "text": "Every step broke", "grade": "weak", "why": "Unlikely. A drop at the top flows through all steps." },
+                { "text": "Payments failed", "grade": "weak", "why": "Then payment would drop more than the others." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u2-l5",
+          "title": "Using the KPI tree to narrow down",
+          "teach": [
+            "A KPI tree is the fastest map for RCA. Start at the metric that dropped, check which branch moved, and go down only that branch.",
+            "Each step rules out half the tree, so you reach the cause in a few moves."
+          ],
+          "practice": { "href": "/rca/rapido", "label": "Try Rapido's root-cause case" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Completed rides = requests x match rate x completion rate. Requests and completion are flat; match rate fell. Where next?",
+              "options": [
+                { "text": "Match rate: driver supply, driver acceptance, or the matching system", "grade": "best", "why": "Only that branch moved, so the cause is there." },
+                { "text": "Ride requests", "grade": "weak", "why": "Flat, so not the cause." },
+                { "text": "All three branches", "grade": "weak", "why": "The tree has already narrowed it to one." }
+              ]
+            },
+            {
+              "type": "tree",
+              "prompt": "Match rate dropped for a ride app. Which are plausible direct drivers to check?",
+              "root": "Share of requests matched with a driver",
+              "options": ["Drivers online at the time", "Share of drivers who accept requests", "Distance between riders and drivers", "App store rating", "Number of marketing emails sent"],
+              "correct": [0, 1, 2],
+              "why": "Supply, acceptance and distance drive matching. Rating and emails don't directly change matching."
+            },
+            {
+              "type": "order",
+              "prompt": "Walk the tree for a revenue drop. Put the steps in order.",
+              "steps": ["Revenue = orders x revenue per order: orders fell", "Orders = customers x orders per customer: customers fell", "Customers = new + returning: returning fell", "Returning users in two cities fell after a policy change"],
+              "why": "Four moves from a vague revenue drop to a specific cause."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the step where this candidate leaves the tree.",
+              "lines": [
+                "Revenue fell 8%",
+                "Orders flat; revenue per order fell 8%",
+                "Items per order flat; price per item fell",
+                "So we should run a new ad campaign"
+              ],
+              "wrong": 3,
+              "why": "The tree points to price per item. Look for discounts or a mix shift to cheaper items before any fix."
+            },
+            {
+              "type": "pick",
+              "prompt": "Revenue per order fell because the share of cheaper items rose. What is this called and why does it matter?",
+              "options": [
+                { "text": "A mix shift: the same customers buying a different mix, not a pricing problem", "grade": "best", "why": "Mix shifts often explain averages moving without any change in prices." },
+                { "text": "Fraud", "grade": "weak", "why": "Nothing suggests fraud." },
+                { "text": "A data error", "grade": "okay", "why": "Worth ruling out, but mix shift fits the evidence." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do interviewers like candidates who use a tree in RCA?",
+              "options": [
+                { "text": "It makes the search systematic and easy to follow", "grade": "best", "why": "The interviewer can see your logic at every step." },
+                { "text": "Trees are fashionable", "grade": "weak", "why": "They're useful, not fashionable." },
+                { "text": "It means you don't need data", "grade": "weak", "why": "You still need data to see which branch moved." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You don't know a company's tree in an interview. What do you do?",
+              "options": [
+                { "text": "Build a simple one out loud from its revenue equation", "grade": "best", "why": "Two or three levels are enough. Building it live shows first-principles thinking." },
+                { "text": "Skip the tree", "grade": "weak", "why": "You lose your best map." },
+                { "text": "Admit you can't do RCA", "grade": "weak", "why": "Build it from first principles." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09-u3",
+      "lessons": [
+        {
+          "id": "s09-u3-l1",
+          "title": "Releases, prices and fees",
+          "teach": [
+            "The most common internal causes are changes the company made itself: a new app release, a price or fee change, or a new policy.",
+            "Always check the change log for the days just before the drop."
+          ],
+          "practice": { "href": "/rca", "label": "Try the root-cause game" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Small-basket orders fell 30% the week a ₹25 small-cart fee started. Likely cause?",
+              "options": [
+                { "text": "The fee made small orders feel too expensive", "grade": "best", "why": "Same timing, and it only hit the orders the fee applies to." },
+                { "text": "A competitor launched", "grade": "okay", "why": "Possible, but it wouldn't explain why only small baskets dropped." },
+                { "text": "Bad weather", "grade": "weak", "why": "Weather wouldn't target small baskets." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which change would you check for each symptom?",
+              "buckets": ["App release", "Price or fee change", "Policy change"],
+              "items": [
+                { "text": "Checkout errors started after an update", "bucket": 0 },
+                { "text": "Average basket size jumped while orders fell", "bucket": 1 },
+                { "text": "New users can no longer pay cash on delivery", "bucket": 2 },
+                { "text": "A button stopped working on older phones", "bucket": 0 },
+                { "text": "Return window cut from 7 days to 2", "bucket": 2 }
+              ],
+              "why": "Each type of change leaves its own pattern."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the change least likely to cause a sudden drop in checkouts.",
+              "lines": [
+                "A new payment page went live",
+                "Delivery fee rose by ₹20",
+                "Coupons stopped working after a release",
+                "The company changed its office address"
+              ],
+              "wrong": 3,
+              "why": "Office address changes don't touch customers' checkout."
+            },
+            {
+              "type": "pick",
+              "prompt": "You suspect a release. What is the fastest way to confirm it?",
+              "options": [
+                { "text": "Compare users on the new version with users still on the old one", "grade": "best", "why": "If only new-version users dropped, the release is the cause." },
+                { "text": "Ask the engineers if they made mistakes", "grade": "weak", "why": "Data is faster and kinder than blame." },
+                { "text": "Wait a month", "grade": "weak", "why": "Too slow while users are affected." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Handle a release that caused a drop. Put the steps in order.",
+              "steps": ["Confirm users on the new version are affected", "Roll back or switch off the change", "Find the exact bug", "Add a check so it can't ship again"],
+              "why": "Stop the damage first, then fix and prevent."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do companies release changes gradually (to 5%, then 20%, then everyone)?",
+              "options": [
+                { "text": "If something breaks, only a few users are affected and it's easy to spot", "grade": "best", "why": "Staged rollouts make RCA fast and limit damage." },
+                { "text": "Servers are slow", "grade": "weak", "why": "Not the main reason." },
+                { "text": "To confuse competitors", "grade": "weak", "why": "Staged rollouts are about limiting risk, not competitors." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A price rise cut orders 5% but raised revenue 8%. Is that a problem?",
+              "options": [
+                { "text": "Not necessarily; check profit, retention and how users reacted over time", "grade": "best", "why": "A drop in one metric can be an accepted trade-off. Judge the whole picture." },
+                { "text": "Yes, orders dropped", "grade": "weak", "why": "Orders aren't the only goal." },
+                { "text": "No, revenue is up so nothing else matters", "grade": "weak", "why": "Watch retention. Short-term revenue can hide long-term loss." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u3-l2",
+          "title": "Outages and performance",
+          "teach": [
+            "If the app is slow or down, users leave. Outages cause sharp drops; slowdowns cause quieter ones.",
+            "Check error rates, loading times, and whether third-party services (payments, maps, SMS) had problems."
+          ],
+          "practice": { "href": "/rca", "label": "Try the root-cause game" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Orders dropped between 2 pm and 4 pm, then recovered. What should you check first?",
+              "options": [
+                { "text": "Errors and outages in that window, including payment and map providers", "grade": "best", "why": "A short dip that recovers is classic outage behaviour." },
+                { "text": "Long-term retention", "grade": "weak", "why": "A two-hour dip isn't a retention problem." },
+                { "text": "Pricing", "grade": "weak", "why": "Pricing changes don't usually reverse after two hours." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Outage or slowdown?",
+              "buckets": ["Outage", "Slowdown"],
+              "items": [
+                { "text": "Payments fail completely for an hour", "bucket": 0 },
+                { "text": "Pages load in 6 seconds instead of 2", "bucket": 1 },
+                { "text": "The app won't open at all", "bucket": 0 },
+                { "text": "Search takes longer on 3G", "bucket": 1 }
+              ],
+              "why": "Outages stop everything briefly. Slowdowns quietly lose some users over a longer time."
+            },
+            {
+              "type": "pick",
+              "prompt": "Users on slow networks in smaller cities are dropping off more since a redesign. Likely cause?",
+              "options": [
+                { "text": "The new design is heavier and loads slowly on weak connections", "grade": "best", "why": "Performance problems hit low-bandwidth users first. Important for Bharat users." },
+                { "text": "Small-city users dislike the colours", "grade": "weak", "why": "The network slice points to speed, not taste." },
+                { "text": "A competitor", "grade": "okay", "why": "Possible, but the timing and network pattern point to the redesign." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the third-party dependency least likely to affect food ordering.",
+              "lines": [
+                "Payment gateway",
+                "Maps and location service",
+                "SMS provider for OTPs",
+                "The company's internal holiday calendar"
+              ],
+              "wrong": 3,
+              "why": "The others sit directly in the ordering journey."
+            },
+            {
+              "type": "order",
+              "prompt": "Investigate a suspected performance problem. Put the steps in order.",
+              "steps": ["Check error rates and loading times over the period", "Slice by network type and device", "Match slow periods with drop-offs", "Work with engineering on the fix"],
+              "why": "Measure, slice, link, fix."
+            },
+            {
+              "type": "pick",
+              "prompt": "How can a PM spot slowdowns before users complain?",
+              "options": [
+                { "text": "Set alerts on loading times and error rates", "grade": "best", "why": "Prevention beats RCA after the damage." },
+                { "text": "Wait for app reviews", "grade": "weak", "why": "Too late. Users have already left." },
+                { "text": "Ask friends to test it", "grade": "okay", "why": "Useful sometimes, but alerts catch problems at scale." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is \"check outages\" part of every RCA answer?",
+              "options": [
+                { "text": "Outages are common, quick to check, and explain sharp drops well", "grade": "best", "why": "Cheap to rule in or out early." },
+                { "text": "They're always the cause", "grade": "weak", "why": "Often not. That's why you check and move on." },
+                { "text": "To blame engineering", "grade": "weak", "why": "RCA isn't about blame." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u3-l3",
+          "title": "Competitors and market moves",
+          "teach": [
+            "Competitors can pull users with offers, new features or new cities. A competitor-driven drop is usually gradual or tied to a launch, and strongest where the competitor is strongest.",
+            "Look for evidence in your data, not just news headlines."
+          ],
+          "practice": { "href": "/rca", "label": "Try the root-cause game" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A rival launched 10-minute delivery in Hyderabad. Your Hyderabad orders slipped over two weeks. How do you confirm the link?",
+              "options": [
+                { "text": "Check if the drop is concentrated in areas where the rival delivers, among users who order often", "grade": "best", "why": "A real competitor effect shows up where they compete." },
+                { "text": "Read their press release", "grade": "weak", "why": "Tells you what they did, not whether it hurt you." },
+                { "text": "Assume it, the timing matches", "grade": "weak", "why": "Timing alone isn't proof." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Evidence of a competitor effect, or not?",
+              "buckets": ["Supports competitor cause", "Doesn't support it"],
+              "items": [
+                { "text": "The drop is only where the rival operates", "bucket": 0 },
+                { "text": "The drop is equal across every city", "bucket": 1 },
+                { "text": "Users mention the rival in exit surveys", "bucket": 0 },
+                { "text": "The drop started the day of our own app release", "bucket": 1 }
+              ],
+              "why": "Look for patterns that match where and when the competitor acted."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weakest piece of evidence for a competitor cause.",
+              "lines": [
+                "Drop limited to the 3 cities where the rival launched",
+                "Started the week of their launch",
+                "Our heaviest users there are ordering less",
+                "A friend said the rival's app looks nice"
+              ],
+              "wrong": 3,
+              "why": "One opinion isn't evidence. Data patterns are."
+            },
+            {
+              "type": "pick",
+              "prompt": "The competitor cause is confirmed. What is a sensible response?",
+              "options": [
+                { "text": "Understand what users prefer about the rival, then decide whether and how to respond", "grade": "best", "why": "Copying blindly can be expensive. Respond to the user need." },
+                { "text": "Match every discount immediately", "grade": "weak", "why": "Price wars burn money. Think first." },
+                { "text": "Ignore it", "grade": "weak", "why": "Lost users may not come back." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Investigate a possible competitor effect. Put the steps in order.",
+              "steps": ["Note when and where the competitor acted", "Check if your drop matches that time and place", "Check which of your users are affected", "Talk to some of those users"],
+              "why": "Match time and place, then who, then why."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are competitor causes usually checked after internal ones?",
+              "options": [
+                { "text": "Internal causes are quicker to check and fix, and teams often blame competitors too early", "grade": "best", "why": "Blaming the market is tempting. Rule out your own changes first." },
+                { "text": "Competitors never matter", "grade": "weak", "why": "They often do matter, just check internal causes first." },
+                { "text": "It's alphabetical", "grade": "weak", "why": "Order is about speed and control." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "In an interview, how do you raise competitors without data?",
+              "options": [
+                { "text": "Name it as a hypothesis and say what data would confirm it", "grade": "best", "why": "Hypothesis plus a test shows rigour." },
+                { "text": "State it as fact", "grade": "weak", "why": "Unsupported claims hurt your answer." },
+                { "text": "Don't mention it", "grade": "weak", "why": "It's a valid external cause to consider." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u3-l4",
+          "title": "Seasons, festivals and weather",
+          "teach": [
+            "In India, festivals, cricket, exams, salary days and the monsoon all move user behaviour in big ways.",
+            "Compare with the same period last year to separate seasonal patterns from real problems."
+          ],
+          "practice": { "href": "/rca", "label": "Try the root-cause game" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Shopping orders dropped 25% in the week after Diwali. What is the best first check?",
+              "options": [
+                { "text": "Compare with the week after Diwali last year", "grade": "best", "why": "Post-festival dips are normal. Compare like with like." },
+                { "text": "Assume a serious problem", "grade": "weak", "why": "Not before checking seasonality." },
+                { "text": "Launch emergency discounts", "grade": "weak", "why": "A fix before a diagnosis." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Likely effect on a food delivery app?",
+              "buckets": ["Orders likely up", "Orders likely down"],
+              "items": [
+                { "text": "Heavy rain (if riders can still deliver)", "bucket": 0 },
+                { "text": "Severe flooding that stops deliveries", "bucket": 1 },
+                { "text": "An India cricket final in the evening", "bucket": 0 },
+                { "text": "A major fasting festival in a region", "bucket": 1 }
+              ],
+              "why": "The same type of event can raise or lower orders depending on the details. Check the data."
+            },
+            {
+              "type": "pick",
+              "prompt": "Investing apps see more new investments early each month. Why?",
+              "options": [
+                { "text": "Salaries arrive around the start of the month", "grade": "best", "why": "Salary-day patterns are normal for money-related apps." },
+                { "text": "The app is broken later in the month", "grade": "weak", "why": "A monthly cycle points to user behaviour, not bugs." },
+                { "text": "Random chance", "grade": "weak", "why": "It repeats every month, so it isn't random." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the comparison that would mislead.",
+              "lines": [
+                "This IPL week vs last year's IPL week",
+                "This Diwali week vs last Diwali week",
+                "This monsoon month vs last monsoon month",
+                "This Diwali week vs a normal week in March"
+              ],
+              "wrong": 3,
+              "why": "Festival weeks compared with normal weeks always look like huge changes."
+            },
+            {
+              "type": "pick",
+              "prompt": "This year's Diwali week is 10% below last year's Diwali week. What now?",
+              "options": [
+                { "text": "That's a real gap; slice the data to find where", "grade": "best", "why": "Seasonality is ruled out, so investigate as a real drop." },
+                { "text": "It's just Diwali, ignore it", "grade": "weak", "why": "You've already adjusted for Diwali." },
+                { "text": "Compare with March instead", "grade": "weak", "why": "That would hide the problem." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Rule seasonality in or out. Put the steps in order.",
+              "steps": ["Check the calendar for festivals, holidays and events", "Compare with the same period last year", "If still different, compare growth trend too", "If a gap remains, investigate it as a real drop"],
+              "why": "Remove expected patterns, then look at what's left."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does seasonality matter so much in Indian RCA interviews?",
+              "options": [
+                { "text": "Interviewers expect you to know Indian festivals and events shape behaviour", "grade": "best", "why": "It shows real market understanding." },
+                { "text": "It always explains everything", "grade": "weak", "why": "It often doesn't. Check it, then move on." },
+                { "text": "It doesn't", "grade": "weak", "why": "It's one of the first external factors to check in India." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u3-l5",
+          "title": "Rules, payments and outside systems",
+          "teach": [
+            "Products depend on systems they don't control: payment networks, banks, app stores, telecom, and government rules.",
+            "Changes there can cause sudden drops. Check announcements and partner status when internal causes are ruled out."
+          ],
+          "practice": { "href": "/rca/phonepe", "label": "Try PhonePe's root-cause case" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Card payments on your app suddenly fell after a new banking rule on saved cards. Likely cause?",
+              "options": [
+                { "text": "The rule forced users to re-enter or re-verify cards, adding friction at checkout", "grade": "best", "why": "Regulatory changes to payments often add steps that some users don't complete." },
+                { "text": "Users stopped liking cards", "grade": "weak", "why": "The timing points to the rule." },
+                { "text": "A competitor", "grade": "weak", "why": "Wouldn't explain a card-only drop on that date." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which outside system could cause each problem?",
+              "buckets": ["Payments or banks", "App stores", "Telecom"],
+              "items": [
+                { "text": "UPI transactions failing for one bank's users", "bucket": 0 },
+                { "text": "New installs dropped after a store listing was removed", "bucket": 1 },
+                { "text": "OTP SMS delayed on one mobile network", "bucket": 2 },
+                { "text": "Card payments need an extra verification step", "bucket": 0 }
+              ],
+              "why": "Know your dependencies so you know where to look."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that points to an outside system.",
+              "lines": [
+                "Drop only for users of one bank",
+                "Drop on all app versions equally",
+                "No release in the last week",
+                "We changed our home page banner"
+              ],
+              "wrong": 0,
+              "why": "A drop limited to one bank's users points to that bank's systems."
+            },
+            {
+              "type": "pick",
+              "prompt": "The cause is a bank's outage. What can the product team still do?",
+              "options": [
+                { "text": "Suggest other payment methods and clearly explain what's happening", "grade": "best", "why": "You can't fix the bank, but you can reduce the impact on users." },
+                { "text": "Nothing", "grade": "weak", "why": "Good fallbacks and clear messages help a lot." },
+                { "text": "Blame the bank in a push notification", "grade": "weak", "why": "Unhelpful and unprofessional." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Check outside systems. Put the steps in order.",
+              "steps": ["Slice by payment method, bank and network", "Check partner status pages and announcements", "Contact the partner with evidence", "Add fallbacks and alerts for next time"],
+              "why": "Locate, confirm, escalate, prevent."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should PMs at fintech companies track regulation closely?",
+              "options": [
+                { "text": "New rules can change user flows overnight and cause big drops if you aren't ready", "grade": "best", "why": "Preparing early turns a crisis into a smooth change." },
+                { "text": "Regulation never changes", "grade": "weak", "why": "It changes often in fintech." },
+                { "text": "Only lawyers need to know", "grade": "weak", "why": "PMs design the flows that rules affect." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "In an interview, where do outside systems fit in your RCA order?",
+              "options": [
+                { "text": "Under external causes, after internal causes are ruled out", "grade": "best", "why": "It keeps the answer ordered and complete." },
+                { "text": "First, always", "grade": "weak", "why": "Internal causes are quicker to check." },
+                { "text": "Never", "grade": "weak", "why": "They're real causes worth mentioning." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09-u4",
+      "lessons": [
+        {
+          "id": "s09-u4-l1",
+          "title": "Case: Swiggy orders down 20%",
+          "teach": [
+            "Now put it together. Each case gives you a drop and some data. Work through it in order: clarify, check data, slice, find the cause.",
+            "This case is a practice scenario, not a real incident."
+          ],
+          "practice": { "href": "/rca/random", "label": "Play a random root-cause case" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "\"Swiggy food orders are down 20% this week vs last week.\" Your first move?",
+              "options": [
+                { "text": "Clarify how orders are counted and whether last week was unusual", "grade": "best", "why": "Always start by defining the change." },
+                { "text": "Blame Zomato", "grade": "weak", "why": "No evidence yet." },
+                { "text": "Suggest a discount", "grade": "weak", "why": "Fix before diagnosis." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Data is confirmed correct and last week was normal. Orders by platform: all down ~20%. By city: Bengaluru down 60%, others flat. Next?",
+              "options": [
+                { "text": "Focus on Bengaluru: what happened there this week?", "grade": "best", "why": "The drop is almost entirely one city." },
+                { "text": "Check the Android release", "grade": "weak", "why": "Platforms are evenly down, and other cities are flat." },
+                { "text": "Check national pricing", "grade": "weak", "why": "Other cities are flat." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "In Bengaluru, app opens are normal, but restaurants available per search fell by half. What does that suggest?",
+              "options": [
+                { "text": "Many restaurants went offline or stopped accepting orders", "grade": "best", "why": "Demand is there; supply isn't." },
+                { "text": "Users stopped opening the app", "grade": "weak", "why": "Opens are normal." },
+                { "text": "Payment failures", "grade": "weak", "why": "Users aren't even reaching payment with enough choice." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the most likely cause given the data so far.",
+              "lines": [
+                "A new iOS release",
+                "A national price increase",
+                "A restaurant association in Bengaluru pausing orders over a commission dispute",
+                "Users in Delhi switching apps"
+              ],
+              "wrong": 2,
+              "why": "Local, supply-side, and sudden: a local restaurant pause fits every clue. It's a hypothesis to confirm with the restaurant team."
+            },
+            {
+              "type": "order",
+              "prompt": "Wrap up the case. Put the steps in order.",
+              "steps": ["Confirm with the restaurant team and partner data", "Size the impact: lost orders per day", "Recommend short-term steps for users and partners", "Propose a longer-term fix for the dispute"],
+              "why": "Confirm, size, act now, fix for good."
+            },
+            {
+              "type": "pick",
+              "prompt": "What short-term step helps users while the dispute continues?",
+              "options": [
+                { "text": "Highlight restaurants still open and cloud kitchens nearby", "grade": "best", "why": "Keeps users served while the root cause is resolved." },
+                { "text": "Hide the problem", "grade": "weak", "why": "Users will notice fewer restaurants anyway." },
+                { "text": "Pause the app in Bengaluru", "grade": "weak", "why": "That would lose even more orders." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What made this answer strong?",
+              "options": [
+                { "text": "Each step used data to rule things out before naming a cause", "grade": "best", "why": "That's the core skill RCA rounds test." },
+                { "text": "It guessed the answer early", "grade": "weak", "why": "Early guesses are risky without evidence." },
+                { "text": "It used many frameworks", "grade": "weak", "why": "One clear order was enough." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u4-l2",
+          "title": "Case: Groww sign-ups fall",
+          "teach": [
+            "A practice case. New sign-ups on an investing app fell 30% in a week. Use the funnel and slices to find why.",
+            "Remember: data first, then where, then why."
+          ],
+          "practice": { "href": "/rca/groww", "label": "Try Groww's root-cause case" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Sign-ups (completed KYC) fell 30%. App installs are normal. What does that tell you?",
+              "options": [
+                { "text": "People are arriving but not finishing sign-up; look inside the sign-up funnel", "grade": "best", "why": "Normal installs rule out acquisition." },
+                { "text": "Marketing stopped working", "grade": "weak", "why": "Installs are normal." },
+                { "text": "The market crashed", "grade": "okay", "why": "Possible, but check the funnel first." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the sign-up funnel in order.",
+              "steps": ["Enter phone number", "Verify OTP", "Upload PAN and identity details", "Complete video or e-sign verification", "Account approved"],
+              "why": "Know each step so you can find the leak."
+            },
+            {
+              "type": "pick",
+              "prompt": "Every step is normal except identity verification completion, which fell from 80% to 50%. What next?",
+              "options": [
+                { "text": "Check what changed in identity verification: the provider, the flow, or the rules", "grade": "best", "why": "The leak is at one step. Look at changes to that step." },
+                { "text": "Check OTP delivery", "grade": "weak", "why": "OTP step is normal." },
+                { "text": "Check app installs", "grade": "weak", "why": "Installs are normal." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Given the clue, which causes fit?",
+              "buckets": ["Fits a verification drop", "Doesn't fit"],
+              "items": [
+                { "text": "A new verification provider with higher failure rates", "bucket": 0 },
+                { "text": "A new rule needing an extra document", "bucket": 0 },
+                { "text": "A home page redesign", "bucket": 1 },
+                { "text": "The verification service is down at peak hours", "bucket": 0 },
+                { "text": "A TV ad campaign ended", "bucket": 1 }
+              ],
+              "why": "Causes must act at the step where the drop is."
+            },
+            {
+              "type": "pick",
+              "prompt": "Data shows failures spiked the day a new verification provider went live, mostly on older Android phones. Conclusion?",
+              "options": [
+                { "text": "The new provider's flow doesn't work well on older Android phones", "grade": "best", "why": "Timing, step and device slice all point to it." },
+                { "text": "Older phone users don't want to invest", "grade": "weak", "why": "They did before the change." },
+                { "text": "It's random", "grade": "weak", "why": "The pattern is too specific." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weakest recommendation.",
+              "lines": [
+                "Route older Android phones to the previous provider for now",
+                "Fix the new provider's flow for those devices",
+                "Add an alert on verification success rate",
+                "Remove identity verification entirely"
+              ],
+              "wrong": 3,
+              "why": "Verification is a legal requirement for investing apps. Fix the flow, don't remove it."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is the business impact you'd mention to wrap up?",
+              "options": [
+                { "text": "Thousands of would-be investors lost each week, many of whom may not return", "grade": "best", "why": "Sizing the impact shows why the fix is urgent." },
+                { "text": "The design looks worse", "grade": "weak", "why": "Not the impact here." },
+                { "text": "None", "grade": "weak", "why": "Lost sign-ups are a serious business loss." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u4-l3",
+          "title": "Case: when a metric goes up",
+          "teach": [
+            "RCA isn't only for drops. An unexpected rise also needs explaining: it could be a real win, a data error, fraud, or a one-off.",
+            "Understanding a rise tells you whether to celebrate, repeat it, or fix it."
+          ],
+          "practice": { "href": "/rca/random", "label": "Play a random root-cause case" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Sign-ups jumped 300% overnight with no campaign running. What should you suspect first?",
+              "options": [
+                { "text": "A data error or fake sign-ups (bots or fraud)", "grade": "best", "why": "Huge unexplained jumps are often not real users." },
+                { "text": "The product went viral, celebrate", "grade": "okay", "why": "Possible, but check before celebrating." },
+                { "text": "Nothing to check", "grade": "weak", "why": "Unexpected rises deserve RCA too." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Real growth or a warning sign?",
+              "buckets": ["Likely real growth", "Warning sign"],
+              "items": [
+                { "text": "Sign-ups up, and those users place orders like normal", "bucket": 0 },
+                { "text": "Sign-ups up, but all from one device type and none order", "bucket": 1 },
+                { "text": "Orders up after a creator's video went viral", "bucket": 0 },
+                { "text": "Referral rewards claimed up 10x from a few accounts", "bucket": 1 }
+              ],
+              "why": "Real growth behaves like real users. Fraud and bots leave odd patterns."
+            },
+            {
+              "type": "pick",
+              "prompt": "Referral sign-ups rose 10x, but almost none of the new users ordered. Likely cause?",
+              "options": [
+                { "text": "People are creating fake accounts to farm referral rewards", "grade": "best", "why": "Rewards without real usage is a classic abuse pattern." },
+                { "text": "The referral programme is a huge success", "grade": "weak", "why": "Not if the users are fake." },
+                { "text": "The app is broken", "grade": "weak", "why": "Nothing suggests a bug." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the response that would make things worse.",
+              "lines": [
+                "Pause rewards for suspicious accounts",
+                "Require a first order before paying the referral reward",
+                "Add device and payment checks",
+                "Double the referral reward to grow faster"
+              ],
+              "wrong": 3,
+              "why": "Bigger rewards would attract more abuse."
+            },
+            {
+              "type": "pick",
+              "prompt": "Orders rose 15% and the data is real. Why still do RCA?",
+              "options": [
+                { "text": "To learn what caused it so you can repeat or scale it", "grade": "best", "why": "Understanding wins is as valuable as understanding losses." },
+                { "text": "No need, just enjoy it", "grade": "weak", "why": "You'd miss the lesson." },
+                { "text": "To find who to blame", "grade": "weak", "why": "Nothing to blame." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Investigate an unexpected rise. Put the steps in order.",
+              "steps": ["Check the data and tracking", "Check whether the new users or actions look real", "Slice to find where the rise is", "Find the cause and decide: scale it, or stop abuse"],
+              "why": "Same structure as a drop, with an extra check for fraud."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which question shows maturity in an interview when a metric rises?",
+              "options": [
+                { "text": "\"Is this rise healthy, and did any guardrail metric get worse?\"", "grade": "best", "why": "It shows you think beyond the headline number." },
+                { "text": "\"Can we make it rise more?\"", "grade": "okay", "why": "Good later, but check health first." },
+                { "text": "\"Who gets the credit?\"", "grade": "weak", "why": "Not a product question." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u4-l4",
+          "title": "Case: two causes at once",
+          "teach": [
+            "Real drops often have more than one cause, like a release bug and a festival at the same time. Each one explains part of the drop.",
+            "Size each cause separately, so you fix the biggest one first and don't stop after finding the first."
+          ],
+          "practice": { "href": "/rca/random", "label": "Play a random root-cause case" },
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Orders fell 20%. You found an Android bug that explains 8 points. What next?",
+              "options": [
+                { "text": "Keep investigating: 12 points are still unexplained", "grade": "best", "why": "Stopping at the first cause leaves most of the drop unexplained." },
+                { "text": "Stop, the cause is found", "grade": "weak", "why": "It only explains part of the drop." },
+                { "text": "Blame the Android team", "grade": "weak", "why": "Blame doesn't explain the rest." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How do you size how much of a drop one cause explains?",
+              "options": [
+                { "text": "Estimate the drop in the affected group and compare it with the total", "grade": "best", "why": "If the affected group lost 8,000 of 20,000 lost orders, that cause explains 40%." },
+                { "text": "Guess", "grade": "weak", "why": "Use the slices you already have." },
+                { "text": "Assume each cause is half", "grade": "weak", "why": "Causes rarely split evenly." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Orders fell 20%. Which part of the drop does each finding explain?",
+              "buckets": ["Explains part", "Explains none"],
+              "items": [
+                { "text": "Android bug: Android orders down 25%", "bucket": 0 },
+                { "text": "Mumbai floods: Mumbai orders down 50%", "bucket": 0 },
+                { "text": "iOS orders exactly flat", "bucket": 1 },
+                { "text": "Delhi orders exactly flat", "bucket": 1 }
+              ],
+              "why": "Each real cause shows up in a specific slice. Flat slices are where the cause isn't."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the mistake in this answer.",
+              "lines": [
+                "Total drop: 20%",
+                "Android bug explains about 8 points",
+                "Mumbai floods explain about 7 points",
+                "So we've fully explained the drop"
+              ],
+              "wrong": 3,
+              "why": "8 + 7 = 15, so about 5 points are still unexplained. Say so and keep looking."
+            },
+            {
+              "type": "order",
+              "prompt": "Handle multiple causes. Put the steps in order.",
+              "steps": ["List each cause and the slice it shows in", "Size each cause's share of the drop", "Check if anything is left unexplained", "Fix the biggest controllable cause first"],
+              "why": "Separate, size, check the remainder, prioritise."
+            },
+            {
+              "type": "pick",
+              "prompt": "One cause is a bug (fixable), one is floods (not fixable). What do you prioritise?",
+              "options": [
+                { "text": "Fix the bug now; for floods, reduce the impact on users and track recovery", "grade": "best", "why": "Fix what you control; manage what you don't." },
+                { "text": "Only the floods", "grade": "weak", "why": "You can't stop floods, but you can fix the bug." },
+                { "text": "Wait for both to pass", "grade": "weak", "why": "The bug won't pass on its own." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does mentioning multiple causes impress interviewers?",
+              "options": [
+                { "text": "It shows you know real problems are messy and you check your work", "grade": "best", "why": "Accounting for the whole drop is a sign of rigour." },
+                { "text": "More causes means more points", "grade": "weak", "why": "Only if they're real and sized." },
+                { "text": "It doesn't", "grade": "weak", "why": "It often separates good answers from great ones." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s09-u4-l5",
+          "title": "Fix, prevent and present",
+          "teach": [
+            "After finding the cause, a strong answer recommends a fix, a way to prevent it happening again, and a clear summary for leaders.",
+            "Present it simply: what happened, why, the impact, what we did, and what we'll do so it doesn't repeat."
+          ],
+          "practice": { "href": "/rca/random", "label": "Play a random root-cause case" },
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put an RCA summary for leaders in order.",
+              "steps": ["What happened, with numbers", "Why it happened", "Impact on users and the business", "What we did and what we'll do to prevent it"],
+              "why": "Leaders want the story in under a minute: what, why, how bad, what's done."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which prevention step is strongest after a release broke checkout?",
+              "options": [
+                { "text": "Add an automatic alert on checkout success and a staged rollout for releases", "grade": "best", "why": "It catches the next problem early and limits its reach." },
+                { "text": "Ask engineers to be more careful", "grade": "weak", "why": "Good intentions aren't a system." },
+                { "text": "Stop releasing updates", "grade": "weak", "why": "That stops all improvement." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Fix or prevention?",
+              "buckets": ["Fix (now)", "Prevention (next time)"],
+              "items": [
+                { "text": "Roll back the broken release", "bucket": 0 },
+                { "text": "Add an alert on payment success rate", "bucket": 1 },
+                { "text": "Refund affected users", "bucket": 0 },
+                { "text": "Add a test for older Android phones before release", "bucket": 1 }
+              ],
+              "why": "Strong answers include both."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that doesn't belong in an RCA summary.",
+              "lines": [
+                "Checkout success fell from 95% to 78% on Tuesday",
+                "Cause: an Android release broke a payment step",
+                "Impact: about 12,000 lost orders over two days",
+                "The engineer who wrote the bug should be warned"
+              ],
+              "wrong": 3,
+              "why": "Good RCA summaries are blameless. Focus on systems, not people."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should RCA be \"blameless\"?",
+              "options": [
+                { "text": "People share problems faster when they aren't afraid, and systems are usually the real cause", "grade": "best", "why": "Blame hides problems; learning fixes them." },
+                { "text": "Nobody makes mistakes", "grade": "weak", "why": "Everyone does. Systems should catch them." },
+                { "text": "It's a legal rule", "grade": "weak", "why": "It's a culture choice, not law." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How should you end an RCA interview answer?",
+              "options": [
+                { "text": "A one-line summary of cause, impact, fix and prevention", "grade": "best", "why": "A crisp close shows you can communicate to leaders." },
+                { "text": "Ask if they have any questions", "grade": "okay", "why": "Fine after a summary, not instead of one." },
+                { "text": "Just stop talking", "grade": "weak", "why": "End with a clear conclusion." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You've finished the root cause analysis segment. What is the best next practice?",
+              "options": [
+                { "text": "Play root-cause game cases until the order feels automatic, then do one timed out loud", "grade": "best", "why": "Speaking a full RCA in 10-15 minutes is the real interview skill." },
+                { "text": "Read more articles about RCA", "grade": "okay", "why": "Helpful, but practice builds the skill." },
+                { "text": "Skip practice", "grade": "weak", "why": "Practice is what makes it stick under pressure." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
