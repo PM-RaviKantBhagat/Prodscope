@@ -1,0 +1,1303 @@
+{
+  "segment": 1,
+  "units": [
+    {
+      "id": "s01-u1",
+      "lessons": [
+        {
+          "id": "s01-u1-l1",
+          "title": "PM vs project manager",
+          "teach": [
+            "A product manager decides what to build and why: which user problem to solve, how we will know it worked, and what we will say no to.",
+            "A project manager makes sure a plan is delivered on time and on budget. Both matter, but the product manager owns the \"what\" and \"why\", not just the \"when\"."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Whose main job is this?",
+              "buckets": ["Product manager", "Project manager"],
+              "items": [
+                { "text": "Decide which user problem to solve next", "bucket": 0 },
+                { "text": "Track whether tasks finish on schedule", "bucket": 1 },
+                { "text": "Define how we will know a feature worked", "bucket": 0 },
+                { "text": "Manage the budget and timeline of a launch", "bucket": 1 },
+                { "text": "Say no to a feature that doesn't fit the goal", "bucket": 0 }
+              ],
+              "why": "Product managers own what to build and why. Project managers own getting an agreed plan done on time. In small teams one person often does both."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is a product manager mainly responsible for?",
+              "options": [
+                { "text": "Deciding what to build, for whom, and how to tell if it worked", "grade": "best", "why": "That is the core of the role: the problem, the user and the outcome." },
+                { "text": "Writing the code", "grade": "weak", "why": "Engineers write the code. PMs don't need to code." },
+                { "text": "Running every meeting", "grade": "okay", "why": "PMs run some meetings, but meetings are a tool, not the job." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Do you need to know how to code to become a PM?",
+              "options": [
+                { "text": "No, but you need to understand how software is built well enough to work with engineers", "grade": "best", "why": "Tech literacy matters: how apps, APIs and data work. Writing code is the engineer's job." },
+                { "text": "Yes, every PM must be a strong coder", "grade": "weak", "why": "Many strong PMs come from sales, operations, design and hospitality." },
+                { "text": "No, tech doesn't matter at all", "grade": "weak", "why": "It does. You need enough understanding to size effort and ask good questions." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "A friend describes the PM job. Tap the line that is wrong.",
+              "lines": [
+                "PMs talk to users to understand their problems",
+                "PMs decide what the team builds next",
+                "PMs are the boss of the engineers",
+                "PMs check whether a launch actually helped"
+              ],
+              "wrong": 2,
+              "why": "PMs usually have no authority over engineers. They lead through clear reasoning and trust, not by giving orders."
+            },
+            {
+              "type": "pick",
+              "prompt": "Swiggy's delivery times are slow in one city. Which question is the PM's to answer?",
+              "options": [
+                { "text": "Why is it slow, and what change would fix it for customers?", "grade": "best", "why": "Finding the cause and choosing the fix is product work." },
+                { "text": "Which day should the fix ship?", "grade": "okay", "why": "Timing matters, but it comes after deciding what to fix." },
+                { "text": "Which rider should be hired next?", "grade": "weak", "why": "That is an operations decision, not a product one." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a PM's work on a new idea in a sensible order.",
+              "steps": ["Understand the user's problem", "Decide what to build and how to measure it", "Work with the team to build it", "Check whether it helped, then decide what's next"],
+              "why": "Problem, decision, build, learn. Then it loops again."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is it often said that a PM leads \"without authority\"?",
+              "options": [
+                { "text": "Engineers and designers don't report to the PM, so the PM persuades with clear reasons and data", "grade": "best", "why": "Influence comes from a clear problem, good evidence and trust." },
+                { "text": "Because PMs have no responsibility", "grade": "weak", "why": "PMs carry a lot of responsibility for outcomes." },
+                { "text": "Because PMs are junior", "grade": "weak", "why": "Seniority isn't the point. Even senior PMs rarely manage engineers directly." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which sentence best sums up the PM role?",
+              "options": [
+                { "text": "Find the right problem, pick the right solution, and prove it worked", "grade": "best", "why": "Right problem, right solution, real result. Everything else supports these three." },
+                { "text": "Make the product look beautiful", "grade": "okay", "why": "Design quality matters, but that is shared with designers and is only part of it." },
+                { "text": "Ship as many features as possible", "grade": "weak", "why": "More features isn't the goal. Better outcomes are." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u1-l2",
+          "title": "Problem space vs solution space",
+          "teach": [
+            "Product work happens in two spaces. The problem space is about understanding users and what they struggle with. The solution space is about what to build.",
+            "Strong PMs spend real time in the problem space first. Teams that rush to the solution space often build things nobody needs."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Problem space or solution space?",
+              "buckets": ["Problem space", "Solution space"],
+              "items": [
+                { "text": "Interviewing users about why they abandon checkout", "bucket": 0 },
+                { "text": "Sketching a one-page checkout", "bucket": 1 },
+                { "text": "Reading support tickets about payment failures", "bucket": 0 },
+                { "text": "Choosing between two button designs", "bucket": 1 },
+                { "text": "Finding which users struggle most", "bucket": 0 }
+              ],
+              "why": "Problem-space work builds understanding. Solution-space work turns that understanding into something to build."
+            },
+            {
+              "type": "pick",
+              "prompt": "A team starts a project by debating app designs on day one. What is the risk?",
+              "options": [
+                { "text": "They may build a polished answer to the wrong problem", "grade": "best", "why": "Skipping the problem space is how teams build features nobody uses." },
+                { "text": "The designs will look bad", "grade": "weak", "why": "The designs may look great. The risk is solving the wrong thing." },
+                { "text": "Engineers will get bored", "grade": "weak", "why": "Not the main risk. Wasted effort is." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "When is it right to move into the solution space?",
+              "options": [
+                { "text": "When you can clearly state the user, their problem and why it matters", "grade": "best", "why": "A clear problem statement is the ticket into the solution space." },
+                { "text": "Immediately, ideas are cheap", "grade": "weak", "why": "Ideas are cheap, but building the wrong one is expensive." },
+                { "text": "Only after a year of research", "grade": "weak", "why": "Too slow. You need enough clarity, not perfect certainty." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that belongs in the solution space, not the problem space.",
+              "lines": [
+                "New Groww users don't understand mutual fund terms",
+                "Many leave before making their first investment",
+                "They say they're afraid of losing money",
+                "We should add an explainer video on every fund page"
+              ],
+              "wrong": 3,
+              "why": "The first three describe users and their struggle. The video is a solution, and it may or may not be the best one."
+            },
+            {
+              "type": "order",
+              "prompt": "Put these steps in order, from problem space to solution space.",
+              "steps": ["Learn who struggles and why", "Write a clear problem statement", "Generate several possible solutions", "Pick one and test it"],
+              "why": "Understand, define, explore, test. Generating several solutions before picking one is what keeps the choice honest."
+            },
+            {
+              "type": "pick",
+              "prompt": "In an interview you're asked to \"improve Instagram.\" Where should your first two minutes go?",
+              "options": [
+                { "text": "The problem space: which users, which goal, which struggle", "grade": "best", "why": "Interviewers reward candidates who define the problem before proposing features." },
+                { "text": "Listing your 10 best feature ideas", "grade": "weak", "why": "That jumps straight to the solution space." },
+                { "text": "Talking about Instagram's history", "grade": "weak", "why": "Background is not the same as defining the problem." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Users ask for something you can't build right now. What is still valuable?",
+              "options": [
+                { "text": "Understanding the problem behind the request, so you can solve it another way", "grade": "best", "why": "Problem-space insight lasts even when a specific solution isn't possible." },
+                { "text": "Nothing, ignore it", "grade": "weak", "why": "The request points to a real struggle worth understanding." },
+                { "text": "Promise to build it next quarter", "grade": "weak", "why": "Promising a solution you haven't validated creates expectations you may not meet." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which of these is a sign a team is stuck too long in the problem space?",
+              "options": [
+                { "text": "Months of research with no decision about what to try", "grade": "best", "why": "Research is for decisions. When it stops leading to tests, it has become a hiding place." },
+                { "text": "They wrote a problem statement", "grade": "weak", "why": "That is a healthy step, not a sign of being stuck." },
+                { "text": "They talked to 8 users", "grade": "weak", "why": "That is a reasonable amount for early research." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u1-l3",
+          "title": "Outputs vs outcomes",
+          "teach": [
+            "An output is what the team ships: a feature, a screen, a release. An outcome is the change it causes: users do something differently, and a number moves.",
+            "PMs are judged on outcomes. Shipping on time is good, but if nothing changed for users, the work didn't succeed."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Output or outcome?",
+              "buckets": ["Output", "Outcome"],
+              "items": [
+                { "text": "Launched a new search bar", "bucket": 0 },
+                { "text": "More users find a product within 30 seconds", "bucket": 1 },
+                { "text": "Shipped dark mode", "bucket": 0 },
+                { "text": "Repeat orders rose 8% in a month", "bucket": 1 },
+                { "text": "Released version 4.2 of the app", "bucket": 0 }
+              ],
+              "why": "Outputs are things we make. Outcomes are changes in what users do or in a business number."
+            },
+            {
+              "type": "pick",
+              "prompt": "A PM says \"We shipped 12 features this quarter.\" What is the best follow-up question?",
+              "options": [
+                { "text": "Which outcomes did they change?", "grade": "best", "why": "Twelve features that changed nothing are twelve costs. Ask what moved." },
+                { "text": "Why not 15?", "grade": "weak", "why": "More output isn't the goal." },
+                { "text": "Were they on time?", "grade": "okay", "why": "Useful, but it still measures output, not impact." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is the best goal for a team working on Zomato's checkout?",
+              "options": [
+                { "text": "Increase the share of carts that become orders from 60% to 66%", "grade": "best", "why": "It is an outcome: measurable, tied to users and to revenue." },
+                { "text": "Redesign the checkout page", "grade": "weak", "why": "That is an output. It may or may not improve anything." },
+                { "text": "Add three payment options", "grade": "weak", "why": "Also an output. It is one possible way to reach an outcome." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line in this quarterly update that is an output, not an outcome.",
+              "lines": [
+                "First-week retention rose from 30% to 36%",
+                "Support tickets per 1,000 orders fell by a fifth",
+                "We launched the new onboarding flow",
+                "Average time to first order dropped by 2 minutes"
+              ],
+              "wrong": 2,
+              "why": "Launching is an output. The other lines describe what changed because of it."
+            },
+            {
+              "type": "order",
+              "prompt": "Put the chain in order, from what we build to why it matters.",
+              "steps": ["Output: ship a saved-address feature", "User behaviour: checkout takes fewer taps", "Outcome: more carts become orders", "Business impact: more revenue"],
+              "why": "Outputs are bets that change behaviour, which moves outcomes and then business results."
+            },
+            {
+              "type": "pick",
+              "prompt": "A feature launched on time and users love it, but no number moved. What should the PM do?",
+              "options": [
+                { "text": "Find out why it didn't change behaviour, then improve it or stop investing", "grade": "best", "why": "Liking isn't the same as using more. Learn why before spending more." },
+                { "text": "Celebrate, it shipped on time", "grade": "weak", "why": "Shipping is not success on its own." },
+                { "text": "Remove it immediately", "grade": "okay", "why": "Maybe later, but first learn why it didn't work." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do companies set goals as outcomes rather than features?",
+              "options": [
+                { "text": "It leaves the team free to find the best way to move the number", "grade": "best", "why": "An outcome goal invites many solutions. A feature goal locks in one guess." },
+                { "text": "Outcomes are easier to ship", "grade": "weak", "why": "You can't ship an outcome directly. You earn it." },
+                { "text": "Features don't matter", "grade": "weak", "why": "Features matter as the means, not the end." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is a vanity measure that looks good but says little about value?",
+              "options": [
+                { "text": "Total app downloads since launch", "grade": "best", "why": "It only goes up, even if people stop using the app. Active users or retention say more." },
+                { "text": "Weekly active users", "grade": "weak", "why": "This is a meaningful measure of ongoing use." },
+                { "text": "Share of users who return in their second week", "grade": "weak", "why": "Retention is a strong signal of real value." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u1-l4",
+          "title": "A day in the life",
+          "teach": [
+            "A PM's day is a mix: talking to users, reading data, writing specs, unblocking engineers and designers, and aligning with business teams.",
+            "The work changes from day to day, but it always comes back to the same question: are we working on the most important problem, in the right way?"
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Which kind of PM work is each activity?",
+              "buckets": ["Understanding users", "Deciding and planning", "Helping the team deliver"],
+              "items": [
+                { "text": "Watching 3 users try the new onboarding", "bucket": 0 },
+                { "text": "Ranking next quarter's problems", "bucket": 1 },
+                { "text": "Answering an engineer's question about an edge case", "bucket": 2 },
+                { "text": "Writing the success metric for a feature", "bucket": 1 },
+                { "text": "Reading this week's app reviews", "bucket": 0 }
+              ],
+              "why": "A good week touches all three. If one is missing for long, the product drifts."
+            },
+            {
+              "type": "pick",
+              "prompt": "An engineer is blocked because a requirement is unclear. What should the PM do?",
+              "options": [
+                { "text": "Answer quickly with a clear decision, and update the spec", "grade": "best", "why": "Unblocking the team is one of the most valuable things a PM does each day." },
+                { "text": "Wait for the weekly meeting", "grade": "weak", "why": "A blocked engineer for days is costly. Decide fast where you can." },
+                { "text": "Tell them to decide on their own", "grade": "okay", "why": "Sometimes fine for small things, but product decisions should stay consistent with the goal." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does a PM read support tickets and app reviews regularly?",
+              "options": [
+                { "text": "They show real user problems in users' own words", "grade": "best", "why": "It is one of the cheapest and fastest sources of user insight." },
+                { "text": "To reply to every one personally", "grade": "weak", "why": "The support team handles replies. The PM looks for patterns." },
+                { "text": "Because the boss asks", "grade": "weak", "why": "The reason is insight, not instruction." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "A metric dropped overnight. Put the PM's first steps in order.",
+              "steps": ["Check whether the data or tracking is broken", "See where the drop is: which users, platform or city", "Look for recent releases or outside events", "Share what you know with the team and next steps"],
+              "why": "Data first, then narrow down, then causes, then communicate. You'll go much deeper on this in the root cause analysis segment."
+            },
+            {
+              "type": "pick",
+              "prompt": "Sales wants a custom feature for one big client. What is the PM's job here?",
+              "options": [
+                { "text": "Understand the client's problem and decide if solving it fits the product's goals", "grade": "best", "why": "One client's need might be many clients' need, or a distraction. The PM judges which." },
+                { "text": "Always say yes, the client pays a lot", "grade": "weak", "why": "Custom work for one client can slow the whole product." },
+                { "text": "Always say no, sales should sell what exists", "grade": "weak", "why": "Sales hears real user pain. Dismissing it wastes insight." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the habit that would hurt a PM over time.",
+              "lines": [
+                "Talking to at least one user every week",
+                "Checking key metrics every morning",
+                "Saying yes to every request to keep everyone happy",
+                "Writing down decisions and the reasons for them"
+              ],
+              "wrong": 2,
+              "why": "Saying yes to everything spreads the team thin. Saying no clearly is part of the job."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is a spec (or PRD)?",
+              "options": [
+                { "text": "A document that explains the problem, the users, what to build and how success is measured", "grade": "best", "why": "It keeps everyone aligned on the why and the what, before and during building." },
+                { "text": "The code for a feature", "grade": "weak", "why": "Code is written by engineers. A spec explains what and why." },
+                { "text": "A list of bugs", "grade": "weak", "why": "That is a bug tracker, not a spec." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What usually takes most of a PM's time?",
+              "options": [
+                { "text": "Communication: talking, writing and aligning people", "grade": "best", "why": "Most PM work happens through conversations and documents that keep the team pointed the same way." },
+                { "text": "Designing screens", "grade": "weak", "why": "Designers do that. PMs review and give feedback." },
+                { "text": "Testing code", "grade": "weak", "why": "Engineers and QA test code. PMs check the product meets the goal." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u1-l5",
+          "title": "Startup PM vs big-company PM",
+          "teach": [
+            "At a startup, a PM often does a bit of everything: research, design, analytics, even support, with few processes and fast decisions.",
+            "At a large company, a PM usually owns a smaller part of a big product, with more data, more specialists and more people to align."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Where is this more typical?",
+              "buckets": ["Startup", "Large company"],
+              "items": [
+                { "text": "You also answer customer emails some weeks", "bucket": 0 },
+                { "text": "You own one part of the checkout for millions of users", "bucket": 1 },
+                { "text": "There is a dedicated data science team", "bucket": 1 },
+                { "text": "You decide in an hour what to build next", "bucket": 0 },
+                { "text": "Launches need sign-off from legal, security and several teams", "bucket": 1 }
+              ],
+              "why": "Neither is better. Startups give breadth and speed; large companies give scale, data and depth."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why might a small change at a large company like Flipkart be a big deal?",
+              "options": [
+                { "text": "A 1% change affects millions of users and large amounts of revenue", "grade": "best", "why": "At scale, small improvements are worth a lot, so they're tested carefully." },
+                { "text": "Large companies never change anything", "grade": "weak", "why": "They change things constantly, just more carefully." },
+                { "text": "Engineers are slower there", "grade": "weak", "why": "Not the reason. Scale and risk are." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A fresher wants to learn as many PM skills as fast as possible. Which might suit them?",
+              "options": [
+                { "text": "An early-stage startup, where they'll touch many parts of the product", "grade": "best", "why": "Breadth comes fast at startups, though with less mentoring and structure." },
+                { "text": "Only a large company", "grade": "okay", "why": "Large companies offer mentoring and structure, but usually a narrower scope." },
+                { "text": "Neither, PM can't be learned on the job", "grade": "weak", "why": "Most PMs learn mainly on the job." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the claim that is a myth.",
+              "lines": [
+                "Startup PMs often wear many hats",
+                "Big-company PMs usually have more data to work with",
+                "Startup PMs never need to measure anything",
+                "Both need to pick the right problem to solve"
+              ],
+              "wrong": 2,
+              "why": "Startups need to measure too. With little money, knowing what works is even more important."
+            },
+            {
+              "type": "pick",
+              "prompt": "At a startup with 500 users, what is the best way to learn what users need?",
+              "options": [
+                { "text": "Talk to users directly, often", "grade": "best", "why": "With few users, conversations give rich insight fast. Big data comes later." },
+                { "text": "Wait for statistically significant A/B tests", "grade": "weak", "why": "With 500 users, most tests would take too long to give clear answers." },
+                { "text": "Copy a big competitor", "grade": "weak", "why": "Their users and stage are different from yours." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "How a launch often flows at a large company. Put it in order.",
+              "steps": ["Agree the problem and goal with stakeholders", "Build and test with a small group of users", "Get reviews such as security and legal", "Roll out gradually and watch the metrics"],
+              "why": "Gradual rollouts limit damage if something goes wrong at scale. You'll practise this in the execution segment."
+            },
+            {
+              "type": "pick",
+              "prompt": "What stays the same for PMs at every company size?",
+              "options": [
+                { "text": "Finding the most important user problem and proving the fix worked", "grade": "best", "why": "The tools change with size. The core job doesn't." },
+                { "text": "The number of meetings", "grade": "weak", "why": "Meetings usually grow with company size." },
+                { "text": "The job title", "grade": "weak", "why": "Titles vary a lot: APM, PM, product owner and more." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "In an interview at a startup, what will they likely look for most?",
+              "options": [
+                { "text": "Someone who can figure things out with little help and move fast", "grade": "best", "why": "Startups value ownership and speed, since there is little structure to lean on." },
+                { "text": "Deep knowledge of their internal processes", "grade": "weak", "why": "Startups have few processes. They want initiative." },
+                { "text": "A long list of certificates", "grade": "weak", "why": "Proof of work matters more than certificates." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s01-u2",
+      "lessons": [
+        {
+          "id": "s01-u2-l1",
+          "title": "What engineers need from you",
+          "teach": [
+            "Engineers need clear problems, clear priorities and quick answers. They don't need a PM to tell them how to build things.",
+            "Share the why, define what done looks like, and protect their focus from constant changes."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "What helps engineers most at the start of a project?",
+              "options": [
+                { "text": "Why it matters, who it's for, and what success looks like", "grade": "best", "why": "With the why and the finish line clear, engineers can make good choices on their own." },
+                { "text": "Instructions on which database to use", "grade": "weak", "why": "That is an engineering decision. Share needs, not technical instructions." },
+                { "text": "A deadline only", "grade": "weak", "why": "A date without the why leads to shortcuts that miss the goal." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Whose decision is it usually?",
+              "buckets": ["PM decides", "Engineers decide", "Decide together"],
+              "items": [
+                { "text": "Which user problem to solve this sprint", "bucket": 0 },
+                { "text": "Which programming framework to use", "bucket": 1 },
+                { "text": "What to cut so it ships in two weeks", "bucket": 2 },
+                { "text": "How to structure the code", "bucket": 1 },
+                { "text": "What counts as done for the user", "bucket": 0 }
+              ],
+              "why": "PMs own the problem and the goal, engineers own the how, and scope trade-offs are agreed together."
+            },
+            {
+              "type": "pick",
+              "prompt": "An engineer says a feature will take 6 weeks, not 2. What is the best response?",
+              "options": [
+                { "text": "Ask what makes it big, and whether a smaller version could solve most of the problem", "grade": "best", "why": "Scope is negotiable. A smaller first version often delivers most of the value." },
+                { "text": "Insist on 2 weeks", "grade": "weak", "why": "Pushing without understanding damages trust and quality." },
+                { "text": "Accept 6 weeks without question", "grade": "okay", "why": "Fine sometimes, but a good PM explores options first." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the PM behaviour that engineers find most frustrating.",
+              "lines": [
+                "Explaining the user problem behind each task",
+                "Changing priorities every few days without a reason",
+                "Answering questions within a few hours",
+                "Celebrating launches with the team"
+              ],
+              "wrong": 1,
+              "why": "Constant changes waste work and focus. If priorities must change, explain why."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is technical debt, in plain words?",
+              "options": [
+                { "text": "Shortcuts in the code that save time now but slow the team later", "grade": "best", "why": "Like any debt, it is fine in moderation but has to be paid back, or it grows." },
+                { "text": "Money the company owes engineers", "grade": "weak", "why": "Not money. It's about the cost of shortcuts in code." },
+                { "text": "Bugs reported by users", "grade": "okay", "why": "Debt can cause bugs, but the idea is broader: code that is harder to change." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the steps for handing a feature to engineering in order.",
+              "steps": ["Share the problem, users and goal", "Discuss options and effort together", "Agree on scope and what done means", "Stay available to answer questions as they build"],
+              "why": "Involving engineers early leads to better solutions and fewer surprises."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why involve engineers early, before the solution is decided?",
+              "options": [
+                { "text": "They often see simpler or cheaper ways to solve the problem", "grade": "best", "why": "Engineers know what is easy and hard. Early input saves time and improves ideas." },
+                { "text": "So they can't complain later", "grade": "weak", "why": "That's the wrong reason. The goal is better solutions." },
+                { "text": "It isn't useful", "grade": "weak", "why": "It usually is. Late involvement leads to rework." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How do PMs earn engineers' trust?",
+              "options": [
+                { "text": "Clear reasoning, quick decisions, and owning mistakes", "grade": "best", "why": "Trust comes from being reliable and honest, not from technical jargon." },
+                { "text": "Pretending to know technical details", "grade": "weak", "why": "Engineers spot this quickly. Honest curiosity works better." },
+                { "text": "Bringing snacks", "grade": "okay", "why": "Nice, but it won't replace clear thinking." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u2-l2",
+          "title": "What designers need from you",
+          "teach": [
+            "Designers need the problem, the user and the constraints, not a drawing of the screen you imagine.",
+            "Give feedback as problems and goals (\"new users don't notice the coupon box\") rather than instructions (\"make it red\")."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which brief gives a designer the most to work with?",
+              "options": [
+                { "text": "First-time users drop off at payment because they don't trust entering card details. Goal: more completed first orders", "grade": "best", "why": "It names the user, the problem and the goal, leaving room for design ideas." },
+                { "text": "Make the payment page look better", "grade": "weak", "why": "Vague. Better how, and for whom?" },
+                { "text": "Add a green padlock icon to the payment page", "grade": "okay", "why": "A specific idea, but it skips the problem. The designer may have better ones." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Feedback as a problem, or as an instruction?",
+              "buckets": ["Problem-based feedback", "Instruction"],
+              "items": [
+                { "text": "Make the button bigger", "bucket": 1 },
+                { "text": "In testing, 4 of 5 users didn't see the button", "bucket": 0 },
+                { "text": "Use our brand blue here", "bucket": 1 },
+                { "text": "Users can't tell which plan is the cheapest", "bucket": 0 }
+              ],
+              "why": "Problem-based feedback lets the designer find the best fix, which may be better than the one you had in mind."
+            },
+            {
+              "type": "pick",
+              "prompt": "You don't like a design but can't say why. What should you do?",
+              "options": [
+                { "text": "Check it against the goal and user, and share what concerns you about how it will work", "grade": "best", "why": "Tie feedback to the goal. Taste alone isn't a good reason to change a design." },
+                { "text": "Ask for something completely different", "grade": "weak", "why": "Without a reason, this wastes the designer's time." },
+                { "text": "Say nothing", "grade": "okay", "why": "Better than vague criticism, but try to find the real concern." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the design process in a typical order.",
+              "steps": ["Share the problem and goal", "Designer explores a few options", "Test the best options with users", "Refine and hand over to engineering"],
+              "why": "Exploring options and testing them early is much cheaper than changing code later."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weakest piece of design feedback.",
+              "lines": [
+                "New users missed the search bar in 3 of 5 tests",
+                "The price isn't visible without scrolling on small phones",
+                "I just don't like it",
+                "Older users struggled with the small text"
+              ],
+              "wrong": 2,
+              "why": "\"I don't like it\" gives the designer nothing to act on. The others point to a specific problem."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should designers hear from users directly, not only through the PM?",
+              "options": [
+                { "text": "Seeing users struggle first-hand leads to better design choices", "grade": "best", "why": "Direct exposure builds empathy and catches details a summary would miss." },
+                { "text": "So the PM has less work", "grade": "weak", "why": "That's not the reason. Shared understanding is." },
+                { "text": "It isn't needed", "grade": "weak", "why": "It usually helps a lot." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A designer proposes something that looks great but will take engineers 3 extra weeks. What now?",
+              "options": [
+                { "text": "Bring design and engineering together to find a version that keeps most of the value at lower cost", "grade": "best", "why": "Trade-offs are best solved together, with the user goal as the guide." },
+                { "text": "Always pick the beautiful version", "grade": "weak", "why": "Three weeks may cost more than the extra polish is worth." },
+                { "text": "Always pick the fastest version", "grade": "weak", "why": "Sometimes the extra polish really matters to users." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What is a prototype for?",
+              "options": [
+                { "text": "Testing an idea with users before spending time building it for real", "grade": "best", "why": "A clickable prototype answers \"do users get it?\" for a fraction of the cost." },
+                { "text": "Showing investors only", "grade": "weak", "why": "Investors may see them, but the main use is learning." },
+                { "text": "Replacing engineering", "grade": "weak", "why": "Prototypes don't replace real code; they reduce the risk of building the wrong thing." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u2-l3",
+          "title": "Working with sales, marketing and ops",
+          "teach": [
+            "Sales and support hear user pain every day. Marketing knows how users discover and talk about the product. Ops knows how things work on the ground.",
+            "Great PMs treat these teams as sources of insight and partners in launches, not as people who send requests."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "What is each team best placed to tell a PM?",
+              "buckets": ["Sales or support", "Marketing", "Operations"],
+              "items": [
+                { "text": "Why customers say no or cancel", "bucket": 0 },
+                { "text": "Which message makes people sign up", "bucket": 1 },
+                { "text": "Why deliveries are late in one area", "bucket": 2 },
+                { "text": "Which complaints come up most often", "bucket": 0 },
+                { "text": "Which channels bring the best users", "bucket": 1 }
+              ],
+              "why": "Each team sees a different part of the user's journey. Together they give the PM a fuller picture."
+            },
+            {
+              "type": "pick",
+              "prompt": "Sales says \"We lost 5 deals because we don't have feature X.\" What should the PM do first?",
+              "options": [
+                { "text": "Look at those 5 deals: what problem did the clients need solved?", "grade": "best", "why": "The underlying need may be solvable in a better way than feature X." },
+                { "text": "Build feature X", "grade": "weak", "why": "Five deals may not represent the market, and X may not be the best fix." },
+                { "text": "Ignore it", "grade": "weak", "why": "Lost deals are real signals worth understanding." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should marketing know about a launch weeks in advance?",
+              "options": [
+                { "text": "So they can plan how to tell the right users and explain the value", "grade": "best", "why": "A great feature nobody hears about changes nothing." },
+                { "text": "So they can approve it", "grade": "weak", "why": "Their role is getting the word out, not approval." },
+                { "text": "There is no need", "grade": "weak", "why": "Late notice usually means a weak launch." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "A PM's launch plan for a new delivery slot. Tap the missing-partner mistake.",
+              "lines": [
+                "Engineering builds the slot picker",
+                "Design tests it with 5 users",
+                "Marketing announces it in the app",
+                "Nobody tells the warehouse and delivery teams before launch"
+              ],
+              "wrong": 3,
+              "why": "Ops has to deliver the promise. If they're surprised, customers get broken promises."
+            },
+            {
+              "type": "pick",
+              "prompt": "Support sees the same complaint 300 times a week. What is the PM's role?",
+              "options": [
+                { "text": "Find the cause and fix it in the product, so the complaint stops", "grade": "best", "why": "Fixing the cause cuts tickets, cost and user frustration together." },
+                { "text": "Write a better reply template", "grade": "okay", "why": "Useful short-term, but the real fix is in the product." },
+                { "text": "Ask support to handle it", "grade": "weak", "why": "Support can't fix a product problem." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a cross-team launch in a sensible order.",
+              "steps": ["Share the goal and timeline with every team", "Train support and ops on what's changing", "Launch to users with marketing's message", "Collect feedback from every team after launch"],
+              "why": "Everyone who touches the customer should know before the customer does."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is the best way to stay connected with sales and support?",
+              "options": [
+                { "text": "Regular short check-ins and reading their notes or tickets", "grade": "best", "why": "A steady flow of insight beats a crisis meeting once a quarter." },
+                { "text": "Only meet when something breaks", "grade": "weak", "why": "By then you've missed many signals." },
+                { "text": "Let them email requests", "grade": "okay", "why": "Some requests come that way, but conversations give more context." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are ex-sales and ex-ops people often good at this part of the PM job?",
+              "options": [
+                { "text": "They already understand customers and how the business really runs", "grade": "best", "why": "That ground-level knowledge is hard to learn from a course." },
+                { "text": "They know how to code", "grade": "weak", "why": "Usually not, and they don't need to." },
+                { "text": "They have MBAs", "grade": "weak", "why": "Not necessarily. Their strength is experience." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u2-l4",
+          "title": "Running a good meeting",
+          "teach": [
+            "A good meeting has a clear purpose, the right people, and ends with decisions and owners.",
+            "If it could be an update in writing, skip the meeting. Protect people's time, especially makers' focus time."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "What should every meeting invite say?",
+              "options": [
+                { "text": "Its purpose and the decision or outcome expected", "grade": "best", "why": "People can prepare and judge whether they need to attend." },
+                { "text": "Just the time and the title", "grade": "weak", "why": "Without a purpose, meetings drift." },
+                { "text": "The full list of attendees' roles", "grade": "okay", "why": "Can help, but purpose matters more." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Meeting or written update?",
+              "buckets": ["Needs a meeting", "Written update is enough"],
+              "items": [
+                { "text": "Weekly status of each task", "bucket": 1 },
+                { "text": "Resolving a disagreement about which problem to prioritise", "bucket": 0 },
+                { "text": "Sharing last week's metrics", "bucket": 1 },
+                { "text": "Brainstorming solutions to a hard problem", "bucket": 0 },
+                { "text": "Announcing a release date", "bucket": 1 }
+              ],
+              "why": "Meetings are for discussion and decisions. Information can travel in writing."
+            },
+            {
+              "type": "order",
+              "prompt": "Put the parts of a good decision meeting in order.",
+              "steps": ["State the decision needed", "Share the options and evidence", "Discuss and decide", "Confirm owners and next steps in writing"],
+              "why": "Ending with owners and a written summary is what turns talk into action."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that shows this meeting went badly.",
+              "lines": [
+                "We agreed to test the new onboarding in Pune first",
+                "Priya owns the test plan, due Friday",
+                "We'll decide the success metric later, somehow",
+                "Summary sent to everyone within an hour"
+              ],
+              "wrong": 2,
+              "why": "A decision without an owner or a date usually doesn't happen."
+            },
+            {
+              "type": "pick",
+              "prompt": "Two senior people disagree loudly in your meeting. What helps most?",
+              "options": [
+                { "text": "Bring it back to the goal and the evidence, and agree on what would settle it", "grade": "best", "why": "Shared goals and evidence turn opinion fights into problems to solve." },
+                { "text": "Let them argue it out", "grade": "weak", "why": "That rarely produces a decision and wastes everyone's time." },
+                { "text": "Pick the more senior person's side", "grade": "weak", "why": "Seniority isn't evidence." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are engineers often protective of long blocks of focus time?",
+              "options": [
+                { "text": "Deep work needs uninterrupted time, and one meeting can break up a whole afternoon", "grade": "best", "why": "Group meetings together where you can, and avoid scattering them." },
+                { "text": "They dislike people", "grade": "weak", "why": "It's about focus, not personality." },
+                { "text": "It's a company rule", "grade": "weak", "why": "It's about how complex work gets done." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A recurring weekly meeting no longer leads to decisions. What should you do?",
+              "options": [
+                { "text": "Cancel it or change its purpose", "grade": "best", "why": "Meetings should earn their place. Review recurring ones regularly." },
+                { "text": "Keep it, it's tradition", "grade": "weak", "why": "Tradition isn't a reason to spend everyone's time." },
+                { "text": "Make it longer", "grade": "weak", "why": "Longer meetings rarely fix a missing purpose." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How should you handle a topic that comes up but isn't on the agenda?",
+              "options": [
+                { "text": "Note it, and agree when and where it will be handled", "grade": "best", "why": "This keeps the meeting on track without ignoring the issue." },
+                { "text": "Discuss it fully now", "grade": "okay", "why": "Fine if it's urgent and everyone needed is there; otherwise it derails the meeting." },
+                { "text": "Ignore it", "grade": "weak", "why": "Ignored issues come back bigger." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u2-l5",
+          "title": "Writing for busy people",
+          "teach": [
+            "Busy readers skim. Put the main point or decision first, then the reasons, then the details.",
+            "Use short sentences, plain words and numbers instead of adjectives. If you can say it in half the words, do."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which opening line is best for an update to your manager?",
+              "options": [
+                { "text": "We should delay the launch by one week: payment failures are 3x normal in testing", "grade": "best", "why": "The decision and the reason come first. The manager knows what to do after one line." },
+                { "text": "This week, the team worked on several things, and there were some challenges", "grade": "weak", "why": "Vague, and the point is buried." },
+                { "text": "Hope you're well! Just a quick update on how things are going", "grade": "weak", "why": "Friendly, but it wastes the most valuable line." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Vague or specific?",
+              "buckets": ["Vague", "Specific"],
+              "items": [
+                { "text": "Sign-ups grew a lot", "bucket": 0 },
+                { "text": "Sign-ups grew 18% week on week", "bucket": 1 },
+                { "text": "Users seem unhappy", "bucket": 0 },
+                { "text": "App rating fell from 4.4 to 4.1 after the update", "bucket": 1 }
+              ],
+              "why": "Numbers and facts let readers judge for themselves. Adjectives make them guess."
+            },
+            {
+              "type": "order",
+              "prompt": "Put the parts of a one-page proposal in order.",
+              "steps": ["The recommendation", "The problem it solves and for whom", "The evidence", "Risks and what you need from the reader"],
+              "why": "Lead with the answer. Readers who agree can stop early; doubters read on for the evidence."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the sentence that should be cut or rewritten.",
+              "lines": [
+                "Recommendation: launch scheduled delivery in Bengaluru first",
+                "Reason: 22% of failed deliveries happen when nobody is home",
+                "It is, in many ways, arguably a fairly important and potentially impactful opportunity going forward",
+                "Ask: two engineers for three weeks"
+              ],
+              "wrong": 2,
+              "why": "Lots of words, no information. Cut it, or replace it with a number."
+            },
+            {
+              "type": "pick",
+              "prompt": "Your message to the team is 600 words. What should you try first?",
+              "options": [
+                { "text": "Cut it to the decision, the reason and the next step", "grade": "best", "why": "Most messages can lose half their length and become clearer." },
+                { "text": "Add bold text everywhere", "grade": "weak", "why": "When everything is bold, nothing stands out." },
+                { "text": "Send it as is", "grade": "okay", "why": "Sometimes long is needed, but usually it can be shorter." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should a PM write a spec for?",
+              "options": [
+                { "text": "Everyone who will build, launch or support it: engineers, designers, ops and support", "grade": "best", "why": "Clear writing means people can act without asking the PM every question." },
+                { "text": "Only the CEO", "grade": "weak", "why": "The people building it need it most." },
+                { "text": "Only yourself, as notes", "grade": "weak", "why": "A spec exists to align a team." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "In an interview, why does clear writing matter even when you're speaking?",
+              "options": [
+                { "text": "Interviewers listen for the same thing: a clear point, then reasons, then detail", "grade": "best", "why": "Structured speaking is structured writing out loud. Practising one improves the other." },
+                { "text": "It doesn't, interviews are spoken", "grade": "weak", "why": "Structure matters just as much when speaking." },
+                { "text": "Because you'll write on a whiteboard", "grade": "okay", "why": "Sometimes, but the main reason is clear structure." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which word should usually be cut from business writing?",
+              "options": [
+                { "text": "\"Very\"", "grade": "best", "why": "It rarely adds meaning. A number or a stronger word does the job better." },
+                { "text": "\"Because\"", "grade": "weak", "why": "\"Because\" explains reasons, which readers need." },
+                { "text": "\"Users\"", "grade": "weak", "why": "Naming who is affected is important." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s01-u3",
+      "lessons": [
+        {
+          "id": "s01-u3-l1",
+          "title": "Hospitality to PM",
+          "teach": [
+            "Hotel and restaurant work trains skills PMs need: reading what guests want before they say it, fixing problems live, and running processes across shifts.",
+            "The move to PM is about adding structure and language to what you already do: naming the user, the problem and the metric."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Match each hospitality skill to the PM skill it maps to.",
+              "buckets": ["User empathy", "Root cause thinking", "Metrics"],
+              "items": [
+                { "text": "Noticing a guest is unhappy before they complain", "bucket": 0 },
+                { "text": "Finding out why room cleaning keeps running late", "bucket": 1 },
+                { "text": "Tracking occupancy and guest satisfaction scores", "bucket": 2 },
+                { "text": "Asking why a dish keeps coming back to the kitchen", "bucket": 1 },
+                { "text": "Designing a smoother check-in for business travellers", "bucket": 0 }
+              ],
+              "why": "You've been doing PM-style thinking. The next step is naming it and adding structure."
+            },
+            {
+              "type": "pick",
+              "prompt": "A hotel's guest scores drop every Monday. A PM-style first question is:",
+              "options": [
+                { "text": "Which guests, which part of their stay, and what changes on Mondays?", "grade": "best", "why": "Narrowing the problem before fixing it is exactly how a PM approaches a metric drop." },
+                { "text": "Should we give everyone a free dessert?", "grade": "weak", "why": "A solution before understanding the cause." },
+                { "text": "Who is to blame?", "grade": "weak", "why": "Blame doesn't find causes. Look at the system." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How would you describe \"handled 40 guest escalations a week\" on a PM resume?",
+              "options": [
+                { "text": "Found the 3 most common causes of guest complaints and fixed the process, cutting escalations by 30%", "grade": "best", "why": "It shows problem-finding, action and a measurable outcome, which is the PM story." },
+                { "text": "Responsible for handling escalations", "grade": "weak", "why": "It describes a duty, not what you changed." },
+                { "text": "Excellent people skills", "grade": "weak", "why": "A claim without evidence." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "A hospitality professional lists their PM strengths. Tap the weakest one.",
+              "lines": [
+                "I understand customers' unspoken needs",
+                "I've run processes that many teams depend on",
+                "I've managed tight timelines during peak seasons",
+                "I know a lot about wine"
+              ],
+              "wrong": 3,
+              "why": "Specific domain knowledge rarely transfers. Customer insight, process and pressure management do."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which travel or hospitality product would a hotel professional understand fastest as a PM?",
+              "options": [
+                { "text": "A hotel booking app like MakeMyTrip or OYO", "grade": "best", "why": "You already know the guest, the hotel's side and the pain points. That's a strong starting edge." },
+                { "text": "A cloud database product", "grade": "weak", "why": "Possible later, but your domain edge is in travel and hospitality." },
+                { "text": "A gaming app", "grade": "okay", "why": "Possible, but you'd start without your domain advantage." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the steps for moving from hospitality to PM in a practical order.",
+              "steps": ["Learn the PM basics and language", "Reframe your hotel wins as problems, actions and results", "Build proof: teardowns of travel apps and a small project", "Apply to roles where your domain is an advantage"],
+              "why": "Language, story, proof, then targeted applications. This path builds on what you already have."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is the biggest gap hospitality professionals usually need to close?",
+              "options": [
+                { "text": "Working with data and tech: metrics, basic SQL, how apps are built", "grade": "best", "why": "Customer sense is strong already. Data and tech literacy are where to invest." },
+                { "text": "Customer empathy", "grade": "weak", "why": "That's usually a strength, not a gap." },
+                { "text": "Working under pressure", "grade": "weak", "why": "Hotels train this well." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "An interviewer asks, \"Why move from hotels to product?\" What makes a strong answer?",
+              "options": [
+                { "text": "A real moment where you fixed a guest problem with a process or tool, and wanted to do that at scale", "grade": "best", "why": "A true, specific story connects your past to the PM role." },
+                { "text": "Product pays better", "grade": "weak", "why": "Honest maybe, but it says nothing about fit." },
+                { "text": "I'm tired of hotels", "grade": "weak", "why": "Running from something isn't a reason to run to PM." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u3-l2",
+          "title": "Sales to PM",
+          "teach": [
+            "Salespeople hear user pain every day, know why deals are won and lost, and are good at persuading people. All three matter in product.",
+            "The habit to unlearn is jumping to a solution. In sales you pitch what exists; as a PM you first ask what problem is worth solving."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which sales skill transfers most directly to PM?",
+              "options": [
+                { "text": "Discovering a client's real problem behind their first request", "grade": "best", "why": "Good discovery is exactly how PMs find user needs." },
+                { "text": "Closing deals at month end", "grade": "okay", "why": "Drive and urgency help, but discovery transfers more directly." },
+                { "text": "Negotiating discounts", "grade": "weak", "why": "Useful in sales, less central in product." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Sales habit or PM habit?",
+              "buckets": ["Typical sales habit", "Typical PM habit"],
+              "items": [
+                { "text": "Pitch the product that exists today", "bucket": 0 },
+                { "text": "Ask why a problem happens before proposing anything", "bucket": 1 },
+                { "text": "Focus on this quarter's target", "bucket": 0 },
+                { "text": "Decide what not to build", "bucket": 1 },
+                { "text": "Measure whether a change worked", "bucket": 1 }
+              ],
+              "why": "Both sets of habits are valuable. The switch is learning to slow down and define the problem first."
+            },
+            {
+              "type": "pick",
+              "prompt": "How would you turn \"Hit 130% of quota\" into a PM-style resume line?",
+              "options": [
+                { "text": "Spotted that 40% of lost deals cited slow onboarding; shared this with product, which led to a faster setup flow", "grade": "best", "why": "It shows insight, influence on the product and a result." },
+                { "text": "Top performer for 3 quarters", "grade": "okay", "why": "Impressive, but it doesn't show product thinking." },
+                { "text": "Great at closing", "grade": "weak", "why": "A claim with no product angle." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "A sales professional answers a PM interview question. Tap the line that shows the old sales habit.",
+              "lines": [
+                "Let me clarify who the users are first",
+                "Small business owners struggle to track invoices",
+                "So let's add AI, a chatbot and a dashboard right away",
+                "Success would be fewer overdue invoices"
+              ],
+              "wrong": 2,
+              "why": "Jumping to a bundle of solutions is the sales reflex. Choose one, based on the cause."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which kind of product might a B2B sales professional have an edge in as a PM?",
+              "options": [
+                { "text": "B2B SaaS products like CRMs or billing tools", "grade": "best", "why": "You know buyers, users and sales cycles from the inside." },
+                { "text": "A teen social app", "grade": "weak", "why": "Possible, but you'd lose your domain advantage." },
+                { "text": "A hardware product", "grade": "okay", "why": "Possible, but less connected to your experience." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What is the biggest gap ex-sales PM candidates usually need to close?",
+              "options": [
+                { "text": "Structured problem framing and working with data", "grade": "best", "why": "Insight and persuasion are strong already. Structure and data need practice." },
+                { "text": "Talking to customers", "grade": "weak", "why": "That's usually a strength." },
+                { "text": "Confidence", "grade": "weak", "why": "Salespeople usually have plenty." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Turn a sales call insight into product input. Put the steps in order.",
+              "steps": ["Note the client's exact words about their struggle", "Check how many other clients mention the same thing", "Estimate what it costs in lost or slow deals", "Share it with the PM as a problem, with the evidence"],
+              "why": "Evidence plus impact turns an anecdote into a product priority."
+            },
+            {
+              "type": "pick",
+              "prompt": "A strong answer to \"Why move from sales to product?\" would be:",
+              "options": [
+                { "text": "I kept seeing the same customer problems, and I want to solve them in the product instead of working around them in every deal", "grade": "best", "why": "It connects your experience to the PM job honestly and specifically." },
+                { "text": "I don't like targets", "grade": "weak", "why": "PMs have targets too, just different ones." },
+                { "text": "PM is more prestigious", "grade": "weak", "why": "Not a convincing reason for an interviewer." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u3-l3",
+          "title": "Ops and support to PM",
+          "teach": [
+            "Operations and support people know where things break: late deliveries, failed payments, confused customers. That is the raw material of product work.",
+            "Your edge is knowing the real problems and the root causes. The move is learning to fix them through the product, at scale."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A support agent notices 50 tickets a day about refunds taking too long. What is the PM-style next step?",
+              "options": [
+                { "text": "Find where refunds get stuck and what product change would fix it", "grade": "best", "why": "Fixing the cause removes the tickets for good." },
+                { "text": "Reply faster", "grade": "okay", "why": "Helps users today, but doesn't stop tomorrow's tickets." },
+                { "text": "Ask customers to be patient", "grade": "weak", "why": "That doesn't solve anything." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Workaround or product fix?",
+              "buckets": ["Workaround", "Product fix"],
+              "items": [
+                { "text": "A support script for explaining delays", "bucket": 0 },
+                { "text": "Showing a live refund status in the app", "bucket": 1 },
+                { "text": "Manually calling customers whose orders are late", "bucket": 0 },
+                { "text": "Automatic delay alerts with a new delivery time", "bucket": 1 }
+              ],
+              "why": "Ops and support often build clever workarounds. A PM turns the best ones into product changes that work for everyone."
+            },
+            {
+              "type": "pick",
+              "prompt": "How would you turn \"Managed a team of 12 in warehouse operations\" into a PM-style line?",
+              "options": [
+                { "text": "Redesigned the picking process after finding walking time was 40% of each shift; orders per hour rose 25%", "grade": "best", "why": "It shows root cause analysis, a solution and a measured result." },
+                { "text": "Responsible for 12 people", "grade": "weak", "why": "A duty, not an achievement." },
+                { "text": "Strong leader", "grade": "weak", "why": "A claim with no evidence." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that is a workaround, not a fix.",
+              "lines": [
+                "Failed UPI payments are 4% of orders",
+                "Most happen when the bank app times out",
+                "We'll hire more agents to handle the complaints",
+                "Success: failed payments under 1%"
+              ],
+              "wrong": 2,
+              "why": "More agents handle the symptom. A product fix would retry the payment or offer another method."
+            },
+            {
+              "type": "order",
+              "prompt": "Put these in order: from noticing a pattern to proposing a fix.",
+              "steps": ["Notice a repeated problem", "Count how often it happens and what it costs", "Find the root cause", "Propose a product change and how to measure it"],
+              "why": "This is the same structure as a PM case, built from work you already do."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which PM area would an ex-ops person likely be strongest in?",
+              "options": [
+                { "text": "Root cause analysis and processes behind the product", "grade": "best", "why": "You've seen how things really break. That transfers directly to RCA questions." },
+                { "text": "Visual design", "grade": "weak", "why": "Usually not an ops strength." },
+                { "text": "Brand marketing", "grade": "weak", "why": "Usually not an ops strength either." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What is the biggest gap ops and support people usually need to close?",
+              "options": [
+                { "text": "Thinking at scale and trading off across many teams, not fixing each case one by one", "grade": "best", "why": "Ops solves cases; PMs solve the system. That shift takes practice." },
+                { "text": "Knowing customers", "grade": "weak", "why": "That's usually a strength." },
+                { "text": "Finding problems", "grade": "weak", "why": "Also usually a strength." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A strong \"Why PM?\" for an ex-support person would be:",
+              "options": [
+                { "text": "I answered the same questions daily and realised the product could prevent them. I want to fix causes, not symptoms", "grade": "best", "why": "Honest, specific and clearly linked to product work." },
+                { "text": "Support is boring", "grade": "weak", "why": "Negative, and it doesn't explain fit." },
+                { "text": "PMs earn more", "grade": "weak", "why": "Not a reason that shows fit for the role." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u3-l4",
+          "title": "Freshers: college to PM",
+          "teach": [
+            "As a fresher, you don't need work experience to show PM thinking. College projects, internships, clubs, case competitions and side projects all count.",
+            "What matters is evidence that you can find a real problem, choose a solution, and measure the result."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which fresher experience shows PM thinking best?",
+              "options": [
+                { "text": "Noticed students missed club events, built a WhatsApp reminder system, and attendance rose from 40 to 90", "grade": "best", "why": "Problem, solution and a measured result. That's a PM story at a small scale." },
+                { "text": "Was a member of the college fest committee", "grade": "weak", "why": "Membership isn't evidence of thinking. What did you change?" },
+                { "text": "Finished a PM certificate", "grade": "okay", "why": "Shows interest, but not ability. Pair it with proof of work." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Strong proof or weak proof for a fresher PM application?",
+              "buckets": ["Strong proof", "Weak proof"],
+              "items": [
+                { "text": "A published teardown of Blinkit with a KPI tree", "bucket": 0 },
+                { "text": "\"Passionate about product\" in the resume summary", "bucket": 1 },
+                { "text": "A small app built with AI tools and used by 50 classmates", "bucket": 0 },
+                { "text": "A list of PM books read", "bucket": 1 },
+                { "text": "A case competition win with a written solution", "bucket": 0 }
+              ],
+              "why": "Proof is something others can see and judge. Claims and reading lists aren't proof."
+            },
+            {
+              "type": "pick",
+              "prompt": "A fresher with a BBA asks: \"Is my degree a disadvantage for PM?\"",
+              "options": [
+                { "text": "No. Business basics help; add proof of product thinking and basic tech and data skills", "grade": "best", "why": "A BBA covers business fundamentals. Proof of work and tech literacy fill the rest." },
+                { "text": "Yes, only engineers become PMs", "grade": "weak", "why": "Many PMs come from business and non-tech backgrounds." },
+                { "text": "Only an MBA from a top college will work", "grade": "weak", "why": "It helps for some programs, but it isn't the only route." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "A fresher's resume. Tap the weakest line.",
+              "lines": [
+                "Wrote 6 product teardowns read by 2,000 people on LinkedIn",
+                "Built a hostel food-ordering prototype; 80 students tried it in one week",
+                "Hard-working team player with a positive attitude",
+                "Intern at a startup: cut onboarding drop-off from 50% to 35%"
+              ],
+              "wrong": 2,
+              "why": "Every resume says this. Replace it with something only you did."
+            },
+            {
+              "type": "order",
+              "prompt": "A practical 3-month plan for a fresher. Put it in order.",
+              "steps": ["Learn the basics with daily practice", "Write teardowns of 3 products you use", "Build and ship one small AI-powered project", "Use your work to reach out to PMs and apply"],
+              "why": "Learning, then visible work, then outreach with something to show."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which roles can be a good first step into PM for a fresher?",
+              "options": [
+                { "text": "APM programs, and roles like product analyst or business analyst at product companies", "grade": "best", "why": "Analyst roles at product companies often lead to internal PM moves." },
+                { "text": "Only senior PM roles", "grade": "weak", "why": "Senior roles need years of experience." },
+                { "text": "Any job, it doesn't matter", "grade": "weak", "why": "Roles close to product make the move much easier." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How should a fresher answer \"You have no experience. Why should we hire you?\"",
+              "options": [
+                { "text": "Point to specific proof: a teardown, a project with users, and what you learned from it", "grade": "best", "why": "Evidence answers the doubt. Show, don't argue." },
+                { "text": "I learn fast", "grade": "okay", "why": "True maybe, but back it up with an example." },
+                { "text": "Everyone has to start somewhere", "grade": "weak", "why": "True, but it doesn't give them a reason to pick you." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is building a small AI project especially useful for freshers aiming at AI PM roles?",
+              "options": [
+                { "text": "It shows you can spec, build and test an AI feature, which many candidates can only talk about", "grade": "best", "why": "Shipping something real is rare proof, and AI tools make it possible without coding skills." },
+                { "text": "It replaces learning PM basics", "grade": "weak", "why": "You still need the thinking. The project shows it in action." },
+                { "text": "It's required by every company", "grade": "weak", "why": "It isn't required, but it helps you stand out." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s01-u3-l5",
+          "title": "Translate your wins into PM language",
+          "teach": [
+            "PM language describes work as a problem, an action and a result: what was wrong, what you changed, and what moved because of it.",
+            "Any background has wins like this. The skill is spotting them and saying them in this shape, with numbers where you can."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put the parts of a PM-style achievement in order.",
+              "steps": ["The problem and who it affected", "What you found was causing it", "What you changed", "The measurable result"],
+              "why": "Problem, cause, action, result. Interviewers listen for this shape in every behavioural answer."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is the strongest version of this achievement?",
+              "options": [
+                { "text": "Check-in took 15 minutes; I found most time went on re-typing booking details, set up pre-filled forms, and cut it to 6 minutes", "grade": "best", "why": "Problem, cause, action and a number. Clear and believable." },
+                { "text": "Improved the check-in process", "grade": "weak", "why": "No problem, no cause, no result." },
+                { "text": "Made check-in much faster for guests", "grade": "okay", "why": "Better, but missing the cause and the number." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which part of the story is each line?",
+              "buckets": ["Problem", "Action", "Result"],
+              "items": [
+                { "text": "New customers took 3 weeks to go live", "bucket": 0 },
+                { "text": "I wrote a setup checklist and a 10-minute video", "bucket": 1 },
+                { "text": "Go-live time fell to 9 days", "bucket": 2 },
+                { "text": "Support calls during setup halved", "bucket": 2 }
+              ],
+              "why": "If a story has no result, ask what changed. If you don't have an exact number, an honest estimate is fine."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that is a duty, not an achievement.",
+              "lines": [
+                "Cut monthly customer churn from 6% to 4% by calling at-risk accounts early",
+                "Responsible for client relationships",
+                "Found that 30% of returns came from one wrong size chart; fixing it cut returns by a fifth",
+                "Set up a weekly report that the sales head used to plan territories"
+              ],
+              "wrong": 1,
+              "why": "\"Responsible for\" describes a job, not what you achieved in it."
+            },
+            {
+              "type": "pick",
+              "prompt": "You don't have exact numbers for an old achievement. What should you do?",
+              "options": [
+                { "text": "Use an honest estimate and say so, like \"about half\"", "grade": "best", "why": "Interviewers accept honest estimates. Made-up precision can be caught out." },
+                { "text": "Make up a precise number", "grade": "weak", "why": "Risky and dishonest. A follow-up question can expose it." },
+                { "text": "Leave the result out", "grade": "okay", "why": "Better than inventing one, but an honest estimate is stronger." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which word turns a duty into PM language best?",
+              "options": [
+                { "text": "\"Reduced\" or \"increased\", with what and by how much", "grade": "best", "why": "Change words point to results, which is what PMs are judged on." },
+                { "text": "\"Responsible for\"", "grade": "weak", "why": "Describes a duty, not a result." },
+                { "text": "\"Involved in\"", "grade": "weak", "why": "Vague about what you actually did." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Turn a past job into a story bank. Put the steps in order.",
+              "steps": ["List 10 moments you fixed or improved something", "Pick the 6 with the clearest results", "Write each as problem, cause, action, result", "Practise saying each in under 90 seconds"],
+              "why": "A story bank of 6 covers most behavioural questions: conflict, failure, leadership, impact."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does this matter so much for career switchers?",
+              "options": [
+                { "text": "Recruiters scan for product skills; PM language helps them see yours", "grade": "best", "why": "The skills are often already there. The language makes them visible." },
+                { "text": "It hides your background", "grade": "weak", "why": "The goal is to show your background as a strength, not hide it." },
+                { "text": "Recruiters only read keywords", "grade": "okay", "why": "Keywords help with screening, but humans read for evidence too." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
