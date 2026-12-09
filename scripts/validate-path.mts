@@ -3,7 +3,13 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import initSqlJs from "sql.js";
 import { SegmentContentSchema } from "../lib/path/schema.ts";
+import { SQL_SETUP } from "../lib/path/sqlData.ts";
+
+const SQL = await initSqlJs();
+const db = new SQL.Database();
+db.run(SQL_SETUP);
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "lib", "path", "content");
 const problems: string[] = [];
@@ -32,6 +38,14 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
         if (c.type === "sort" && c.items.some((x) => x.bucket >= c.buckets.length)) problems.push(`${at}: bucket out of range`);
         if (c.type === "sort" && new Set(c.items.map((x) => x.bucket)).size < 2) problems.push(`${at}: all items in one bucket`);
         if (c.type === "tree" && c.correct.some((x) => x >= c.options.length)) problems.push(`${at}: tree index out of range`);
+        if (c.type === "sql") {
+          try {
+            const r = db.exec(c.solution);
+            if (!r.length || !r[0].values.length) problems.push(`${at}: solution returns no rows`);
+          } catch (e) {
+            problems.push(`${at}: solution fails: ${e instanceof Error ? e.message : e}`);
+          }
+        }
       });
     }
   }

@@ -1,0 +1,2641 @@
+{
+  "segment": 8,
+  "units": [
+    {
+      "id": "s08-u1",
+      "lessons": [
+        {
+          "id": "s08-u1-l1",
+          "title": "Events and properties",
+          "teach": [
+            "Product analytics starts with events: things users do, like \"app_opened\", \"item_added_to_cart\" or \"order_placed\".",
+            "Each event carries properties: extra details like the city, the platform, the amount or the item. Properties are what let you slice the data later."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Event or property?",
+              "buckets": [
+                "Event (an action)",
+                "Property (a detail)"
+              ],
+              "items": [
+                {
+                  "text": "order_placed",
+                  "bucket": 0
+                },
+                {
+                  "text": "city = Pune",
+                  "bucket": 1
+                },
+                {
+                  "text": "search_performed",
+                  "bucket": 0
+                },
+                {
+                  "text": "platform = android",
+                  "bucket": 1
+                },
+                {
+                  "text": "amount = 349",
+                  "bucket": 1
+                }
+              ],
+              "why": "Events say what happened. Properties say the details you'll want to slice by."
+            },
+            {
+              "type": "pick",
+              "prompt": "You want to know if Android users cancel more than iOS users. What must the \"order_cancelled\" event include?",
+              "options": [
+                {
+                  "text": "A platform property",
+                  "grade": "best",
+                  "why": "Without it, you can't split cancellations by platform."
+                },
+                {
+                  "text": "The user's favourite colour",
+                  "grade": "weak",
+                  "why": "Not relevant to this question."
+                },
+                {
+                  "text": "Nothing extra",
+                  "grade": "weak",
+                  "why": "Then you can count cancellations but not compare platforms."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which event name is clearest?",
+              "options": [
+                {
+                  "text": "checkout_payment_failed",
+                  "grade": "best",
+                  "why": "Says where and what happened, in a consistent style."
+                },
+                {
+                  "text": "event_27",
+                  "grade": "weak",
+                  "why": "Nobody will remember what event 27 is."
+                },
+                {
+                  "text": "badThing",
+                  "grade": "weak",
+                  "why": "Vague and inconsistent."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a quick-commerce user's events in the order they'd happen.",
+              "steps": [
+                "app_opened",
+                "search_performed",
+                "item_added_to_cart",
+                "order_placed",
+                "order_delivered"
+              ],
+              "why": "Events in order form a funnel you can measure step by step."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the property that should NOT be stored on an event.",
+              "lines": [
+                "platform = ios",
+                "city = Delhi",
+                "cart_value = 799",
+                "full_card_number = 4111..."
+              ],
+              "wrong": 3,
+              "why": "Never store sensitive personal or payment data in analytics events. It's a privacy and security risk."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do PMs care how events are tracked?",
+              "options": [
+                {
+                  "text": "If an event isn't tracked, or tracked wrongly, you can't answer questions about it later",
+                  "grade": "best",
+                  "why": "Good tracking today is what makes good decisions possible tomorrow."
+                },
+                {
+                  "text": "Engineers decide everything about tracking",
+                  "grade": "weak",
+                  "why": "PMs define what needs to be measured."
+                },
+                {
+                  "text": "Tracking doesn't affect decisions",
+                  "grade": "weak",
+                  "why": "It directly limits what you can learn."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A new feature launches without any tracking. What is the main problem?",
+              "options": [
+                {
+                  "text": "You can't tell whether it worked",
+                  "grade": "best",
+                  "why": "No data means no learning. Plan tracking before launch."
+                },
+                {
+                  "text": "Users won't see it",
+                  "grade": "weak",
+                  "why": "Users see it fine; you just can't measure it."
+                },
+                {
+                  "text": "It will crash",
+                  "grade": "weak",
+                  "why": "Missing tracking doesn't cause crashes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u1-l2",
+          "title": "Tracking plans",
+          "teach": [
+            "A tracking plan lists the events and properties a feature needs, written before the feature is built.",
+            "Start from the questions you'll want to answer, then decide what to track. Tracking everything \"just in case\" creates noise and cost."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Write a tracking plan. Put the steps in order.",
+              "steps": [
+                "List the questions you'll need to answer",
+                "Pick the events that answer them",
+                "Add the properties needed to slice them",
+                "Agree names with engineering and test before launch"
+              ],
+              "why": "Questions first. Tracking exists to answer them."
+            },
+            {
+              "type": "pick",
+              "prompt": "You're launching \"save for later\" on a shopping app. Which event matters most?",
+              "options": [
+                {
+                  "text": "item_saved_for_later, with item and price properties",
+                  "grade": "best",
+                  "why": "It's the core action of the feature, with details to analyse it."
+                },
+                {
+                  "text": "app_background_colour_viewed",
+                  "grade": "weak",
+                  "why": "Not related to the feature."
+                },
+                {
+                  "text": "No events, we'll look at revenue",
+                  "grade": "weak",
+                  "why": "Revenue alone can't show whether this feature was used."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "For a \"save for later\" feature, is each event needed?",
+              "buckets": [
+                "Needed",
+                "Not needed"
+              ],
+              "items": [
+                {
+                  "text": "item_saved_for_later",
+                  "bucket": 0
+                },
+                {
+                  "text": "saved_item_purchased",
+                  "bucket": 0
+                },
+                {
+                  "text": "saved_list_opened",
+                  "bucket": 0
+                },
+                {
+                  "text": "logo_animation_played",
+                  "bucket": 1
+                }
+              ],
+              "why": "Track adoption, use and the outcome. Skip what doesn't answer a question."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak line in this tracking plan.",
+              "lines": [
+                "Question: do saved items get bought later?",
+                "Event: item_saved (item_id, price)",
+                "Event: saved_item_purchased (item_id, days_since_saved)",
+                "Event: track every tap on every screen, just in case"
+              ],
+              "wrong": 3,
+              "why": "Tracking everything creates noise, cost and privacy risk. Track what answers your questions."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why test tracking before launch?",
+              "options": [
+                {
+                  "text": "Broken tracking found after launch means lost data you can't recover",
+                  "grade": "best",
+                  "why": "You can't go back in time to collect missing events."
+                },
+                {
+                  "text": "Testing is optional",
+                  "grade": "weak",
+                  "why": "Missing data is a common, painful mistake."
+                },
+                {
+                  "text": "Users test it for you",
+                  "grade": "weak",
+                  "why": "Users don't see analytics events."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should a PM agree the tracking plan with?",
+              "options": [
+                {
+                  "text": "Engineers who implement it and analysts who will use it",
+                  "grade": "best",
+                  "why": "Both need to agree on names and meaning."
+                },
+                {
+                  "text": "Only the CEO",
+                  "grade": "weak",
+                  "why": "The CEO won't implement or analyse it."
+                },
+                {
+                  "text": "Nobody",
+                  "grade": "weak",
+                  "why": "Unshared plans lead to inconsistent data."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Two teams name the same action \"orderPlaced\" and \"order_placed\". What is the problem?",
+              "options": [
+                {
+                  "text": "Data gets split and counts come out wrong; agree one naming style",
+                  "grade": "best",
+                  "why": "Consistent names keep data clean and queries simple."
+                },
+                {
+                  "text": "No problem",
+                  "grade": "weak",
+                  "why": "Queries will miss half the data."
+                },
+                {
+                  "text": "It improves accuracy",
+                  "grade": "weak",
+                  "why": "It does the opposite."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u1-l3",
+          "title": "DAU, MAU and stickiness",
+          "teach": [
+            "DAU is daily active users; MAU is monthly active users. \"Active\" must be defined: for example, placed an order, or opened the app.",
+            "Stickiness = DAU / MAU. It shows what share of monthly users come back on a typical day."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "An app has 20,000 DAU and 100,000 MAU. What is its stickiness?",
+              "options": [
+                {
+                  "text": "20%",
+                  "grade": "best",
+                  "why": "20,000 / 100,000 = 0.2. On a typical day, a fifth of monthly users are active."
+                },
+                {
+                  "text": "5%",
+                  "grade": "weak",
+                  "why": "That's 5,000 / 100,000. Divide DAU by MAU."
+                },
+                {
+                  "text": "500%",
+                  "grade": "weak",
+                  "why": "You divided MAU by DAU. Stickiness is DAU / MAU."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Should stickiness be high or is low normal for this product?",
+              "buckets": [
+                "High stickiness expected",
+                "Low stickiness is normal"
+              ],
+              "items": [
+                {
+                  "text": "A messaging app",
+                  "bucket": 0
+                },
+                {
+                  "text": "A travel booking app",
+                  "bucket": 1
+                },
+                {
+                  "text": "A payments app used daily",
+                  "bucket": 0
+                },
+                {
+                  "text": "A car buying app",
+                  "bucket": 1
+                }
+              ],
+              "why": "Judge stickiness against how often people naturally need the product."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why must \"active\" be defined carefully?",
+              "options": [
+                {
+                  "text": "Counting app opens vs completed orders gives very different numbers",
+                  "grade": "best",
+                  "why": "Define active by the action that shows value."
+                },
+                {
+                  "text": "It doesn't matter",
+                  "grade": "weak",
+                  "why": "It changes the number a lot."
+                },
+                {
+                  "text": "Active always means opened the app",
+                  "grade": "weak",
+                  "why": "Often the wrong choice; opening isn't value."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the misleading claim.",
+              "lines": [
+                "MAU grew 10% this month",
+                "DAU grew 2%",
+                "So stickiness rose",
+                "We should check if new users come back"
+              ],
+              "wrong": 2,
+              "why": "If MAU grew faster than DAU, DAU/MAU fell. Stickiness went down."
+            },
+            {
+              "type": "pick",
+              "prompt": "For a quick-commerce app used weekly, which is more useful than DAU?",
+              "options": [
+                {
+                  "text": "WAU, weekly active users",
+                  "grade": "best",
+                  "why": "Match the active window to how often people naturally use the product."
+                },
+                {
+                  "text": "Hourly active users",
+                  "grade": "weak",
+                  "why": "Far too short for weekly behaviour."
+                },
+                {
+                  "text": "Yearly active users",
+                  "grade": "weak",
+                  "why": "Too long to spot changes."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Order from shortest to longest window.",
+              "steps": [
+                "DAU",
+                "WAU",
+                "MAU"
+              ],
+              "why": "Daily, weekly, monthly. Pick the one that matches usage."
+            },
+            {
+              "type": "pick",
+              "prompt": "MAU is flat but DAU is rising. What does that suggest?",
+              "options": [
+                {
+                  "text": "The same users are coming back more often: engagement is improving",
+                  "grade": "best",
+                  "why": "Rising DAU/MAU means stickier use."
+                },
+                {
+                  "text": "Users are leaving",
+                  "grade": "weak",
+                  "why": "MAU is flat, so they aren't."
+                },
+                {
+                  "text": "Nothing",
+                  "grade": "weak",
+                  "why": "It's a meaningful change."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u1-l4",
+          "title": "Reading a dashboard",
+          "teach": [
+            "A dashboard is useful when you read it with questions: what changed, compared with what, for whom, and does it matter?",
+            "Look at trends, not single days; compare with the right baseline; and check the definition before trusting a number."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Read a dashboard well. Put the steps in order.",
+              "steps": [
+                "Check what each metric means and how it's defined",
+                "Look at the trend over several weeks",
+                "Compare with the right baseline, like last year",
+                "Note what needs a closer look"
+              ],
+              "why": "Definition, trend, baseline, then questions."
+            },
+            {
+              "type": "pick",
+              "prompt": "Today's orders are 5% below yesterday. What should you do first?",
+              "options": [
+                {
+                  "text": "Compare with the same weekday last week before worrying",
+                  "grade": "best",
+                  "why": "Days vary naturally. Compare like with like."
+                },
+                {
+                  "text": "Raise an alarm",
+                  "grade": "weak",
+                  "why": "One-day swings are often normal."
+                },
+                {
+                  "text": "Ignore all dashboards",
+                  "grade": "weak",
+                  "why": "Read them with context instead."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the chart setting most likely to mislead.",
+              "lines": [
+                "A y-axis that starts at zero",
+                "A clear label on each line",
+                "The same time window on all charts",
+                "A y-axis that starts at 98 to make a small change look huge"
+              ],
+              "wrong": 3,
+              "why": "Cropped axes can turn a 1% change into what looks like a cliff."
+            },
+            {
+              "type": "pick",
+              "prompt": "A dashboard shows average order value rising. What else should you check?",
+              "options": [
+                {
+                  "text": "Whether the number of orders fell, or the mix of customers changed",
+                  "grade": "best",
+                  "why": "Averages can rise because small orders disappeared, not because people spend more."
+                },
+                {
+                  "text": "Nothing, higher is better",
+                  "grade": "weak",
+                  "why": "An average can rise for bad reasons."
+                },
+                {
+                  "text": "The colour scheme",
+                  "grade": "weak",
+                  "why": "Colours don't explain why the average moved."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good dashboard habit or bad?",
+              "buckets": [
+                "Good habit",
+                "Bad habit"
+              ],
+              "items": [
+                {
+                  "text": "Showing a target line next to the metric",
+                  "bucket": 0
+                },
+                {
+                  "text": "40 charts on one page",
+                  "bucket": 1
+                },
+                {
+                  "text": "Writing the metric definition under each chart",
+                  "bucket": 0
+                },
+                {
+                  "text": "Only showing totals that always go up",
+                  "bucket": 1
+                }
+              ],
+              "why": "Good dashboards are few, defined, and comparable."
+            },
+            {
+              "type": "pick",
+              "prompt": "How many key metrics should a team dashboard usually lead with?",
+              "options": [
+                {
+                  "text": "A handful: the team's main metric, a few inputs, and guardrails",
+                  "grade": "best",
+                  "why": "Focus helps people notice what matters."
+                },
+                {
+                  "text": "As many as possible",
+                  "grade": "weak",
+                  "why": "Too many hides the important ones."
+                },
+                {
+                  "text": "Just one",
+                  "grade": "okay",
+                  "why": "Focused, but you'd miss inputs and guardrails."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "In an interview, you're shown a chart with a spike. What is a strong first response?",
+              "options": [
+                {
+                  "text": "Ask what the metric is, its definition, and what period and baseline we're comparing with",
+                  "grade": "best",
+                  "why": "Clarify first, just like RCA."
+                },
+                {
+                  "text": "Explain the spike immediately",
+                  "grade": "weak",
+                  "why": "You don't know enough yet."
+                },
+                {
+                  "text": "Say charts are unreliable",
+                  "grade": "weak",
+                  "why": "Read it carefully instead."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u1-l5",
+          "title": "When data lies",
+          "teach": [
+            "Data can mislead in common ways: tracking bugs, bots and fake accounts, survivorship bias, and small samples.",
+            "When a number surprises you, check how it was produced before you act on it."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Which trap is each example?",
+              "buckets": [
+                "Tracking bug",
+                "Bots or fake accounts",
+                "Small sample"
+              ],
+              "items": [
+                {
+                  "text": "iOS orders show zero since yesterday's release",
+                  "bucket": 0
+                },
+                {
+                  "text": "10,000 sign-ups from one IP address",
+                  "bucket": 1
+                },
+                {
+                  "text": "\"Conversion doubled\" based on 12 users",
+                  "bucket": 2
+                },
+                {
+                  "text": "A button's click event fires twice per click",
+                  "bucket": 0
+                }
+              ],
+              "why": "Each trap has a typical fingerprint. Learn to spot them."
+            },
+            {
+              "type": "pick",
+              "prompt": "Survey: users who stayed a year love the app. Why might this mislead?",
+              "options": [
+                {
+                  "text": "Only happy users stayed to answer; unhappy ones already left (survivorship bias)",
+                  "grade": "best",
+                  "why": "You hear only from survivors. Talk to people who left too."
+                },
+                {
+                  "text": "Surveys are always wrong",
+                  "grade": "weak",
+                  "why": "They're useful, just biased in this case."
+                },
+                {
+                  "text": "It doesn't mislead",
+                  "grade": "weak",
+                  "why": "It ignores everyone who left."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A test shows a new design converts 50% better, from 4 of 20 users to 6 of 20. What should you do?",
+              "options": [
+                {
+                  "text": "Treat it as a weak signal and test with many more users",
+                  "grade": "best",
+                  "why": "With 20 users, a difference of 2 can easily be chance."
+                },
+                {
+                  "text": "Launch it to everyone",
+                  "grade": "weak",
+                  "why": "Too little evidence."
+                },
+                {
+                  "text": "Reject it",
+                  "grade": "weak",
+                  "why": "It might be real. Get more data."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the most suspicious data point.",
+              "lines": [
+                "Orders up 4% week on week",
+                "Sign-ups up 3%",
+                "Average session length up 2%",
+                "Referral sign-ups up 900% from 6 accounts"
+              ],
+              "wrong": 3,
+              "why": "A huge jump from a handful of accounts suggests fraud or a bug."
+            },
+            {
+              "type": "order",
+              "prompt": "Check a surprising number. Put the steps in order.",
+              "steps": [
+                "Check how it's tracked and defined",
+                "Check for bots, duplicates and test accounts",
+                "Check the sample size",
+                "Cross-check with another data source"
+              ],
+              "why": "Production, quality, size, then a second opinion from other data."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should test accounts be excluded from metrics?",
+              "options": [
+                {
+                  "text": "Employees testing the app inflate numbers that should reflect real users",
+                  "grade": "best",
+                  "why": "Filter out internal and test traffic."
+                },
+                {
+                  "text": "They're real users",
+                  "grade": "weak",
+                  "why": "They aren't customers."
+                },
+                {
+                  "text": "They make numbers smaller",
+                  "grade": "weak",
+                  "why": "They usually make them bigger."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Users who use the wishlist spend more. Does the wishlist cause higher spending?",
+              "options": [
+                {
+                  "text": "Not necessarily; keen shoppers may simply use more features. Test it",
+                  "grade": "best",
+                  "why": "Correlation isn't causation. An experiment can show cause."
+                },
+                {
+                  "text": "Yes, clearly",
+                  "grade": "weak",
+                  "why": "Keen shoppers might do both anyway."
+                },
+                {
+                  "text": "No, never",
+                  "grade": "weak",
+                  "why": "It might. You need a test to know."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08-u2",
+      "lessons": [
+        {
+          "id": "s08-u2-l1",
+          "title": "SELECT and FROM",
+          "teach": [
+            "SQL is how you ask a database questions. The practice database here has two tables: users and orders, from a small quick-commerce app.",
+            "SELECT picks the columns; FROM picks the table. SELECT * means all columns. Open \"Tables\" on any SQL card to see the columns."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "What does SELECT name, city FROM users do?",
+              "options": [
+                {
+                  "text": "Shows the name and city of every user",
+                  "grade": "best",
+                  "why": "SELECT lists columns, FROM names the table."
+                },
+                {
+                  "text": "Deletes users",
+                  "grade": "weak",
+                  "why": "SELECT only reads data."
+                },
+                {
+                  "text": "Counts users",
+                  "grade": "weak",
+                  "why": "Counting needs COUNT."
+                }
+              ]
+            },
+            {
+              "type": "sql",
+              "prompt": "Show every column of every user.",
+              "solution": "SELECT * FROM users",
+              "why": "SELECT * returns all columns. Useful to explore a table, though real queries usually pick specific columns."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show just the name and city of every user (two columns).",
+              "solution": "SELECT name, city FROM users",
+              "why": "List the columns you want, separated by commas."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show the order_id, amount and status of every order (three columns).",
+              "solution": "SELECT order_id, amount, status FROM orders",
+              "why": "Same pattern on another table: choose columns, then the table."
+            },
+            {
+              "type": "order",
+              "prompt": "Put the parts of a basic query in the order SQL needs them.",
+              "steps": [
+                "SELECT",
+                "FROM",
+                "WHERE",
+                "ORDER BY"
+              ],
+              "why": "SQL has a fixed order. You'll learn WHERE and ORDER BY next."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do PMs learn basic SQL?",
+              "options": [
+                {
+                  "text": "To answer their own questions quickly instead of waiting for an analyst",
+                  "grade": "best",
+                  "why": "And some APM interviews include a SQL round."
+                },
+                {
+                  "text": "To replace engineers",
+                  "grade": "weak",
+                  "why": "SQL is for asking questions of data, not building the product."
+                },
+                {
+                  "text": "Because it's required by law",
+                  "grade": "weak",
+                  "why": "It isn't. It's just very useful."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u2-l2",
+          "title": "Filtering with WHERE",
+          "teach": [
+            "WHERE keeps only the rows you want. Text goes in single quotes: WHERE city = 'Mumbai'. Numbers don't: WHERE amount > 500.",
+            "Combine conditions with AND (both true) or OR (either true)."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "Show the name of every user in Mumbai (one column).",
+              "solution": "SELECT name FROM users WHERE city = 'Mumbai'",
+              "why": "WHERE filters rows. Text values need single quotes and the exact spelling."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show the order_id and amount of every order over ₹500 (two columns).",
+              "solution": "SELECT order_id, amount FROM orders WHERE amount > 500",
+              "why": "Numbers are compared without quotes: >, <, >=, <=, =."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show the order_id of every cancelled order placed on iOS (one column).",
+              "solution": "SELECT order_id FROM orders WHERE status = 'cancelled' AND platform = 'ios'",
+              "why": "AND means both conditions must be true."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which query finds users in Pune OR Delhi?",
+              "options": [
+                {
+                  "text": "SELECT name FROM users WHERE city = 'Pune' OR city = 'Delhi'",
+                  "grade": "best",
+                  "why": "OR keeps rows where either condition is true."
+                },
+                {
+                  "text": "SELECT name FROM users WHERE city = 'Pune' AND city = 'Delhi'",
+                  "grade": "weak",
+                  "why": "No user is in both cities, so this returns nothing."
+                },
+                {
+                  "text": "SELECT name FROM users WHERE city = Pune",
+                  "grade": "weak",
+                  "why": "Text needs quotes: 'Pune'."
+                }
+              ]
+            },
+            {
+              "type": "sql",
+              "prompt": "Show the name of every user who came through a referral (one column).",
+              "solution": "SELECT name FROM users WHERE channel = 'referral'",
+              "why": "Filtering by acquisition channel is a common PM question."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the query with a mistake.",
+              "lines": [
+                "SELECT * FROM orders WHERE status = 'delivered'",
+                "SELECT * FROM orders WHERE amount >= 299",
+                "SELECT * FROM users WHERE city = 'Pune'",
+                "SELECT * FROM orders WHERE status = delivered"
+              ],
+              "wrong": 3,
+              "why": "delivered is text, so it needs quotes: 'delivered'."
+            }
+          ]
+        },
+        {
+          "id": "s08-u2-l3",
+          "title": "Sorting with ORDER BY and LIMIT",
+          "teach": [
+            "ORDER BY sorts results. Add DESC for biggest first; ASC (the default) for smallest first.",
+            "LIMIT keeps only the first few rows, like a top-5 list."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "Show the order_id and amount of the 5 biggest orders, biggest first (two columns).",
+              "solution": "SELECT order_id, amount FROM orders ORDER BY amount DESC, order_id LIMIT 5",
+              "why": "ORDER BY amount DESC puts the biggest first; LIMIT 5 keeps five. When amounts tie, sort by order_id so the result is stable."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show the name and signup_date of all users, earliest sign-up first (two columns).",
+              "solution": "SELECT name, signup_date FROM users ORDER BY signup_date, user_id",
+              "why": "Dates stored as YYYY-MM-DD sort correctly as text. Ties are broken by user_id."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show the order_id and order_date of the 3 most recent orders, newest first (two columns).",
+              "solution": "SELECT order_id, order_date FROM orders ORDER BY order_date DESC, order_id DESC LIMIT 3",
+              "why": "DESC on dates gives the newest first."
+            },
+            {
+              "type": "pick",
+              "prompt": "What does LIMIT 10 do?",
+              "options": [
+                {
+                  "text": "Returns at most 10 rows",
+                  "grade": "best",
+                  "why": "Handy for top-N lists and quick looks at a table."
+                },
+                {
+                  "text": "Filters amounts under 10",
+                  "grade": "weak",
+                  "why": "That's WHERE amount < 10."
+                },
+                {
+                  "text": "Sorts by 10",
+                  "grade": "weak",
+                  "why": "Sorting is ORDER BY."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put these clauses in valid SQL order.",
+              "steps": [
+                "SELECT order_id, amount",
+                "FROM orders",
+                "WHERE status = 'delivered'",
+                "ORDER BY amount DESC",
+                "LIMIT 5"
+              ],
+              "why": "SELECT, FROM, WHERE, ORDER BY, LIMIT. SQL is strict about this order."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show the order_id and amount of the 3 biggest delivered orders, biggest first (two columns).",
+              "solution": "SELECT order_id, amount FROM orders WHERE status = 'delivered' ORDER BY amount DESC, order_id LIMIT 3",
+              "why": "Filter first with WHERE, then sort and limit."
+            }
+          ]
+        },
+        {
+          "id": "s08-u2-l4",
+          "title": "COUNT, SUM and AVG",
+          "teach": [
+            "Aggregate functions turn many rows into one number: COUNT(*) counts rows, SUM(amount) adds them up, AVG(amount) gives the average.",
+            "COUNT(DISTINCT user_id) counts unique users, which is different from counting orders."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "How many users are there? (one number)",
+              "solution": "SELECT COUNT(*) FROM users",
+              "why": "COUNT(*) counts rows. One row per user, so this is the number of users."
+            },
+            {
+              "type": "sql",
+              "prompt": "What is the total amount of all delivered orders? (one number)",
+              "solution": "SELECT SUM(amount) FROM orders WHERE status = 'delivered'",
+              "why": "Filter to delivered orders first, then SUM. Cancelled orders aren't revenue."
+            },
+            {
+              "type": "sql",
+              "prompt": "What is the average amount of delivered orders? (one number; no need to round)",
+              "solution": "SELECT AVG(amount) FROM orders WHERE status = 'delivered'",
+              "why": "AVG gives the mean. Later you'll see why the median can be more useful."
+            },
+            {
+              "type": "sql",
+              "prompt": "How many different users have placed at least one order? (one number)",
+              "solution": "SELECT COUNT(DISTINCT user_id) FROM orders",
+              "why": "DISTINCT counts each user once, however many orders they placed."
+            },
+            {
+              "type": "sort",
+              "prompt": "Which function answers each question?",
+              "buckets": [
+                "COUNT",
+                "SUM",
+                "AVG"
+              ],
+              "items": [
+                {
+                  "text": "How many orders were placed?",
+                  "bucket": 0
+                },
+                {
+                  "text": "What was total revenue?",
+                  "bucket": 1
+                },
+                {
+                  "text": "What is a typical order amount?",
+                  "bucket": 2
+                },
+                {
+                  "text": "How many users signed up?",
+                  "bucket": 0
+                },
+                {
+                  "text": "How much did Pune users spend in total?",
+                  "bucket": 1
+                }
+              ],
+              "why": "COUNT counts rows, SUM adds values, AVG gives the mean."
+            },
+            {
+              "type": "pick",
+              "prompt": "COUNT(*) on orders is 54, but COUNT(DISTINCT user_id) is lower. Why?",
+              "options": [
+                {
+                  "text": "Some users placed more than one order",
+                  "grade": "best",
+                  "why": "Orders and ordering users are different counts. Mixing them up is a classic mistake."
+                },
+                {
+                  "text": "The data is broken",
+                  "grade": "weak",
+                  "why": "This is expected."
+                },
+                {
+                  "text": "DISTINCT deletes data",
+                  "grade": "weak",
+                  "why": "It only counts unique values."
+                }
+              ]
+            },
+            {
+              "type": "sql",
+              "prompt": "How many orders were cancelled? (one number)",
+              "solution": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled'",
+              "why": "COUNT with WHERE answers \"how many of a certain kind\"."
+            }
+          ]
+        },
+        {
+          "id": "s08-u2-l5",
+          "title": "GROUP BY",
+          "teach": [
+            "GROUP BY splits rows into groups and calculates a number for each: users per city, revenue per platform.",
+            "Put the grouping column in SELECT too, so you can see which group each number belongs to."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "Show each city and its number of users (two columns: city, count).",
+              "solution": "SELECT city, COUNT(*) FROM users GROUP BY city",
+              "why": "GROUP BY city makes one row per city; COUNT(*) counts the users in each."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each platform and the number of orders on it (two columns).",
+              "solution": "SELECT platform, COUNT(*) FROM orders GROUP BY platform",
+              "why": "The same pattern answers \"how many per X\" for any X."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each platform and its total delivered revenue (two columns).",
+              "solution": "SELECT platform, SUM(amount) FROM orders WHERE status = 'delivered' GROUP BY platform",
+              "why": "WHERE filters rows before grouping; SUM adds up each group."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each acquisition channel and its number of users, most users first (two columns).",
+              "solution": "SELECT channel, COUNT(*) AS users FROM users GROUP BY channel ORDER BY users DESC, channel",
+              "why": "AS names a column so you can sort by it."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the query that will fail or mislead.",
+              "lines": [
+                "SELECT city, COUNT(*) FROM users GROUP BY city",
+                "SELECT status, COUNT(*) FROM orders GROUP BY status",
+                "SELECT platform, AVG(amount) FROM orders GROUP BY platform",
+                "SELECT city, name, COUNT(*) FROM users GROUP BY city"
+              ],
+              "wrong": 3,
+              "why": "name isn't grouped or aggregated, so each city row shows one random name. Select only grouped columns and aggregates."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which PM question does GROUP BY answer best?",
+              "options": [
+                {
+                  "text": "Which city has the most cancelled orders?",
+                  "grade": "best",
+                  "why": "\"Per city\" questions are GROUP BY questions."
+                },
+                {
+                  "text": "What is user 7's name?",
+                  "grade": "weak",
+                  "why": "That's a simple WHERE."
+                },
+                {
+                  "text": "How many users are there in total?",
+                  "grade": "weak",
+                  "why": "That's a single COUNT, no grouping needed."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08-u3",
+      "lessons": [
+        {
+          "id": "s08-u3-l1",
+          "title": "Joining tables",
+          "teach": [
+            "Orders don't store the user's city; users do. A JOIN combines the two tables by a shared column: orders.user_id = users.user_id.",
+            "Short names (aliases) keep it readable: FROM orders o JOIN users u ON o.user_id = u.user_id."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "Show each order's order_id and the city of the user who placed it (two columns).",
+              "solution": "SELECT o.order_id, u.city FROM orders o JOIN users u ON o.user_id = u.user_id",
+              "why": "JOIN ... ON links rows where the user_id matches."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each city and its number of orders (two columns).",
+              "solution": "SELECT u.city, COUNT(*) FROM orders o JOIN users u ON o.user_id = u.user_id GROUP BY u.city",
+              "why": "Join first, then group by a column from the joined table."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each city and its total delivered revenue (two columns).",
+              "solution": "SELECT u.city, SUM(o.amount) FROM orders o JOIN users u ON o.user_id = u.user_id WHERE o.status = 'delivered' GROUP BY u.city",
+              "why": "Join, filter, group, sum. This is the shape of many real PM questions."
+            },
+            {
+              "type": "order",
+              "prompt": "Put a join query together in the right order.",
+              "steps": [
+                "SELECT u.city, COUNT(*)",
+                "FROM orders o",
+                "JOIN users u ON o.user_id = u.user_id",
+                "GROUP BY u.city"
+              ],
+              "why": "The JOIN comes right after FROM, before WHERE and GROUP BY."
+            },
+            {
+              "type": "pick",
+              "prompt": "What does ON o.user_id = u.user_id do?",
+              "options": [
+                {
+                  "text": "Matches each order with the user who placed it",
+                  "grade": "best",
+                  "why": "The shared column is how the tables connect."
+                },
+                {
+                  "text": "Filters to one user",
+                  "grade": "weak",
+                  "why": "It matches all pairs, not one user."
+                },
+                {
+                  "text": "Sorts by user",
+                  "grade": "weak",
+                  "why": "Sorting is ORDER BY."
+                }
+              ]
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each acquisition channel and its number of orders (two columns).",
+              "solution": "SELECT u.channel, COUNT(*) FROM orders o JOIN users u ON o.user_id = u.user_id GROUP BY u.channel",
+              "why": "Which channel brings users who actually order? Join answers it."
+            },
+            {
+              "type": "pick",
+              "prompt": "A plain JOIN drops users with no orders. Which join keeps them?",
+              "options": [
+                {
+                  "text": "LEFT JOIN from users to orders",
+                  "grade": "best",
+                  "why": "LEFT JOIN keeps every row from the left table, with empty values where nothing matches."
+                },
+                {
+                  "text": "No join can do that",
+                  "grade": "weak",
+                  "why": "LEFT JOIN does exactly this."
+                },
+                {
+                  "text": "ORDER BY",
+                  "grade": "weak",
+                  "why": "Sorting doesn't add missing rows."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u3-l2",
+          "title": "Rates and shares",
+          "teach": [
+            "PMs often need rates: what share of orders were cancelled? A neat SQL trick: AVG of a 1-or-0 value gives the share.",
+            "AVG(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) is the cancellation rate."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "What share of all orders were cancelled? (one number between 0 and 1)",
+              "solution": "SELECT AVG(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) FROM orders",
+              "why": "Each order is 1 if cancelled, 0 if not; the average is the share."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each platform and its cancellation rate (two columns).",
+              "solution": "SELECT platform, AVG(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) FROM orders GROUP BY platform",
+              "why": "Group, then compute the rate per group. This is how you'd compare Android and iOS in an RCA."
+            },
+            {
+              "type": "sort",
+              "prompt": "Count or rate?",
+              "buckets": [
+                "Count",
+                "Rate"
+              ],
+              "items": [
+                {
+                  "text": "Cancelled orders on Android",
+                  "bucket": 0
+                },
+                {
+                  "text": "Share of Android orders cancelled",
+                  "bucket": 1
+                },
+                {
+                  "text": "Orders in Delhi",
+                  "bucket": 0
+                },
+                {
+                  "text": "Share of Delhi users who ordered",
+                  "bucket": 1
+                }
+              ],
+              "why": "Counts grow with size. Rates let you compare groups of different sizes fairly."
+            },
+            {
+              "type": "pick",
+              "prompt": "Android has more cancelled orders than iOS. Does that mean Android has a problem?",
+              "options": [
+                {
+                  "text": "Not necessarily; Android also has more orders. Compare rates, not counts",
+                  "grade": "best",
+                  "why": "Counts follow size. Rates show whether each group is better or worse."
+                },
+                {
+                  "text": "Yes, clearly",
+                  "grade": "weak",
+                  "why": "More orders means more cancellations, even at the same rate."
+                },
+                {
+                  "text": "Cancellations don't matter",
+                  "grade": "weak",
+                  "why": "They matter a lot."
+                }
+              ]
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each city and its cancellation rate (two columns). You'll need a join.",
+              "solution": "SELECT u.city, AVG(CASE WHEN o.status = 'cancelled' THEN 1 ELSE 0 END) FROM orders o JOIN users u ON o.user_id = u.user_id GROUP BY u.city",
+              "why": "Join to get the city, then compute the rate per city."
+            },
+            {
+              "type": "pick",
+              "prompt": "A city has a 50% cancellation rate, but only 2 orders. What should you conclude?",
+              "options": [
+                {
+                  "text": "Too few orders to say; note the count next to every rate",
+                  "grade": "best",
+                  "why": "Small groups swing wildly. Always show the count alongside the rate."
+                },
+                {
+                  "text": "That city is broken",
+                  "grade": "weak",
+                  "why": "1 of 2 isn't strong evidence."
+                },
+                {
+                  "text": "Ignore all rates",
+                  "grade": "weak",
+                  "why": "Rates are useful with enough data."
+                }
+              ]
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each platform, its number of orders, and its cancellation rate (three columns).",
+              "solution": "SELECT platform, COUNT(*), AVG(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) FROM orders GROUP BY platform",
+              "why": "Count plus rate together gives an honest picture."
+            }
+          ]
+        },
+        {
+          "id": "s08-u3-l3",
+          "title": "HAVING and top lists",
+          "teach": [
+            "WHERE filters rows before grouping. HAVING filters groups after grouping, like \"users with 3 or more orders\".",
+            "ORDER BY plus LIMIT after GROUP BY gives top lists, like the top 3 cities by revenue."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "Show the user_id of every user with 3 or more orders (one column).",
+              "solution": "SELECT user_id FROM orders GROUP BY user_id HAVING COUNT(*) >= 3",
+              "why": "Group by user, count, then HAVING keeps only groups with 3 or more."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show the top 2 cities by delivered revenue: city and revenue, highest first (two columns).",
+              "solution": "SELECT u.city, SUM(o.amount) AS revenue FROM orders o JOIN users u ON o.user_id = u.user_id WHERE o.status = 'delivered' GROUP BY u.city ORDER BY revenue DESC LIMIT 2",
+              "why": "Join, filter, group, sum, sort, limit."
+            },
+            {
+              "type": "sort",
+              "prompt": "WHERE or HAVING?",
+              "buckets": [
+                "WHERE (before grouping)",
+                "HAVING (after grouping)"
+              ],
+              "items": [
+                {
+                  "text": "Only delivered orders",
+                  "bucket": 0
+                },
+                {
+                  "text": "Only users with more than 2 orders",
+                  "bucket": 1
+                },
+                {
+                  "text": "Only orders from Pune users",
+                  "bucket": 0
+                },
+                {
+                  "text": "Only cities with total revenue over ₹5,000",
+                  "bucket": 1
+                }
+              ],
+              "why": "Conditions on single rows use WHERE. Conditions on group totals use HAVING."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show the name of every user who has spent more than ₹1,500 on delivered orders, with their total (two columns).",
+              "solution": "SELECT u.name, SUM(o.amount) FROM orders o JOIN users u ON o.user_id = u.user_id WHERE o.status = 'delivered' GROUP BY u.user_id, u.name HAVING SUM(o.amount) > 1500",
+              "why": "WHERE removes cancelled orders; HAVING keeps big spenders."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is a list of top spenders useful to a PM?",
+              "options": [
+                {
+                  "text": "Heavy users show what loyal customers value; you can learn from and protect them",
+                  "grade": "best",
+                  "why": "Power users are a great source of insight and revenue."
+                },
+                {
+                  "text": "To charge them more",
+                  "grade": "weak",
+                  "why": "That's rarely the first move."
+                },
+                {
+                  "text": "It isn't useful",
+                  "grade": "weak",
+                  "why": "Heavy users are often the clearest signal of what works."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the query that uses the wrong filter.",
+              "lines": [
+                "SELECT user_id FROM orders GROUP BY user_id HAVING COUNT(*) > 2",
+                "SELECT city, COUNT(*) FROM users GROUP BY city HAVING COUNT(*) > 5",
+                "SELECT * FROM orders WHERE amount > 500",
+                "SELECT user_id FROM orders WHERE COUNT(*) > 2 GROUP BY user_id"
+              ],
+              "wrong": 3,
+              "why": "COUNT is a group total, so it belongs in HAVING, not WHERE."
+            }
+          ]
+        },
+        {
+          "id": "s08-u3-l4",
+          "title": "Funnel questions",
+          "teach": [
+            "Funnel questions compare how many users reach each step: signed up, ordered once, ordered again.",
+            "LEFT JOIN keeps users who never ordered, so you can count drop-off."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "Show two numbers: total users, and users who placed at least one order (two columns).",
+              "solution": "SELECT COUNT(DISTINCT u.user_id), COUNT(DISTINCT o.user_id) FROM users u LEFT JOIN orders o ON o.user_id = u.user_id",
+              "why": "LEFT JOIN keeps every user; COUNT(DISTINCT o.user_id) only counts those with orders."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show the name of every user who has never placed an order (one column).",
+              "solution": "SELECT u.name FROM users u LEFT JOIN orders o ON o.user_id = u.user_id WHERE o.order_id IS NULL",
+              "why": "After a LEFT JOIN, users without orders have NULL order columns. IS NULL finds them."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each channel, its total users, and how many of them ordered (three columns).",
+              "solution": "SELECT u.channel, COUNT(DISTINCT u.user_id), COUNT(DISTINCT o.user_id) FROM users u LEFT JOIN orders o ON o.user_id = u.user_id GROUP BY u.channel",
+              "why": "This compares channels on activation, not just sign-ups."
+            },
+            {
+              "type": "pick",
+              "prompt": "Ads bring the most sign-ups, but referral users order more often. What does that suggest?",
+              "options": [
+                {
+                  "text": "Judge channels by users who order, not just sign-ups",
+                  "grade": "best",
+                  "why": "Cheap sign-ups who never order aren't worth much."
+                },
+                {
+                  "text": "Ads are always better",
+                  "grade": "weak",
+                  "why": "More sign-ups isn't the same as more customers."
+                },
+                {
+                  "text": "Stop all referrals",
+                  "grade": "weak",
+                  "why": "Referrals look like the higher-quality channel."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the funnel steps in order.",
+              "steps": [
+                "Signed up",
+                "Placed a first order",
+                "Placed a second order",
+                "Ordered in a later month"
+              ],
+              "why": "Each step is a subset of the one before. Count each and compare."
+            },
+            {
+              "type": "sql",
+              "prompt": "How many users placed 2 or more orders? (one number)",
+              "solution": "SELECT COUNT(*) FROM (SELECT user_id FROM orders GROUP BY user_id HAVING COUNT(*) >= 2)",
+              "why": "A query inside a query: first find repeat users, then count them."
+            }
+          ]
+        },
+        {
+          "id": "s08-u3-l5",
+          "title": "Interview-style SQL",
+          "teach": [
+            "APM SQL rounds usually test the same patterns: filter, group, join, rate, and top lists, on a simple orders and users schema.",
+            "Talk through your plan before typing: which tables, which join, which filter, which grouping."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Plan a query before writing it. Put the steps in order.",
+              "steps": [
+                "Restate the question and the output columns",
+                "Pick the tables and how they join",
+                "Add filters",
+                "Add grouping, sorting and limits"
+              ],
+              "why": "Planning out loud earns credit even if the syntax has a small slip."
+            },
+            {
+              "type": "sql",
+              "prompt": "Which platform has more delivered revenue? Show platform and revenue, highest first (two columns).",
+              "solution": "SELECT platform, SUM(amount) AS revenue FROM orders WHERE status = 'delivered' GROUP BY platform ORDER BY revenue DESC",
+              "why": "Filter, group, sum, sort."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each city's average delivered order amount, highest first (two columns; no need to round).",
+              "solution": "SELECT u.city, AVG(o.amount) AS avg_amount FROM orders o JOIN users u ON o.user_id = u.user_id WHERE o.status = 'delivered' GROUP BY u.city ORDER BY avg_amount DESC",
+              "why": "Join, filter, group, average, sort."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each month (as YYYY-MM) and its number of orders, in date order (two columns). Tip: substr(order_date, 1, 7) gives the month.",
+              "solution": "SELECT substr(order_date, 1, 7) AS month, COUNT(*) FROM orders GROUP BY month ORDER BY month",
+              "why": "Grouping by month is how you build a trend line from raw orders."
+            },
+            {
+              "type": "pick",
+              "prompt": "Your query runs but the number looks too high. What should you check first?",
+              "options": [
+                {
+                  "text": "Whether a join created duplicate rows, and whether you need COUNT(DISTINCT ...)",
+                  "grade": "best",
+                  "why": "Duplicate rows from joins are the most common cause of inflated numbers."
+                },
+                {
+                  "text": "Your internet connection",
+                  "grade": "weak",
+                  "why": "That doesn't change results."
+                },
+                {
+                  "text": "Nothing, the database is always right",
+                  "grade": "weak",
+                  "why": "The database runs exactly what you wrote, mistakes included."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Interview answer for \"revenue by city\". Tap the mistake.",
+              "lines": [
+                "Join orders to users on user_id",
+                "Keep only delivered orders",
+                "Group by city and sum the amount",
+                "Count the users instead of summing amounts"
+              ],
+              "wrong": 3,
+              "why": "Revenue needs SUM(amount). Counting users answers a different question."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08-u4",
+      "lessons": [
+        {
+          "id": "s08-u4-l1",
+          "title": "Cohorts in SQL",
+          "teach": [
+            "A cohort groups users by when they started, usually their sign-up month.",
+            "substr(signup_date, 1, 7) turns a date like 2026-02-14 into the month 2026-02."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "Show each sign-up month (YYYY-MM) and how many users signed up, in order (two columns).",
+              "solution": "SELECT substr(signup_date, 1, 7) AS cohort, COUNT(*) FROM users GROUP BY cohort ORDER BY cohort",
+              "why": "This is the first column of any cohort table: how big each cohort is."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each sign-up month and how many of those users ever placed an order (two columns, in month order).",
+              "solution": "SELECT substr(u.signup_date, 1, 7) AS cohort, COUNT(DISTINCT o.user_id) FROM users u LEFT JOIN orders o ON o.user_id = u.user_id GROUP BY cohort ORDER BY cohort",
+              "why": "Compare this with cohort size to see each cohort's activation."
+            },
+            {
+              "type": "pick",
+              "prompt": "The February cohort is bigger than January's but a smaller share of it ordered. What does that suggest?",
+              "options": [
+                {
+                  "text": "Growth brought in users who activate less; check what changed in February",
+                  "grade": "best",
+                  "why": "Bigger cohorts with weaker activation often follow a change in channel or offer."
+                },
+                {
+                  "text": "February is better because it's bigger",
+                  "grade": "weak",
+                  "why": "Size isn't quality."
+                },
+                {
+                  "text": "Nothing",
+                  "grade": "weak",
+                  "why": "It's a useful signal."
+                }
+              ]
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each sign-up month and the total delivered revenue from those users (two columns, in month order).",
+              "solution": "SELECT substr(u.signup_date, 1, 7) AS cohort, SUM(o.amount) FROM users u JOIN orders o ON o.user_id = u.user_id WHERE o.status = 'delivered' GROUP BY cohort ORDER BY cohort",
+              "why": "Revenue by cohort shows which groups of users are most valuable."
+            },
+            {
+              "type": "order",
+              "prompt": "Build a cohort table. Put the steps in order.",
+              "steps": [
+                "Group users by sign-up month",
+                "Count each cohort's size",
+                "Count how many are active in each later month",
+                "Divide to get retention rates"
+              ],
+              "why": "Size, activity, rate. Then compare across cohorts."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why compare cohorts instead of looking at all users together?",
+              "options": [
+                {
+                  "text": "It shows whether newer users behave better or worse than older ones",
+                  "grade": "best",
+                  "why": "Totals mix everyone together and hide changes."
+                },
+                {
+                  "text": "Cohorts are always bigger",
+                  "grade": "weak",
+                  "why": "They're smaller, but clearer."
+                },
+                {
+                  "text": "There's no reason",
+                  "grade": "weak",
+                  "why": "It's one of the most useful analyses in product."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u4-l2",
+          "title": "First orders and repeat orders",
+          "teach": [
+            "MIN(order_date) per user gives each user's first order date. Comparing it with the sign-up date shows how fast users activate.",
+            "Users with orders in more than one month are your repeat customers."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "Show each user_id and their first order date (two columns).",
+              "solution": "SELECT user_id, MIN(order_date) FROM orders GROUP BY user_id",
+              "why": "MIN on dates finds the earliest. One row per user."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each user's name, sign-up date and first order date (three columns), for users who have ordered.",
+              "solution": "SELECT u.name, u.signup_date, MIN(o.order_date) FROM users u JOIN orders o ON o.user_id = u.user_id GROUP BY u.user_id, u.name, u.signup_date",
+              "why": "Seeing both dates side by side shows time to first order."
+            },
+            {
+              "type": "sql",
+              "prompt": "How many users ordered in two or more different months? (one number)",
+              "solution": "SELECT COUNT(*) FROM (SELECT user_id FROM orders GROUP BY user_id HAVING COUNT(DISTINCT substr(order_date, 1, 7)) >= 2)",
+              "why": "Distinct months per user, then count users with two or more: a simple retention measure."
+            },
+            {
+              "type": "pick",
+              "prompt": "Time from sign-up to first order is getting longer for recent users. What might you investigate?",
+              "options": [
+                {
+                  "text": "Onboarding changes, first-order offers, or a shift in acquisition channels",
+                  "grade": "best",
+                  "why": "Activation speed depends on the first experience and who you're bringing in."
+                },
+                {
+                  "text": "Nothing, it's normal",
+                  "grade": "weak",
+                  "why": "A trend like this is worth understanding."
+                },
+                {
+                  "text": "Server costs",
+                  "grade": "weak",
+                  "why": "Unrelated to activation speed."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Activation metric or retention metric?",
+              "buckets": [
+                "Activation",
+                "Retention"
+              ],
+              "items": [
+                {
+                  "text": "Days from sign-up to first order",
+                  "bucket": 0
+                },
+                {
+                  "text": "Share of users ordering in their second month",
+                  "bucket": 1
+                },
+                {
+                  "text": "Share of sign-ups who order within 7 days",
+                  "bucket": 0
+                },
+                {
+                  "text": "Users with orders in 3 different months",
+                  "bucket": 1
+                }
+              ],
+              "why": "Activation is about the first value. Retention is about coming back."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is MAX(order_date) per user useful for?",
+              "options": [
+                {
+                  "text": "Finding each user's last order, to spot people who have stopped ordering",
+                  "grade": "best",
+                  "why": "Long gaps since the last order flag users at risk of churning."
+                },
+                {
+                  "text": "Finding the biggest order",
+                  "grade": "weak",
+                  "why": "That's MAX(amount)."
+                },
+                {
+                  "text": "Counting users",
+                  "grade": "weak",
+                  "why": "Counting users is a job for COUNT, not MAX."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u4-l3",
+          "title": "Channel quality",
+          "teach": [
+            "Not all sign-ups are equal. Comparing channels on activation and revenue, not just sign-ups, shows where marketing money works best.",
+            "This is one of the most practical analyses a PM can run."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "Show each channel and its delivered revenue, highest first (two columns).",
+              "solution": "SELECT u.channel, SUM(o.amount) AS revenue FROM users u JOIN orders o ON o.user_id = u.user_id WHERE o.status = 'delivered' GROUP BY u.channel ORDER BY revenue DESC",
+              "why": "Revenue by channel is a first look at channel quality."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each channel and its average number of orders per user, including users with no orders (two columns). Tip: COUNT(o.order_id) * 1.0 / COUNT(DISTINCT u.user_id).",
+              "solution": "SELECT u.channel, COUNT(o.order_id) * 1.0 / COUNT(DISTINCT u.user_id) FROM users u LEFT JOIN orders o ON o.user_id = u.user_id GROUP BY u.channel",
+              "why": "LEFT JOIN keeps users with zero orders, so the average is honest. Multiplying by 1.0 avoids whole-number division."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why multiply by 1.0 in COUNT(...) * 1.0 / COUNT(...)?",
+              "options": [
+                {
+                  "text": "Dividing two whole numbers in SQLite drops the decimals; 1.0 keeps them",
+                  "grade": "best",
+                  "why": "7 / 2 gives 3, but 7 * 1.0 / 2 gives 3.5."
+                },
+                {
+                  "text": "To make the number bigger",
+                  "grade": "weak",
+                  "why": "Multiplying by 1.0 doesn't change the value."
+                },
+                {
+                  "text": "It's required syntax",
+                  "grade": "weak",
+                  "why": "It's a trick to get decimal division."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weakest way to judge a marketing channel.",
+              "lines": [
+                "Share of its users who place a first order",
+                "Revenue per user after 60 days",
+                "Cost per user who orders",
+                "Number of sign-ups only"
+              ],
+              "wrong": 3,
+              "why": "Sign-ups alone ignore whether those users ever become customers."
+            },
+            {
+              "type": "order",
+              "prompt": "Compare channels properly. Put the steps in order.",
+              "steps": [
+                "Count sign-ups per channel",
+                "Count how many ordered",
+                "Measure revenue per user over time",
+                "Compare with what each channel costs"
+              ],
+              "why": "Volume, activation, value, then cost."
+            },
+            {
+              "type": "pick",
+              "prompt": "Referral users order more, but there are few of them. What is a sensible next step?",
+              "options": [
+                {
+                  "text": "Test ways to grow referrals, while checking their quality stays high",
+                  "grade": "best",
+                  "why": "Grow the strong channel carefully, and watch for fraud."
+                },
+                {
+                  "text": "Stop all other channels",
+                  "grade": "weak",
+                  "why": "Too drastic; referrals alone may not scale."
+                },
+                {
+                  "text": "Ignore referrals",
+                  "grade": "weak",
+                  "why": "They look like your best users."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u4-l4",
+          "title": "Segment comparisons",
+          "teach": [
+            "Comparing segments (cities, platforms, channels) side by side shows where the product works best and where it struggles.",
+            "Always show the size of each segment next to its rate, so small groups don't mislead you."
+          ],
+          "cards": [
+            {
+              "type": "sql",
+              "prompt": "Show each city, its number of users, and its number of orders (three columns).",
+              "solution": "SELECT u.city, COUNT(DISTINCT u.user_id), COUNT(o.order_id) FROM users u LEFT JOIN orders o ON o.user_id = u.user_id GROUP BY u.city",
+              "why": "Users and orders side by side show orders per user for each city."
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each platform and its average delivered order amount (two columns).",
+              "solution": "SELECT platform, AVG(amount) FROM orders WHERE status = 'delivered' GROUP BY platform",
+              "why": "Do iOS users spend more per order? A common product question."
+            },
+            {
+              "type": "pick",
+              "prompt": "iOS users have a higher average order value. Should you build iOS-only features?",
+              "options": [
+                {
+                  "text": "Not yet; check sizes, and whether city or channel explains the difference",
+                  "grade": "best",
+                  "why": "Segments overlap. The real driver may be something else."
+                },
+                {
+                  "text": "Yes, immediately",
+                  "grade": "weak",
+                  "why": "One comparison isn't enough to change strategy."
+                },
+                {
+                  "text": "No, iOS doesn't matter",
+                  "grade": "weak",
+                  "why": "It may matter a lot."
+                }
+              ]
+            },
+            {
+              "type": "sql",
+              "prompt": "Show each city and platform pair with its number of orders (three columns). Tip: GROUP BY two columns.",
+              "solution": "SELECT u.city, o.platform, COUNT(*) FROM orders o JOIN users u ON o.user_id = u.user_id GROUP BY u.city, o.platform",
+              "why": "Grouping by two columns finds patterns hidden in single slices."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risky conclusion.",
+              "lines": [
+                "Delhi has the most users",
+                "Pune has the highest orders per user",
+                "Pune has only 4 users",
+                "So we should copy everything Pune does across India immediately"
+              ],
+              "wrong": 3,
+              "why": "Four users is too few to generalise from. Investigate, don't copy blindly."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is Simpson's paradox, in plain words?",
+              "options": [
+                {
+                  "text": "A trend in every group can reverse when the groups are combined, because group sizes differ",
+                  "grade": "best",
+                  "why": "That's why you check both overall and per-segment numbers."
+                },
+                {
+                  "text": "Data is always wrong",
+                  "grade": "weak",
+                  "why": "It's about how combining groups can mislead."
+                },
+                {
+                  "text": "A SQL error",
+                  "grade": "weak",
+                  "why": "It's a statistics trap, not a syntax error."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u4-l5",
+          "title": "Correlation vs causation",
+          "teach": [
+            "Data shows what happens together (correlation). It doesn't show what causes what. Keen users do many things at once.",
+            "To prove cause, run an experiment: give the change to a random group and compare with a group that didn't get it."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Users who turn on notifications order twice as often. What is the best conclusion?",
+              "options": [
+                {
+                  "text": "There's a link, but keen users may both turn them on and order more; test to find cause",
+                  "grade": "best",
+                  "why": "Correlation suggests where to test, not what to conclude."
+                },
+                {
+                  "text": "Notifications double orders",
+                  "grade": "weak",
+                  "why": "That claims cause without proof."
+                },
+                {
+                  "text": "Notifications don't matter",
+                  "grade": "weak",
+                  "why": "They might. Test it."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Shows correlation only, or can show cause?",
+              "buckets": [
+                "Correlation only",
+                "Can show cause"
+              ],
+              "items": [
+                {
+                  "text": "Comparing users who chose to use a feature with those who didn't",
+                  "bucket": 0
+                },
+                {
+                  "text": "Randomly showing a feature to half of users and comparing",
+                  "bucket": 1
+                },
+                {
+                  "text": "A chart where two lines rise together",
+                  "bucket": 0
+                },
+                {
+                  "text": "A randomised A/B test",
+                  "bucket": 1
+                }
+              ],
+              "why": "Random assignment removes the self-selection that fools simple comparisons."
+            },
+            {
+              "type": "pick",
+              "prompt": "Ice cream orders and AC repair bookings both rise in May. Does ice cream cause AC breakdowns?",
+              "options": [
+                {
+                  "text": "No, summer heat drives both",
+                  "grade": "best",
+                  "why": "A hidden third factor (a confounder) creates the link."
+                },
+                {
+                  "text": "Yes",
+                  "grade": "weak",
+                  "why": "A shared cause explains it."
+                },
+                {
+                  "text": "Only in Delhi",
+                  "grade": "weak",
+                  "why": "Heat explains it everywhere."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the claim that confuses correlation with causation.",
+              "lines": [
+                "Users with saved addresses order more often",
+                "That's worth testing",
+                "Let's run an experiment prompting some users to save addresses",
+                "So saving an address makes people order more, let's force it for everyone"
+              ],
+              "wrong": 3,
+              "why": "Forcing it assumes cause before the experiment has run."
+            },
+            {
+              "type": "order",
+              "prompt": "Go from a correlation to a decision. Put the steps in order.",
+              "steps": [
+                "Spot the link in the data",
+                "Think of other explanations",
+                "Run an experiment to test cause",
+                "Decide based on the experiment"
+              ],
+              "why": "Data suggests; experiments decide. You'll learn experiments in the A/B testing segment."
+            },
+            {
+              "type": "pick",
+              "prompt": "You've finished the data and SQL segment. What is the best next practice?",
+              "options": [
+                {
+                  "text": "Replay the SQL lessons until you can write each query without the tip, then try one question out loud",
+                  "grade": "best",
+                  "why": "Speed and clear explanation are what SQL rounds test."
+                },
+                {
+                  "text": "Memorise every SQL keyword",
+                  "grade": "okay",
+                  "why": "Helpful, but practice on questions matters more."
+                },
+                {
+                  "text": "Skip SQL, PMs never need it",
+                  "grade": "weak",
+                  "why": "Many APM roles test it, and it saves you time on the job."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08-u5",
+      "lessons": [
+        {
+          "id": "s08-u5-l1",
+          "title": "Averages, medians and outliers",
+          "teach": [
+            "The average (mean) adds everything and divides. The median is the middle value. A few extreme values pull the average but barely move the median.",
+            "For things like delivery time or order value, check the median and the spread, not just the average."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Five delivery times: 20, 22, 25, 24, 120 minutes. Which describes a typical delivery best?",
+              "options": [
+                {
+                  "text": "The median, 24 minutes",
+                  "grade": "best",
+                  "why": "One 120-minute outlier pulls the average up to 42, which no typical customer experiences."
+                },
+                {
+                  "text": "The average, 42 minutes",
+                  "grade": "weak",
+                  "why": "Distorted by one extreme value."
+                },
+                {
+                  "text": "The maximum, 120 minutes",
+                  "grade": "weak",
+                  "why": "That's the worst case, not the typical one."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Median or average more useful?",
+              "buckets": [
+                "Median more useful",
+                "Average is fine"
+              ],
+              "items": [
+                {
+                  "text": "Typical delivery time when a few take hours",
+                  "bucket": 0
+                },
+                {
+                  "text": "Typical salary in a company with a few huge salaries",
+                  "bucket": 0
+                },
+                {
+                  "text": "Total revenue divided by orders, to plan finances",
+                  "bucket": 1
+                },
+                {
+                  "text": "Typical house price in a city",
+                  "bucket": 0
+                }
+              ],
+              "why": "When a few values are extreme, the median shows the typical case better."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is a percentile, like the 90th percentile delivery time?",
+              "options": [
+                {
+                  "text": "The time within which 90% of deliveries arrive",
+                  "grade": "best",
+                  "why": "It shows how bad the slower end is, which customers remember."
+                },
+                {
+                  "text": "90% of the average",
+                  "grade": "weak",
+                  "why": "Percentiles are about ranking, not scaling."
+                },
+                {
+                  "text": "The fastest delivery",
+                  "grade": "weak",
+                  "why": "That's the minimum."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the misleading summary.",
+              "lines": [
+                "Median delivery time: 24 minutes",
+                "90% of deliveries arrive within 35 minutes",
+                "2% take over an hour",
+                "So every customer gets their order in about 24 minutes"
+              ],
+              "wrong": 3,
+              "why": "The median isn't everyone's experience. Some customers wait much longer."
+            },
+            {
+              "type": "pick",
+              "prompt": "Average order value rose because a few corporate orders were huge. What should you report?",
+              "options": [
+                {
+                  "text": "The median too, and note the large orders separately",
+                  "grade": "best",
+                  "why": "It stops a few outliers from telling a false story."
+                },
+                {
+                  "text": "Only the average",
+                  "grade": "weak",
+                  "why": "It hides what typical customers did."
+                },
+                {
+                  "text": "Delete the big orders",
+                  "grade": "weak",
+                  "why": "They're real. Show them separately instead."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Summarise a number well. Put the steps in order.",
+              "steps": [
+                "Look at the spread of values first",
+                "Report the median as the typical case",
+                "Add a percentile for the slow or extreme end",
+                "Note any outliers and what they are"
+              ],
+              "why": "One number rarely tells the whole story."
+            }
+          ]
+        },
+        {
+          "id": "s08-u5-l2",
+          "title": "Samples and noise",
+          "teach": [
+            "Numbers wobble by chance, especially with small samples. A change of a few users can look like a big percentage swing.",
+            "The bigger the sample, the more you can trust small differences."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which result is more trustworthy?",
+              "options": [
+                {
+                  "text": "Conversion of 10.5% from 20,000 users",
+                  "grade": "best",
+                  "why": "A large sample keeps chance swings small."
+                },
+                {
+                  "text": "Conversion of 15% from 20 users",
+                  "grade": "weak",
+                  "why": "3 of 20 users; one more or less changes it by 5 points."
+                },
+                {
+                  "text": "They're equally trustworthy",
+                  "grade": "weak",
+                  "why": "Sample size matters a lot."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Daily orders bounce between 980 and 1,030 with no changes made. What is this?",
+              "options": [
+                {
+                  "text": "Normal noise; changes inside this range don't mean much",
+                  "grade": "best",
+                  "why": "Know the normal range before reacting to a change."
+                },
+                {
+                  "text": "A crisis every low day",
+                  "grade": "weak",
+                  "why": "It's the usual daily wobble."
+                },
+                {
+                  "text": "A bug",
+                  "grade": "weak",
+                  "why": "Natural variation, not a bug."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Likely noise, or likely a real change?",
+              "buckets": [
+                "Likely noise",
+                "Likely real"
+              ],
+              "items": [
+                {
+                  "text": "Orders down 2% on one day, inside the usual range",
+                  "bucket": 0
+                },
+                {
+                  "text": "Orders down 25% for a week straight",
+                  "bucket": 1
+                },
+                {
+                  "text": "Conversion up from 3 to 4 users out of 50",
+                  "bucket": 0
+                },
+                {
+                  "text": "Payment success down from 95% to 80% across 50,000 payments",
+                  "bucket": 1
+                }
+              ],
+              "why": "Big, lasting changes on large samples are real. Small blips on small samples usually aren't."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the claim that ignores sample size.",
+              "lines": [
+                "We tested the new design with 40,000 users",
+                "Conversion rose from 4.0% to 4.4%",
+                "In a separate pilot, 3 of 5 users loved a feature",
+                "So 60% of all our users will love it"
+              ],
+              "wrong": 3,
+              "why": "5 users can't stand in for millions."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is a 7-day average often better than daily numbers on a dashboard?",
+              "options": [
+                {
+                  "text": "It smooths out daily noise and weekday patterns, so real trends stand out",
+                  "grade": "best",
+                  "why": "A rolling average helps you see the signal."
+                },
+                {
+                  "text": "It makes numbers bigger",
+                  "grade": "weak",
+                  "why": "It doesn't change the level, just smooths it."
+                },
+                {
+                  "text": "Daily numbers are wrong",
+                  "grade": "weak",
+                  "why": "They're right, just noisy."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Decide whether a change is real. Put the steps in order.",
+              "steps": [
+                "Know the normal range of the metric",
+                "Check the size of the change",
+                "Check the sample size",
+                "Check whether it lasts more than a day or two"
+              ],
+              "why": "Range, size, sample, persistence."
+            }
+          ]
+        },
+        {
+          "id": "s08-u5-l3",
+          "title": "Significance in plain words",
+          "teach": [
+            "Statistical significance asks: is this difference bigger than chance alone would usually produce? A common bar is \"less than a 5% chance it's just noise\".",
+            "Significant doesn't mean important. A tiny difference can be significant with huge samples, and still not be worth acting on."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "An A/B test result is \"statistically significant\". What does that mean in plain words?",
+              "options": [
+                {
+                  "text": "The difference is unlikely to be just chance",
+                  "grade": "best",
+                  "why": "It's about confidence the effect is real, not about its size."
+                },
+                {
+                  "text": "The difference is big",
+                  "grade": "weak",
+                  "why": "It could be tiny but real."
+                },
+                {
+                  "text": "The change will definitely work forever",
+                  "grade": "weak",
+                  "why": "It says nothing about the future or other contexts."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A test with 5 million users shows checkout conversion up from 4.000% to 4.004%, and it's significant. What should you consider?",
+              "options": [
+                {
+                  "text": "Whether such a tiny lift is worth the cost of the change",
+                  "grade": "best",
+                  "why": "Statistical significance isn't the same as practical importance."
+                },
+                {
+                  "text": "Ship it, it's significant",
+                  "grade": "okay",
+                  "why": "Maybe, but weigh the value against the cost first."
+                },
+                {
+                  "text": "Ignore significance",
+                  "grade": "weak",
+                  "why": "Significance matters; it just isn't the whole story."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Statistically significant, practically important, both, or neither? Sort into two groups.",
+              "buckets": [
+                "Worth acting on",
+                "Not worth acting on"
+              ],
+              "items": [
+                {
+                  "text": "Real and large: conversion +2 points, clearly not chance",
+                  "bucket": 0
+                },
+                {
+                  "text": "Real but tiny: +0.004 points, costly to build",
+                  "bucket": 1
+                },
+                {
+                  "text": "Large but likely chance: +5 points from 30 users",
+                  "bucket": 1
+                },
+                {
+                  "text": "Real, moderate, cheap: +0.5 points, one line of code",
+                  "bucket": 0
+                }
+              ],
+              "why": "Act when the effect is real and worth more than it costs."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the misunderstanding.",
+              "lines": [
+                "Significance helps rule out chance",
+                "Bigger samples can detect smaller effects",
+                "A significant result still needs a sense check",
+                "Not significant means the change definitely has no effect"
+              ],
+              "wrong": 3,
+              "why": "Not significant can also mean the test was too small to detect an effect."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why shouldn't you stop a test the moment it looks significant?",
+              "options": [
+                {
+                  "text": "Checking again and again raises the chance of a false win (peeking)",
+                  "grade": "best",
+                  "why": "Decide the sample size up front, then read the result."
+                },
+                {
+                  "text": "Tests should run forever",
+                  "grade": "weak",
+                  "why": "They should run for a planned length."
+                },
+                {
+                  "text": "It doesn't matter",
+                  "grade": "weak",
+                  "why": "Peeking is a common way to fool yourself."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "In an interview, how deep should a PM go on statistics?",
+              "options": [
+                {
+                  "text": "Explain significance, sample size and practical importance in plain words",
+                  "grade": "best",
+                  "why": "Interviewers want sound judgment, not formulas."
+                },
+                {
+                  "text": "Derive the formulas on a whiteboard",
+                  "grade": "weak",
+                  "why": "Rarely expected for PMs."
+                },
+                {
+                  "text": "Avoid the topic",
+                  "grade": "weak",
+                  "why": "Basic understanding is expected."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u5-l4",
+          "title": "Spreadsheets for quick analysis",
+          "teach": [
+            "Spreadsheets are a PM's everyday tool for quick analysis: sorting, filtering, pivot tables, simple charts.",
+            "A pivot table is GROUP BY with a mouse: rows for groups, values for counts or sums."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "What is a pivot table most like in SQL?",
+              "options": [
+                {
+                  "text": "GROUP BY with COUNT or SUM",
+                  "grade": "best",
+                  "why": "Same idea: split by a group, calculate a number for each."
+                },
+                {
+                  "text": "DELETE",
+                  "grade": "weak",
+                  "why": "Pivot tables don't remove data."
+                },
+                {
+                  "text": "JOIN",
+                  "grade": "weak",
+                  "why": "Lookups are closer to joins; pivots are grouping."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Spreadsheet or SQL is the better fit?",
+              "buckets": [
+                "Spreadsheet is enough",
+                "SQL is better"
+              ],
+              "items": [
+                {
+                  "text": "Sorting 200 survey responses",
+                  "bucket": 0
+                },
+                {
+                  "text": "Counting orders by city across 10 million orders",
+                  "bucket": 1
+                },
+                {
+                  "text": "A quick chart of last month's weekly sign-ups",
+                  "bucket": 0
+                },
+                {
+                  "text": "Joining orders, users and payments tables",
+                  "bucket": 1
+                }
+              ],
+              "why": "Spreadsheets for small, quick work; SQL for big data and joins."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which spreadsheet function matches a SQL lookup join?",
+              "options": [
+                {
+                  "text": "VLOOKUP or XLOOKUP",
+                  "grade": "best",
+                  "why": "They pull a value from another table by a matching key."
+                },
+                {
+                  "text": "SUM",
+                  "grade": "weak",
+                  "why": "That adds numbers."
+                },
+                {
+                  "text": "SORT",
+                  "grade": "weak",
+                  "why": "That orders rows."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Analyse exported data in a spreadsheet. Put the steps in order.",
+              "steps": [
+                "Check the data for blanks and duplicates",
+                "Add a pivot table by the group you care about",
+                "Calculate rates, not just counts",
+                "Chart the result and write one-line takeaways"
+              ],
+              "why": "Clean, group, rate, show."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risky spreadsheet habit.",
+              "lines": [
+                "Keeping raw data on its own tab",
+                "Writing a note on how each number was calculated",
+                "Using formulas instead of typed numbers",
+                "Overwriting raw data by hand to make totals match"
+              ],
+              "wrong": 3,
+              "why": "Editing raw data by hand hides errors and destroys trust in the numbers."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should a PM share the method along with the numbers?",
+              "options": [
+                {
+                  "text": "Others can check the work and trust the conclusion",
+                  "grade": "best",
+                  "why": "Transparent analysis builds credibility."
+                },
+                {
+                  "text": "To make the document longer",
+                  "grade": "weak",
+                  "why": "Keep it short, but clear."
+                },
+                {
+                  "text": "It isn't needed",
+                  "grade": "weak",
+                  "why": "Without it, numbers are hard to trust."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s08-u5-l5",
+          "title": "Turning numbers into insight",
+          "teach": [
+            "Data on its own isn't insight. An insight says what's happening, why it matters, and what to do next.",
+            "Lead with the takeaway, then the numbers that support it."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which is an insight, not just a number?",
+              "options": [
+                {
+                  "text": "Referral users order 2x as often but are only 10% of sign-ups; growing referrals could lift orders",
+                  "grade": "best",
+                  "why": "It states the finding, why it matters and a next step."
+                },
+                {
+                  "text": "We have 24 users",
+                  "grade": "weak",
+                  "why": "A fact, not an insight."
+                },
+                {
+                  "text": "Orders exist in four cities",
+                  "grade": "weak",
+                  "why": "Also just a fact."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Write an insight. Put the parts in order.",
+              "steps": [
+                "The takeaway in one sentence",
+                "The numbers that support it",
+                "Why it matters for users or the business",
+                "The recommended next step"
+              ],
+              "why": "Lead with what the reader needs to know."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that weakens this insight.",
+              "lines": [
+                "iOS cancellations are twice Android's",
+                "Based on 3,000 orders over 4 weeks",
+                "Most happen at the payment step",
+                "This proves iOS users are worse customers"
+              ],
+              "wrong": 3,
+              "why": "The data points to a payment problem on iOS, not to worse customers."
+            },
+            {
+              "type": "sort",
+              "prompt": "Observation or insight?",
+              "buckets": [
+                "Observation",
+                "Insight"
+              ],
+              "items": [
+                {
+                  "text": "Pune has 4 users",
+                  "bucket": 0
+                },
+                {
+                  "text": "Cancellations cluster at one payment step on iOS, so fixing it could recover about 5% of orders",
+                  "bucket": 1
+                },
+                {
+                  "text": "Average order value is ₹420",
+                  "bucket": 0
+                },
+                {
+                  "text": "Users who order in week 1 are far more likely to stay, so onboarding should push a fast first order",
+                  "bucket": 1
+                }
+              ],
+              "why": "Insights connect a finding to a decision."
+            },
+            {
+              "type": "pick",
+              "prompt": "Your analysis is inconclusive. What should you say?",
+              "options": [
+                {
+                  "text": "What you found, what's still unclear, and what data or test would settle it",
+                  "grade": "best",
+                  "why": "Honest uncertainty with a next step is useful."
+                },
+                {
+                  "text": "Present it as certain anyway",
+                  "grade": "weak",
+                  "why": "Overclaiming damages trust."
+                },
+                {
+                  "text": "Say nothing",
+                  "grade": "weak",
+                  "why": "Partial findings still help."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does this matter for interviews?",
+              "options": [
+                {
+                  "text": "Interviewers look for candidates who go from numbers to a recommendation",
+                  "grade": "best",
+                  "why": "Analysis that ends in a decision is what PMs are paid for."
+                },
+                {
+                  "text": "Interviewers only check SQL syntax",
+                  "grade": "weak",
+                  "why": "They care about the thinking too."
+                },
+                {
+                  "text": "It doesn't",
+                  "grade": "weak",
+                  "why": "It's central to analytical rounds."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

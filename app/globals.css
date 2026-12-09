@@ -1909,3 +1909,20 @@ button.kg-next:not(:disabled):active, a.kg-next.as-link:active { transform: scal
 }
 .lp-opt:disabled, .lp-seg button:disabled, .lp-slots button:disabled { opacity: 1; color: var(--text); }
 .lp-seg button.on:disabled { color: var(--on-ink); }
+.lp-sql { display: grid; gap: 10px; }
+.lp-sql-tables { padding: 10px 14px; border-radius: 12px; background: var(--surface); font-size: 14px; }
+.lp-sql-tables summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+.lp-sql-tables p { margin: 8px 0 0; }
+.lp-sql-tables small { color: var(--muted); }
+.lp-sql-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.lp-sql-editor { font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg); color: var(--text); resize: vertical; min-height: 120px; }
+.lp-sql-editor:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.lp-sql-editor:disabled { opacity: 1; background: var(--surface); }
+.lp-sql-run { justify-self: start; min-height: 44px; }
+.lp-sql-out { display: grid; gap: 6px; }
+.lp-sql-out b { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.lp-sql-scroll { overflow-x: auto; }
+.lp-sql-out table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+.lp-sql-out th, .lp-sql-out td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lp-sql-out th { font-weight: 600; background: var(--surface); }
+.lp-sql-err { margin: 0; color: var(--high); font-size: 14px; }
