@@ -1,0 +1,2728 @@
+{
+  "segment": 6,
+  "units": [
+    {
+      "id": "s06-u1",
+      "lessons": [
+        {
+          "id": "s06-u1-l1",
+          "title": "How products make money",
+          "teach": [
+            "Most products make money in a few ways: a cut of each transaction (commission), a regular fee (subscription), advertising, selling goods at a margin, or a free tier that upsells (freemium).",
+            "Knowing the model tells you which user behaviour the business needs most."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Which revenue model does each mainly use?",
+              "buckets": [
+                "Commission on transactions",
+                "Subscription",
+                "Advertising"
+              ],
+              "items": [
+                {
+                  "text": "A food delivery app taking a cut from restaurants",
+                  "bucket": 0
+                },
+                {
+                  "text": "A streaming service with a monthly plan",
+                  "bucket": 1
+                },
+                {
+                  "text": "A free news app showing sponsored posts",
+                  "bucket": 2
+                },
+                {
+                  "text": "A ride app taking a share of each fare",
+                  "bucket": 0
+                },
+                {
+                  "text": "A cloud storage plan billed yearly",
+                  "bucket": 1
+                }
+              ],
+              "why": "Each model rewards different behaviour: transactions, retention or attention."
+            },
+            {
+              "type": "pick",
+              "prompt": "A free app earns from ads. Which user behaviour does the business most need?",
+              "options": [
+                {
+                  "text": "Users spending time and coming back often",
+                  "grade": "best",
+                  "why": "Ad revenue grows with attention and visits."
+                },
+                {
+                  "text": "Users paying a monthly fee",
+                  "grade": "weak",
+                  "why": "That's a subscription model."
+                },
+                {
+                  "text": "Users buying physical goods",
+                  "grade": "weak",
+                  "why": "Not how an ad model earns."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should a PM know the business model before proposing features?",
+              "options": [
+                {
+                  "text": "Features that grow the behaviour the model depends on are easier to justify and fund",
+                  "grade": "best",
+                  "why": "Aligning with the model links user value to business value."
+                },
+                {
+                  "text": "It doesn't matter",
+                  "grade": "weak",
+                  "why": "A feature that hurts revenue faces a hard road."
+                },
+                {
+                  "text": "Only finance needs to know",
+                  "grade": "weak",
+                  "why": "PMs make trade-offs that affect revenue daily."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the product whose model is not commission-based.",
+              "lines": [
+                "A marketplace taking 15% from each seller sale",
+                "A travel site earning a cut on each hotel booking",
+                "A ride app keeping part of every fare",
+                "A meditation app charging ₹99 a month"
+              ],
+              "wrong": 3,
+              "why": "A fixed monthly fee is a subscription."
+            },
+            {
+              "type": "order",
+              "prompt": "Work out any product's business model. Put the questions in order.",
+              "steps": [
+                "Who pays?",
+                "For what exactly?",
+                "How often?",
+                "What does it cost to serve them?"
+              ],
+              "why": "Payer, value, frequency, cost."
+            },
+            {
+              "type": "pick",
+              "prompt": "Many products combine models. What does a quick-commerce app with delivery fees, ads from brands and a membership plan show?",
+              "options": [
+                {
+                  "text": "Several revenue streams can support one product",
+                  "grade": "best",
+                  "why": "Mixing models spreads risk and raises revenue per user."
+                },
+                {
+                  "text": "It must be confused",
+                  "grade": "weak",
+                  "why": "Mixed models are common and deliberate."
+                },
+                {
+                  "text": "Only one stream really counts",
+                  "grade": "weak",
+                  "why": "Each can matter to profit."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u1-l2",
+          "title": "Commissions and take rates",
+          "teach": [
+            "A take rate is the share of each transaction a platform keeps. On a ₹500 order with a 20% take rate, the platform keeps ₹100 and the restaurant gets ₹400.",
+            "Higher take rates mean more revenue per order, but can push suppliers away or raise prices."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Practice scenario: a ₹600 order with an 18% take rate. How much does the platform keep?",
+              "options": [
+                {
+                  "text": "₹108",
+                  "grade": "best",
+                  "why": "18% of ₹600 = ₹108."
+                },
+                {
+                  "text": "₹18",
+                  "grade": "weak",
+                  "why": "That treats 18% as ₹18."
+                },
+                {
+                  "text": "₹492",
+                  "grade": "weak",
+                  "why": "That's what the seller gets."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Effect of raising the take rate. Upside or downside?",
+              "buckets": [
+                "Upside",
+                "Downside"
+              ],
+              "items": [
+                {
+                  "text": "More revenue per order",
+                  "bucket": 0
+                },
+                {
+                  "text": "Suppliers raise menu prices to cover it",
+                  "bucket": 1
+                },
+                {
+                  "text": "Some suppliers leave for competitors",
+                  "bucket": 1
+                },
+                {
+                  "text": "Better margins for the platform",
+                  "bucket": 0
+                }
+              ],
+              "why": "Take rates trade platform revenue against supplier health."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why might a new marketplace start with a low take rate?",
+              "options": [
+                {
+                  "text": "To attract suppliers quickly while it builds demand",
+                  "grade": "best",
+                  "why": "Early on, supply matters more than revenue per order."
+                },
+                {
+                  "text": "Because revenue never matters",
+                  "grade": "weak",
+                  "why": "It matters; timing changes priorities."
+                },
+                {
+                  "text": "Low take rates are illegal to raise later",
+                  "grade": "weak",
+                  "why": "They can be raised, though carefully."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risky take-rate decision.",
+              "lines": [
+                "Lower take rate for new sellers in their first 3 months",
+                "Higher take rate in exchange for promoted placement",
+                "Clear fee breakdown shown to sellers",
+                "Raising take rate 10 points overnight with no notice"
+              ],
+              "wrong": 3,
+              "why": "Sudden, unexplained increases break trust and drive sellers away."
+            },
+            {
+              "type": "order",
+              "prompt": "Change a take rate carefully. Put the steps in order.",
+              "steps": [
+                "Model the revenue and supplier impact",
+                "Test in one city or category",
+                "Explain the change and its value to suppliers",
+                "Roll out and watch supplier churn"
+              ],
+              "why": "Model, test, communicate, monitor."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which metric shows if a take-rate increase is hurting the marketplace?",
+              "options": [
+                {
+                  "text": "Supplier churn and the selection available to customers",
+                  "grade": "best",
+                  "why": "If suppliers leave, customers lose choice next."
+                },
+                {
+                  "text": "Revenue per order only",
+                  "grade": "weak",
+                  "why": "It rises even while the marketplace weakens."
+                },
+                {
+                  "text": "App downloads",
+                  "grade": "weak",
+                  "why": "Downloads are too far removed from supplier health."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u1-l3",
+          "title": "Subscriptions and freemium",
+          "teach": [
+            "Subscriptions charge a regular fee for ongoing access. Freemium gives a useful free tier and charges for more. Both depend on retention: users must keep finding value.",
+            "Food and grocery memberships often trade a fee for free delivery, betting members will order more."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A delivery app's membership offers free delivery for ₹149 a month. What's the business bet?",
+              "options": [
+                {
+                  "text": "Members will order more often, and that extra spending outweighs lost delivery fees",
+                  "grade": "best",
+                  "why": "Memberships aim to raise frequency and loyalty."
+                },
+                {
+                  "text": "The fee itself is the main profit",
+                  "grade": "okay",
+                  "why": "It helps, but frequency is usually the bigger goal."
+                },
+                {
+                  "text": "Members will order less",
+                  "grade": "weak",
+                  "why": "That would make the plan lose money."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good free tier feature or good paid tier feature for a resume builder app?",
+              "buckets": [
+                "Free tier",
+                "Paid tier"
+              ],
+              "items": [
+                {
+                  "text": "Build and download one basic resume",
+                  "bucket": 0
+                },
+                {
+                  "text": "Unlimited templates and AI rewrites",
+                  "bucket": 1
+                },
+                {
+                  "text": "Simple spell check",
+                  "bucket": 0
+                },
+                {
+                  "text": "Tailored versions for each job application",
+                  "bucket": 1
+                }
+              ],
+              "why": "Free shows real value; paid adds power for serious users."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the freemium mistake.",
+              "lines": [
+                "Free tier solves a real problem",
+                "Paid tier clearly adds more value",
+                "Upgrade prompt appears at natural moments",
+                "Free tier is so limited nobody sees any value"
+              ],
+              "wrong": 3,
+              "why": "If free is useless, users leave before they consider paying."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which metric matters most for a subscription business?",
+              "options": [
+                {
+                  "text": "Retention: the share of subscribers who keep paying each month",
+                  "grade": "best",
+                  "why": "Subscription revenue lives or dies on retention."
+                },
+                {
+                  "text": "Number of free trials started",
+                  "grade": "okay",
+                  "why": "A start, but trials that don't convert don't pay."
+                },
+                {
+                  "text": "Logo recognition",
+                  "grade": "weak",
+                  "why": "Not a core subscription metric."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a freemium user's journey in order.",
+              "steps": [
+                "Discovers the free product",
+                "Gets real value regularly",
+                "Hits a limit that matters to them",
+                "Upgrades because paid clearly solves it"
+              ],
+              "why": "Value first, then a well-timed reason to pay."
+            },
+            {
+              "type": "pick",
+              "prompt": "What usually happens to freemium conversion rates?",
+              "options": [
+                {
+                  "text": "Only a small share of free users pay, so the free tier must be cheap to serve",
+                  "grade": "best",
+                  "why": "Most free users never upgrade; costs must stay low."
+                },
+                {
+                  "text": "Most free users pay",
+                  "grade": "weak",
+                  "why": "Usually a small minority do."
+                },
+                {
+                  "text": "Nobody ever pays",
+                  "grade": "weak",
+                  "why": "Many freemium businesses work well."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u1-l4",
+          "title": "Ads and attention",
+          "teach": [
+            "Ad-funded products sell users' attention to advertisers. Revenue depends on how many people see ads, how often, and how much advertisers pay to reach them.",
+            "Too many or poor ads hurt the experience, which eventually hurts revenue."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "On an ad-funded app, who is the paying customer?",
+              "options": [
+                {
+                  "text": "Advertisers",
+                  "grade": "best",
+                  "why": "Users pay with attention; advertisers pay money."
+                },
+                {
+                  "text": "Users",
+                  "grade": "weak",
+                  "why": "Users don't pay in a pure ad model."
+                },
+                {
+                  "text": "The app store",
+                  "grade": "weak",
+                  "why": "App stores don't fund ad apps."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Raises ad revenue in a healthy way, or risks hurting users?",
+              "buckets": [
+                "Healthy",
+                "Risky"
+              ],
+              "items": [
+                {
+                  "text": "More relevant ads that match user interests",
+                  "bucket": 0
+                },
+                {
+                  "text": "Doubling the number of ads per screen",
+                  "bucket": 1
+                },
+                {
+                  "text": "Growing the number of daily users",
+                  "bucket": 0
+                },
+                {
+                  "text": "Ads disguised as normal content",
+                  "bucket": 1
+                }
+              ],
+              "why": "Relevance and growth help; clutter and deception backfire."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the ad practice that harms trust.",
+              "lines": [
+                "Sponsored products are clearly labelled",
+                "Ads are relevant to what users browse",
+                "Users can hide ads they don't like",
+                "Sponsored results look exactly like organic ones with no label"
+              ],
+              "wrong": 3,
+              "why": "Hidden ads mislead users and can break advertising rules."
+            },
+            {
+              "type": "order",
+              "prompt": "Ad revenue grows with these factors. Put them in a simple equation order.",
+              "steps": [
+                "Daily users",
+                "Ads seen per user per day",
+                "Price advertisers pay per ad seen",
+                "Days in the period"
+              ],
+              "why": "Users x ads per user x price x days."
+            },
+            {
+              "type": "pick",
+              "prompt": "A team adds more ads and revenue rises 10%, but time spent falls 8%. What's the long-term concern?",
+              "options": [
+                {
+                  "text": "Less time spent means fewer ad views later, and users may leave",
+                  "grade": "best",
+                  "why": "Over-monetising erodes the audience that pays the bills."
+                },
+                {
+                  "text": "No concern; revenue went up",
+                  "grade": "weak",
+                  "why": "Short-term gain, long-term loss."
+                },
+                {
+                  "text": "Time spent doesn't matter for ads",
+                  "grade": "weak",
+                  "why": "It's what ads are sold on."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are ads attractive for marketplaces like grocery or shopping apps?",
+              "options": [
+                {
+                  "text": "Brands pay to be seen by people already ready to buy, which is high margin",
+                  "grade": "best",
+                  "why": "Shopping intent makes ads valuable and cheap to serve."
+                },
+                {
+                  "text": "Users love ads",
+                  "grade": "weak",
+                  "why": "Not usually; relevance matters."
+                },
+                {
+                  "text": "They replace all other revenue",
+                  "grade": "weak",
+                  "why": "They add to other streams."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u1-l5",
+          "title": "Choosing the right model",
+          "teach": [
+            "The best model fits how users get value. Frequent transactions suit commissions. Ongoing use suits subscriptions. Huge free audiences suit ads.",
+            "A model that fights user value creates constant tension."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Best-fit revenue model?",
+              "buckets": [
+                "Commission",
+                "Subscription",
+                "Advertising"
+              ],
+              "items": [
+                {
+                  "text": "A home services marketplace connecting plumbers and customers",
+                  "bucket": 0
+                },
+                {
+                  "text": "A language learning app used daily",
+                  "bucket": 1
+                },
+                {
+                  "text": "A free short video app with millions of viewers",
+                  "bucket": 2
+                },
+                {
+                  "text": "Project management software for small teams",
+                  "bucket": 1
+                }
+              ],
+              "why": "Match the model to how value is delivered."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why can a subscription be a poor fit for a wedding planning app?",
+              "options": [
+                {
+                  "text": "People use it intensely for a few months once, so commission or one-time fees fit better",
+                  "grade": "best",
+                  "why": "Rare, one-time needs don't suit ongoing fees."
+                },
+                {
+                  "text": "Subscriptions always fail",
+                  "grade": "weak",
+                  "why": "They work for ongoing use."
+                },
+                {
+                  "text": "Weddings are free",
+                  "grade": "weak",
+                  "why": "They're often very expensive."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the model that fights user value.",
+              "lines": [
+                "A fitness app charging monthly for workouts users do weekly",
+                "A marketplace taking a small cut of each successful sale",
+                "A tax filing app charging per return filed",
+                "A meditation app that earns more the more stressed users stay"
+              ],
+              "wrong": 3,
+              "why": "A model that profits from users not improving works against them."
+            },
+            {
+              "type": "order",
+              "prompt": "Pick a business model. Put the steps in order.",
+              "steps": [
+                "Understand how often users get value",
+                "List models that charge at those moments",
+                "Check what users and competitors will accept",
+                "Test pricing with real users"
+              ],
+              "why": "Value rhythm, options, market, test."
+            },
+            {
+              "type": "pick",
+              "prompt": "Indian users are often price-sensitive. How does that affect model choice?",
+              "options": [
+                {
+                  "text": "Free or low-cost entry with clear upgrades often works better than high upfront prices",
+                  "grade": "best",
+                  "why": "Lower barriers help adoption; value earns upgrades."
+                },
+                {
+                  "text": "Charge the highest price possible",
+                  "grade": "weak",
+                  "why": "Limits adoption in price-sensitive markets."
+                },
+                {
+                  "text": "Never charge anything",
+                  "grade": "weak",
+                  "why": "Businesses still need revenue."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What's the sign of a well-chosen business model?",
+              "options": [
+                {
+                  "text": "The company earns more when users get more value",
+                  "grade": "best",
+                  "why": "Aligned incentives make growth healthier."
+                },
+                {
+                  "text": "Users pay without noticing",
+                  "grade": "weak",
+                  "why": "Hidden charges break trust."
+                },
+                {
+                  "text": "It's the same as competitors",
+                  "grade": "okay",
+                  "why": "Sometimes fine, but fit matters more."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06-u2",
+      "lessons": [
+        {
+          "id": "s06-u2-l1",
+          "title": "Breaking revenue down",
+          "teach": [
+            "Revenue is a product of simpler numbers. For a marketplace: customers x orders per customer x average order value x take rate.",
+            "Breaking it down shows exactly which lever moved, and which one to pull next."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put a food delivery app's revenue equation in order.",
+              "steps": [
+                "Monthly active customers",
+                "Orders per customer per month",
+                "Average order value",
+                "Take rate"
+              ],
+              "why": "Multiply them together for monthly commission revenue."
+            },
+            {
+              "type": "sort",
+              "prompt": "Which part of the revenue equation does each change affect?",
+              "buckets": [
+                "Customers",
+                "Orders per customer",
+                "Average order value"
+              ],
+              "items": [
+                {
+                  "text": "A referral campaign",
+                  "bucket": 0
+                },
+                {
+                  "text": "A membership with free delivery",
+                  "bucket": 1
+                },
+                {
+                  "text": "Suggesting a dessert at checkout",
+                  "bucket": 2
+                },
+                {
+                  "text": "Reminders at usual lunch time",
+                  "bucket": 1
+                },
+                {
+                  "text": "Launching in a new city",
+                  "bucket": 0
+                }
+              ],
+              "why": "Each feature pulls one lever."
+            },
+            {
+              "type": "pick",
+              "prompt": "Revenue for a subscription app breaks down as...",
+              "options": [
+                {
+                  "text": "Paying subscribers x price per subscriber",
+                  "grade": "best",
+                  "why": "Subscribers and price are the two main levers."
+                },
+                {
+                  "text": "Downloads x app rating",
+                  "grade": "weak",
+                  "why": "Neither directly makes revenue."
+                },
+                {
+                  "text": "Employees x salary",
+                  "grade": "weak",
+                  "why": "That's a cost, not revenue."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the factor that isn't part of a marketplace's revenue equation.",
+              "lines": [
+                "Number of buyers",
+                "Purchases per buyer",
+                "Average order value and take rate",
+                "Number of office chairs"
+              ],
+              "wrong": 3,
+              "why": "Office chairs are a cost, not a revenue driver."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why break revenue into parts rather than track the total?",
+              "options": [
+                {
+                  "text": "The total hides which lever moved, so you can't tell what worked or what to fix",
+                  "grade": "best",
+                  "why": "Parts point to causes and actions."
+                },
+                {
+                  "text": "Totals are wrong",
+                  "grade": "weak",
+                  "why": "Totals are right, just not informative alone."
+                },
+                {
+                  "text": "It's only for investors",
+                  "grade": "weak",
+                  "why": "PMs use it to choose work."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "For an ad-funded app, which equation fits?",
+              "options": [
+                {
+                  "text": "Daily users x ads seen per user x price per ad x days",
+                  "grade": "best",
+                  "why": "Attention times price drives ad revenue."
+                },
+                {
+                  "text": "Subscribers x monthly fee",
+                  "grade": "weak",
+                  "why": "That's a subscription equation."
+                },
+                {
+                  "text": "Orders x take rate",
+                  "grade": "weak",
+                  "why": "That's a marketplace equation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u2-l2",
+          "title": "Estimating revenue",
+          "teach": [
+            "With the revenue equation, you can estimate any business from a few assumptions. Round numbers and clear assumptions beat false precision.",
+            "This is a common interview task and a daily PM habit."
+          ],
+          "cards": [
+            {
+              "type": "estimate",
+              "prompt": "Practice scenario: a food app in one large city has 10 lakh monthly active customers. Each orders 4 times a month, at ₹400 per order, and the app keeps 20%. Estimate monthly revenue.",
+              "unit": "₹ a month",
+              "steps": [
+                {
+                  "label": "Monthly active customers",
+                  "options": [
+                    {
+                      "text": "1 lakh",
+                      "value": 100000,
+                      "grade": "weak",
+                      "why": "Ten times fewer than stated."
+                    },
+                    {
+                      "text": "10 lakh",
+                      "value": 1000000,
+                      "grade": "best",
+                      "why": "Given in the scenario."
+                    }
+                  ]
+                },
+                {
+                  "label": "Orders per customer per month",
+                  "options": [
+                    {
+                      "text": "4",
+                      "value": 4,
+                      "grade": "best",
+                      "why": "Given in the scenario."
+                    },
+                    {
+                      "text": "40",
+                      "value": 40,
+                      "grade": "weak",
+                      "why": "More than once a day; far too high."
+                    }
+                  ]
+                },
+                {
+                  "label": "Average order value",
+                  "options": [
+                    {
+                      "text": "₹40",
+                      "value": 40,
+                      "grade": "weak",
+                      "why": "Ten times lower than stated."
+                    },
+                    {
+                      "text": "₹400",
+                      "value": 400,
+                      "grade": "best",
+                      "why": "Given in the scenario."
+                    }
+                  ]
+                },
+                {
+                  "label": "Take rate",
+                  "options": [
+                    {
+                      "text": "20%",
+                      "value": 0.2,
+                      "grade": "best",
+                      "why": "Given in the scenario."
+                    },
+                    {
+                      "text": "20",
+                      "value": 20,
+                      "grade": "weak",
+                      "why": "20% is 0.2, not 20."
+                    }
+                  ]
+                }
+              ],
+              "range": [
+                150000000,
+                600000000
+              ],
+              "why": "10 lakh x 4 x ₹400 x 20% = ₹32 crore a month in commission."
+            },
+            {
+              "type": "estimate",
+              "prompt": "Practice scenario: a learning app has 50 lakh free users. 3% pay ₹299 a month. Estimate monthly subscription revenue.",
+              "unit": "₹ a month",
+              "steps": [
+                {
+                  "label": "Free users",
+                  "options": [
+                    {
+                      "text": "5 crore",
+                      "value": 50000000,
+                      "grade": "weak",
+                      "why": "Ten times more than stated."
+                    },
+                    {
+                      "text": "50 lakh",
+                      "value": 5000000,
+                      "grade": "best",
+                      "why": "Given in the scenario."
+                    }
+                  ]
+                },
+                {
+                  "label": "Share who pay",
+                  "options": [
+                    {
+                      "text": "3%",
+                      "value": 0.03,
+                      "grade": "best",
+                      "why": "Given in the scenario."
+                    },
+                    {
+                      "text": "30%",
+                      "value": 0.3,
+                      "grade": "weak",
+                      "why": "Ten times too high."
+                    }
+                  ]
+                },
+                {
+                  "label": "Price per month",
+                  "options": [
+                    {
+                      "text": "₹2,990",
+                      "value": 2990,
+                      "grade": "weak",
+                      "why": "Ten times the price."
+                    },
+                    {
+                      "text": "₹299",
+                      "value": 299,
+                      "grade": "best",
+                      "why": "Given in the scenario."
+                    }
+                  ]
+                }
+              ],
+              "range": [
+                25000000,
+                80000000
+              ],
+              "why": "50 lakh x 3% = 1.5 lakh payers x ₹299 ≈ ₹4.5 crore a month."
+            },
+            {
+              "type": "pick",
+              "prompt": "In an interview, you don't know a number in your estimate. What should you do?",
+              "options": [
+                {
+                  "text": "State a reasonable assumption out loud and explain why",
+                  "grade": "best",
+                  "why": "Interviewers judge structure and reasoning, not memory."
+                },
+                {
+                  "text": "Refuse to answer",
+                  "grade": "weak",
+                  "why": "Estimation is about reasoning under uncertainty."
+                },
+                {
+                  "text": "Make up a very precise number",
+                  "grade": "weak",
+                  "why": "False precision looks careless."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the estimation mistake.",
+              "lines": [
+                "Stated each assumption clearly",
+                "Rounded to easy numbers",
+                "Sanity-checked the answer against something known",
+                "Treated a 20% take rate as multiplying by 20"
+              ],
+              "wrong": 3,
+              "why": "Percentages must become decimals: 20% is 0.2."
+            },
+            {
+              "type": "order",
+              "prompt": "Estimate any revenue number. Put the steps in order.",
+              "steps": [
+                "Write the revenue equation",
+                "Assume a value for each part",
+                "Multiply through",
+                "Sanity-check the result"
+              ],
+              "why": "Structure, assumptions, maths, check."
+            },
+            {
+              "type": "pick",
+              "prompt": "How do you sanity-check an estimate of ₹32 crore a month for one city?",
+              "options": [
+                {
+                  "text": "Compare it to known facts, like the company's total revenue or city size, to see if it's plausible",
+                  "grade": "best",
+                  "why": "A quick reality check catches big errors."
+                },
+                {
+                  "text": "Trust it because the maths is right",
+                  "grade": "weak",
+                  "why": "Wrong assumptions give wrong answers with right maths."
+                },
+                {
+                  "text": "Double it to be safe",
+                  "grade": "weak",
+                  "why": "That's not checking."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u2-l3",
+          "title": "Choosing which lever to pull",
+          "teach": [
+            "Once revenue is broken down, ask which lever has the most room to grow, and what it costs to move it. Doubling a small conversion rate might be easier than doubling users.",
+            "The cheapest lever with real headroom often wins."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A grocery app has strong customer growth but low order frequency (1.5 a month). Where's the biggest opportunity?",
+              "options": [
+                {
+                  "text": "Raise order frequency, through habits like weekly lists or reminders",
+                  "grade": "best",
+                  "why": "Frequency has lots of headroom and builds on existing users."
+                },
+                {
+                  "text": "Spend more on new customers",
+                  "grade": "okay",
+                  "why": "Possible, but existing customers are under-used."
+                },
+                {
+                  "text": "Raise the take rate sharply",
+                  "grade": "weak",
+                  "why": "Risks supplier and customer backlash."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Lever with lots of headroom, or little?",
+              "buckets": [
+                "Lots of headroom",
+                "Little headroom"
+              ],
+              "items": [
+                {
+                  "text": "Only 2% of users try a second category",
+                  "bucket": 0
+                },
+                {
+                  "text": "95% of users already use the app weekly",
+                  "bucket": 1
+                },
+                {
+                  "text": "Average basket is just 3 items",
+                  "bucket": 0
+                },
+                {
+                  "text": "Already the highest take rate in the market",
+                  "bucket": 1
+                }
+              ],
+              "why": "Pull levers with room to grow."
+            },
+            {
+              "type": "plan",
+              "prompt": "You have 10 weeks of team effort to grow revenue. Pick projects with the most impact for the effort.",
+              "capacity": 10,
+              "items": [
+                {
+                  "text": "Reorder past items in one tap (frequency)",
+                  "effort": 3,
+                  "impact": 9
+                },
+                {
+                  "text": "Smart add-on suggestions at checkout (basket size)",
+                  "effort": 3,
+                  "impact": 8
+                },
+                {
+                  "text": "New city launch (customers)",
+                  "effort": 8,
+                  "impact": 9
+                },
+                {
+                  "text": "Membership plan (frequency)",
+                  "effort": 4,
+                  "impact": 8
+                },
+                {
+                  "text": "Redesigned splash screen",
+                  "effort": 2,
+                  "impact": 1
+                }
+              ],
+              "why": "Three cheaper levers on existing users beat one expensive city launch within 10 weeks."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the lever with the least room to grow.",
+              "lines": [
+                "Conversion from browse to cart: 8%",
+                "Repeat purchase within 30 days: 20%",
+                "Second-category adoption: 5%",
+                "Share of users who can see the home screen: 100%"
+              ],
+              "wrong": 3,
+              "why": "It's already at the maximum."
+            },
+            {
+              "type": "order",
+              "prompt": "Pick a revenue lever. Put the steps in order.",
+              "steps": [
+                "Break revenue into its parts",
+                "Compare each part to benchmarks or past data",
+                "Estimate the cost of moving each one",
+                "Pick the best impact for the effort"
+              ],
+              "why": "Decompose, compare, cost, choose."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are existing customers often the cheapest lever?",
+              "options": [
+                {
+                  "text": "They already trust you, so getting them to buy more costs less than winning new ones",
+                  "grade": "best",
+                  "why": "Retention and expansion are usually cheaper than acquisition."
+                },
+                {
+                  "text": "They aren't",
+                  "grade": "weak",
+                  "why": "New customers usually cost more to win."
+                },
+                {
+                  "text": "Because they pay more by default",
+                  "grade": "weak",
+                  "why": "Not necessarily; it's about cost to grow."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u2-l4",
+          "title": "GMV, revenue and profit",
+          "teach": [
+            "GMV (gross merchandise value) is the total value of orders on the platform. Revenue is what the platform keeps. Profit is what's left after costs.",
+            "A ₹500 order might be ₹500 GMV, ₹100 revenue, and a loss after delivery and discounts."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Practice scenario: a ₹500 order, 20% commission, ₹60 delivery cost, ₹30 discount. Match each number.",
+              "buckets": [
+                "GMV",
+                "Platform revenue",
+                "Costs"
+              ],
+              "items": [
+                {
+                  "text": "₹500 order value",
+                  "bucket": 0
+                },
+                {
+                  "text": "₹100 commission",
+                  "bucket": 1
+                },
+                {
+                  "text": "₹60 paid to the rider",
+                  "bucket": 2
+                },
+                {
+                  "text": "₹30 discount the platform funds",
+                  "bucket": 2
+                }
+              ],
+              "why": "GMV is big; revenue is a slice; costs come out of revenue."
+            },
+            {
+              "type": "pick",
+              "prompt": "Same order: ₹100 revenue, ₹60 delivery, ₹30 discount. What's left before other costs?",
+              "options": [
+                {
+                  "text": "₹10",
+                  "grade": "best",
+                  "why": "₹100 − ₹60 − ₹30 = ₹10 per order."
+                },
+                {
+                  "text": "₹500",
+                  "grade": "weak",
+                  "why": "That's GMV, not what the platform keeps."
+                },
+                {
+                  "text": "₹100",
+                  "grade": "weak",
+                  "why": "Costs haven't been subtracted."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the misleading claim.",
+              "lines": [
+                "GMV grew 40% this year",
+                "Revenue grew 25%",
+                "Loss per order fell from ₹15 to ₹5",
+                "So the company earns ₹500 for every ₹500 order"
+              ],
+              "wrong": 3,
+              "why": "The platform keeps only its commission and fees, not the full order value."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why can GMV grow while losses also grow?",
+              "options": [
+                {
+                  "text": "If each order loses money, more orders mean bigger losses",
+                  "grade": "best",
+                  "why": "Growth on negative unit economics deepens losses."
+                },
+                {
+                  "text": "It can't",
+                  "grade": "weak",
+                  "why": "It happens often with heavy discounts."
+                },
+                {
+                  "text": "GMV is the same as profit",
+                  "grade": "weak",
+                  "why": "They're very different."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Go from order value to profit. Put the steps in order.",
+              "steps": [
+                "Start with GMV (order value)",
+                "Keep the platform's commission and fees (revenue)",
+                "Subtract per-order costs like delivery and discounts",
+                "Subtract fixed costs like salaries to get profit"
+              ],
+              "why": "GMV, revenue, contribution, profit."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which number best shows if a marketplace is healthy as it grows?",
+              "options": [
+                {
+                  "text": "Profit (or loss) per order, alongside order growth",
+                  "grade": "best",
+                  "why": "Growth is only good if each order trends toward profit."
+                },
+                {
+                  "text": "GMV alone",
+                  "grade": "weak",
+                  "why": "It can grow while the business burns cash."
+                },
+                {
+                  "text": "Number of employees",
+                  "grade": "weak",
+                  "why": "Not a health measure."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u2-l5",
+          "title": "Diagnosing a revenue drop",
+          "teach": [
+            "When revenue drops, break it down: which part moved? Fewer customers, fewer orders each, smaller baskets, or a lower take rate? Then segment by city, platform and user type.",
+            "This is the same root cause thinking you'll use for any metric."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Revenue fell 10% this month. Put the investigation in order.",
+              "steps": [
+                "Confirm the drop is real, not a data issue",
+                "Split revenue into customers, frequency, order value and take rate",
+                "Find which part moved",
+                "Segment that part to find the cause"
+              ],
+              "why": "Verify, decompose, locate, segment."
+            },
+            {
+              "type": "pick",
+              "prompt": "Customers and orders per customer are flat, but revenue fell. What changed?",
+              "options": [
+                {
+                  "text": "Average order value or take rate fell",
+                  "grade": "best",
+                  "why": "Those are the remaining levers in the equation."
+                },
+                {
+                  "text": "Customers fell",
+                  "grade": "weak",
+                  "why": "Customers were flat."
+                },
+                {
+                  "text": "Nothing changed",
+                  "grade": "weak",
+                  "why": "Something in the equation must have moved."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Likely cause of falling average order value, or of falling customers?",
+              "buckets": [
+                "Order value falls",
+                "Customers fall"
+              ],
+              "items": [
+                {
+                  "text": "A new minimum-order-free offer encourages tiny orders",
+                  "bucket": 0
+                },
+                {
+                  "text": "A competitor launches big first-order discounts",
+                  "bucket": 1
+                },
+                {
+                  "text": "Popular high-priced items go out of stock",
+                  "bucket": 0
+                },
+                {
+                  "text": "Login is broken on one Android version",
+                  "bucket": 1
+                }
+              ],
+              "why": "Different causes hit different parts of the equation."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak diagnosis.",
+              "lines": [
+                "Average order value fell 12%",
+                "The fall is concentrated in Bengaluru",
+                "It started when a free delivery offer launched there",
+                "Revenue fell because the market is tough"
+              ],
+              "wrong": 3,
+              "why": "Too vague to act on. The data points to a specific cause."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why segment by city, platform and user type?",
+              "options": [
+                {
+                  "text": "Problems often hit one segment; averages hide where",
+                  "grade": "best",
+                  "why": "Segmenting finds the specific cause fast."
+                },
+                {
+                  "text": "To make more charts",
+                  "grade": "weak",
+                  "why": "It's about finding causes."
+                },
+                {
+                  "text": "It never helps",
+                  "grade": "weak",
+                  "why": "It's one of the most useful steps."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "The diagnosis points to a free delivery offer creating tiny orders. What's the next step?",
+              "options": [
+                {
+                  "text": "Estimate the offer's net impact and adjust it, for example with a small minimum order",
+                  "grade": "best",
+                  "why": "Fix the cause with a measured change."
+                },
+                {
+                  "text": "Cancel all offers everywhere",
+                  "grade": "weak",
+                  "why": "Too broad; target the problem."
+                },
+                {
+                  "text": "Ignore it",
+                  "grade": "weak",
+                  "why": "Revenue keeps falling."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06-u3",
+      "lessons": [
+        {
+          "id": "s06-u3-l1",
+          "title": "Contribution margin per order",
+          "teach": [
+            "Contribution margin is what each order earns after its direct costs: revenue minus delivery, payment fees, discounts, packaging and similar costs.",
+            "If it's negative, every extra order loses money, no matter how much you grow."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Practice scenario: revenue per order ₹90; delivery ₹45; payment fee ₹5; discount ₹20; packaging ₹5. What's the contribution margin?",
+              "options": [
+                {
+                  "text": "₹15",
+                  "grade": "best",
+                  "why": "₹90 − ₹45 − ₹5 − ₹20 − ₹5 = ₹15."
+                },
+                {
+                  "text": "₹90",
+                  "grade": "weak",
+                  "why": "Costs weren't subtracted."
+                },
+                {
+                  "text": "−₹15",
+                  "grade": "weak",
+                  "why": "Costs total ₹75, leaving ₹15."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Direct cost per order, or fixed cost?",
+              "buckets": [
+                "Direct (per order)",
+                "Fixed (doesn't change per order)"
+              ],
+              "items": [
+                {
+                  "text": "Rider payout for the delivery",
+                  "bucket": 0
+                },
+                {
+                  "text": "Office rent",
+                  "bucket": 1
+                },
+                {
+                  "text": "Payment gateway fee",
+                  "bucket": 0
+                },
+                {
+                  "text": "Salaries of the product team",
+                  "bucket": 1
+                },
+                {
+                  "text": "Discount on this order",
+                  "bucket": 0
+                }
+              ],
+              "why": "Contribution margin subtracts only per-order costs."
+            },
+            {
+              "type": "pick",
+              "prompt": "Contribution margin is −₹10 per order. A PM proposes doubling orders. What happens?",
+              "options": [
+                {
+                  "text": "Losses roughly double, since each extra order loses ₹10",
+                  "grade": "best",
+                  "why": "Fix unit economics before scaling volume."
+                },
+                {
+                  "text": "The business becomes profitable",
+                  "grade": "weak",
+                  "why": "More losing orders mean more loss."
+                },
+                {
+                  "text": "Nothing changes",
+                  "grade": "weak",
+                  "why": "Every order adds to the loss."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the lever that does not improve contribution margin per order.",
+              "lines": [
+                "Batching two nearby deliveries into one trip",
+                "Raising average order value",
+                "Reducing discount spend on loyal users",
+                "Moving to a nicer office"
+              ],
+              "wrong": 3,
+              "why": "Office costs are fixed; they don't change per order."
+            },
+            {
+              "type": "order",
+              "prompt": "Improve contribution margin. Put the steps in order.",
+              "steps": [
+                "List revenue and every direct cost per order",
+                "Find the biggest cost",
+                "Find ways to cut it or raise revenue per order",
+                "Test and track margin per order"
+              ],
+              "why": "Itemise, prioritise, act, measure."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do quick-commerce companies push larger baskets?",
+              "options": [
+                {
+                  "text": "Delivery costs are similar for big and small orders, so bigger baskets spread the cost",
+                  "grade": "best",
+                  "why": "Higher order value improves margin per order."
+                },
+                {
+                  "text": "Bigger bags look nicer",
+                  "grade": "weak",
+                  "why": "It's about economics."
+                },
+                {
+                  "text": "It doesn't help",
+                  "grade": "weak",
+                  "why": "It's one of the strongest margin levers."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u3-l2",
+          "title": "Customer acquisition cost",
+          "teach": [
+            "Customer acquisition cost (CAC) is what you spend to win one new customer: marketing and sales spend divided by new customers gained.",
+            "A rising CAC can quietly make growth unprofitable."
+          ],
+          "cards": [
+            {
+              "type": "estimate",
+              "prompt": "Practice scenario: you spent ₹50 lakh on marketing last month and gained 25,000 new paying customers. Estimate CAC.",
+              "unit": "₹ per customer",
+              "steps": [
+                {
+                  "label": "Marketing spend",
+                  "options": [
+                    {
+                      "text": "₹50 lakh",
+                      "value": 5000000,
+                      "grade": "best",
+                      "why": "Given in the scenario."
+                    },
+                    {
+                      "text": "₹5 lakh",
+                      "value": 500000,
+                      "grade": "weak",
+                      "why": "Ten times less than stated."
+                    }
+                  ]
+                },
+                {
+                  "label": "Divide by new customers",
+                  "options": [
+                    {
+                      "text": "x 25,000",
+                      "value": 25000,
+                      "grade": "weak",
+                      "why": "CAC divides spend by customers; it doesn't multiply."
+                    },
+                    {
+                      "text": "÷ 25,000",
+                      "value": 4e-05,
+                      "grade": "best",
+                      "why": "Spend divided by 25,000 new customers."
+                    }
+                  ]
+                }
+              ],
+              "range": [
+                100,
+                400
+              ],
+              "why": "₹50 lakh ÷ 25,000 = ₹200 per new customer."
+            },
+            {
+              "type": "sort",
+              "prompt": "Likely to raise CAC, or lower it?",
+              "buckets": [
+                "Raises CAC",
+                "Lowers CAC"
+              ],
+              "items": [
+                {
+                  "text": "Competitors bidding up ad prices",
+                  "bucket": 0
+                },
+                {
+                  "text": "Strong word of mouth and referrals",
+                  "bucket": 1
+                },
+                {
+                  "text": "Targeting a market that's already saturated",
+                  "bucket": 0
+                },
+                {
+                  "text": "Better conversion on the landing page",
+                  "bucket": 1
+                }
+              ],
+              "why": "Organic growth and conversion lower CAC; competition and saturation raise it."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does CAC often rise as a company grows?",
+              "options": [
+                {
+                  "text": "The easiest customers are won first; later ones cost more to reach and convince",
+                  "grade": "best",
+                  "why": "Diminishing returns on marketing."
+                },
+                {
+                  "text": "It always falls with growth",
+                  "grade": "weak",
+                  "why": "Scale helps some costs, but customer cost often rises."
+                },
+                {
+                  "text": "Random chance",
+                  "grade": "weak",
+                  "why": "It follows predictable patterns."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the CAC calculation mistake.",
+              "lines": [
+                "Included ad spend",
+                "Included referral bonuses paid",
+                "Included sales team costs for B2B deals",
+                "Counted users who signed up but never paid as customers"
+              ],
+              "wrong": 3,
+              "why": "Count paying customers, or CAC looks better than it is."
+            },
+            {
+              "type": "order",
+              "prompt": "Reduce CAC. Put the steps in order.",
+              "steps": [
+                "Measure CAC by channel",
+                "Find the most and least efficient channels",
+                "Shift spend toward efficient channels",
+                "Improve conversion so each visitor is worth more"
+              ],
+              "why": "Measure, compare, reallocate, convert."
+            },
+            {
+              "type": "pick",
+              "prompt": "How do product teams lower CAC?",
+              "options": [
+                {
+                  "text": "Build referral loops and improve sign-up conversion",
+                  "grade": "best",
+                  "why": "Product changes can make every rupee of marketing go further."
+                },
+                {
+                  "text": "They can't; it's marketing's job",
+                  "grade": "weak",
+                  "why": "Product strongly affects conversion and word of mouth."
+                },
+                {
+                  "text": "By raising prices",
+                  "grade": "weak",
+                  "why": "That usually lowers conversion."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u3-l3",
+          "title": "Lifetime value",
+          "teach": [
+            "Lifetime value (LTV) is the total margin a customer brings over their time with you: margin per order x orders per month x months they stay.",
+            "Use margin, not revenue. Revenue-based LTV makes everything look better than it is."
+          ],
+          "cards": [
+            {
+              "type": "estimate",
+              "prompt": "Practice scenario: each order earns ₹30 contribution margin. A typical customer orders 3 times a month and stays for 12 months. Estimate LTV.",
+              "unit": "₹ per customer",
+              "steps": [
+                {
+                  "label": "Margin per order",
+                  "options": [
+                    {
+                      "text": "₹400 (order value)",
+                      "value": 400,
+                      "grade": "weak",
+                      "why": "LTV should use margin, not the full order value."
+                    },
+                    {
+                      "text": "₹30",
+                      "value": 30,
+                      "grade": "best",
+                      "why": "Given: use margin, not order value."
+                    }
+                  ]
+                },
+                {
+                  "label": "Orders per month",
+                  "options": [
+                    {
+                      "text": "3",
+                      "value": 3,
+                      "grade": "best",
+                      "why": "Given in the scenario."
+                    },
+                    {
+                      "text": "30",
+                      "value": 30,
+                      "grade": "weak",
+                      "why": "Ten times too many."
+                    }
+                  ]
+                },
+                {
+                  "label": "Months a customer stays",
+                  "options": [
+                    {
+                      "text": "120",
+                      "value": 120,
+                      "grade": "weak",
+                      "why": "Ten years; far beyond the scenario."
+                    },
+                    {
+                      "text": "12",
+                      "value": 12,
+                      "grade": "best",
+                      "why": "Given in the scenario."
+                    }
+                  ]
+                }
+              ],
+              "range": [
+                600,
+                2000
+              ],
+              "why": "₹30 x 3 x 12 = ₹1,080 per customer over their lifetime."
+            },
+            {
+              "type": "sort",
+              "prompt": "Raises LTV, or lowers it?",
+              "buckets": [
+                "Raises LTV",
+                "Lowers LTV"
+              ],
+              "items": [
+                {
+                  "text": "Customers stay more months",
+                  "bucket": 0
+                },
+                {
+                  "text": "Heavier discounts on every order",
+                  "bucket": 1
+                },
+                {
+                  "text": "Higher order frequency",
+                  "bucket": 0
+                },
+                {
+                  "text": "Higher churn after a bad experience",
+                  "bucket": 1
+                }
+              ],
+              "why": "Margin, frequency and retention drive LTV."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why use margin rather than revenue in LTV?",
+              "options": [
+                {
+                  "text": "Revenue includes costs you must pay; margin is what the customer actually contributes",
+                  "grade": "best",
+                  "why": "Revenue-based LTV overstates value."
+                },
+                {
+                  "text": "Revenue is always smaller",
+                  "grade": "weak",
+                  "why": "Revenue is larger, which is the problem."
+                },
+                {
+                  "text": "No reason",
+                  "grade": "weak",
+                  "why": "It changes decisions a lot."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risky LTV assumption.",
+              "lines": [
+                "Based on 18 months of real retention data",
+                "Uses contribution margin per order",
+                "Split by customer segment",
+                "Assumes every customer stays 10 years"
+              ],
+              "wrong": 3,
+              "why": "Unrealistic lifetimes inflate LTV and justify overspending."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which change usually raises LTV the most in consumer apps?",
+              "options": [
+                {
+                  "text": "Improving retention so customers stay longer",
+                  "grade": "best",
+                  "why": "Lifetime multiplies everything else."
+                },
+                {
+                  "text": "A new logo",
+                  "grade": "weak",
+                  "why": "No direct effect."
+                },
+                {
+                  "text": "More discounts",
+                  "grade": "weak",
+                  "why": "Lowers margin per order."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Calculate LTV. Put the steps in order.",
+              "steps": [
+                "Find contribution margin per order",
+                "Find orders per customer per month",
+                "Find average months a customer stays",
+                "Multiply them together"
+              ],
+              "why": "Margin, frequency, lifetime, multiply."
+            }
+          ]
+        },
+        {
+          "id": "s06-u3-l4",
+          "title": "LTV to CAC and payback",
+          "teach": [
+            "Compare what a customer is worth (LTV) with what they cost to win (CAC). A ratio of about 3 to 1 is a common rule of thumb for healthy growth, though it varies by business.",
+            "Payback period is how long it takes a customer's margin to repay their CAC. Shorter is safer."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "LTV is ₹1,080 and CAC is ₹200. What's the LTV to CAC ratio?",
+              "options": [
+                {
+                  "text": "About 5.4 to 1",
+                  "grade": "best",
+                  "why": "₹1,080 ÷ ₹200 = 5.4. Each rupee spent returns about ₹5.4 in margin."
+                },
+                {
+                  "text": "0.2 to 1",
+                  "grade": "weak",
+                  "why": "That divides the wrong way."
+                },
+                {
+                  "text": "880 to 1",
+                  "grade": "weak",
+                  "why": "That subtracts instead of dividing."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Healthy or worrying unit economics?",
+              "buckets": [
+                "Healthy",
+                "Worrying"
+              ],
+              "items": [
+                {
+                  "text": "LTV ₹1,500, CAC ₹300",
+                  "bucket": 0
+                },
+                {
+                  "text": "LTV ₹400, CAC ₹600",
+                  "bucket": 1
+                },
+                {
+                  "text": "Payback in 3 months",
+                  "bucket": 0
+                },
+                {
+                  "text": "Payback in 4 years for a monthly app",
+                  "bucket": 1
+                }
+              ],
+              "why": "LTV well above CAC and quick payback signal healthy growth."
+            },
+            {
+              "type": "pick",
+              "prompt": "Customers bring ₹90 margin a month and cost ₹270 to acquire. What's the payback period?",
+              "options": [
+                {
+                  "text": "3 months",
+                  "grade": "best",
+                  "why": "₹270 ÷ ₹90 a month = 3 months."
+                },
+                {
+                  "text": "30 months",
+                  "grade": "weak",
+                  "why": "Ten times too long."
+                },
+                {
+                  "text": "Immediately",
+                  "grade": "weak",
+                  "why": "It takes time to earn back CAC."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the sign that growth is destroying value.",
+              "lines": [
+                "LTV to CAC is 4 to 1",
+                "Payback is 5 months",
+                "CAC stable over the last year",
+                "CAC exceeds LTV, and the team plans to double marketing spend"
+              ],
+              "wrong": 3,
+              "why": "Each new customer loses money. Scaling spend scales losses."
+            },
+            {
+              "type": "order",
+              "prompt": "Fix poor unit economics. Put the steps in order.",
+              "steps": [
+                "Calculate LTV and CAC by channel and segment",
+                "Pause or cut spend where CAC exceeds LTV",
+                "Improve retention and margin to raise LTV",
+                "Scale only where the ratio is healthy"
+              ],
+              "why": "Measure, stop losses, improve, scale."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does a short payback period matter for startups?",
+              "options": [
+                {
+                  "text": "Cash comes back faster to fund more growth, reducing dependence on new funding",
+                  "grade": "best",
+                  "why": "Speed of payback is a cash flow lifeline."
+                },
+                {
+                  "text": "It doesn't matter",
+                  "grade": "weak",
+                  "why": "Cash runway is critical."
+                },
+                {
+                  "text": "Only big companies care",
+                  "grade": "weak",
+                  "why": "Startups care most."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u3-l5",
+          "title": "Paths to profitability",
+          "teach": [
+            "A business becomes profitable when contribution margin across all orders covers fixed costs. Paths include raising margin per order, increasing volume on positive margins, and controlling fixed costs.",
+            "PMs influence all three through product decisions."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Practice scenario: contribution margin is ₹20 per order, fixed costs are ₹2 crore a month. How many orders a month to break even?",
+              "options": [
+                {
+                  "text": "10 lakh orders",
+                  "grade": "best",
+                  "why": "₹2 crore ÷ ₹20 = 10 lakh orders."
+                },
+                {
+                  "text": "1 lakh orders",
+                  "grade": "weak",
+                  "why": "That covers only ₹20 lakh."
+                },
+                {
+                  "text": "1 crore orders",
+                  "grade": "weak",
+                  "why": "That would earn ₹20 crore, ten times more than needed."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which path to profit does each change follow?",
+              "buckets": [
+                "Higher margin per order",
+                "More volume",
+                "Lower fixed costs"
+              ],
+              "items": [
+                {
+                  "text": "Batching deliveries",
+                  "bucket": 0
+                },
+                {
+                  "text": "Winning more repeat customers",
+                  "bucket": 1
+                },
+                {
+                  "text": "Automating support with good self-serve help",
+                  "bucket": 2
+                },
+                {
+                  "text": "Adding brand ads to the app",
+                  "bucket": 0
+                },
+                {
+                  "text": "Expanding into nearby neighbourhoods",
+                  "bucket": 1
+                }
+              ],
+              "why": "Know which path each project takes."
+            },
+            {
+              "type": "plan",
+              "prompt": "Leadership wants a path to profitability. You have 12 weeks of team effort. Pick the highest-impact projects.",
+              "capacity": 12,
+              "items": [
+                {
+                  "text": "Cut discounts for users who'd order anyway",
+                  "effort": 3,
+                  "impact": 9
+                },
+                {
+                  "text": "Brand ads in search results",
+                  "effort": 4,
+                  "impact": 8
+                },
+                {
+                  "text": "Self-serve refunds to reduce support load",
+                  "effort": 3,
+                  "impact": 6
+                },
+                {
+                  "text": "Launch in 5 new cities",
+                  "effort": 10,
+                  "impact": 7
+                },
+                {
+                  "text": "Smart basket suggestions to raise order value",
+                  "effort": 2,
+                  "impact": 7
+                }
+              ],
+              "why": "Margin and cost levers on the existing base beat costly expansion for near-term profit."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the plan that worsens profitability.",
+              "lines": [
+                "Target discounts only at users likely to churn",
+                "Raise average order value with bundles",
+                "Grow orders where margin is positive",
+                "Grow orders fastest in cities with negative margin"
+              ],
+              "wrong": 3,
+              "why": "Growing loss-making orders deepens losses."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are targeted discounts better than blanket discounts?",
+              "options": [
+                {
+                  "text": "They go to users who need a nudge, instead of paying users who would order anyway",
+                  "grade": "best",
+                  "why": "Targeting cuts wasted discount spend."
+                },
+                {
+                  "text": "Blanket discounts are always better",
+                  "grade": "weak",
+                  "why": "They waste money on loyal users."
+                },
+                {
+                  "text": "Discounts never matter",
+                  "grade": "weak",
+                  "why": "They're a major cost."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What's the PM's role in profitability?",
+              "options": [
+                {
+                  "text": "Make product choices that improve margin, retention and efficiency while keeping users happy",
+                  "grade": "best",
+                  "why": "Product decisions shape unit economics directly."
+                },
+                {
+                  "text": "None; it's finance's job",
+                  "grade": "weak",
+                  "why": "PMs influence many cost and revenue drivers."
+                },
+                {
+                  "text": "Only cut features",
+                  "grade": "weak",
+                  "why": "It's about smart trade-offs, not just cuts."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06-u4",
+      "lessons": [
+        {
+          "id": "s06-u4-l1",
+          "title": "Setting the take rate",
+          "teach": [
+            "In a marketplace, the take rate balances platform revenue against supplier health. Too low and the platform can't cover costs; too high and suppliers leave or raise prices.",
+            "The right setting depends on how much value the platform adds and what alternatives suppliers have."
+          ],
+          "cards": [
+            {
+              "type": "threshold",
+              "prompt": "Practice scenario: a home services marketplace (plumbers, electricians) sets its commission. Professionals can find work offline too, and the platform brings them steady jobs. Choose a take rate.",
+              "good": "Platform revenue per job",
+              "bad": "Professionals leaving or going offline",
+              "points": [
+                {
+                  "label": "Take rate 5%",
+                  "good": 15,
+                  "bad": 2
+                },
+                {
+                  "label": "Take rate 10%",
+                  "good": 30,
+                  "bad": 5
+                },
+                {
+                  "label": "Take rate 15%",
+                  "good": 45,
+                  "bad": 10
+                },
+                {
+                  "label": "Take rate 20%",
+                  "good": 60,
+                  "bad": 18
+                },
+                {
+                  "label": "Take rate 30%",
+                  "good": 85,
+                  "bad": 45
+                },
+                {
+                  "label": "Take rate 40%",
+                  "good": 100,
+                  "bad": 75
+                }
+              ],
+              "accept": [
+                2,
+                3
+              ],
+              "why": "A middle rate earns enough while keeping professionals, who can easily take work offline if fees feel unfair."
+            },
+            {
+              "type": "sort",
+              "prompt": "Supports a higher take rate, or calls for a lower one?",
+              "buckets": [
+                "Supports higher",
+                "Calls for lower"
+              ],
+              "items": [
+                {
+                  "text": "The platform brings most of the supplier's customers",
+                  "bucket": 0
+                },
+                {
+                  "text": "Suppliers can easily get customers elsewhere",
+                  "bucket": 1
+                },
+                {
+                  "text": "The platform handles delivery, payments and marketing",
+                  "bucket": 0
+                },
+                {
+                  "text": "Strong competitors charge much less",
+                  "bucket": 1
+                }
+              ],
+              "why": "Take rate should reflect value added and alternatives."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why might customers and suppliers try to go around the platform?",
+              "options": [
+                {
+                  "text": "If fees feel high, both save money by dealing directly after the first booking",
+                  "grade": "best",
+                  "why": "This leakage is a big risk for services marketplaces."
+                },
+                {
+                  "text": "They never do",
+                  "grade": "weak",
+                  "why": "Disintermediation is common."
+                },
+                {
+                  "text": "Because the app is slow",
+                  "grade": "okay",
+                  "why": "Possible, but fees are the main reason."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the idea that reduces leakage without raising fees.",
+              "lines": [
+                "Hide all contact details forever",
+                "Ban professionals who leave",
+                "Double the take rate",
+                "Offer warranties and payment protection only on platform bookings"
+              ],
+              "wrong": 3,
+              "why": "Give a reason to stay on the platform, rather than only punishment."
+            },
+            {
+              "type": "order",
+              "prompt": "Set a take rate. Put the steps in order.",
+              "steps": [
+                "List the value the platform adds for suppliers",
+                "Check competitors' rates and supplier alternatives",
+                "Model revenue and supplier churn at a few rates",
+                "Test and monitor supplier health"
+              ],
+              "why": "Value, market, model, monitor."
+            },
+            {
+              "type": "pick",
+              "prompt": "Can a platform charge different take rates in different categories?",
+              "options": [
+                {
+                  "text": "Yes, if the value it adds and supplier margins differ by category",
+                  "grade": "best",
+                  "why": "Categories have different economics."
+                },
+                {
+                  "text": "No, it must be one rate",
+                  "grade": "weak",
+                  "why": "Many platforms vary rates."
+                },
+                {
+                  "text": "Only if it's illegal",
+                  "grade": "weak",
+                  "why": "Varying rates is common and allowed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u4-l2",
+          "title": "Subsidies and discounts",
+          "teach": [
+            "Platforms often subsidise one side to grow: discounts for customers, bonuses for riders. Subsidies can kick-start a loop, but users acquired only by discounts often leave when they end.",
+            "The question is whether a subsidy builds a habit or just rents usage."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A big discount campaign doubled orders. After it ended, orders fell back to the old level. What does that suggest?",
+              "options": [
+                {
+                  "text": "The discount rented usage rather than building a habit",
+                  "grade": "best",
+                  "why": "Lasting value should keep some users after discounts end."
+                },
+                {
+                  "text": "The campaign was a big success",
+                  "grade": "weak",
+                  "why": "Gains that vanish didn't create lasting value."
+                },
+                {
+                  "text": "Discounts always build habits",
+                  "grade": "weak",
+                  "why": "Often they don't."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Smart subsidy or wasteful subsidy?",
+              "buckets": [
+                "Smart",
+                "Wasteful"
+              ],
+              "items": [
+                {
+                  "text": "First-order discount for genuinely new users",
+                  "bucket": 0
+                },
+                {
+                  "text": "Same discount for every order for loyal users",
+                  "bucket": 1
+                },
+                {
+                  "text": "Rider bonus in a new area to build supply",
+                  "bucket": 0
+                },
+                {
+                  "text": "Discounts that let users farm rewards with fake accounts",
+                  "bucket": 1
+                }
+              ],
+              "why": "Targeted, purposeful subsidies; avoid paying for what would happen anyway."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the metric that shows whether a subsidy worked.",
+              "lines": [
+                "Orders during the campaign",
+                "New users during the campaign",
+                "Discount spend",
+                "Share of campaign users still ordering 60 days later without discounts"
+              ],
+              "wrong": 3,
+              "why": "Retention after the subsidy shows if a habit formed."
+            },
+            {
+              "type": "order",
+              "prompt": "Run a subsidy well. Put the steps in order.",
+              "steps": [
+                "Define the goal: which behaviour to build",
+                "Target users where a nudge changes behaviour",
+                "Set an end date and budget",
+                "Measure retention after it ends"
+              ],
+              "why": "Goal, target, limits, lasting effect."
+            },
+            {
+              "type": "pick",
+              "prompt": "When does subsidising one side make most sense?",
+              "options": [
+                {
+                  "text": "Early on, to start a loop, such as getting enough riders so customers get fast deliveries",
+                  "grade": "best",
+                  "why": "Subsidies can overcome the chicken-and-egg problem."
+                },
+                {
+                  "text": "Forever, on every order",
+                  "grade": "weak",
+                  "why": "Permanent subsidies drain cash."
+                },
+                {
+                  "text": "Never",
+                  "grade": "weak",
+                  "why": "Well-targeted subsidies help marketplaces start."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How should you compare two discount campaigns?",
+              "options": [
+                {
+                  "text": "Cost per retained customer, not cost per order during the campaign",
+                  "grade": "best",
+                  "why": "Lasting customers are what create value."
+                },
+                {
+                  "text": "Which got more orders that week",
+                  "grade": "weak",
+                  "why": "Short-term orders can mislead."
+                },
+                {
+                  "text": "Which had nicer banners",
+                  "grade": "weak",
+                  "why": "Not a measure of value."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u4-l3",
+          "title": "Ads inside marketplaces",
+          "teach": [
+            "Many marketplaces sell ads: sellers or brands pay to appear higher in search or on the home screen. Ad revenue is high margin, but too many ads can hurt search quality and trust.",
+            "The best ad systems show sponsored items that users would actually want."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Why is ad revenue attractive to a grocery marketplace?",
+              "options": [
+                {
+                  "text": "It costs little to serve, so most of it is margin",
+                  "grade": "best",
+                  "why": "Unlike deliveries, ads have very low per-unit costs."
+                },
+                {
+                  "text": "Users ask for more ads",
+                  "grade": "weak",
+                  "why": "Users tolerate relevant ads, not ask for them."
+                },
+                {
+                  "text": "It replaces orders",
+                  "grade": "weak",
+                  "why": "It adds to order revenue."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good marketplace ad practice, or bad?",
+              "buckets": [
+                "Good",
+                "Bad"
+              ],
+              "items": [
+                {
+                  "text": "Sponsored items are clearly labelled",
+                  "bucket": 0
+                },
+                {
+                  "text": "Ads only shown if relevant to the search",
+                  "bucket": 0
+                },
+                {
+                  "text": "Top 10 results are all ads, regardless of relevance",
+                  "bucket": 1
+                },
+                {
+                  "text": "Low-rated products promoted just because they paid",
+                  "bucket": 1
+                }
+              ],
+              "why": "Relevance and honesty keep ads from hurting the marketplace."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the sign ads are hurting the marketplace.",
+              "lines": [
+                "Ad revenue up 30%",
+                "Sponsored items have good ratings",
+                "Click-through on ads is healthy",
+                "Search conversion fell 10% as ad slots doubled"
+              ],
+              "wrong": 3,
+              "why": "If buyers find what they want less often, ads are crowding out quality."
+            },
+            {
+              "type": "order",
+              "prompt": "Add ads to a marketplace carefully. Put the steps in order.",
+              "steps": [
+                "Start with a few clearly labelled slots",
+                "Rank ads by relevance as well as bid",
+                "Track search conversion and ratings alongside ad revenue",
+                "Expand only if user metrics hold"
+              ],
+              "why": "Small, relevant, measured, then grow."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which guardrail metric matters most when adding ads to search?",
+              "options": [
+                {
+                  "text": "Search-to-purchase conversion",
+                  "grade": "best",
+                  "why": "It shows if users still find what they want."
+                },
+                {
+                  "text": "Ad revenue only",
+                  "grade": "weak",
+                  "why": "Rises even as user experience worsens."
+                },
+                {
+                  "text": "Number of advertisers",
+                  "grade": "okay",
+                  "why": "Useful, but doesn't protect users."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why can small sellers benefit from marketplace ads?",
+              "options": [
+                {
+                  "text": "Ads let new sellers get seen before they have reviews and sales history",
+                  "grade": "best",
+                  "why": "Ads can solve cold start for new supply."
+                },
+                {
+                  "text": "They can't",
+                  "grade": "weak",
+                  "why": "Well-designed ads help discovery."
+                },
+                {
+                  "text": "Only big brands can buy ads",
+                  "grade": "weak",
+                  "why": "Many platforms offer small-budget ads."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u4-l4",
+          "title": "Fees users see",
+          "teach": [
+            "Delivery fees, platform fees, convenience fees and small-cart fees all add revenue, but every fee is a reason to abandon checkout.",
+            "Show fees early and clearly. Surprise fees at the last step break trust."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Where should a delivery fee be shown?",
+              "options": [
+                {
+                  "text": "Early, on the store or product page, and again at checkout",
+                  "grade": "best",
+                  "why": "No surprises means fewer abandoned carts and more trust."
+                },
+                {
+                  "text": "Only at the final payment step",
+                  "grade": "weak",
+                  "why": "Surprise fees drive abandonment and anger."
+                },
+                {
+                  "text": "Hidden inside item prices without saying",
+                  "grade": "weak",
+                  "why": "Hidden pricing erodes trust."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Fair fee design, or trust-breaking?",
+              "buckets": [
+                "Fair",
+                "Trust-breaking"
+              ],
+              "items": [
+                {
+                  "text": "Small-cart fee explained: \"Add ₹50 more to remove this fee\"",
+                  "bucket": 0
+                },
+                {
+                  "text": "New fee appears only after entering card details",
+                  "bucket": 1
+                },
+                {
+                  "text": "Clear breakdown of each fee at checkout",
+                  "bucket": 0
+                },
+                {
+                  "text": "Vague \"miscellaneous charges\" with no explanation",
+                  "bucket": 1
+                }
+              ],
+              "why": "Clarity and choice make fees acceptable."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the fee design most likely to cause complaints.",
+              "lines": [
+                "Delivery fee shown on the store page",
+                "Free delivery threshold clearly displayed",
+                "Rain surcharge explained with a reason",
+                "Platform fee added silently at the last step"
+              ],
+              "wrong": 3,
+              "why": "Silent last-step fees feel like a trick."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do small-cart fees often raise average order value?",
+              "options": [
+                {
+                  "text": "Users add a few items to avoid the fee",
+                  "grade": "best",
+                  "why": "A clear threshold nudges bigger baskets."
+                },
+                {
+                  "text": "Users always pay the fee",
+                  "grade": "weak",
+                  "why": "Many top up instead."
+                },
+                {
+                  "text": "They don't affect behaviour",
+                  "grade": "weak",
+                  "why": "Thresholds strongly shape baskets."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Introduce a new fee. Put the steps in order.",
+              "steps": [
+                "Estimate revenue gain and conversion loss",
+                "Design clear wording and early display",
+                "Test in a small segment",
+                "Track conversion, complaints and order value"
+              ],
+              "why": "Model, design, test, watch."
+            },
+            {
+              "type": "pick",
+              "prompt": "A new platform fee raised revenue 4% but checkout conversion fell 6%. What should you do?",
+              "options": [
+                {
+                  "text": "Check net revenue and long-term retention; adjust the fee or its presentation",
+                  "grade": "best",
+                  "why": "Look at the full effect, not just fee income."
+                },
+                {
+                  "text": "Keep it; revenue rose",
+                  "grade": "weak",
+                  "why": "Lost orders may outweigh the fee."
+                },
+                {
+                  "text": "Add another fee",
+                  "grade": "weak",
+                  "why": "Worsens the problem."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s06-u4-l5",
+          "title": "Reading a business like a PM",
+          "teach": [
+            "Put it together: who pays, for what, the revenue equation, contribution margin, CAC, LTV and the main loops. With these, you can explain any business in two minutes.",
+            "This is exactly what interviewers look for when they ask how a company makes money."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Explain how a business makes money. Put the steps in order.",
+              "steps": [
+                "Who pays, and for what",
+                "The revenue equation",
+                "Unit economics: margin, CAC, LTV",
+                "What would make it more profitable"
+              ],
+              "why": "Model, equation, economics, levers."
+            },
+            {
+              "type": "pick",
+              "prompt": "An interviewer asks: \"How does a quick-commerce app make money?\" Which answer is strongest?",
+              "options": [
+                {
+                  "text": "Margin on goods sold, delivery and platform fees, and brand ads; profit depends on basket size, order density per store, and controlling discounts",
+                  "grade": "best",
+                  "why": "Covers streams and the key unit economics drivers."
+                },
+                {
+                  "text": "By selling groceries",
+                  "grade": "weak",
+                  "why": "Too shallow; it misses fees, ads and unit economics."
+                },
+                {
+                  "text": "Through investor funding",
+                  "grade": "weak",
+                  "why": "Funding isn't revenue."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Revenue stream or cost for a food delivery app?",
+              "buckets": [
+                "Revenue stream",
+                "Cost"
+              ],
+              "items": [
+                {
+                  "text": "Commission from restaurants",
+                  "bucket": 0
+                },
+                {
+                  "text": "Rider payouts",
+                  "bucket": 1
+                },
+                {
+                  "text": "Restaurant ads",
+                  "bucket": 0
+                },
+                {
+                  "text": "Customer discounts",
+                  "bucket": 1
+                },
+                {
+                  "text": "Membership fees",
+                  "bucket": 0
+                }
+              ],
+              "why": "Know both sides to judge profitability."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weakest part of this business explanation.",
+              "lines": [
+                "Earns commission and delivery fees on each order",
+                "Contribution margin is positive in large cities",
+                "CAC is rising as growth slows",
+                "And it's profitable because it's very popular"
+              ],
+              "wrong": 3,
+              "why": "Popularity doesn't equal profit. Explain with economics."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which question best tests whether a growing business is healthy?",
+              "options": [
+                {
+                  "text": "Is each new customer worth more than they cost to win, and is margin per order improving?",
+                  "grade": "best",
+                  "why": "Unit economics separate healthy growth from cash burn."
+                },
+                {
+                  "text": "How many downloads does it have?",
+                  "grade": "weak",
+                  "why": "Downloads don't show profitability."
+                },
+                {
+                  "text": "How famous is the founder?",
+                  "grade": "weak",
+                  "why": "Not a business health measure."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You've finished Business models and unit economics. What's the best next practice?",
+              "options": [
+                {
+                  "text": "Pick an Indian app, write its revenue equation, estimate margin per order, and name the lever you'd pull first",
+                  "grade": "best",
+                  "why": "A one-page business teardown is excellent interview and portfolio practice."
+                },
+                {
+                  "text": "Memorise company valuations",
+                  "grade": "weak",
+                  "why": "Valuations change; understanding lasts."
+                },
+                {
+                  "text": "Read a finance textbook first",
+                  "grade": "okay",
+                  "why": "Useful, but practising on real apps builds skill faster."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
