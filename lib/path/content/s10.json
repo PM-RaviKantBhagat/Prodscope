@@ -1,0 +1,1187 @@
+{
+  "segment": 10,
+  "units": [
+    {
+      "id": "s10-u1",
+      "lessons": [
+        {
+          "id": "s10-u1-l1",
+          "title": "Clarify what you're counting",
+          "teach": [
+            "A guesstimate asks you to size something without data, like \"How many food orders happen in Bengaluru each day?\" Interviewers score your structure, not the exact number.",
+            "Start by clarifying exactly what is being counted: which orders, where, over what period."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "\"Estimate food delivery orders in Bengaluru per day.\" What is the best first step?",
+              "options": [
+                { "text": "Clarify: delivery apps only, the whole city, on a normal weekday?", "grade": "best", "why": "A clear definition prevents you estimating the wrong thing." },
+                { "text": "Say a number immediately", "grade": "weak", "why": "A number without structure scores poorly, even if it's close." },
+                { "text": "Say you need data", "grade": "weak", "why": "The point is to estimate without data." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good clarifying question or not?",
+              "buckets": ["Good clarifying question", "Not helpful"],
+              "items": [
+                { "text": "Do we include restaurant takeaway, or only app deliveries?", "bucket": 0 },
+                { "text": "Normal weekday or festival day?", "bucket": 0 },
+                { "text": "What's your favourite restaurant?", "bucket": 1 },
+                { "text": "City limits or the wider metro area?", "bucket": 0 }
+              ],
+              "why": "Good questions change what you count. Others waste time."
+            },
+            {
+              "type": "estimate",
+              "prompt": "Estimate food delivery app orders in Bengaluru on a normal day.",
+              "unit": "orders a day",
+              "steps": [
+                { "label": "People in Bengaluru", "options": [
+                  { "text": "50 lakh", "value": 5000000, "grade": "weak", "why": "Too low; Bengaluru's population is well over a crore." },
+                  { "text": "1.3 crore", "value": 13000000, "grade": "best", "why": "A reasonable round figure for the city's population." },
+                  { "text": "5 crore", "value": 50000000, "grade": "weak", "why": "Far too high for one city." }
+                ] },
+                { "label": "Share who order food online", "options": [
+                  { "text": "5%", "value": 0.05, "grade": "weak", "why": "Too low for a big tech city where apps are common." },
+                  { "text": "25%", "value": 0.25, "grade": "best", "why": "Plausible: many young working adults, fewer children and older people." },
+                  { "text": "90%", "value": 0.9, "grade": "weak", "why": "Children and many older people don't order." }
+                ] },
+                { "label": "Orders per user per month", "options": [
+                  { "text": "0.5", "value": 0.5, "grade": "okay", "why": "Possible for light users, but low as an average for people who use these apps." },
+                  { "text": "3", "value": 3, "grade": "best", "why": "A few orders a month is a sensible average across light and heavy users." },
+                  { "text": "30", "value": 30, "grade": "weak", "why": "Daily ordering is rare for most users." }
+                ] },
+                { "label": "Turn monthly into daily", "options": [
+                  { "text": "÷ 30 days", "value": 0.0333333, "grade": "best", "why": "A month has about 30 days." },
+                  { "text": "÷ 7 days", "value": 0.142857, "grade": "weak", "why": "That would be per week, not per month." }
+                ] }
+              ],
+              "range": [100000, 1000000],
+              "why": "1.3 crore x 25% x 3 ÷ 30 ≈ 3 lakh a day. The structure (people, share, frequency, time) is what earns the marks."
+            },
+            {
+              "type": "order",
+              "prompt": "Put the steps of a guesstimate in order.",
+              "steps": ["Clarify what's being counted", "Lay out the structure", "Make and state each assumption", "Calculate and sense-check the answer"],
+              "why": "Clarify, structure, assume, calculate, check."
+            },
+            {
+              "type": "pick",
+              "prompt": "What do interviewers score most in a guesstimate?",
+              "options": [
+                { "text": "A clear structure and sensible, stated assumptions", "grade": "best", "why": "They want to see how you think when there's no data." },
+                { "text": "Getting the exact number", "grade": "weak", "why": "Nobody knows the exact number. Reasoning matters more." },
+                { "text": "Speed alone", "grade": "weak", "why": "Calm structure beats speed." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the step that skips clarifying.",
+              "lines": [
+                "Let me confirm: delivery app orders only?",
+                "For a normal weekday, not a festival?",
+                "Across the whole city?",
+                "It's probably about 10 lakh, final answer"
+              ],
+              "wrong": 3,
+              "why": "A number with no structure behind it is the weakest answer."
+            }
+          ]
+        },
+        {
+          "id": "s10-u1-l2",
+          "title": "People, share, frequency",
+          "teach": [
+            "Most consumer guesstimates follow one shape: how many people, what share of them do the thing, and how often.",
+            "Total = people x share x frequency. Then adjust the time period if needed."
+          ],
+          "cards": [
+            {
+              "type": "estimate",
+              "prompt": "Estimate cups of chai drunk in Bengaluru each day.",
+              "unit": "cups a day",
+              "steps": [
+                { "label": "People in Bengaluru", "options": [
+                  { "text": "13 lakh", "value": 1300000, "grade": "weak", "why": "That's a tenth of the real figure." },
+                  { "text": "1.3 crore", "value": 13000000, "grade": "best", "why": "A sensible round population figure." },
+                  { "text": "13 crore", "value": 130000000, "grade": "weak", "why": "Ten times too many." }
+                ] },
+                { "label": "Share who drink chai on a typical day", "options": [
+                  { "text": "5%", "value": 0.05, "grade": "weak", "why": "Too low; chai is an everyday drink for many." },
+                  { "text": "40%", "value": 0.4, "grade": "best", "why": "Plausible, allowing for coffee drinkers, children and people who skip it." },
+                  { "text": "100%", "value": 1, "grade": "weak", "why": "Not everyone drinks chai, and children mostly don't." }
+                ] },
+                { "label": "Cups per chai drinker per day", "options": [
+                  { "text": "0.2", "value": 0.2, "grade": "weak", "why": "They drink it daily, so at least one cup." },
+                  { "text": "2", "value": 2, "grade": "best", "why": "Morning and evening chai is common." },
+                  { "text": "10", "value": 10, "grade": "weak", "why": "Too many for an average." }
+                ] }
+              ],
+              "range": [4000000, 30000000],
+              "why": "1.3 crore x 40% x 2 ≈ 1 crore cups a day. People, share, frequency."
+            },
+            {
+              "type": "sort",
+              "prompt": "Which part of the formula is each assumption?",
+              "buckets": ["How many people", "What share", "How often"],
+              "items": [
+                { "text": "Pune has about 70 lakh people", "bucket": 0 },
+                { "text": "30% of them use a ride app", "bucket": 1 },
+                { "text": "Users take 4 rides a month", "bucket": 2 },
+                { "text": "Half of households own a two-wheeler", "bucket": 1 },
+                { "text": "A family shops for groceries weekly", "bucket": 2 }
+              ],
+              "why": "Sorting assumptions into these three slots keeps your structure clean."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why split people into segments, like students, workers and retirees?",
+              "options": [
+                { "text": "Each group behaves differently, so separate assumptions are more accurate", "grade": "best", "why": "Segments make your assumptions easier to defend." },
+                { "text": "It makes the answer longer", "grade": "weak", "why": "The point is accuracy, not length." },
+                { "text": "Interviewers require exactly three segments", "grade": "weak", "why": "Use as many as are useful, often two or three." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Estimate weekly gym visits in a city. Put the structure in order.",
+              "steps": ["Adults in the city", "Share with a gym membership", "Share who actually go each week", "Visits per active member per week"],
+              "why": "People, then narrowing shares, then frequency."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the assumption that breaks the people-share-frequency logic.",
+              "lines": [
+                "Mumbai has about 2 crore people",
+                "About 30% use a food app",
+                "They order about 3 times a month",
+                "And 2 crore restaurants deliver"
+              ],
+              "wrong": 3,
+              "why": "Restaurant count is a supply number. It doesn't belong in a demand calculation."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is \"frequency\" in this formula?",
+              "options": [
+                { "text": "How often each person in the share does the thing, in a set time", "grade": "best", "why": "Always attach a time unit: per day, week or month." },
+                { "text": "How many people there are", "grade": "weak", "why": "That's the population part." },
+                { "text": "The price of the item", "grade": "weak", "why": "Price matters for revenue, not counts." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s10-u1-l3",
+          "title": "Round numbers on purpose",
+          "teach": [
+            "Use round numbers so you can do the maths in your head: 1.4 billion becomes 140 crore, 47% becomes 50%.",
+            "Precision you can't defend adds nothing. Round, say you're rounding, and move on."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "India's population is roughly 140 crore. What should you use in a guesstimate?",
+              "options": [
+                { "text": "140 crore, said out loud as an approximation", "grade": "best", "why": "Easy to calculate with, and close enough." },
+                { "text": "The exact census figure to the last digit", "grade": "weak", "why": "You won't know it, and it doesn't change the answer." },
+                { "text": "10 crore to keep it simple", "grade": "weak", "why": "Simple, but wrong by more than 10 times." }
+              ]
+            },
+            {
+              "type": "estimate",
+              "prompt": "Estimate weddings in India each year. Tip: people born each year is roughly population ÷ life expectancy.",
+              "unit": "weddings a year",
+              "steps": [
+                { "label": "People reaching marrying age each year (about 140 crore ÷ 70 years)", "options": [
+                  { "text": "20 lakh", "value": 2000000, "grade": "weak", "why": "That's ten times too few." },
+                  { "text": "2 crore", "value": 20000000, "grade": "best", "why": "140 crore ÷ 70 ≈ 2 crore people per year of age." },
+                  { "text": "20 crore", "value": 200000000, "grade": "weak", "why": "Ten times too many." }
+                ] },
+                { "label": "Share who marry", "options": [
+                  { "text": "30%", "value": 0.3, "grade": "weak", "why": "Marriage is very common in India; this is too low." },
+                  { "text": "90%", "value": 0.9, "grade": "best", "why": "Most people marry at some point." }
+                ] },
+                { "label": "People per wedding", "options": [
+                  { "text": "÷ 2 (two people per wedding)", "value": 0.5, "grade": "best", "why": "Each wedding involves two people, so divide by 2." },
+                  { "text": "x 2", "value": 2, "grade": "weak", "why": "That double-counts in the wrong direction." }
+                ] }
+              ],
+              "range": [5000000, 15000000],
+              "why": "2 crore x 90% ÷ 2 ≈ 90 lakh weddings a year. Rounding made each step easy."
+            },
+            {
+              "type": "sort",
+              "prompt": "Good rounding or bad rounding?",
+              "buckets": ["Good rounding", "Bad rounding"],
+              "items": [
+                { "text": "47% → 50%", "bucket": 0 },
+                { "text": "1.32 crore → 1.3 crore", "bucket": 0 },
+                { "text": "8% → 50%", "bucket": 1 },
+                { "text": "29 days → 30 days", "bucket": 0 }
+              ],
+              "why": "Round to make maths easy without changing the answer much."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why say \"I'm rounding to 50%\" out loud?",
+              "options": [
+                { "text": "It shows the interviewer you know it's an approximation", "grade": "best", "why": "Transparency makes your reasoning easy to follow." },
+                { "text": "It wastes time", "grade": "weak", "why": "It takes two seconds and builds trust." },
+                { "text": "It sounds confident", "grade": "okay", "why": "True, but the main reason is clarity." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line with false precision.",
+              "lines": [
+                "About 140 crore people",
+                "Roughly half are adults",
+                "About 30% shop online",
+                "So exactly 21,03,47,812 online shoppers"
+              ],
+              "wrong": 3,
+              "why": "Rough inputs can't produce an exact output. Say \"about 21 crore\"."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is 1.3 crore x 25%?",
+              "options": [
+                { "text": "About 32 lakh", "grade": "best", "why": "A quarter of 1.3 crore is 0.325 crore, which is 32.5 lakh." },
+                { "text": "About 3.2 crore", "grade": "weak", "why": "That's 10 times too high." },
+                { "text": "About 3.2 lakh", "grade": "weak", "why": "That's 10 times too low." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s10-u1-l4",
+          "title": "Say every assumption",
+          "teach": [
+            "Interviewers can only follow and credit what you say out loud. State each assumption and a one-line reason.",
+            "If an interviewer questions an assumption, adjust it calmly. That's part of the test."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which is the best way to state an assumption?",
+              "options": [
+                { "text": "\"I'll assume 25% use food apps, since many are young working adults but children and elders mostly don't\"", "grade": "best", "why": "Number plus reason. Easy to follow and to challenge." },
+                { "text": "\"25%\"", "grade": "okay", "why": "Clear number, but no reason." },
+                { "text": "Write it silently and only say the final answer", "grade": "weak", "why": "The interviewer can't see your thinking." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "The interviewer says \"25% seems high.\" What should you do?",
+              "options": [
+                { "text": "Consider it, adjust if fair (say to 15%), and recalculate", "grade": "best", "why": "Being open to challenge is a sign of good judgment." },
+                { "text": "Insist you're right", "grade": "weak", "why": "Defensiveness looks worse than a wrong assumption." },
+                { "text": "Start again from scratch", "grade": "weak", "why": "Only the one assumption needs changing." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Handle a challenged assumption. Put the steps in order.",
+              "steps": ["Thank them and think about the point", "Agree on a new value or explain your reason", "Recalculate the affected step", "Say how the final answer changed"],
+              "why": "Calm, open, quick to update."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that's missing its reason.",
+              "lines": [
+                "1.3 crore people, a round figure for Bengaluru",
+                "25% order food, since many are young professionals",
+                "3 orders a month, mixing light and heavy users",
+                "And then multiply by 4"
+              ],
+              "wrong": 3,
+              "why": "Multiply by 4 why? Every step needs a stated reason, or the interviewer can't follow."
+            },
+            {
+              "type": "estimate",
+              "prompt": "Estimate how many bike taxi rides happen in a city of 1 crore people each day.",
+              "unit": "rides a day",
+              "steps": [
+                { "label": "People in the city", "options": [
+                  { "text": "1 crore", "value": 10000000, "grade": "best", "why": "Given in the question." },
+                  { "text": "10 crore", "value": 100000000, "grade": "weak", "why": "The question says 1 crore." }
+                ] },
+                { "label": "Share who use bike taxis in a typical week", "options": [
+                  { "text": "0.5%", "value": 0.005, "grade": "weak", "why": "Too low for a city with popular bike taxi apps." },
+                  { "text": "5%", "value": 0.05, "grade": "best", "why": "A plausible share of commuters and students." },
+                  { "text": "60%", "value": 0.6, "grade": "weak", "why": "Most people walk, drive, or use buses and metro." }
+                ] },
+                { "label": "Rides per user per week", "options": [
+                  { "text": "3", "value": 3, "grade": "best", "why": "A few rides a week, like some commutes." },
+                  { "text": "30", "value": 30, "grade": "weak", "why": "That's over 4 rides a day for every user." }
+                ] },
+                { "label": "Turn weekly into daily", "options": [
+                  { "text": "÷ 7", "value": 0.142857, "grade": "best", "why": "Seven days in a week." },
+                  { "text": "÷ 30", "value": 0.0333333, "grade": "weak", "why": "That converts monthly numbers, not weekly ones." }
+                ] }
+              ],
+              "range": [80000, 600000],
+              "why": "1 crore x 5% x 3 ÷ 7 ≈ 2 lakh rides a day. Each step had a reason you could say out loud."
+            },
+            {
+              "type": "pick",
+              "prompt": "Should you write your structure down during a guesstimate?",
+              "options": [
+                { "text": "Yes, on paper or a whiteboard, so both of you can follow it", "grade": "best", "why": "A visible structure stops you losing track and helps the interviewer." },
+                { "text": "No, do it all in your head", "grade": "weak", "why": "Mistakes are easy and hard to explain." },
+                { "text": "Only the final answer", "grade": "weak", "why": "The steps are what get scored." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s10-u1-l5",
+          "title": "Indian numbers worth knowing",
+          "teach": [
+            "A few anchor numbers make every guesstimate easier: India has about 140 crore people; big metros have roughly 1 to 2 crore each.",
+            "Some numbers vary a lot by source. When they do, pick a round figure, say it's an assumption, and move on."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Roughly how many people live in India?",
+              "options": [
+                { "text": "About 140 crore", "grade": "best", "why": "A safe round anchor for any India-wide estimate." },
+                { "text": "About 14 crore", "grade": "weak", "why": "Ten times too low." },
+                { "text": "About 1,400 crore", "grade": "weak", "why": "That's more than the world's population." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Sources put India's smartphone users anywhere from about 69 crore to 100 crore. What should you do in an interview?",
+              "options": [
+                { "text": "Pick a round figure like 70 crore, say it's an assumption, and continue", "grade": "best", "why": "When sources disagree, a stated, reasonable assumption is enough." },
+                { "text": "Refuse to continue without the exact figure", "grade": "weak", "why": "Guesstimates are about working without exact data." },
+                { "text": "Use 140 crore, everyone has a phone", "grade": "weak", "why": "Children and many others don't have smartphones." }
+              ]
+            },
+            {
+              "type": "estimate",
+              "prompt": "Estimate UPI payments made in India on a typical day.",
+              "unit": "payments a day",
+              "steps": [
+                { "label": "People who use UPI regularly", "options": [
+                  { "text": "4 crore", "value": 40000000, "grade": "weak", "why": "Far too low; UPI is used across cities and towns." },
+                  { "text": "40 crore", "value": 400000000, "grade": "best", "why": "A reasonable round assumption for regular UPI users." },
+                  { "text": "140 crore", "value": 1400000000, "grade": "weak", "why": "That's the whole population, including children." }
+                ] },
+                { "label": "Payments per user per day", "options": [
+                  { "text": "0.2", "value": 0.2, "grade": "weak", "why": "Regular users pay more often than once in five days." },
+                  { "text": "2", "value": 2, "grade": "best", "why": "Small daily payments like chai, groceries and auto rides add up." },
+                  { "text": "20", "value": 20, "grade": "weak", "why": "Too many for an average user." }
+                ] }
+              ],
+              "range": [400000000, 1600000000],
+              "why": "40 crore x 2 ≈ 80 crore a day. For reference, NPCI reported about 82 crore UPI payments a day in November 2026, so this structure lands close."
+            },
+            {
+              "type": "sort",
+              "prompt": "Rough anchor figure or too precise to need?",
+              "buckets": ["Useful anchor", "Don't need to memorise"],
+              "items": [
+                { "text": "India: about 140 crore people", "bucket": 0 },
+                { "text": "A big metro: roughly 1 to 2 crore people", "bucket": 0 },
+                { "text": "The exact population of every district", "bucket": 1 },
+                { "text": "About 30 days in a month, 52 weeks in a year", "bucket": 0 }
+              ],
+              "why": "A handful of round anchors covers most questions."
+            },
+            {
+              "type": "pick",
+              "prompt": "How can you sense-check an estimate using UPI's scale?",
+              "options": [
+                { "text": "If your estimate of one app's daily payments is bigger than all of UPI's, it's wrong", "grade": "best", "why": "Known totals are great upper limits for your estimates." },
+                { "text": "You can't", "grade": "weak", "why": "Known totals are useful ceilings." },
+                { "text": "Always copy UPI's number", "grade": "weak", "why": "Use it as a check, not an answer to a different question." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the anchor that is badly off.",
+              "lines": [
+                "India: about 140 crore people",
+                "A month: about 30 days",
+                "A year: about 52 weeks",
+                "Bengaluru: about 50 crore people"
+              ],
+              "wrong": 3,
+              "why": "Bengaluru has over a crore people, not 50 crore. That's a third of India."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10-u2",
+      "lessons": [
+        {
+          "id": "s10-u2-l1",
+          "title": "Top-down from population",
+          "teach": [
+            "Top-down starts with a big known number, usually population, and narrows it with shares until you reach the group you need.",
+            "It's quick and works well for consumer products."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Top-down: estimate people in India who'd use a premium music app. Put the steps in order.",
+              "steps": ["India's population", "Share with smartphones", "Share who stream music", "Share willing to pay for premium"],
+              "why": "Each step narrows the group. Top-down always flows from big to small."
+            },
+            {
+              "type": "estimate",
+              "prompt": "Estimate paying subscribers for a premium music app in India.",
+              "unit": "paying subscribers",
+              "steps": [
+                { "label": "Smartphone users in India", "options": [
+                  { "text": "70 crore", "value": 700000000, "grade": "best", "why": "A reasonable round assumption." },
+                  { "text": "140 crore", "value": 1400000000, "grade": "weak", "why": "That's everyone, including people without smartphones." }
+                ] },
+                { "label": "Share who stream music on their phone", "options": [
+                  { "text": "5%", "value": 0.05, "grade": "weak", "why": "Too low; music streaming is very common." },
+                  { "text": "40%", "value": 0.4, "grade": "best", "why": "Plausible, given free streaming options." },
+                  { "text": "100%", "value": 1, "grade": "weak", "why": "Not every smartphone user streams music." }
+                ] },
+                { "label": "Share of streamers who pay", "options": [
+                  { "text": "3%", "value": 0.03, "grade": "best", "why": "Free tiers mean only a small share pay." },
+                  { "text": "50%", "value": 0.5, "grade": "weak", "why": "Far too high when free options exist." }
+                ] }
+              ],
+              "range": [3000000, 20000000],
+              "why": "70 crore x 40% x 3% ≈ 84 lakh paying subscribers across all apps. Narrowing step by step keeps it believable."
+            },
+            {
+              "type": "pick",
+              "prompt": "When is top-down a good choice?",
+              "options": [
+                { "text": "When the product is used by a share of a large, known population", "grade": "best", "why": "Consumer apps fit well." },
+                { "text": "When you know the exact number of stores or machines", "grade": "weak", "why": "Then bottom-up is often better." },
+                { "text": "Never", "grade": "weak", "why": "It's one of the two core methods." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the step that widens instead of narrowing.",
+              "lines": [
+                "India: 140 crore people",
+                "Adults: about 100 crore",
+                "Adults in cities: about 35 crore",
+                "City adults who own cars: about 200 crore"
+              ],
+              "wrong": 3,
+              "why": "A subset can't be bigger than the group it came from."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is the main risk of top-down?",
+              "options": [
+                { "text": "Small errors in each share multiply into a big error", "grade": "best", "why": "Two shares each 2x too high make the answer 4x too high. Cross-check if you can." },
+                { "text": "It's too slow", "grade": "weak", "why": "It's usually fast." },
+                { "text": "It needs exact data", "grade": "weak", "why": "It works with assumptions." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Narrowing share or frequency?",
+              "buckets": ["Narrowing share", "Frequency"],
+              "items": [
+                { "text": "Share of adults with a bank account", "bucket": 0 },
+                { "text": "Payments per user per day", "bucket": 1 },
+                { "text": "Share who live in cities", "bucket": 0 },
+                { "text": "Orders per user per month", "bucket": 1 }
+              ],
+              "why": "Shares narrow the group; frequency multiplies what each person does."
+            }
+          ]
+        },
+        {
+          "id": "s10-u2-l2",
+          "title": "Bottom-up from supply",
+          "teach": [
+            "Bottom-up starts from something you can count on the supply side: stores, riders, seats, machines. Then multiply by how much each one handles.",
+            "It's often more grounded for businesses with physical capacity."
+          ],
+          "cards": [
+            {
+              "type": "estimate",
+              "prompt": "Bottom-up: estimate daily quick-commerce orders in a big city.",
+              "unit": "orders a day",
+              "steps": [
+                { "label": "Dark stores across all apps in the city", "options": [
+                  { "text": "10", "value": 10, "grade": "weak", "why": "Too few to cover a big city with fast delivery." },
+                  { "text": "300", "value": 300, "grade": "best", "why": "Several apps, each with stores every few kilometres." },
+                  { "text": "30,000", "value": 30000, "grade": "weak", "why": "That would be a store on almost every street." }
+                ] },
+                { "label": "Orders per store per day", "options": [
+                  { "text": "50", "value": 50, "grade": "weak", "why": "Too few to keep a store running." },
+                  { "text": "1,000", "value": 1000, "grade": "best", "why": "Plausible for a busy urban store over a full day." },
+                  { "text": "1 lakh", "value": 100000, "grade": "weak", "why": "No single store could pick and pack that many." }
+                ] }
+              ],
+              "range": [100000, 1000000],
+              "why": "300 stores x 1,000 orders ≈ 3 lakh orders a day. Supply capacity sets a natural limit."
+            },
+            {
+              "type": "sort",
+              "prompt": "Top-down or bottom-up starting point?",
+              "buckets": ["Top-down start", "Bottom-up start"],
+              "items": [
+                { "text": "Population of Delhi", "bucket": 0 },
+                { "text": "Number of petrol pumps in a city", "bucket": 1 },
+                { "text": "Smartphone users in India", "bucket": 0 },
+                { "text": "Seats in a cinema chain", "bucket": 1 },
+                { "text": "Delivery riders on an app", "bucket": 1 }
+              ],
+              "why": "Top-down starts from people; bottom-up starts from supply units."
+            },
+            {
+              "type": "pick",
+              "prompt": "Estimate daily rides by counting drivers. Which structure is bottom-up?",
+              "options": [
+                { "text": "Active drivers x rides per driver per day", "grade": "best", "why": "Starts from supply and multiplies by capacity." },
+                { "text": "Population x share who ride x rides per user", "grade": "okay", "why": "That's top-down. Valid, but a different method." },
+                { "text": "Number of cars sold this year", "grade": "weak", "why": "Not linked to ride-app trips." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Bottom-up: estimate cinema tickets sold in a city per week. Put the steps in order.",
+              "steps": ["Number of screens", "Shows per screen per day", "Average seats filled per show", "x 7 days"],
+              "why": "Units, usage per unit, fill rate, time."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the capacity assumption that's impossible.",
+              "lines": [
+                "A delivery rider does about 20 orders a day",
+                "A dark store handles about 1,000 orders a day",
+                "A cinema screen runs about 4 shows a day",
+                "A barber gives 500 haircuts a day"
+              ],
+              "wrong": 3,
+              "why": "500 haircuts in a day is about one a minute for 8 hours. Check capacity against time."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why can bottom-up catch top-down mistakes?",
+              "options": [
+                { "text": "Physical capacity limits what's possible, so it exposes estimates that are too high", "grade": "best", "why": "If demand needs more riders than exist, demand is overestimated." },
+                { "text": "It's always exact", "grade": "weak", "why": "It uses assumptions too." },
+                { "text": "It can't", "grade": "weak", "why": "Cross-checking methods is a strong habit." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s10-u2-l3",
+          "title": "Cross-check both ways",
+          "teach": [
+            "The strongest answers estimate the same thing two ways, top-down and bottom-up, and compare.",
+            "If the two land within a factor of two or three, you can be fairly confident. If not, find which assumption is off."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Top-down gives 3 lakh orders a day; bottom-up gives 2.5 lakh. What should you say?",
+              "options": [
+                { "text": "They agree closely, so about 3 lakh is a confident estimate", "grade": "best", "why": "Two methods landing close together build confidence." },
+                { "text": "One must be wrong", "grade": "weak", "why": "Close agreement is a good sign." },
+                { "text": "Add them to get 5.5 lakh", "grade": "weak", "why": "They estimate the same thing. Don't add them." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Top-down gives 30 lakh rides a day; bottom-up from drivers gives 3 lakh. What next?",
+              "options": [
+                { "text": "Find the assumption that's off, like share of users or rides per driver", "grade": "best", "why": "A 10x gap means at least one assumption is badly wrong." },
+                { "text": "Pick the bigger number", "grade": "weak", "why": "Choosing without checking is guessing." },
+                { "text": "Average them", "grade": "okay", "why": "Better than nothing, but find the error first." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Cross-check an estimate. Put the steps in order.",
+              "steps": ["Estimate top-down from people", "Estimate bottom-up from supply", "Compare the two", "Investigate any big gap and settle on a number"],
+              "why": "Two independent routes, then reconcile."
+            },
+            {
+              "type": "estimate",
+              "prompt": "Bottom-up check on bike taxi rides: estimate rides in a city of 1 crore people from the driver side.",
+              "unit": "rides a day",
+              "steps": [
+                { "label": "Active bike taxi captains on a typical day", "options": [
+                  { "text": "500", "value": 500, "grade": "weak", "why": "Far too few for a big city." },
+                  { "text": "15,000", "value": 15000, "grade": "best", "why": "Plausible across apps, many part-time." },
+                  { "text": "10 lakh", "value": 1000000, "grade": "weak", "why": "That would be one in ten people in the city." }
+                ] },
+                { "label": "Rides per captain per day", "options": [
+                  { "text": "1", "value": 1, "grade": "weak", "why": "Captains need many rides a day to earn." },
+                  { "text": "12", "value": 12, "grade": "best", "why": "Plausible for a mix of full-time and part-time captains." },
+                  { "text": "200", "value": 200, "grade": "weak", "why": "Impossible in a day." }
+                ] }
+              ],
+              "range": [80000, 600000],
+              "why": "15,000 x 12 ≈ 1.8 lakh rides a day, close to the top-down estimate of about 2 lakh from earlier. The two methods agree."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the wrong conclusion.",
+              "lines": [
+                "Top-down: about 2 lakh rides a day",
+                "Bottom-up: about 1.8 lakh rides a day",
+                "They're close, so about 2 lakh is reasonable",
+                "So the real number must be exactly 1.9 lakh"
+              ],
+              "wrong": 3,
+              "why": "Close agreement builds confidence, not exactness. Keep it rounded."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do interviewers love a cross-check?",
+              "options": [
+                { "text": "It shows you test your own answer instead of trusting the first number", "grade": "best", "why": "Self-checking is a sign of good judgment." },
+                { "text": "It makes the answer longer", "grade": "weak", "why": "Only if it adds confidence." },
+                { "text": "It's required", "grade": "weak", "why": "It's optional, but impressive." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s10-u2-l4",
+          "title": "Market size: TAM, SAM, SOM",
+          "teach": [
+            "TAM is the total market if everyone who could buy did. SAM is the part you can actually serve. SOM is the share you can realistically win soon.",
+            "Investors and leaders want all three, because TAM alone always looks huge."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "TAM, SAM or SOM? (An online test-prep app for Class 12)",
+              "buckets": ["TAM", "SAM", "SOM"],
+              "items": [
+                { "text": "All Class 12 students in India", "bucket": 0 },
+                { "text": "Those with a smartphone who prepare in English or Hindi", "bucket": 1 },
+                { "text": "The share we can win in 2 years with our budget", "bucket": 2 }
+              ],
+              "why": "Total, then reachable, then realistically winnable."
+            },
+            {
+              "type": "estimate",
+              "prompt": "Estimate the yearly market for paid online test prep among Class 12 students (practice scenario).",
+              "unit": "rupees a year",
+              "steps": [
+                { "label": "Class 12 students in India", "options": [
+                  { "text": "15 lakh", "value": 1500000, "grade": "weak", "why": "Too low for all boards across India." },
+                  { "text": "1.5 crore", "value": 15000000, "grade": "best", "why": "A reasonable round assumption across all boards." },
+                  { "text": "15 crore", "value": 150000000, "grade": "weak", "why": "That's about one in ten Indians." }
+                ] },
+                { "label": "Share who'd pay for online prep", "options": [
+                  { "text": "10%", "value": 0.1, "grade": "best", "why": "Many use free content; a minority pay." },
+                  { "text": "80%", "value": 0.8, "grade": "weak", "why": "Too high given cost and free alternatives." }
+                ] },
+                { "label": "Spend per paying student per year", "options": [
+                  { "text": "₹50", "value": 50, "grade": "weak", "why": "Too low for a paid course." },
+                  { "text": "₹5,000", "value": 5000, "grade": "best", "why": "Plausible for an affordable online course." },
+                  { "text": "₹5 lakh", "value": 500000, "grade": "weak", "why": "That's more than many families earn in a year." }
+                ] }
+              ],
+              "range": [3000000000, 20000000000],
+              "why": "1.5 crore x 10% x ₹5,000 ≈ ₹750 crore a year. This is closer to SAM than TAM, because it only counts students likely to pay."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is TAM alone a weak argument?",
+              "options": [
+                { "text": "It's always huge and ignores who you can reach and win", "grade": "best", "why": "SAM and SOM make the case believable." },
+                { "text": "It's always wrong", "grade": "weak", "why": "It's useful context, just not enough." },
+                { "text": "Investors don't care about market size", "grade": "weak", "why": "They care a lot, but realistically." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the unrealistic SOM.",
+              "lines": [
+                "TAM: all small shops in India",
+                "SAM: shops in our 10 launch cities with smartphones",
+                "SOM: 5% of SAM in two years",
+                "SOM: 100% of TAM in year one"
+              ],
+              "wrong": 3,
+              "why": "No new product wins the entire market in its first year."
+            },
+            {
+              "type": "order",
+              "prompt": "Put these in order from largest to smallest.",
+              "steps": ["TAM", "SAM", "SOM"],
+              "why": "Each is a subset of the one before."
+            },
+            {
+              "type": "pick",
+              "prompt": "A PM uses market sizing mainly to:",
+              "options": [
+                { "text": "Decide whether an opportunity is big enough to be worth building for", "grade": "best", "why": "Sizing helps prioritise where to invest effort." },
+                { "text": "Impress people with big numbers", "grade": "weak", "why": "Inflated sizing damages trust." },
+                { "text": "Set the product's price", "grade": "okay", "why": "It can inform pricing, but its main use is choosing opportunities." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s10-u2-l5",
+          "title": "Revenue estimates",
+          "teach": [
+            "Revenue estimates add money to the structure: users x share who pay x price, or orders x revenue per order.",
+            "This is the KPI tree's revenue equation, filled in with assumptions."
+          ],
+          "cards": [
+            {
+              "type": "estimate",
+              "prompt": "Estimate yearly subscription revenue for an app with 1 crore monthly users (practice scenario).",
+              "unit": "rupees a year",
+              "steps": [
+                { "label": "Monthly active users", "options": [
+                  { "text": "1 crore", "value": 10000000, "grade": "best", "why": "Given in the question." },
+                  { "text": "10 crore", "value": 100000000, "grade": "weak", "why": "The question says 1 crore." }
+                ] },
+                { "label": "Share who pay", "options": [
+                  { "text": "3%", "value": 0.03, "grade": "best", "why": "A typical share for freemium apps." },
+                  { "text": "60%", "value": 0.6, "grade": "weak", "why": "Far too high for a freemium app." }
+                ] },
+                { "label": "Price per paying user per year", "options": [
+                  { "text": "₹12", "value": 12, "grade": "weak", "why": "Too low for a subscription." },
+                  { "text": "₹1,200", "value": 1200, "grade": "best", "why": "About ₹100 a month, a common price point in India." },
+                  { "text": "₹1,20,000", "value": 120000, "grade": "weak", "why": "Far too expensive for a consumer app." }
+                ] }
+              ],
+              "range": [150000000, 900000000],
+              "why": "1 crore x 3% x ₹1,200 ≈ ₹36 crore a year. Users, conversion, price."
+            },
+            {
+              "type": "sort",
+              "prompt": "Which revenue formula fits each business?",
+              "buckets": ["Orders x revenue per order", "Subscribers x price"],
+              "items": [
+                { "text": "Food delivery app", "bucket": 0 },
+                { "text": "Video streaming app", "bucket": 1 },
+                { "text": "Quick-commerce app", "bucket": 0 },
+                { "text": "Paid learning app", "bucket": 1 }
+              ],
+              "why": "Use the business model's revenue equation, just like in a KPI tree."
+            },
+            {
+              "type": "pick",
+              "prompt": "A food app earns about ₹40 per order in commission and fees. With 3 lakh orders a day, what is daily revenue?",
+              "options": [
+                { "text": "About ₹1.2 crore", "grade": "best", "why": "3 lakh x ₹40 = ₹1.2 crore." },
+                { "text": "About ₹12 crore", "grade": "weak", "why": "That's 10 times too high." },
+                { "text": "About ₹12 lakh", "grade": "weak", "why": "That's 10 times too low." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the mistake in this revenue estimate.",
+              "lines": [
+                "3 lakh orders a day",
+                "₹40 revenue per order",
+                "So ₹1.2 crore a day",
+                "x 12 months = ₹14.4 crore a year"
+              ],
+              "wrong": 3,
+              "why": "Daily revenue needs x 365 days, not x 12. That's about ₹440 crore a year."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is \"revenue per order\" usually much smaller than \"order value\" for a marketplace?",
+              "options": [
+                { "text": "The marketplace keeps only its commission and fees; the rest goes to restaurants or sellers", "grade": "best", "why": "Gross order value isn't the company's revenue." },
+                { "text": "They're the same", "grade": "weak", "why": "Marketplaces pass most of the money to partners." },
+                { "text": "Taxes take all of it", "grade": "weak", "why": "The partner's share is the main difference." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Build a revenue estimate. Put the steps in order.",
+              "steps": ["Pick the business model's revenue equation", "Estimate the volume (users or orders)", "Estimate the money per unit", "Multiply and convert to the right time period"],
+              "why": "Model, volume, value, time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10-u3",
+      "lessons": [
+        {
+          "id": "s10-u3-l1",
+          "title": "The smell test",
+          "teach": [
+            "Before giving your final answer, ask: does this number make sense? Compare it with things you know, like the population or a known total.",
+            "A quick smell test catches most big mistakes, usually a slipped zero."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Your estimate says Pune has 5 crore food orders a day. What's wrong?",
+              "options": [
+                { "text": "That's several orders per person in the city every day, which isn't believable", "grade": "best", "why": "Compare with the population. Pune has well under 1 crore people." },
+                { "text": "Nothing", "grade": "weak", "why": "It fails a basic comparison with the population." },
+                { "text": "It's too low", "grade": "weak", "why": "It's far too high." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Passes the smell test or fails it?",
+              "buckets": ["Passes", "Fails"],
+              "items": [
+                { "text": "About 1 crore chai cups a day in a city of 1.3 crore", "bucket": 0 },
+                { "text": "200 crore smartphone users in India", "bucket": 1 },
+                { "text": "About 3 lakh food orders a day in Bengaluru", "bucket": 0 },
+                { "text": "One app making 500 crore UPI payments a day", "bucket": 1 }
+              ],
+              "why": "Compare with population and known totals. Anything bigger than the whole is wrong."
+            },
+            {
+              "type": "order",
+              "prompt": "Sense-check your answer. Put the steps in order.",
+              "steps": ["Compare with the population or a known total", "Check the per-person number makes sense", "Re-check units and zeros", "Adjust the step that's off"],
+              "why": "Big comparisons first, then the details."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is the most common guesstimate error?",
+              "options": [
+                { "text": "Losing or adding a zero, especially with lakh and crore", "grade": "best", "why": "1 crore = 100 lakh. Write numbers down to avoid slips." },
+                { "text": "Choosing the wrong city", "grade": "weak", "why": "Rare if you clarified the question." },
+                { "text": "Rounding", "grade": "weak", "why": "Sensible rounding is fine." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the result that fails the smell test.",
+              "lines": [
+                "About 90 lakh weddings a year in India",
+                "About 80 crore UPI payments a day",
+                "About 84 lakh music subscribers",
+                "About 50 crore cinema tickets sold in Pune per day"
+              ],
+              "wrong": 3,
+              "why": "That's dozens of tickets per person in Pune every day."
+            },
+            {
+              "type": "pick",
+              "prompt": "Converting per person: 3 lakh orders a day in a city of 1.3 crore is about how many orders per person per day?",
+              "options": [
+                { "text": "About 0.02, roughly one order every 40 days per person", "grade": "best", "why": "3 lakh ÷ 1.3 crore ≈ 0.023. Spread across everyone, that's believable." },
+                { "text": "About 2", "grade": "weak", "why": "That would be 2.6 crore orders a day." },
+                { "text": "About 20", "grade": "weak", "why": "That would be 26 crore orders a day, far beyond the city." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s10-u3-l2",
+          "title": "Which assumption matters most?",
+          "teach": [
+            "Some assumptions swing the answer a lot; others barely matter. This is called sensitivity.",
+            "Spend your time defending the assumption with the biggest effect, and say so out loud."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "In people x share x frequency, the share could be 10% or 40%; frequency could be 2.5 or 3. Which matters more?",
+              "options": [
+                { "text": "The share: it can change the answer 4x, while frequency changes it by about 20%", "grade": "best", "why": "Focus your reasoning where the uncertainty is biggest." },
+                { "text": "Frequency", "grade": "weak", "why": "2.5 vs 3 is a small swing." },
+                { "text": "They matter equally", "grade": "weak", "why": "The ranges are very different." }
+              ]
+            },
+            {
+              "type": "estimate",
+              "prompt": "Estimate smartphones sold in India each year.",
+              "unit": "phones a year",
+              "steps": [
+                { "label": "Smartphone users in India", "options": [
+                  { "text": "10 crore", "value": 100000000, "grade": "weak", "why": "Far too low for India's smartphone base." },
+                  { "text": "70 crore", "value": 700000000, "grade": "best", "why": "A reasonable round assumption, given sources vary." },
+                  { "text": "140 crore", "value": 1400000000, "grade": "weak", "why": "That's the whole population." }
+                ] },
+                { "label": "How often people replace their phone", "options": [
+                  { "text": "Every year", "value": 1, "grade": "weak", "why": "Most people keep a phone longer than a year." },
+                  { "text": "Every 4 years", "value": 0.25, "grade": "best", "why": "A common replacement cycle, especially outside big cities." },
+                  { "text": "Every 20 years", "value": 0.05, "grade": "weak", "why": "Phones don't last that long." }
+                ] }
+              ],
+              "range": [100000000, 300000000],
+              "why": "70 crore ÷ 4 ≈ 17.5 crore phones a year. The replacement cycle is the most sensitive assumption: every 3 years gives 23 crore, every 5 gives 14 crore."
+            },
+            {
+              "type": "sort",
+              "prompt": "Highly sensitive assumption or minor?",
+              "buckets": ["Highly sensitive", "Minor"],
+              "items": [
+                { "text": "Share of people who'd pay (could be 2% or 20%)", "bucket": 0 },
+                { "text": "Days in a month (29, 30 or 31)", "bucket": 1 },
+                { "text": "Replacement cycle (1 year or 5 years)", "bucket": 0 },
+                { "text": "Rounding population from 1.32 to 1.3 crore", "bucket": 1 }
+              ],
+              "why": "Assumptions with wide plausible ranges drive the answer."
+            },
+            {
+              "type": "pick",
+              "prompt": "How should you mention sensitivity in an interview?",
+              "options": [
+                { "text": "\"The biggest uncertainty is the paying share; if it's 5% instead of 3%, the answer rises by two-thirds\"", "grade": "best", "why": "Shows you know which assumption matters and by how much." },
+                { "text": "Don't mention it", "grade": "weak", "why": "It's a strong, senior-sounding point." },
+                { "text": "Say every assumption is uncertain", "grade": "okay", "why": "True, but name the one that matters most." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the effort spent in the wrong place.",
+              "lines": [
+                "Two minutes debating whether a month has 30 or 31 days",
+                "Explaining why the paying share is 3%",
+                "Checking the population figure is in the right range",
+                "Cross-checking with a bottom-up estimate"
+              ],
+              "wrong": 0,
+              "why": "30 vs 31 days barely changes anything. Spend time on the big uncertainties."
+            },
+            {
+              "type": "order",
+              "prompt": "Handle sensitivity. Put the steps in order.",
+              "steps": ["Finish the first estimate", "Find the assumption with the widest plausible range", "Show the answer at the low and high end of it", "Give a range and your best single number"],
+              "why": "A range plus a best guess is a mature answer."
+            }
+          ]
+        },
+        {
+          "id": "s10-u3-l3",
+          "title": "From estimate to growth levers",
+          "teach": [
+            "Interviewers often follow up: \"How would you grow this number?\" Your structure already holds the answer: each assumption is a lever.",
+            "Pick the lever with the most room to move and the most realistic path to moving it."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Orders = people x share who order x orders per month. Share is 25%, frequency is 3. Which lever might have more room?",
+              "options": [
+                { "text": "Either could; compare which is cheaper to move, like raising frequency for existing users", "grade": "best", "why": "Existing users are often cheaper to grow than new ones, but check both." },
+                { "text": "Population", "grade": "weak", "why": "A company can't change how many people live in a city." },
+                { "text": "Days in a month", "grade": "weak", "why": "The calendar isn't something you can change." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which lever does each idea pull? (Food delivery)",
+              "buckets": ["More people ordering (share)", "More orders per person (frequency)", "More money per order"],
+              "items": [
+                { "text": "First-order discount for new users", "bucket": 0 },
+                { "text": "Membership with free delivery", "bucket": 1 },
+                { "text": "Suggesting a dessert at checkout", "bucket": 2 },
+                { "text": "Launching in a new area", "bucket": 0 },
+                { "text": "One-tap reorder of past meals", "bucket": 1 }
+              ],
+              "why": "Each idea maps to one assumption in your structure."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the lever a product team can't pull.",
+              "lines": [
+                "Share of users who order (better onboarding)",
+                "Orders per user (reorder and membership)",
+                "Revenue per order (add-ons)",
+                "Number of people living in Bengaluru"
+              ],
+              "wrong": 3,
+              "why": "Population isn't something a product can change."
+            },
+            {
+              "type": "order",
+              "prompt": "Answer \"How would you grow this by 20%?\" Put the steps in order.",
+              "steps": ["Recall the structure of your estimate", "List each assumption as a lever", "Pick the one with most room and the clearest path", "Suggest one or two ideas and how you'd measure them"],
+              "why": "Your estimate becomes the map for growth ideas."
+            },
+            {
+              "type": "pick",
+              "prompt": "How do you grow orders by 20% using only frequency?",
+              "options": [
+                { "text": "Raise average orders per user from 3 to 3.6 a month", "grade": "best", "why": "A 20% rise in one multiplied factor lifts the total 20%." },
+                { "text": "Raise it from 3 to 23", "grade": "weak", "why": "That's over 7 times, not 20%." },
+                { "text": "Add 20 orders to the total", "grade": "weak", "why": "20% means multiplying by 1.2." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does this impress interviewers?",
+              "options": [
+                { "text": "It connects estimation to real product decisions", "grade": "best", "why": "It shows you can move from numbers to action." },
+                { "text": "It shows off maths", "grade": "weak", "why": "The maths is simple; the link is what matters." },
+                { "text": "It doesn't", "grade": "weak", "why": "It's a common and valued follow-up." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s10-u3-l4",
+          "title": "A full timed estimate",
+          "teach": [
+            "In interviews you'll have about 5 to 10 minutes. Practise the full flow until it feels automatic: clarify, structure, assume, calculate, check, then levers.",
+            "Speak as you go. Silence makes it hard for the interviewer to give you credit."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put the full guesstimate flow in order.",
+              "steps": ["Clarify what's counted", "Choose top-down or bottom-up and lay out the structure", "State assumptions with reasons", "Calculate with round numbers", "Sense-check and give levers"],
+              "why": "This order works for almost any guesstimate."
+            },
+            {
+              "type": "estimate",
+              "prompt": "Timed practice: estimate cars that use one busy highway toll plaza in a day.",
+              "unit": "vehicles a day",
+              "steps": [
+                { "label": "Toll lanes in total, both directions", "options": [
+                  { "text": "2", "value": 2, "grade": "weak", "why": "Busy plazas have many more lanes than one each way." },
+                  { "text": "16", "value": 16, "grade": "best", "why": "Plausible for a busy highway: about 8 lanes each way." },
+                  { "text": "1,000", "value": 1000, "grade": "weak", "why": "No plaza has that many lanes." }
+                ] },
+                { "label": "Vehicles per lane per hour (with FASTag)", "options": [
+                  { "text": "10", "value": 10, "grade": "weak", "why": "Too few for an electronic toll lane." },
+                  { "text": "150", "value": 150, "grade": "best", "why": "About one every 20-25 seconds when traffic is steady." },
+                  { "text": "10,000", "value": 10000, "grade": "weak", "why": "That's nearly three per second, per lane." }
+                ] },
+                { "label": "Busy hours in a day", "options": [
+                  { "text": "2", "value": 2, "grade": "weak", "why": "Highways carry traffic most of the day." },
+                  { "text": "16", "value": 16, "grade": "best", "why": "Most daytime and evening hours are busy, nights quieter." },
+                  { "text": "100", "value": 100, "grade": "weak", "why": "A day has 24 hours." }
+                ] }
+              ],
+              "range": [15000, 100000],
+              "why": "16 lanes x 150 per hour x 16 hours ≈ 38,000 vehicles a day. Bottom-up from capacity, in a few clean steps."
+            },
+            {
+              "type": "pick",
+              "prompt": "You're halfway through and realise an assumption was off. What do you do?",
+              "options": [
+                { "text": "Say so, fix it, and carry on", "grade": "best", "why": "Catching your own mistake out loud is a plus." },
+                { "text": "Hide it and hope they don't notice", "grade": "weak", "why": "Interviewers usually notice." },
+                { "text": "Start completely over", "grade": "weak", "why": "Fix only the step that's off." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the habit that hurts a timed estimate.",
+              "lines": [
+                "Writing the structure as you speak",
+                "Rounding numbers for easy maths",
+                "Stating reasons for each assumption",
+                "Thinking silently for four minutes before saying anything"
+              ],
+              "wrong": 3,
+              "why": "Think briefly, then think out loud. Long silences lose credit."
+            },
+            {
+              "type": "pick",
+              "prompt": "How long should clarifying take in a 10-minute guesstimate?",
+              "options": [
+                { "text": "About 30 to 60 seconds", "grade": "best", "why": "Enough to define the problem, leaving time for the estimate." },
+                { "text": "Five minutes", "grade": "weak", "why": "Too long; half your time gone." },
+                { "text": "Zero", "grade": "weak", "why": "Skipping it risks estimating the wrong thing." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good use of time or poor use of time?",
+              "buckets": ["Good use", "Poor use"],
+              "items": [
+                { "text": "A quick cross-check with another method", "bucket": 0 },
+                { "text": "Long arithmetic with exact decimals", "bucket": 1 },
+                { "text": "Naming the most sensitive assumption", "bucket": 0 },
+                { "text": "Debating trivia like the exact date of a census", "bucket": 1 }
+              ],
+              "why": "Spend time on structure and judgment, not precision."
+            }
+          ]
+        },
+        {
+          "id": "s10-u3-l5",
+          "title": "Presenting your estimate",
+          "teach": [
+            "End with a clear summary: the answer as a round number or range, the structure in one line, the biggest uncertainty, and one lever to grow it.",
+            "A crisp close leaves the interviewer remembering your best moment."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put a strong closing summary in order.",
+              "steps": ["The answer: about 3 lakh orders a day", "How: people x share x frequency", "Biggest uncertainty: the share who order", "Lever: raise order frequency with reorder and membership"],
+              "why": "Answer, method, uncertainty, action."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which closing line is strongest?",
+              "options": [
+                { "text": "\"About 3 lakh a day, likely between 2 and 5 lakh depending on the ordering share\"", "grade": "best", "why": "A best guess plus a range shows confidence and honesty." },
+                { "text": "\"Exactly 3,25,000\"", "grade": "weak", "why": "False precision." },
+                { "text": "\"I'm not sure, it could be anything\"", "grade": "weak", "why": "Commit to an answer." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Belongs in the summary or not?",
+              "buckets": ["Include", "Leave out"],
+              "items": [
+                { "text": "The final number or range", "bucket": 0 },
+                { "text": "Every arithmetic step again", "bucket": 1 },
+                { "text": "The most sensitive assumption", "bucket": 0 },
+                { "text": "A growth lever", "bucket": 0 },
+                { "text": "An apology for not knowing the exact answer", "bucket": 1 }
+              ],
+              "why": "Keep the summary short and confident."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that weakens this close.",
+              "lines": [
+                "So about 18 crore phones are sold a year",
+                "Mainly driven by a 4-year replacement cycle",
+                "If people upgrade faster, the market grows",
+                "But honestly, this is probably all wrong"
+              ],
+              "wrong": 3,
+              "why": "You can note uncertainty with a range. Don't undermine your whole answer."
+            },
+            {
+              "type": "pick",
+              "prompt": "The interviewer asks, \"What would change your estimate the most?\" Best answer?",
+              "options": [
+                { "text": "Name your most sensitive assumption and what data would pin it down", "grade": "best", "why": "Shows you understand your own model." },
+                { "text": "\"Nothing, it's right\"", "grade": "weak", "why": "Every estimate has uncertainties." },
+                { "text": "\"Everything\"", "grade": "weak", "why": "Too vague; name the one assumption that matters most." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You've finished the guesstimates segment. What is the best next practice?",
+              "options": [
+                { "text": "Do one guesstimate out loud each day for a week, timing yourself", "grade": "best", "why": "Speaking a full estimate under time pressure is the real interview skill." },
+                { "text": "Memorise answers to common guesstimates", "grade": "okay", "why": "Interviewers change the question; structure transfers, memorised answers don't." },
+                { "text": "Skip practice", "grade": "weak", "why": "Practice makes the flow automatic." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

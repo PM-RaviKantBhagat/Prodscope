@@ -10,6 +10,7 @@ const why = z.string().min(15);
  * sort: drop each item into one of 2-4 buckets.
  * spot: tap the one weak line.
  * tree: choose every true driver of a metric.
+ * estimate: pick one assumption per step; the product must land in a realistic range.
  * sql: write a query against the sample database; graded by comparing results with the solution.
  */
 export const CardSchema = z.discriminatedUnion("type", [
@@ -33,6 +34,20 @@ export const CardSchema = z.discriminatedUnion("type", [
     /** A correct query. The learner's result must match its result (row order counts only if it has ORDER BY). */
     solution: z.string().regex(/^\s*(select|with)\b/i),
     starter: z.string().optional(),
+    why,
+  }),
+  z.object({
+    type: z.literal("estimate"),
+    prompt: z.string(),
+    /** What the final number counts, e.g. "orders a day". */
+    unit: z.string(),
+    /** Each step is one assumption; the estimate is the product of the chosen values. */
+    steps: z
+      .array(z.object({ label: z.string(), options: z.array(z.object({ text: z.string(), value: z.number().positive(), grade: z.enum(["best", "okay", "weak"]), why })).min(2).max(4) }))
+      .min(2)
+      .max(5),
+    /** A realistic range for the answer. Inside it is right; within 3x of it is close. */
+    range: z.tuple([z.number().positive(), z.number().positive()]),
     why,
   }),
   z.object({ type: z.literal("tree"), prompt: z.string(), root: z.string(), options: z.array(z.string()).min(4).max(6), correct: z.array(z.number().int().min(0).max(5)).min(2).max(4), why }),
