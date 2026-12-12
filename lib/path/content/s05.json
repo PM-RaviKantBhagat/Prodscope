@@ -1,0 +1,1384 @@
+{
+  "segment": 5,
+  "units": [
+    {
+      "id": "s05-u1",
+      "lessons": [
+        {
+          "id": "s05-u1-l1",
+          "title": "Stocks: what builds up",
+          "teach": [
+            "A stock is an amount that builds up or drains over time: users on your app, riders online, money in the bank, items in a dark store.",
+            "You can count a stock at any moment. It changes only through flows in and out."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Stock (an amount at a moment) or flow (a rate of change)?",
+              "buckets": ["Stock", "Flow"],
+              "items": [
+                { "text": "Active users on the app", "bucket": 0 },
+                { "text": "New sign-ups per day", "bucket": 1 },
+                { "text": "Milk packets in a dark store", "bucket": 0 },
+                { "text": "Orders placed per hour", "bucket": 1 },
+                { "text": "Cash in the company's bank", "bucket": 0 }
+              ],
+              "why": "Stocks are levels; flows are rates that change them."
+            },
+            {
+              "type": "pick",
+              "prompt": "A dashboard shows \"12,000 riders online now\". What is that?",
+              "options": [
+                { "text": "A stock: the number at this moment", "grade": "best", "why": "It can be counted right now and changes as riders log in and out." },
+                { "text": "A flow", "grade": "weak", "why": "A flow would be riders logging in per hour." },
+                { "text": "Neither", "grade": "weak", "why": "It's a classic stock." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does thinking in stocks help a PM?",
+              "options": [
+                { "text": "It shows that a level only changes by changing what flows in or out", "grade": "best", "why": "To grow users, you must raise sign-ups or cut churn." },
+                { "text": "It doesn't", "grade": "weak", "why": "It clarifies where to act." },
+                { "text": "Stocks are only for finance", "grade": "weak", "why": "Users, riders and inventory are stocks too." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the item that is a flow, not a stock.",
+              "lines": [
+                "Restaurants live on the app",
+                "Unread support tickets in the queue",
+                "Sellers with active listings",
+                "Refunds issued per day"
+              ],
+              "wrong": 3,
+              "why": "Per day means a rate: a flow."
+            },
+            {
+              "type": "order",
+              "prompt": "Think about a stock. Put the questions in order.",
+              "steps": ["What is building up or draining?", "What flows in?", "What flows out?", "Which flow can we change most easily?"],
+              "why": "Name the stock, its flows, then the lever."
+            },
+            {
+              "type": "pick",
+              "prompt": "A support ticket queue keeps growing. What must be true?",
+              "options": [
+                { "text": "New tickets are arriving faster than tickets are being solved", "grade": "best", "why": "A stock grows when inflow beats outflow." },
+                { "text": "Nobody is solving tickets", "grade": "okay", "why": "Possible, but solving slower than arrivals is enough." },
+                { "text": "It's random", "grade": "weak", "why": "Stocks follow their flows." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u1-l2",
+          "title": "Inflows and outflows",
+          "teach": [
+            "Every stock has inflows (things added) and outflows (things removed). Users: sign-ups flow in, churn flows out. Inventory: deliveries in, orders out.",
+            "If inflow equals outflow, the stock stays flat, even if both are large."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "For a quick-commerce app's active users, inflow or outflow?",
+              "buckets": ["Inflow", "Outflow"],
+              "items": [
+                { "text": "New users from a referral campaign", "bucket": 0 },
+                { "text": "Users who stop ordering", "bucket": 1 },
+                { "text": "Lapsed users who return", "bucket": 0 },
+                { "text": "Users who uninstall after a bad delivery", "bucket": 1 }
+              ],
+              "why": "Growth depends on both sides."
+            },
+            {
+              "type": "pick",
+              "prompt": "An app gains 50,000 new users a month and loses 50,000. What happens to total users?",
+              "options": [
+                { "text": "Stays flat, despite all the marketing", "grade": "best", "why": "Equal inflow and outflow means no growth." },
+                { "text": "Grows by 50,000", "grade": "weak", "why": "Outflow cancels the inflow." },
+                { "text": "Grows by 1 lakh", "grade": "weak", "why": "Losses aren't additions." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Marketing wants more budget to grow users, but churn is high. What should the PM point out?",
+              "options": [
+                { "text": "Reducing churn may grow users more cheaply than buying more sign-ups", "grade": "best", "why": "Fixing the outflow can beat pouring more in." },
+                { "text": "Spend more on marketing only", "grade": "weak", "why": "New users may leak out just as fast." },
+                { "text": "Churn doesn't affect growth", "grade": "weak", "why": "It directly reduces the stock." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the flow that isn't about the rider supply stock.",
+              "lines": [
+                "New riders onboarded",
+                "Riders who quit",
+                "Riders returning after a break",
+                "Customers who rate their order"
+              ],
+              "wrong": 3,
+              "why": "Customer ratings don't add or remove riders."
+            },
+            {
+              "type": "order",
+              "prompt": "Diagnose a shrinking stock. Put the steps in order.",
+              "steps": ["Confirm the stock is shrinking", "Measure inflow and outflow separately", "Find which changed", "Dig into the cause of that change"],
+              "why": "Split the flows to find the real issue."
+            },
+            {
+              "type": "pick",
+              "prompt": "Dark store milk stock runs out by 10 am daily. Which is the outflow?",
+              "options": [
+                { "text": "Milk sold in orders", "grade": "best", "why": "Orders drain the stock." },
+                { "text": "Milk delivered by the supplier", "grade": "weak", "why": "That's the inflow." },
+                { "text": "The store's opening time", "grade": "weak", "why": "Opening time is a schedule, not a flow of milk." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u1-l3",
+          "title": "Delays",
+          "teach": [
+            "Systems have delays: the gap between a cause and its effect. Hiring riders takes weeks; a pricing change hits retention months later.",
+            "Delays cause overreaction: teams push harder because results haven't shown up yet, then overshoot."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "You cut delivery fees. Orders rise in a day, but retention effects take weeks. What's the risk?",
+              "options": [
+                { "text": "Judging the change too early, before its full effect shows", "grade": "best", "why": "Delays mean early results can mislead." },
+                { "text": "No risk", "grade": "weak", "why": "Delayed effects are easy to miss." },
+                { "text": "Effects always appear instantly", "grade": "weak", "why": "Many effects lag." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Short delay or long delay before the effect shows?",
+              "buckets": ["Short (hours or days)", "Long (weeks or months)"],
+              "items": [
+                { "text": "A broken checkout button hurting orders", "bucket": 0 },
+                { "text": "Hiring and training new riders", "bucket": 1 },
+                { "text": "Better onboarding improving 90-day retention", "bucket": 1 },
+                { "text": "A push notification driving app opens", "bucket": 0 }
+              ],
+              "why": "Know the delay before judging results."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the overreaction caused by a delay.",
+              "lines": [
+                "Rider shortage noticed on Monday",
+                "Recruitment campaign started on Tuesday",
+                "New riders take 3 weeks to onboard",
+                "No improvement by Friday, so recruitment budget tripled"
+              ],
+              "wrong": 3,
+              "why": "Results weren't due yet. Tripling causes oversupply later."
+            },
+            {
+              "type": "pick",
+              "prompt": "How should you plan for delays?",
+              "options": [
+                { "text": "Estimate the delay upfront, set check-in dates to match, and track leading signals meanwhile", "grade": "best", "why": "Expect the lag and watch early indicators." },
+                { "text": "Check results every hour", "grade": "weak", "why": "Noise without the full effect." },
+                { "text": "Ignore delays", "grade": "weak", "why": "Leads to bad calls." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the classic overshoot cycle in order.",
+              "steps": ["A shortage appears", "The team acts to fix it", "Nothing changes yet because of the delay", "The team acts even harder, then too much arrives"],
+              "why": "Delays plus impatience create overshoot."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which signal shows a retention fix is working before 90-day data arrives?",
+              "options": [
+                { "text": "More new users completing key actions in their first week", "grade": "best", "why": "Early behaviour often predicts later retention." },
+                { "text": "Office mood", "grade": "weak", "why": "Not a user signal." },
+                { "text": "Nothing; just wait", "grade": "okay", "why": "Patience helps, but leading signals guide you sooner." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u1-l4",
+          "title": "The leaky bucket",
+          "teach": [
+            "Users are water in a bucket. Sign-ups pour in; churn leaks out. If the leak is big, pouring faster barely raises the level.",
+            "Over time, total users settle where inflow equals outflow, so the size of the leak sets your ceiling."
+          ],
+          "cards": [
+            {
+              "type": "estimate",
+              "prompt": "Practice scenario: an app gains 1 lakh new users a month and loses 10% of its users every month. Roughly where will its total users settle?",
+              "unit": "users",
+              "steps": [
+                {
+                  "label": "New users per month",
+                  "options": [
+                    { "text": "1 lakh", "value": 100000, "grade": "best", "why": "Given in the scenario." },
+                    { "text": "12 lakh", "value": 1200000, "grade": "weak", "why": "That's the yearly total, not monthly." }
+                  ]
+                },
+                {
+                  "label": "Average months a user stays",
+                  "options": [
+                    { "text": "0.1", "value": 0.1, "grade": "weak", "why": "That's the churn rate, not how long users stay." },
+                    { "text": "10", "value": 10, "grade": "best", "why": "If 10% leave each month, the average stay is about 1 ÷ 10% = 10 months." },
+                    { "text": "90", "value": 90, "grade": "weak", "why": "Far too long for 10% monthly churn." }
+                  ]
+                }
+              ],
+              "range": [600000, 1500000],
+              "why": "1 lakh a month x 10 months ≈ 10 lakh users. At that level, 10% churn removes 1 lakh a month, matching the inflow."
+            },
+            {
+              "type": "pick",
+              "prompt": "Same app. Churn falls from 10% to 5% a month. What happens to the ceiling?",
+              "options": [
+                { "text": "It roughly doubles, to about 20 lakh users", "grade": "best", "why": "Average stay doubles to 20 months, so the level doubles." },
+                { "text": "No change", "grade": "weak", "why": "The leak sets the ceiling." },
+                { "text": "It halves", "grade": "weak", "why": "Less leaking means a higher level." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Pours more in, or plugs the leak?",
+              "buckets": ["Pours more in", "Plugs the leak"],
+              "items": [
+                { "text": "Bigger ad campaign", "bucket": 0 },
+                { "text": "Fixing late deliveries that make users quit", "bucket": 1 },
+                { "text": "Referral bonuses", "bucket": 0 },
+                { "text": "Better onboarding for first-time users", "bucket": 1 }
+              ],
+              "why": "Healthy growth usually needs both, but plugging leaks makes acquisition pay off."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the plan that ignores the leak.",
+              "lines": [
+                "Find why users leave in their first month",
+                "Fix the top reason for churn",
+                "Measure retention by sign-up month",
+                "Double ad spend while churn stays at 30% a month"
+              ],
+              "wrong": 3,
+              "why": "With a huge leak, extra spend mostly drains away."
+            },
+            {
+              "type": "order",
+              "prompt": "Grow a leaky product sustainably. Put the steps in order.",
+              "steps": ["Measure churn and when it happens", "Fix the biggest causes of early churn", "Confirm retention has improved", "Then scale acquisition"],
+              "why": "Plug, confirm, then pour."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is early churn (in the first weeks) so important?",
+              "options": [
+                { "text": "Most leaks happen early, so fixing them keeps far more of every new user cohort", "grade": "best", "why": "Early retention multiplies the value of all acquisition." },
+                { "text": "Early churn doesn't matter", "grade": "weak", "why": "It's often the biggest leak." },
+                { "text": "Only late churn counts", "grade": "weak", "why": "Both matter, early is usually larger." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u1-l5",
+          "title": "Marketplaces as linked stocks",
+          "teach": [
+            "In a marketplace, several stocks depend on each other: riders, restaurants and customers. Too few riders means slow deliveries, which drains customers, which makes riders earn less and leave.",
+            "PMs must watch the balance, not just one side."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Rider supply falls in a city. Put the chain of effects in order.",
+              "steps": ["Fewer riders online", "Longer delivery times", "Customers order less", "Riders earn less, and more of them leave"],
+              "why": "One stock draining drags the others down."
+            },
+            {
+              "type": "pick",
+              "prompt": "A food app has many customers but too few restaurants in a new area. What's the likely result?",
+              "options": [
+                { "text": "Customers find little choice, order less and drift away", "grade": "best", "why": "Thin supply drains demand." },
+                { "text": "Nothing", "grade": "weak", "why": "Supply and demand are linked." },
+                { "text": "Restaurants leave", "grade": "okay", "why": "Not the first effect; customers leave first." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Mostly helps supply, or mostly helps demand?",
+              "buckets": ["Supply side", "Demand side"],
+              "items": [
+                { "text": "Rider joining bonus", "bucket": 0 },
+                { "text": "First-order discount for customers", "bucket": 1 },
+                { "text": "Easier restaurant onboarding", "bucket": 0 },
+                { "text": "Free delivery week", "bucket": 1 }
+              ],
+              "why": "Know which stock each lever fills."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the one-sided mistake.",
+              "lines": [
+                "Track riders and orders per hour together",
+                "Check delivery times when demand spikes",
+                "Balance customer offers with rider supply",
+                "Run a huge customer discount with no extra riders"
+              ],
+              "wrong": 3,
+              "why": "Demand floods in, riders can't cope, and experience falls."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which metric best shows marketplace balance for a ride app?",
+              "options": [
+                { "text": "Rider wait time and rider idle time, side by side", "grade": "best", "why": "Long waits mean too few drivers; long idle time means too many." },
+                { "text": "Total app downloads", "grade": "weak", "why": "Says nothing about balance." },
+                { "text": "Number of drivers only", "grade": "weak", "why": "One side alone hides imbalance." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is launching a marketplace in a new city hard?",
+              "options": [
+                { "text": "Each side waits for the other: customers want choice, suppliers want customers", "grade": "best", "why": "You have to seed one side, often with incentives." },
+                { "text": "It isn't", "grade": "weak", "why": "The chicken-and-egg problem is real." },
+                { "text": "Only because of laws", "grade": "weak", "why": "Linked stocks are the core challenge." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05-u2",
+      "lessons": [
+        {
+          "id": "s05-u2-l1",
+          "title": "Reinforcing loops",
+          "teach": [
+            "A reinforcing loop feeds itself: more leads to more. More users bring more sellers, which bring more choice, which brings more users. This is how network effects work.",
+            "Reinforcing loops also work in reverse: decline can feed decline."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put Meesho-style seller and buyer growth in a loop.",
+              "steps": ["More buyers on the app", "More sellers want to join", "More products and lower prices", "Even more buyers come"],
+              "why": "Each step strengthens the next."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is UPI a strong example of a reinforcing loop?",
+              "options": [
+                { "text": "More shops accept it, so more people use it, so more shops accept it", "grade": "best", "why": "Each side's growth pulls in the other." },
+                { "text": "It only grew because of ads", "grade": "weak", "why": "The loop between users and merchants drove adoption." },
+                { "text": "It has no loop", "grade": "weak", "why": "It's a classic network effect." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Reinforcing loop (more leads to more), or not?",
+              "buckets": ["Reinforcing", "Not reinforcing"],
+              "items": [
+                { "text": "More reviews make a product more trusted, so more people buy and review", "bucket": 0 },
+                { "text": "More users on a chat app make it more useful to join", "bucket": 0 },
+                { "text": "A one-time discount brings a spike of orders", "bucket": 1 },
+                { "text": "More creators bring more viewers, which attract more creators", "bucket": 0 }
+              ],
+              "why": "Loops sustain themselves; one-off pushes don't."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the reinforcing loop running in reverse.",
+              "lines": [
+                "More riders mean faster deliveries",
+                "Faster deliveries bring more orders",
+                "More orders mean better rider earnings",
+                "Fewer orders cut rider earnings, riders leave, deliveries slow, orders fall further"
+              ],
+              "wrong": 3,
+              "why": "The same loop can spiral down."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do reinforcing loops matter for strategy?",
+              "options": [
+                { "text": "They can create winners that are very hard to catch, so starting them early matters", "grade": "best", "why": "Loops compound over time." },
+                { "text": "They don't", "grade": "weak", "why": "They explain many dominant products." },
+                { "text": "They only matter for social media", "grade": "weak", "why": "Marketplaces, payments and more rely on them." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How can a PM strengthen a reinforcing loop?",
+              "options": [
+                { "text": "Remove friction at the weakest step, like making it easier for new sellers to list", "grade": "best", "why": "A loop runs only as fast as its slowest link." },
+                { "text": "Add more steps to the loop", "grade": "weak", "why": "More steps add friction." },
+                { "text": "Ignore it", "grade": "weak", "why": "Loops can be designed and tuned." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u2-l2",
+          "title": "Balancing loops",
+          "teach": [
+            "A balancing loop pushes back toward a limit. Surge pricing raises prices when demand is high, which cuts demand and brings drivers, which lowers prices.",
+            "Balancing loops keep systems stable, and also explain why growth slows down."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put surge pricing's balancing loop in order.",
+              "steps": ["Demand jumps above driver supply", "Prices rise", "Some riders wait and more drivers come online", "Demand and supply rebalance and prices fall"],
+              "why": "The loop pushes the system back toward balance."
+            },
+            {
+              "type": "sort",
+              "prompt": "Reinforcing or balancing loop?",
+              "buckets": ["Reinforcing", "Balancing"],
+              "items": [
+                { "text": "More users attract more users", "bucket": 0 },
+                { "text": "Higher prices reduce demand", "bucket": 1 },
+                { "text": "A crowded city market makes new users harder to find", "bucket": 1 },
+                { "text": "More content attracts more creators", "bucket": 0 }
+              ],
+              "why": "Reinforcing amplifies; balancing pushes back."
+            },
+            {
+              "type": "pick",
+              "prompt": "Growth slows as an app reaches most smartphone users in a city. What kind of loop is that?",
+              "options": [
+                { "text": "Balancing: fewer people are left to win, so growth slows", "grade": "best", "why": "Market saturation is a natural limit." },
+                { "text": "Reinforcing", "grade": "weak", "why": "Reinforcing would speed growth up." },
+                { "text": "No loop", "grade": "weak", "why": "Limits are balancing loops." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the balancing loop.",
+              "lines": [
+                "More sellers bring more buyers",
+                "More buyers bring more sellers",
+                "More reviews build more trust",
+                "Long delivery times reduce orders, which shortens delivery times again"
+              ],
+              "wrong": 3,
+              "why": "Fewer orders ease the load, pushing the system back."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should a PM look for balancing loops when planning growth?",
+              "options": [
+                { "text": "They show where growth will slow, so you can plan for limits early", "grade": "best", "why": "Every reinforcing loop eventually meets a balancing one." },
+                { "text": "They don't exist in tech", "grade": "weak", "why": "Limits exist everywhere." },
+                { "text": "To stop growth", "grade": "weak", "why": "To anticipate it, not stop it." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Support quality falls as users grow fast, which creates complaints and churn. What's the loop?",
+              "options": [
+                { "text": "A balancing loop that limits growth until support capacity grows", "grade": "best", "why": "Capacity limits push back on growth." },
+                { "text": "A reinforcing growth loop", "grade": "weak", "why": "It slows growth instead." },
+                { "text": "Random noise", "grade": "weak", "why": "It's a predictable structure." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u2-l3",
+          "title": "Vicious and virtuous cycles",
+          "teach": [
+            "A virtuous cycle is a reinforcing loop going the right way; a vicious cycle is the same kind of loop going the wrong way.",
+            "The skill is spotting a vicious cycle early and breaking it at its weakest link."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put this vicious cycle in order.",
+              "steps": ["Spam listings increase", "Buyers trust search less", "Buyers leave and genuine sellers earn less", "Genuine sellers leave, and spam takes a bigger share"],
+              "why": "Each step worsens the next."
+            },
+            {
+              "type": "pick",
+              "prompt": "Where should you break the spam cycle above?",
+              "options": [
+                { "text": "Stop spam listings getting shown, which restores buyer trust", "grade": "best", "why": "Breaking the first link stops the whole spiral." },
+                { "text": "Give buyers discounts", "grade": "okay", "why": "Treats a symptom; spam keeps growing." },
+                { "text": "Do nothing", "grade": "weak", "why": "Vicious cycles accelerate." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Virtuous or vicious cycle?",
+              "buckets": ["Virtuous", "Vicious"],
+              "items": [
+                { "text": "Better recommendations lead to more purchases, which improve recommendations", "bucket": 0 },
+                { "text": "Slow app causes uninstalls, cutting revenue for fixing performance", "bucket": 1 },
+                { "text": "Happy users refer friends, who become happy users", "bucket": 0 },
+                { "text": "Low rider pay causes quitting, longer waits and lower pay", "bucket": 1 }
+              ],
+              "why": "Same structure, opposite direction."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the early warning sign of a vicious cycle.",
+              "lines": [
+                "Orders up 5% this month",
+                "Ratings stable at 4.3",
+                "Support tickets flat",
+                "Seller churn rising three months in a row, as buyer search satisfaction falls"
+              ],
+              "wrong": 3,
+              "why": "Two linked metrics worsening together is a cycle forming."
+            },
+            {
+              "type": "pick",
+              "prompt": "How can you turn a vicious cycle into a virtuous one?",
+              "options": [
+                { "text": "Reverse one link strongly, like improving rider pay, so the loop starts spinning the right way", "grade": "best", "why": "One strong push can flip the direction." },
+                { "text": "Small tweaks everywhere", "grade": "okay", "why": "Spread too thin to flip the loop." },
+                { "text": "Wait for it to fix itself", "grade": "weak", "why": "Reinforcing loops keep going." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are vicious cycles dangerous for startups especially?",
+              "options": [
+                { "text": "They speed up, and small companies have less cushion to survive the spiral", "grade": "best", "why": "Act early before the spiral compounds." },
+                { "text": "They aren't", "grade": "weak", "why": "Compounding decline is very dangerous." },
+                { "text": "Only big companies get them", "grade": "weak", "why": "Any system with loops can." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u2-l4",
+          "title": "Growth loops vs funnels",
+          "teach": [
+            "A funnel is one-way: users come in, some convert, done. A growth loop recycles output into input: each new user brings the next one through referrals, content or invites.",
+            "Loops compound; funnels need constant refilling."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Growth loop or one-way funnel?",
+              "buckets": ["Growth loop", "One-way funnel"],
+              "items": [
+                { "text": "Paid ads bring users who buy once", "bucket": 1 },
+                { "text": "Users share a product link, friends join and share", "bucket": 0 },
+                { "text": "Sellers create listings that rank in search, bringing buyers who become sellers", "bucket": 0 },
+                { "text": "A billboard campaign", "bucket": 1 }
+              ],
+              "why": "Loops feed themselves; funnels need new spend."
+            },
+            {
+              "type": "order",
+              "prompt": "Put a referral growth loop in order.",
+              "steps": ["User has a great experience", "User invites a friend with a reward", "Friend joins and has a great experience", "Friend invites others"],
+              "why": "The output (new user) becomes the next input."
+            },
+            {
+              "type": "pick",
+              "prompt": "A referral loop is barely working. What's the most likely weak point?",
+              "options": [
+                { "text": "Users don't love the product enough to recommend it", "grade": "best", "why": "Loops depend on a great experience at their core." },
+                { "text": "The invite button colour", "grade": "okay", "why": "Can matter, but product love matters more." },
+                { "text": "Loops never work", "grade": "weak", "why": "Many products grow through them." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the step that breaks this content loop.",
+              "lines": [
+                "Users write reviews",
+                "Reviews appear in Google search",
+                "Searchers land on the app",
+                "Reviews are hidden behind a login, so Google can't see them"
+              ],
+              "wrong": 3,
+              "why": "If search engines can't see content, the loop stops."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why measure loop speed, not just loop size?",
+              "options": [
+                { "text": "A loop that turns in days compounds far faster than one that takes months", "grade": "best", "why": "Speed multiplies growth over time." },
+                { "text": "Speed doesn't matter", "grade": "weak", "why": "Cycle time drives compounding." },
+                { "text": "Only size matters", "grade": "weak", "why": "Both size and speed drive compounding." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which product most naturally has a growth loop?",
+              "options": [
+                { "text": "A bill-splitting app, where every split invites the other people involved", "grade": "best", "why": "Using it brings in new users automatically." },
+                { "text": "A personal diary app", "grade": "weak", "why": "Little reason to involve others." },
+                { "text": "A calculator", "grade": "weak", "why": "No sharing built into its use." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u2-l5",
+          "title": "Mapping a loop",
+          "teach": [
+            "A loop map shows the key factors as words and arrows showing what increases or decreases what. It makes hidden dynamics visible to the team.",
+            "Keep it small: four to six factors is usually enough."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Draw a loop map. Put the steps in order.",
+              "steps": ["Pick the metric you care about", "List the factors that drive it", "Draw arrows for what increases or decreases what", "Find the loops and the weakest link"],
+              "why": "Goal, factors, links, loops."
+            },
+            {
+              "type": "sort",
+              "prompt": "For a ride app, does the first factor increase or decrease the second?",
+              "buckets": ["Increases", "Decreases"],
+              "items": [
+                { "text": "More drivers online → rider wait time", "bucket": 1 },
+                { "text": "Shorter wait time → rides booked", "bucket": 0 },
+                { "text": "More rides booked → driver earnings", "bucket": 0 },
+                { "text": "Higher driver earnings → drivers quitting", "bucket": 1 }
+              ],
+              "why": "Getting arrow directions right reveals the loop."
+            },
+            {
+              "type": "pick",
+              "prompt": "The loop map above shows more drivers lead to more rides and earnings, keeping drivers. What kind of loop is that?",
+              "options": [
+                { "text": "Reinforcing", "grade": "best", "why": "More drivers lead to conditions that keep and attract more drivers." },
+                { "text": "Balancing", "grade": "weak", "why": "It amplifies rather than pushes back." },
+                { "text": "No loop", "grade": "weak", "why": "The arrows form a closed loop." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the problem with this loop map.",
+              "lines": [
+                "Six factors, each clearly named",
+                "Arrows show which way each effect goes",
+                "Built with ops and engineering input",
+                "Forty factors and arrows crossing everywhere"
+              ],
+              "wrong": 3,
+              "why": "Too complex to understand. Keep the core loop simple."
+            },
+            {
+              "type": "pick",
+              "prompt": "What's a good use of a loop map in a meeting?",
+              "options": [
+                { "text": "Align the team on why a metric moves and where to intervene", "grade": "best", "why": "Shared understanding leads to better bets." },
+                { "text": "Decoration for slides", "grade": "weak", "why": "It's a thinking tool." },
+                { "text": "Replacing all data analysis", "grade": "weak", "why": "Maps guide; data confirms." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How do you check a loop map is right?",
+              "options": [
+                { "text": "Look for data showing the links, like whether shorter waits really raise bookings", "grade": "best", "why": "Each arrow is a hypothesis to test." },
+                { "text": "If it looks logical, it's right", "grade": "weak", "why": "Logic can mislead without data." },
+                { "text": "Ask the most senior person", "grade": "weak", "why": "Seniority isn't evidence." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05-u3",
+      "lessons": [
+        {
+          "id": "s05-u3-l1",
+          "title": "And then what?",
+          "teach": [
+            "First-order effects are the obvious, immediate results. Second-order effects come next, and are often bigger and surprising.",
+            "Ask \"and then what?\" at least twice before shipping a change."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Practice scenario: free delivery on all orders. Put the effects in order.",
+              "steps": ["Orders go up (first order)", "Many orders are tiny, so cost per order rises", "Riders are busier with low-value trips", "Delivery times rise for everyone"],
+              "why": "Keep asking what happens next."
+            },
+            {
+              "type": "sort",
+              "prompt": "First-order or second-order effect of adding a 10-minute delivery promise?",
+              "buckets": ["First-order", "Second-order"],
+              "items": [
+                { "text": "More customers try the app", "bucket": 0 },
+                { "text": "Riders rush, raising safety risks", "bucket": 1 },
+                { "text": "Orders per day rise", "bucket": 0 },
+                { "text": "Dark stores need more locations, raising costs", "bucket": 1 }
+              ],
+              "why": "Second-order effects decide whether a change truly works."
+            },
+            {
+              "type": "pick",
+              "prompt": "A PM proposes daily push notifications to raise app opens. What's the best second-order question?",
+              "options": [
+                { "text": "Will annoyed users turn off notifications or uninstall?", "grade": "best", "why": "Short-term opens may cost long-term reach." },
+                { "text": "What colour should the notification be?", "grade": "weak", "why": "Detail, not a second-order effect." },
+                { "text": "None needed", "grade": "weak", "why": "Notifications have well-known side effects." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the second-order effect this plan missed.",
+              "lines": [
+                "Plan: give big cashback on every UPI payment",
+                "Expected: more payments",
+                "Measured: payments up 30%",
+                "Missed: users split payments into tiny amounts to farm cashback"
+              ],
+              "wrong": 3,
+              "why": "People respond to incentives in unexpected ways."
+            },
+            {
+              "type": "pick",
+              "prompt": "How do you find second-order effects before launch?",
+              "options": [
+                { "text": "Ask \"and then what?\" for each group affected, and talk to ops and support", "grade": "best", "why": "Other teams often see consequences PMs miss." },
+                { "text": "Launch and see", "grade": "okay", "why": "Sometimes needed, but thinking first avoids obvious harm." },
+                { "text": "It's impossible", "grade": "weak", "why": "Many are predictable with effort." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are second-order effects often bigger than first-order ones?",
+              "options": [
+                { "text": "They spread through the system and build up over time", "grade": "best", "why": "Ripples travel further than the splash." },
+                { "text": "They're always smaller", "grade": "weak", "why": "Often the opposite." },
+                { "text": "They aren't real", "grade": "weak", "why": "They're a key cause of failed launches." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u3-l2",
+          "title": "Incentives and gaming",
+          "teach": [
+            "When a number becomes a target, people find ways to hit it that miss the point. Pay support agents per ticket closed, and tickets get closed without being solved.",
+            "Design incentives with guardrails, and watch for gaming."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Riders get a bonus for each delivery under 15 minutes. What gaming might happen?",
+              "options": [
+                { "text": "Marking orders delivered before reaching the customer, or riding unsafely", "grade": "best", "why": "Targets invite shortcuts. Add checks and safety guardrails." },
+                { "text": "No gaming possible", "grade": "weak", "why": "Every target can be gamed." },
+                { "text": "Riders will slow down", "grade": "weak", "why": "The incentive pushes the other way." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Target and its likely gaming. Which guardrail fits?",
+              "buckets": ["Good guardrail", "Not a guardrail"],
+              "items": [
+                { "text": "Tickets closed, plus reopened-ticket rate", "bucket": 0 },
+                { "text": "Deliveries on time, plus customer confirmation of delivery", "bucket": 0 },
+                { "text": "Orders per day, and nothing else", "bucket": 1 },
+                { "text": "Sign-ups, plus share who are active after 30 days", "bucket": 0 }
+              ],
+              "why": "Pair each target with a measure that catches gaming."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the incentive most likely to be gamed badly.",
+              "lines": [
+                "Bonus for retention after 90 days",
+                "Bonus for resolved tickets confirmed by customers",
+                "Bonus for revenue net of refunds",
+                "Bonus for raw app installs"
+              ],
+              "wrong": 3,
+              "why": "Installs are easy to inflate with fake or low-quality users."
+            },
+            {
+              "type": "order",
+              "prompt": "Design an incentive. Put the steps in order.",
+              "steps": ["Decide the real outcome you want", "Pick a metric close to that outcome", "Imagine how people could game it", "Add a guardrail metric and review regularly"],
+              "why": "Outcome, metric, gaming check, guardrail."
+            },
+            {
+              "type": "pick",
+              "prompt": "A referral program pays ₹100 per sign-up. Sign-ups jump but few users order. What happened?",
+              "options": [
+                { "text": "People created fake or low-intent sign-ups to collect rewards", "grade": "best", "why": "Pay for real outcomes, like a first order, not just sign-ups." },
+                { "text": "The program worked perfectly", "grade": "weak", "why": "Sign-ups without orders aren't the goal." },
+                { "text": "Users are lazy", "grade": "weak", "why": "The incentive design caused it." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do gamed metrics hurt beyond the metric itself?",
+              "options": [
+                { "text": "Teams make wrong decisions based on numbers that no longer mean what they used to", "grade": "best", "why": "Bad data leads to bad choices." },
+                { "text": "They don't", "grade": "weak", "why": "Trust in data erodes." },
+                { "text": "Only finance cares", "grade": "weak", "why": "Product decisions depend on honest metrics." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u3-l3",
+          "title": "Effects on the other side",
+          "teach": [
+            "In marketplaces and platforms, a change for one group affects others. A customer-friendly return policy costs sellers; a rider-friendly rule may slow deliveries.",
+            "Check every side before shipping."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Free 30-day returns for buyers. Who gains, who bears the cost?",
+              "buckets": ["Gains", "Bears cost"],
+              "items": [
+                { "text": "Buyers feel safe trying new products", "bucket": 0 },
+                { "text": "Sellers handle more returned stock", "bucket": 1 },
+                { "text": "Logistics team handles more reverse pickups", "bucket": 1 },
+                { "text": "Platform may see more first-time buyers", "bucket": 0 }
+              ],
+              "why": "Every policy moves value between groups."
+            },
+            {
+              "type": "pick",
+              "prompt": "A food app lets customers change orders up to 5 minutes after placing. What should you check?",
+              "options": [
+                { "text": "Whether restaurants waste food that's already being cooked", "grade": "best", "why": "A customer convenience can hurt restaurants." },
+                { "text": "Nothing; customers like it", "grade": "weak", "why": "Other sides matter too." },
+                { "text": "Only the button design", "grade": "weak", "why": "The bigger issue is restaurant impact." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the side this plan forgot.",
+              "lines": [
+                "Plan: allow scheduled deliveries 7 days ahead",
+                "Customers: can plan weekly groceries",
+                "Dark stores: can forecast better",
+                "(No thought about riders' shift planning for peak scheduled slots)"
+              ],
+              "wrong": 3,
+              "why": "Riders must be available when scheduled orders cluster."
+            },
+            {
+              "type": "order",
+              "prompt": "Check a change across all sides. Put the steps in order.",
+              "steps": ["List every group the change touches", "Write how each one gains or loses", "Find the group most hurt", "Adjust the design or add support for them"],
+              "why": "Map, assess, find the loser, fix."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why can hurting one side eventually hurt the side you helped?",
+              "options": [
+                { "text": "If sellers or riders leave, buyers lose choice and speed", "grade": "best", "why": "Linked sides rise and fall together." },
+                { "text": "It can't", "grade": "weak", "why": "Marketplaces are interdependent." },
+                { "text": "Only in theory", "grade": "weak", "why": "It happens often in practice." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should a PM consult before changing a marketplace policy?",
+              "options": [
+                { "text": "Teams representing each side: seller ops, rider ops, customer support", "grade": "best", "why": "They know each side's reality." },
+                { "text": "Only the growth team", "grade": "weak", "why": "One view misses other sides." },
+                { "text": "Nobody", "grade": "weak", "why": "Unchecked changes cause surprises." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u3-l4",
+          "title": "Short-term wins, long-term costs",
+          "teach": [
+            "Some changes boost metrics now and hurt later: heavy discounts, aggressive notifications, dark patterns. Others cost now and pay off later: quality, trust, retention work.",
+            "Good PMs weigh both horizons and say which they're trading."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Short-term win with long-term cost, or short-term cost with long-term win?",
+              "buckets": ["Win now, cost later", "Cost now, win later"],
+              "items": [
+                { "text": "Deep discounts to hit a monthly order target", "bucket": 0 },
+                { "text": "Fixing the root cause of late deliveries", "bucket": 1 },
+                { "text": "Hiding the unsubscribe link in emails", "bucket": 0 },
+                { "text": "Investing in better onboarding", "bucket": 1 }
+              ],
+              "why": "Know which side of the trade you're on."
+            },
+            {
+              "type": "pick",
+              "prompt": "A pre-ticked insurance add-on raises revenue 15%. What's the long-term risk?",
+              "options": [
+                { "text": "Users feel tricked, complain, request refunds and trust the brand less", "grade": "best", "why": "Dark patterns borrow from future trust." },
+                { "text": "No risk", "grade": "weak", "why": "Users notice and remember." },
+                { "text": "Revenue will grow forever", "grade": "weak", "why": "Trust erosion catches up." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the metric that would reveal the long-term cost of heavy discounts.",
+              "lines": [
+                "Orders this month",
+                "Revenue this week",
+                "New users this quarter",
+                "Share of users who still order once discounts end"
+              ],
+              "wrong": 3,
+              "why": "Retention after discounts shows whether you bought loyalty or just rented it."
+            },
+            {
+              "type": "order",
+              "prompt": "Evaluate a change across time. Put the steps in order.",
+              "steps": ["Estimate the immediate effect", "Ask what happens after 3 to 6 months", "Pick a metric for each horizon", "Decide, and say which horizon you're favouring"],
+              "why": "Now, later, measure both, choose openly."
+            },
+            {
+              "type": "pick",
+              "prompt": "Leadership pushes to hit this quarter's target with discounts. What do you do?",
+              "options": [
+                { "text": "Show the likely long-term cost with data, and propose a mix that hits most of the target more sustainably", "grade": "best", "why": "Frame the trade-off and offer an alternative." },
+                { "text": "Refuse outright", "grade": "weak", "why": "Engage with the real pressure." },
+                { "text": "Do it silently", "grade": "weak", "why": "Leaders should see the trade-off." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why measure cohorts (groups by start month) over time?",
+              "options": [
+                { "text": "They show whether users acquired by a campaign stick around long term", "grade": "best", "why": "Cohorts reveal long-term effects that totals hide." },
+                { "text": "They're the same as totals", "grade": "weak", "why": "Totals mix old and new users." },
+                { "text": "Only for finance", "grade": "weak", "why": "They're core product analytics." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u3-l5",
+          "title": "Unintended consequences",
+          "teach": [
+            "Even well-meant features can backfire: a rating system that makes riders reject certain areas, a safety feature that slows everyone down.",
+            "Pilot small, watch for surprises, and listen to frontline teams."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Riders can see a customer's rating before accepting. What unintended consequence might follow?",
+              "options": [
+                { "text": "Riders avoid certain customers or neighbourhoods, creating unfair service", "grade": "best", "why": "Transparency can enable discrimination." },
+                { "text": "Riders accept everything", "grade": "weak", "why": "Information changes choices." },
+                { "text": "No effect", "grade": "weak", "why": "Visible ratings change behaviour." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good way to catch unintended consequences, or not?",
+              "buckets": ["Good way", "Not useful"],
+              "items": [
+                { "text": "Pilot in one city first", "bucket": 0 },
+                { "text": "Ask support what complaints change", "bucket": 0 },
+                { "text": "Watch metrics for groups, not just averages", "bucket": 0 },
+                { "text": "Launch to everyone and never review", "bucket": 1 }
+              ],
+              "why": "Small pilots and frontline listening surface surprises early."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the unintended consequence.",
+              "lines": [
+                "Feature: auto-cancel orders not picked up in 10 minutes",
+                "Goal: fewer cold deliveries",
+                "Result: cold deliveries fell",
+                "Result: restaurants in busy areas saw many more cancellations and lost income"
+              ],
+              "wrong": 3,
+              "why": "The rule hit busy restaurants unfairly."
+            },
+            {
+              "type": "order",
+              "prompt": "Respond to an unintended consequence. Put the steps in order.",
+              "steps": ["Notice the surprise in data or complaints", "Understand who's affected and why", "Adjust or roll back the feature", "Add a check to catch similar issues next time"],
+              "why": "Detect, understand, fix, learn."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why listen closely to frontline teams like support and ops?",
+              "options": [
+                { "text": "They hear about consequences long before they show up in dashboards", "grade": "best", "why": "Frontline teams are an early warning system." },
+                { "text": "They don't know the product", "grade": "weak", "why": "They often know real usage best." },
+                { "text": "Only to be polite", "grade": "weak", "why": "Their insight is valuable." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Can you prevent all unintended consequences?",
+              "options": [
+                { "text": "No, but you can reduce them with thinking upfront and catch the rest fast with pilots and monitoring", "grade": "best", "why": "Combine foresight and quick response." },
+                { "text": "Yes, with enough meetings", "grade": "weak", "why": "Complex systems always surprise." },
+                { "text": "No, so don't bother", "grade": "weak", "why": "Many are preventable." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05-u4",
+      "lessons": [
+        {
+          "id": "s05-u4-l1",
+          "title": "Finding the bottleneck",
+          "teach": [
+            "A system can only go as fast as its slowest step: the bottleneck. Improving anything else doesn't increase total output.",
+            "Find the bottleneck first, then fix it."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A dark store can pick 100 orders an hour, pack 150, and its riders deliver 60. How many orders an hour can it fulfil?",
+              "options": [
+                { "text": "60: the riders are the bottleneck", "grade": "best", "why": "Output is limited by the slowest step." },
+                { "text": "150", "grade": "weak", "why": "Packing isn't the limit." },
+                { "text": "310", "grade": "weak", "why": "Steps happen in sequence; they don't add up." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Same store. The team speeds up packing to 200 an hour. What happens to deliveries?",
+              "options": [
+                { "text": "Nothing; still 60, because riders are the limit", "grade": "best", "why": "Improving a non-bottleneck just builds a queue." },
+                { "text": "Rises to 200", "grade": "weak", "why": "Riders still cap output." },
+                { "text": "Falls", "grade": "weak", "why": "It stays the same, with more packed orders waiting." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Sign of a bottleneck, or not?",
+              "buckets": ["Sign of bottleneck", "Not a sign"],
+              "items": [
+                { "text": "Work piling up before one step", "bucket": 0 },
+                { "text": "People idle after one step, waiting for work", "bucket": 0 },
+                { "text": "Smooth flow through all steps", "bucket": 1 },
+                { "text": "One team always asking others to wait", "bucket": 0 }
+              ],
+              "why": "Queues before and idleness after point to the bottleneck."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the bottleneck in this seller onboarding flow.",
+              "lines": [
+                "Sign-up: 2 minutes, 95% complete it",
+                "Add bank details: 3 minutes, 90% complete",
+                "Upload first product: 5 minutes, 85% complete",
+                "Document verification: 6 days wait, 40% give up"
+              ],
+              "wrong": 3,
+              "why": "The long wait loses most sellers. Fix that first."
+            },
+            {
+              "type": "order",
+              "prompt": "Find a bottleneck. Put the steps in order.",
+              "steps": ["Map each step of the process", "Measure time and drop-off at each step", "Find where work piles up or users drop most", "Confirm by checking if fixing it raises total output"],
+              "why": "Map, measure, find, verify."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is fixing non-bottleneck steps tempting but wasteful?",
+              "options": [
+                { "text": "They're often easier to fix, but total output doesn't change", "grade": "best", "why": "Effort should go where the constraint is." },
+                { "text": "It's never wasteful", "grade": "weak", "why": "It can't raise total output." },
+                { "text": "Because they're more fun", "grade": "okay", "why": "Maybe, but the core problem is no impact." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u4-l2",
+          "title": "Fixing the constraint",
+          "teach": [
+            "Once you find the bottleneck, first get more out of it (remove waste, prioritise), then add capacity if needed. When it's fixed, a new bottleneck appears somewhere else.",
+            "Systems work is a cycle, not a one-time fix."
+          ],
+          "cards": [
+            {
+              "type": "plan",
+              "prompt": "Riders are the bottleneck in a dark store (60 deliveries an hour). You have 8 weeks of team effort. Pick improvements that most raise deliveries.",
+              "capacity": 8,
+              "items": [
+                { "text": "Batch nearby orders into one trip", "effort": 3, "impact": 10 },
+                { "text": "Cut rider wait time at the store counter", "effort": 2, "impact": 8 },
+                { "text": "Better in-app maps for riders", "effort": 2, "impact": 6 },
+                { "text": "Faster packing machines", "effort": 4, "impact": 1, "note": "Not the bottleneck" },
+                { "text": "Redesign the customer home screen", "effort": 3, "impact": 1 }
+              ],
+              "why": "Every pick targets the rider constraint. Packing and home screen changes don't raise deliveries."
+            },
+            {
+              "type": "order",
+              "prompt": "Put the steps for handling a bottleneck in order.",
+              "steps": ["Find the bottleneck", "Get more from it by removing waste", "Make other steps support it", "Add capacity if still needed, then find the next bottleneck"],
+              "why": "Exploit, support, expand, repeat."
+            },
+            {
+              "type": "pick",
+              "prompt": "You batch orders and riders now handle 90 an hour. Packing does 150. What's next?",
+              "options": [
+                { "text": "Check if picking (100 an hour) is now close to the limit, and watch for a new bottleneck", "grade": "best", "why": "Fixing one constraint moves it elsewhere." },
+                { "text": "Celebrate and stop", "grade": "okay", "why": "Celebrate, but keep watching." },
+                { "text": "Hire more riders anyway", "grade": "weak", "why": "Riders may no longer be the constraint soon." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the waste at the bottleneck.",
+              "lines": [
+                "Riders take orders straight from the packing shelf",
+                "Riders get the next order as soon as they return",
+                "Riders get batched nearby orders",
+                "Riders wait 8 minutes at the counter for each order"
+              ],
+              "wrong": 3,
+              "why": "Idle time at the bottleneck is lost output for the whole system."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why get more from the bottleneck before adding capacity?",
+              "options": [
+                { "text": "Removing waste is usually cheaper and faster than hiring or building", "grade": "best", "why": "Squeeze value from what you have first." },
+                { "text": "Adding capacity is always better", "grade": "weak", "why": "Often more expensive and slower." },
+                { "text": "It doesn't matter", "grade": "weak", "why": "Cost and speed differ a lot." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "The bottleneck in your product team is design capacity. What helps most?",
+              "options": [
+                { "text": "Prioritise design work strictly and remove non-essential design requests", "grade": "best", "why": "Protect the constraint's time." },
+                { "text": "Start more engineering projects", "grade": "weak", "why": "They'll wait for design." },
+                { "text": "Ignore it", "grade": "weak", "why": "The constraint caps team output." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u4-l3",
+          "title": "Leverage points",
+          "teach": [
+            "Some changes move a system a lot for little effort: leverage points. Changing a default, a rule or an incentive often matters more than adding a feature.",
+            "Defaults are among the strongest levers: most people never change them."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which change likely raises SIP investments most for little effort?",
+              "options": [
+                { "text": "Make a monthly SIP the default option on the invest screen, clearly explained", "grade": "best", "why": "Defaults shape most choices without force." },
+                { "text": "A new blog post about SIPs", "grade": "weak", "why": "Few users read it." },
+                { "text": "A new app logo", "grade": "weak", "why": "No effect on the decision." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "High-leverage change or low-leverage change?",
+              "buckets": ["High leverage", "Low leverage"],
+              "items": [
+                { "text": "Changing a default setting", "bucket": 0 },
+                { "text": "Changing a rider incentive structure", "bucket": 0 },
+                { "text": "Tweaking a button shade", "bucket": 1 },
+                { "text": "Changing which metric the team is goaled on", "bucket": 0 }
+              ],
+              "why": "Rules, defaults and goals reshape behaviour widely."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the default that harms users.",
+              "lines": [
+                "Order updates on by default",
+                "Two-factor security on by default",
+                "Saved address used by default",
+                "Marketing SMS consent pre-ticked by default"
+              ],
+              "wrong": 3,
+              "why": "Consent shouldn't be assumed. Use defaults to help users, not exploit them."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why can changing a team's goal metric be a powerful lever?",
+              "options": [
+                { "text": "It redirects every decision the team makes", "grade": "best", "why": "Goals shape priorities across hundreds of choices." },
+                { "text": "It can't", "grade": "weak", "why": "Goals strongly drive behaviour." },
+                { "text": "Only for one meeting", "grade": "weak", "why": "Goals guide ongoing work." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Find a leverage point. Put the steps in order.",
+              "steps": ["Map the system and its loops", "Look at defaults, rules, incentives and goals", "Estimate which change shifts behaviour most", "Test it small before rolling out"],
+              "why": "Map, look at structure, estimate, test."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why use defaults responsibly?",
+              "options": [
+                { "text": "They're powerful; using them against users destroys trust and may break rules", "grade": "best", "why": "With great leverage comes responsibility." },
+                { "text": "Defaults don't matter", "grade": "weak", "why": "They matter a lot." },
+                { "text": "Always maximise revenue with defaults", "grade": "weak", "why": "Exploitative defaults backfire." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u4-l4",
+          "title": "Events, patterns and structure",
+          "teach": [
+            "Think of an iceberg. Events are what you see (orders dropped today). Patterns are trends over time (drops every rainy evening). Structure is what causes them (too few riders with rain gear).",
+            "Fixing events is firefighting. Fixing structure prevents fires."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Event, pattern or structure?",
+              "buckets": ["Event", "Pattern", "Structure"],
+              "items": [
+                { "text": "Deliveries were late last night", "bucket": 0 },
+                { "text": "Deliveries are late every rainy evening", "bucket": 1 },
+                { "text": "Rider pay doesn't cover the extra effort of rain", "bucket": 2 },
+                { "text": "A customer complained today", "bucket": 0 },
+                { "text": "Complaints spike every Monday", "bucket": 1 }
+              ],
+              "why": "Go below the surface to find what to fix."
+            },
+            {
+              "type": "pick",
+              "prompt": "Late deliveries every rainy evening. Which fix addresses the structure?",
+              "options": [
+                { "text": "A rain pay boost and rain gear for riders, set up in advance", "grade": "best", "why": "Changes the cause, so the pattern stops." },
+                { "text": "Apologise to each customer every time", "grade": "okay", "why": "Kind, but treats only events." },
+                { "text": "Hope it doesn't rain", "grade": "weak", "why": "Hoping for dry weather is not a plan." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Go down the iceberg. Put the questions in order.",
+              "steps": ["What happened?", "Has this happened before, and when?", "What setup keeps causing it?", "What change to that setup would stop it?"],
+              "why": "Event, pattern, structure, intervention."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the firefighting response.",
+              "lines": [
+                "Analysed six months of refund delays",
+                "Found delays cluster on weekends",
+                "Weekend staffing was the cause",
+                "Manually rushed today's delayed refunds, and changed nothing else"
+              ],
+              "wrong": 3,
+              "why": "Fixing today's cases without the cause means next weekend repeats."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do teams get stuck firefighting?",
+              "options": [
+                { "text": "Events feel urgent, so time for finding causes never comes", "grade": "best", "why": "Make time for structural fixes, or fires never end." },
+                { "text": "Firefighting is the best way", "grade": "weak", "why": "It never reduces the number of fires." },
+                { "text": "Structure can't be changed", "grade": "weak", "why": "It usually can, with effort." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What helps you see patterns rather than single events?",
+              "options": [
+                { "text": "Look at data over weeks or months, split by time, place and user type", "grade": "best", "why": "Patterns only show over time." },
+                { "text": "Only today's dashboard", "grade": "weak", "why": "One day shows only events." },
+                { "text": "Gut feeling", "grade": "weak", "why": "Data reveals patterns more reliably." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s05-u4-l5",
+          "title": "A systems map of your product",
+          "teach": [
+            "A simple systems map shows the main stocks, flows, loops and bottlenecks of your product on one page. It helps the team see why metrics move and where to act.",
+            "It's a living document: update it as you learn."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Build a product systems map. Put the steps in order.",
+              "steps": ["List the main stocks (users, sellers, riders)", "Add the flows in and out of each", "Draw the key loops between them", "Mark the current bottleneck and leverage points"],
+              "why": "Stocks, flows, loops, then where to act."
+            },
+            {
+              "type": "sort",
+              "prompt": "For a food delivery app, is each a stock, a flow or a loop?",
+              "buckets": ["Stock", "Flow", "Loop"],
+              "items": [
+                { "text": "Active restaurants", "bucket": 0 },
+                { "text": "New customers per week", "bucket": 1 },
+                { "text": "More restaurants bring more customers, who attract more restaurants", "bucket": 2 },
+                { "text": "Riders online", "bucket": 0 },
+                { "text": "Riders quitting per month", "bucket": 1 }
+              ],
+              "why": "Each element plays a different role in the map."
+            },
+            {
+              "type": "pick",
+              "prompt": "How does a systems map help in planning?",
+              "options": [
+                { "text": "It shows which projects hit the bottleneck or strengthen key loops, so you pick higher-impact work", "grade": "best", "why": "Planning becomes about the system, not isolated features." },
+                { "text": "It replaces the roadmap", "grade": "weak", "why": "It informs the roadmap." },
+                { "text": "It's only for engineers", "grade": "weak", "why": "Everyone benefits from shared understanding." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weakness in this systems map.",
+              "lines": [
+                "Shows customers, restaurants and riders",
+                "Shows sign-ups and churn for each",
+                "Shows the main marketplace loop",
+                "Made two years ago and never updated"
+              ],
+              "wrong": 3,
+              "why": "Systems change. An old map misleads."
+            },
+            {
+              "type": "pick",
+              "prompt": "A metric suddenly drops. How does the systems map help?",
+              "options": [
+                { "text": "It suggests which stocks, flows or loops to check first", "grade": "best", "why": "It narrows the search for causes." },
+                { "text": "It doesn't", "grade": "weak", "why": "It's a great diagnostic guide." },
+                { "text": "It fixes the problem", "grade": "weak", "why": "It guides you; you still fix it." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You've finished Systems thinking. What's the best next practice?",
+              "options": [
+                { "text": "Draw a one-page systems map for an Indian app you use: stocks, flows, one loop and the bottleneck", "grade": "best", "why": "Mapping a real product builds the skill and makes a great interview talking point." },
+                { "text": "Read about systems theory", "grade": "okay", "why": "Interesting, but practice makes it stick." },
+                { "text": "Skip it; it's too abstract", "grade": "weak", "why": "Systems thinking explains why metrics move." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
