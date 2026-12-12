@@ -1,0 +1,3255 @@
+{
+  "segment": 17,
+  "units": [
+    {
+      "id": "s17-u1",
+      "lessons": [
+        {
+          "id": "s17-u1-l1",
+          "title": "Learning from examples",
+          "teach": [
+            "Machine learning (ML) means a computer learns patterns from past examples instead of following rules a person wrote.",
+            "Show it thousands of past orders, and it can predict things like which restaurant you'll pick or how long delivery will take."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Rules written by people, or patterns learned from data?",
+              "buckets": [
+                "Rules written by people",
+                "Learned from data (ML)"
+              ],
+              "items": [
+                {
+                  "text": "Block any order above ₹1 lakh",
+                  "bucket": 0
+                },
+                {
+                  "text": "Predict delivery time from traffic, distance and past orders",
+                  "bucket": 1
+                },
+                {
+                  "text": "Show restaurants a user is likely to order from",
+                  "bucket": 1
+                },
+                {
+                  "text": "Free delivery on orders above ₹199",
+                  "bucket": 0
+                },
+                {
+                  "text": "Flag payments that look like past fraud",
+                  "bucket": 1
+                }
+              ],
+              "why": "Rules are fixed and written by people. ML finds patterns too complex to write by hand."
+            },
+            {
+              "type": "pick",
+              "prompt": "When is ML better than simple rules?",
+              "options": [
+                {
+                  "text": "When the pattern is too complex for people to write down, and there's lots of past data",
+                  "grade": "best",
+                  "why": "Delivery time depends on dozens of factors; a model handles that better than rules."
+                },
+                {
+                  "text": "Always",
+                  "grade": "weak",
+                  "why": "Simple rules are cheaper, clearer and often good enough."
+                },
+                {
+                  "text": "When you have very little data",
+                  "grade": "weak",
+                  "why": "ML needs plenty of examples to learn from."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Does a PM need to code ML models?",
+              "options": [
+                {
+                  "text": "No, but they need to know what models can and can't do, how they're measured, and how they fail",
+                  "grade": "best",
+                  "why": "That's what this segment teaches. Data scientists build the models."
+                },
+                {
+                  "text": "Yes, every AI PM writes models",
+                  "grade": "weak",
+                  "why": "Rare. PMs frame problems and judge results."
+                },
+                {
+                  "text": "No, ML is irrelevant to PMs",
+                  "grade": "weak",
+                  "why": "Most large Indian apps rely on ML daily."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the basic ML process in order.",
+              "steps": [
+                "Collect past examples",
+                "Train a model to find patterns",
+                "Test it on examples it hasn't seen",
+                "Use it to make predictions for new cases"
+              ],
+              "why": "Data, training, testing, then use."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the problem that doesn't need ML.",
+              "lines": [
+                "Recommend products a shopper will like",
+                "Forecast how many onions a dark store needs tomorrow",
+                "Spot unusual login patterns that suggest account theft",
+                "Show a user's past orders in date order"
+              ],
+              "wrong": 3,
+              "why": "Sorting past orders by date is simple logic. No learning needed."
+            },
+            {
+              "type": "pick",
+              "prompt": "A model's predictions are...",
+              "options": [
+                {
+                  "text": "Educated guesses with some chance of being wrong",
+                  "grade": "best",
+                  "why": "Every model makes mistakes. Products must handle them."
+                },
+                {
+                  "text": "Always correct",
+                  "grade": "weak",
+                  "why": "No model is perfect."
+                },
+                {
+                  "text": "Random",
+                  "grade": "weak",
+                  "why": "Good models are much better than random, just not perfect."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u1-l2",
+          "title": "Features and labels",
+          "teach": [
+            "A label is the answer you want the model to predict, like \"was this order late?\". Features are the clues it uses: distance, time of day, weather, restaurant.",
+            "Good features carry real information about the label. PMs often know which clues matter from the ground."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Predicting whether a food order will be late: feature or label?",
+              "buckets": [
+                "Feature (a clue)",
+                "Label (the answer)"
+              ],
+              "items": [
+                {
+                  "text": "Distance from restaurant to customer",
+                  "bucket": 0
+                },
+                {
+                  "text": "Was the order late? (yes or no)",
+                  "bucket": 1
+                },
+                {
+                  "text": "Is it raining?",
+                  "bucket": 0
+                },
+                {
+                  "text": "Restaurant's usual prep time",
+                  "bucket": 0
+                },
+                {
+                  "text": "Time of day",
+                  "bucket": 0
+                }
+              ],
+              "why": "Features are what you know before; the label is what you want to predict."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which feature would help most to predict whether a rider accepts a ride request?",
+              "options": [
+                {
+                  "text": "Distance from the rider's current location to the pickup",
+                  "grade": "best",
+                  "why": "Far pickups are less attractive. Strong, real signal."
+                },
+                {
+                  "text": "The colour of the passenger's phone",
+                  "grade": "weak",
+                  "why": "No real link to acceptance."
+                },
+                {
+                  "text": "The passenger's name length",
+                  "grade": "weak",
+                  "why": "Irrelevant, and could introduce unfair bias."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why can a PM's ground knowledge improve a model?",
+              "options": [
+                {
+                  "text": "They may know clues data scientists miss, like festival days or local traffic patterns",
+                  "grade": "best",
+                  "why": "Domain knowledge suggests powerful features."
+                },
+                {
+                  "text": "They can't; it's all maths",
+                  "grade": "weak",
+                  "why": "Choosing good features needs domain understanding."
+                },
+                {
+                  "text": "They choose the model's code",
+                  "grade": "weak",
+                  "why": "Not usually; they contribute understanding."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the feature that would \"leak\" the answer.",
+              "lines": [
+                "Order placed at 8 pm",
+                "Distance: 4 km",
+                "Restaurant was busy",
+                "Customer complained about lateness"
+              ],
+              "wrong": 3,
+              "why": "A complaint happens after the delivery. Using it to predict lateness is cheating; it won't exist when you need the prediction."
+            },
+            {
+              "type": "order",
+              "prompt": "Frame a prediction problem. Put the steps in order.",
+              "steps": [
+                "Decide what to predict (the label)",
+                "List clues known at prediction time (features)",
+                "Check you have past examples with both",
+                "Hand to data science to build and test"
+              ],
+              "why": "Label, features, data, build."
+            },
+            {
+              "type": "pick",
+              "prompt": "Groww wants to predict which new users will make a first investment. Which is the label?",
+              "options": [
+                {
+                  "text": "Did the user invest within 30 days of signing up?",
+                  "grade": "best",
+                  "why": "A clear yes/no outcome with a time window."
+                },
+                {
+                  "text": "The user's age",
+                  "grade": "weak",
+                  "why": "That's a feature, not the outcome."
+                },
+                {
+                  "text": "Number of app opens",
+                  "grade": "weak",
+                  "why": "A feature that might help predict the label."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u1-l3",
+          "title": "Training, testing, serving",
+          "teach": [
+            "Training is when the model learns from past data. Testing checks it on data it hasn't seen. Serving is when it makes predictions live in the app.",
+            "A model that does well in testing can still struggle live if the real world differs from the past."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put a model's life in order.",
+              "steps": [
+                "Train on past data",
+                "Test on held-back data",
+                "Serve predictions in the app",
+                "Monitor and retrain as the world changes"
+              ],
+              "why": "Models aren't one-off projects; they need care after launch."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why test on data the model hasn't seen?",
+              "options": [
+                {
+                  "text": "To check it learned real patterns, not just memorised the training examples",
+                  "grade": "best",
+                  "why": "Memorising looks great on training data and fails on new cases."
+                },
+                {
+                  "text": "To save time",
+                  "grade": "weak",
+                  "why": "It's about honesty, not speed."
+                },
+                {
+                  "text": "It isn't necessary",
+                  "grade": "weak",
+                  "why": "Without it, you can't trust the model."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A model trained on last year's data predicts demand badly this month. What's a likely reason?",
+              "options": [
+                {
+                  "text": "The world changed: new habits, prices, competitors or events",
+                  "grade": "best",
+                  "why": "Models assume the future looks like the past."
+                },
+                {
+                  "text": "Computers forget",
+                  "grade": "weak",
+                  "why": "Models don't forget; the world moves on."
+                },
+                {
+                  "text": "The app's colours changed",
+                  "grade": "weak",
+                  "why": "Unrelated to demand prediction."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Training, testing or serving?",
+              "buckets": [
+                "Training",
+                "Testing",
+                "Serving"
+              ],
+              "items": [
+                {
+                  "text": "Model learns from 2 years of orders",
+                  "bucket": 0
+                },
+                {
+                  "text": "Checking accuracy on last month's held-back orders",
+                  "bucket": 1
+                },
+                {
+                  "text": "Showing a delivery estimate to a user right now",
+                  "bucket": 2
+                },
+                {
+                  "text": "Comparing predictions with real outcomes on unseen data",
+                  "bucket": 1
+                }
+              ],
+              "why": "Each stage has a different job."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risky launch plan.",
+              "lines": [
+                "Tested on unseen recent data",
+                "Launched to 5% of users first",
+                "Monitoring prediction errors daily",
+                "Launched to everyone because training accuracy was 99%"
+              ],
+              "wrong": 3,
+              "why": "Training accuracy can hide memorisation. Test on unseen data and roll out gradually."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does serving speed matter?",
+              "options": [
+                {
+                  "text": "Users won't wait; a delivery estimate that takes 5 seconds hurts the experience",
+                  "grade": "best",
+                  "why": "A great model that's too slow can still fail as a product."
+                },
+                {
+                  "text": "It doesn't",
+                  "grade": "weak",
+                  "why": "Speed is part of the product experience."
+                },
+                {
+                  "text": "Only for training",
+                  "grade": "weak",
+                  "why": "Serving speed is what users feel."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u1-l4",
+          "title": "Classify, predict a number, or rank",
+          "teach": [
+            "Most ML problems are one of three kinds. Classification picks a category (fraud or not). Regression predicts a number (minutes to deliver). Ranking orders options (which restaurants to show first).",
+            "Knowing the kind helps you pick the right way to measure it."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Which kind of ML problem is each?",
+              "buckets": [
+                "Classification",
+                "Predict a number",
+                "Ranking"
+              ],
+              "items": [
+                {
+                  "text": "Is this payment fraud?",
+                  "bucket": 0
+                },
+                {
+                  "text": "How many minutes until delivery?",
+                  "bucket": 1
+                },
+                {
+                  "text": "Which 10 products to show first in search",
+                  "bucket": 2
+                },
+                {
+                  "text": "How much milk will this store sell tomorrow?",
+                  "bucket": 1
+                },
+                {
+                  "text": "Is this review spam?",
+                  "bucket": 0
+                }
+              ],
+              "why": "Category, number, or order. Each is measured differently."
+            },
+            {
+              "type": "pick",
+              "prompt": "Meesho's home feed decides which products to show each user first. What kind of problem is that?",
+              "options": [
+                {
+                  "text": "Ranking",
+                  "grade": "best",
+                  "why": "It orders many options by how likely the user is to engage or buy."
+                },
+                {
+                  "text": "Predicting a number",
+                  "grade": "okay",
+                  "why": "Rankers often predict a score, but the product problem is ordering."
+                },
+                {
+                  "text": "Neither",
+                  "grade": "weak",
+                  "why": "It's a classic ranking problem."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How would you measure a delivery-time model?",
+              "options": [
+                {
+                  "text": "How many minutes off its predictions usually are, and how often it's very late",
+                  "grade": "best",
+                  "why": "For numbers, measure the size of errors."
+                },
+                {
+                  "text": "Percentage of yes/no answers right",
+                  "grade": "weak",
+                  "why": "That's for classification."
+                },
+                {
+                  "text": "Click-through rate",
+                  "grade": "weak",
+                  "why": "That's for ranking."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the problem that isn't really a ranking problem.",
+              "lines": [
+                "Order restaurants on the home screen",
+                "Order search results for \"shoes\"",
+                "Order suggested songs in a playlist",
+                "Decide if a seller's document is fake"
+              ],
+              "wrong": 3,
+              "why": "Fake or not is a classification problem."
+            },
+            {
+              "type": "order",
+              "prompt": "Ranking a search page. Put the steps in order.",
+              "steps": [
+                "Find all items matching the search",
+                "Score each for how relevant it is to this user",
+                "Sort by score",
+                "Show the top results"
+              ],
+              "why": "Retrieve, score, sort, show."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does the problem type matter to a PM?",
+              "options": [
+                {
+                  "text": "It decides how to measure success and how errors show up to users",
+                  "grade": "best",
+                  "why": "A wrong fraud flag and a slightly bad ranking feel very different to users."
+                },
+                {
+                  "text": "It doesn't",
+                  "grade": "weak",
+                  "why": "It shapes metrics and UX."
+                },
+                {
+                  "text": "Only for the model's name",
+                  "grade": "weak",
+                  "why": "It's about measurement and impact."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u1-l5",
+          "title": "Where training data comes from",
+          "teach": [
+            "Models learn from data your product collects: orders, clicks, ratings, returns, support tickets. The product decides what gets recorded.",
+            "Bad, biased or missing data makes bad models. Garbage in, garbage out."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Which data could train which model?",
+              "buckets": [
+                "Delivery-time model",
+                "Recommendation model",
+                "Fraud model"
+              ],
+              "items": [
+                {
+                  "text": "Past order pickup and drop-off times",
+                  "bucket": 0
+                },
+                {
+                  "text": "What each user clicked and bought",
+                  "bucket": 1
+                },
+                {
+                  "text": "Payments later confirmed as fraud",
+                  "bucket": 2
+                },
+                {
+                  "text": "Ratings users gave to restaurants",
+                  "bucket": 1
+                },
+                {
+                  "text": "Chargeback reports from banks",
+                  "bucket": 2
+                }
+              ],
+              "why": "Each model needs examples of exactly what it predicts."
+            },
+            {
+              "type": "pick",
+              "prompt": "A fraud model only knows about fraud that was caught before. What's the risk?",
+              "options": [
+                {
+                  "text": "New kinds of fraud that were never caught won't be in the data, so the model may miss them",
+                  "grade": "best",
+                  "why": "Models only know what they've seen."
+                },
+                {
+                  "text": "None",
+                  "grade": "weak",
+                  "why": "Unseen patterns are a known weakness."
+                },
+                {
+                  "text": "It will catch too much fraud",
+                  "grade": "weak",
+                  "why": "The risk is missing new fraud."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How can a product feature create better training data?",
+              "options": [
+                {
+                  "text": "A \"not interested\" button gives recommendations a clear signal of what users dislike",
+                  "grade": "best",
+                  "why": "Good product design produces useful labels."
+                },
+                {
+                  "text": "It can't",
+                  "grade": "weak",
+                  "why": "Products are the main source of training data."
+                },
+                {
+                  "text": "By hiding user choices",
+                  "grade": "weak",
+                  "why": "That removes useful signals."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the data most likely to be biased.",
+              "lines": [
+                "All orders from all cities over two years",
+                "Payments with confirmed fraud outcomes",
+                "Search clicks from all users",
+                "Restaurant ratings, but only from users who chose to rate"
+              ],
+              "wrong": 3,
+              "why": "People who choose to rate are often the very happy or very angry. That skews the data."
+            },
+            {
+              "type": "order",
+              "prompt": "Check training data quality. Put the steps in order.",
+              "steps": [
+                "Check it covers all user groups and cities",
+                "Check labels are accurate",
+                "Check for gaps and duplicates",
+                "Check it's recent enough to reflect today"
+              ],
+              "why": "Coverage, accuracy, completeness, freshness."
+            },
+            {
+              "type": "pick",
+              "prompt": "What privacy rule should guide training data?",
+              "options": [
+                {
+                  "text": "Collect only what you need, with consent, and protect personal data, in line with India's DPDP Act",
+                  "grade": "best",
+                  "why": "Trust and law both require care with user data."
+                },
+                {
+                  "text": "Collect everything, just in case",
+                  "grade": "weak",
+                  "why": "Risky for privacy and legally."
+                },
+                {
+                  "text": "Privacy doesn't apply to ML",
+                  "grade": "weak",
+                  "why": "It applies fully."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17-u2",
+      "lessons": [
+        {
+          "id": "s17-u2-l1",
+          "title": "Recommendations and ranking",
+          "teach": [
+            "Feeds, home screens and \"you may also like\" are ranking models. They decide what each user sees first, from thousands of options.",
+            "What they're trained to maximise matters: clicks, purchases, or long-term satisfaction can lead to very different feeds."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A shopping feed is trained only to maximise clicks. What could go wrong?",
+              "options": [
+                {
+                  "text": "It may push clickbait or cheap-looking deals people click but don't buy or enjoy",
+                  "grade": "best",
+                  "why": "Models optimise exactly what you measure. Pick the goal carefully."
+                },
+                {
+                  "text": "Nothing, clicks are good",
+                  "grade": "weak",
+                  "why": "Clicks aren't the same as value."
+                },
+                {
+                  "text": "Fewer clicks",
+                  "grade": "weak",
+                  "why": "Clicks go up; value may go down."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Better or worse goal for a recommendation model?",
+              "buckets": [
+                "Better goal",
+                "Worse goal"
+              ],
+              "items": [
+                {
+                  "text": "Purchases that aren't returned",
+                  "bucket": 0
+                },
+                {
+                  "text": "Raw clicks",
+                  "bucket": 1
+                },
+                {
+                  "text": "Users coming back next week",
+                  "bucket": 0
+                },
+                {
+                  "text": "Time spent, even if users feel worse",
+                  "bucket": 1
+                }
+              ],
+              "why": "Goals closer to real value lead to healthier recommendations."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why mix in some new or different items, not just the top predictions?",
+              "options": [
+                {
+                  "text": "So users discover new things and the model learns about items it rarely shows",
+                  "grade": "best",
+                  "why": "Without exploration, feeds become repetitive and the model stops learning."
+                },
+                {
+                  "text": "To make the feed random",
+                  "grade": "weak",
+                  "why": "A little exploration, not randomness."
+                },
+                {
+                  "text": "No reason",
+                  "grade": "weak",
+                  "why": "Exploration keeps feeds fresh and fair."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risk of a feed that only shows what users clicked before.",
+              "lines": [
+                "It's personal",
+                "It's fast to build",
+                "It uses real behaviour",
+                "Users get stuck seeing the same kind of thing forever"
+              ],
+              "wrong": 3,
+              "why": "This is called a filter bubble. It narrows choice and can bore users."
+            },
+            {
+              "type": "order",
+              "prompt": "Improve a recommendation feed. Put the steps in order.",
+              "steps": [
+                "Decide what real value means for users",
+                "Pick a model goal close to that value",
+                "Add guardrails like returns and complaints",
+                "Test changes with an A/B test"
+              ],
+              "why": "Value, goal, guardrails, test."
+            },
+            {
+              "type": "pick",
+              "prompt": "How would you measure if a new home feed is better?",
+              "options": [
+                {
+                  "text": "A/B test: compare purchases, retention and complaints for users with the old vs new feed",
+                  "grade": "best",
+                  "why": "Online tests on real behaviour are the final judge."
+                },
+                {
+                  "text": "Ask the team if they like it",
+                  "grade": "weak",
+                  "why": "The team isn't your users."
+                },
+                {
+                  "text": "Check offline accuracy only",
+                  "grade": "okay",
+                  "why": "Useful first, but real behaviour decides."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u2-l2",
+          "title": "Forecasting demand",
+          "teach": [
+            "Forecasting predicts future numbers, like how much of each item a dark store will sell tomorrow. Quick-commerce apps live or die by it.",
+            "Forecast too low and items run out; too high and fresh food is wasted."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A dark store forecasts too little milk every morning. What happens?",
+              "options": [
+                {
+                  "text": "Milk runs out, orders fail and customers may switch apps",
+                  "grade": "best",
+                  "why": "Under-forecasting costs sales and trust."
+                },
+                {
+                  "text": "Nothing",
+                  "grade": "weak",
+                  "why": "Stock-outs hurt orders directly."
+                },
+                {
+                  "text": "Too much milk is wasted",
+                  "grade": "weak",
+                  "why": "That's what over-forecasting causes."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Useful feature for forecasting tomorrow's demand?",
+              "buckets": [
+                "Useful",
+                "Not useful"
+              ],
+              "items": [
+                {
+                  "text": "Same weekday's sales in past weeks",
+                  "bucket": 0
+                },
+                {
+                  "text": "Weather forecast (rain raises orders)",
+                  "bucket": 0
+                },
+                {
+                  "text": "Upcoming festival",
+                  "bucket": 0
+                },
+                {
+                  "text": "The store manager's favourite colour",
+                  "bucket": 1
+                }
+              ],
+              "why": "Past patterns, weather and events drive demand."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which mistake is worse for fresh vegetables: forecasting 20% too high or 20% too low?",
+              "options": [
+                {
+                  "text": "It depends: too high wastes food, too low loses sales; the business weighs both costs",
+                  "grade": "best",
+                  "why": "Forecasting errors have different costs. PMs help set that balance."
+                },
+                {
+                  "text": "Too high is always worse",
+                  "grade": "weak",
+                  "why": "Lost orders cost too."
+                },
+                {
+                  "text": "Too low is always worse",
+                  "grade": "weak",
+                  "why": "Waste costs money too."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the forecast likely to be badly wrong.",
+              "lines": [
+                "A normal Tuesday in March",
+                "A rainy weekday evening",
+                "A weekend with no events",
+                "Diwali eve, using only last week's sales"
+              ],
+              "wrong": 3,
+              "why": "Festivals behave very differently from normal weeks. The model needs festival history."
+            },
+            {
+              "type": "order",
+              "prompt": "Improve a store's forecasts. Put the steps in order.",
+              "steps": [
+                "Measure where forecasts miss most",
+                "Find causes like festivals or weather",
+                "Add those signals to the model",
+                "Track stock-outs and waste after the change"
+              ],
+              "why": "Measure, diagnose, improve, check."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which business metrics show whether forecasting is working?",
+              "options": [
+                {
+                  "text": "Stock-out rate and waste, together",
+                  "grade": "best",
+                  "why": "One without the other can be gamed."
+                },
+                {
+                  "text": "Only waste",
+                  "grade": "weak",
+                  "why": "You could cut waste by stocking almost nothing."
+                },
+                {
+                  "text": "App downloads",
+                  "grade": "weak",
+                  "why": "Unrelated to forecasting."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u2-l3",
+          "title": "Pricing and matching",
+          "teach": [
+            "Ride apps use ML to match riders with nearby drivers, predict arrival times, and adjust prices when demand outstrips supply.",
+            "These models balance two sides: riders want fast, cheap rides; drivers want good earnings."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Why do ride apps raise prices during heavy rain?",
+              "options": [
+                {
+                  "text": "Demand jumps and higher prices bring more drivers out while cutting some demand",
+                  "grade": "best",
+                  "why": "Dynamic pricing balances supply and demand."
+                },
+                {
+                  "text": "To punish riders",
+                  "grade": "weak",
+                  "why": "The aim is balance, though riders may feel it that way."
+                },
+                {
+                  "text": "Rain makes cars cost more",
+                  "grade": "weak",
+                  "why": "It's about demand and supply."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which side does each metric mainly reflect?",
+              "buckets": [
+                "Rider experience",
+                "Driver experience"
+              ],
+              "items": [
+                {
+                  "text": "Wait time for a ride",
+                  "bucket": 0
+                },
+                {
+                  "text": "Earnings per hour",
+                  "bucket": 1
+                },
+                {
+                  "text": "Price paid",
+                  "bucket": 0
+                },
+                {
+                  "text": "Distance driven to pick up",
+                  "bucket": 1
+                }
+              ],
+              "why": "Matching and pricing must keep both sides healthy."
+            },
+            {
+              "type": "pick",
+              "prompt": "A matching model always picks the nearest driver. What could be a problem?",
+              "options": [
+                {
+                  "text": "A slightly farther driver might be better overall, for example one about to finish a nearby trip",
+                  "grade": "best",
+                  "why": "Good matching looks at the whole system, not one pairing."
+                },
+                {
+                  "text": "Nothing, nearest is always best",
+                  "grade": "weak",
+                  "why": "Not always optimal across all riders."
+                },
+                {
+                  "text": "Drivers prefer far pickups",
+                  "grade": "weak",
+                  "why": "They usually prefer near ones."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the pricing risk a PM must watch.",
+              "lines": [
+                "More drivers come online during surges",
+                "Wait times fall in busy areas",
+                "Driver earnings rise in peak hours",
+                "Prices spike so high during an emergency that it causes public anger"
+              ],
+              "wrong": 3,
+              "why": "Pricing models need limits and judgment. Trust and fairness matter."
+            },
+            {
+              "type": "order",
+              "prompt": "A rider requests a trip. Put the ML steps in order.",
+              "steps": [
+                "Predict demand and supply in the area",
+                "Set the price for this moment",
+                "Match the rider with a driver",
+                "Predict and show the arrival time"
+              ],
+              "why": "Several models work together in one tap."
+            },
+            {
+              "type": "pick",
+              "prompt": "The arrival-time prediction is often too optimistic. Why does that matter?",
+              "options": [
+                {
+                  "text": "Riders feel misled and may cancel, hurting trust and completed rides",
+                  "grade": "best",
+                  "why": "Prediction errors become user experience problems."
+                },
+                {
+                  "text": "It doesn't",
+                  "grade": "weak",
+                  "why": "Broken promises cost trust."
+                },
+                {
+                  "text": "Riders like optimistic estimates",
+                  "grade": "weak",
+                  "why": "Only until the car is late."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u2-l4",
+          "title": "Fraud and risk",
+          "teach": [
+            "Payments, lending and marketplaces use ML to score how risky each transaction, user or seller is.",
+            "The hard part is the trade-off: block too little and fraud gets through; block too much and you hurt honest customers."
+          ],
+          "cards": [
+            {
+              "type": "threshold",
+              "prompt": "A payments app's fraud model scores every small UPI payment (around ₹200). Wrongly blocking an honest customer is very annoying, and fraud losses on small payments are low. Choose how strict to be.",
+              "good": "Fraud caught",
+              "bad": "Honest payments blocked",
+              "points": [
+                {
+                  "label": "Block if score above 0.9",
+                  "good": 40,
+                  "bad": 0.2
+                },
+                {
+                  "label": "Block if score above 0.8",
+                  "good": 58,
+                  "bad": 0.5
+                },
+                {
+                  "label": "Block if score above 0.7",
+                  "good": 72,
+                  "bad": 1
+                },
+                {
+                  "label": "Block if score above 0.6",
+                  "good": 82,
+                  "bad": 2.5
+                },
+                {
+                  "label": "Block if score above 0.5",
+                  "good": 89,
+                  "bad": 5
+                },
+                {
+                  "label": "Block if score above 0.4",
+                  "good": 94,
+                  "bad": 10
+                },
+                {
+                  "label": "Block if score above 0.3",
+                  "good": 97,
+                  "bad": 20
+                }
+              ],
+              "accept": [
+                1,
+                2
+              ],
+              "why": "For small payments, blocking honest users costs more than the little fraud you'd miss. A lenient setting fits."
+            },
+            {
+              "type": "threshold",
+              "prompt": "Same model, but now for first-time transfers above ₹50,000. Fraud here is very costly, and flagged payments get an extra check (not a hard block). Choose how strict to be.",
+              "good": "Fraud caught",
+              "bad": "Honest payments sent for an extra check",
+              "points": [
+                {
+                  "label": "Check if score above 0.9",
+                  "good": 40,
+                  "bad": 0.2
+                },
+                {
+                  "label": "Check if score above 0.8",
+                  "good": 58,
+                  "bad": 0.5
+                },
+                {
+                  "label": "Check if score above 0.7",
+                  "good": 72,
+                  "bad": 1
+                },
+                {
+                  "label": "Check if score above 0.6",
+                  "good": 82,
+                  "bad": 2.5
+                },
+                {
+                  "label": "Check if score above 0.5",
+                  "good": 89,
+                  "bad": 5
+                },
+                {
+                  "label": "Check if score above 0.4",
+                  "good": 94,
+                  "bad": 10
+                },
+                {
+                  "label": "Check if score above 0.3",
+                  "good": 97,
+                  "bad": 20
+                }
+              ],
+              "accept": [
+                4,
+                5
+              ],
+              "why": "Big losses and a gentle extra check (not a block) justify a stricter setting. Same model, different product decision."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is choosing the threshold a product decision, not just a data science one?",
+              "options": [
+                {
+                  "text": "It trades fraud losses against customer experience, which is a business call",
+                  "grade": "best",
+                  "why": "Data science shows the trade-off; the PM and business choose the point."
+                },
+                {
+                  "text": "It isn't",
+                  "grade": "weak",
+                  "why": "The trade-off directly affects users and revenue."
+                },
+                {
+                  "text": "Thresholds don't matter",
+                  "grade": "weak",
+                  "why": "They decide who gets blocked."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Softer or harder response to a risky score?",
+              "buckets": [
+                "Softer response",
+                "Hard block"
+              ],
+              "items": [
+                {
+                  "text": "Ask for an extra OTP",
+                  "bucket": 0
+                },
+                {
+                  "text": "Delay the payout for review",
+                  "bucket": 0
+                },
+                {
+                  "text": "Reject the payment outright",
+                  "bucket": 1
+                },
+                {
+                  "text": "Show a warning: \"Do you know this person?\"",
+                  "bucket": 0
+                }
+              ],
+              "why": "Soft responses let you be stricter without hurting honest users much."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the poor fraud-team habit.",
+              "lines": [
+                "Reviewing blocked honest users to learn from them",
+                "Updating the model as fraud patterns change",
+                "Giving honest users a quick way to appeal",
+                "Judging success only by how much fraud was blocked"
+              ],
+              "wrong": 3,
+              "why": "Measuring only fraud caught pushes teams to block too many honest customers."
+            },
+            {
+              "type": "pick",
+              "prompt": "Fraudsters change tactics after a new model launches. What does that mean?",
+              "options": [
+                {
+                  "text": "Fraud models need constant monitoring and retraining",
+                  "grade": "best",
+                  "why": "It's an arms race; a model that worked last month may not now."
+                },
+                {
+                  "text": "The model is broken forever",
+                  "grade": "weak",
+                  "why": "It needs updating, not abandoning."
+                },
+                {
+                  "text": "Nothing",
+                  "grade": "weak",
+                  "why": "Adversaries adapt."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u2-l5",
+          "title": "Search in Indian apps",
+          "teach": [
+            "Search must understand what people mean, not just what they type: spelling mistakes, Hindi typed in English letters, local names for things.",
+            "For many Indian users, search quality decides whether they find anything at all."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A user searches \"tamatar\" on a grocery app. What should search do?",
+              "options": [
+                {
+                  "text": "Show tomatoes, understanding the Hindi word typed in English letters",
+                  "grade": "best",
+                  "why": "Search should match meaning across languages and scripts."
+                },
+                {
+                  "text": "Show \"no results\"",
+                  "grade": "weak",
+                  "why": "A failed search loses an order."
+                },
+                {
+                  "text": "Ask the user to type in English",
+                  "grade": "weak",
+                  "why": "Puts the burden on the user."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Search challenge in India: understanding or ranking?",
+              "buckets": [
+                "Understanding the query",
+                "Ranking the results"
+              ],
+              "items": [
+                {
+                  "text": "\"Panir\" should match paneer",
+                  "bucket": 0
+                },
+                {
+                  "text": "Showing in-stock items above out-of-stock ones",
+                  "bucket": 1
+                },
+                {
+                  "text": "\"Kurta for women\" typed in Hindi",
+                  "bucket": 0
+                },
+                {
+                  "text": "Putting cheaper options first for price-sensitive users",
+                  "bucket": 1
+                }
+              ],
+              "why": "First understand what they want, then order the best matches."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which metric best shows search quality?",
+              "options": [
+                {
+                  "text": "Share of searches that end in an add-to-cart or purchase",
+                  "grade": "best",
+                  "why": "Success means the user found what they wanted."
+                },
+                {
+                  "text": "Number of searches",
+                  "grade": "weak",
+                  "why": "More searches can mean users can't find things."
+                },
+                {
+                  "text": "Search box size",
+                  "grade": "weak",
+                  "why": "Not a quality measure."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the finding that points to a search problem.",
+              "lines": [
+                "Most searches lead to a purchase",
+                "Popular items show at the top",
+                "Spelling mistakes are corrected",
+                "15% of searches return no results, mostly regional words"
+              ],
+              "wrong": 3,
+              "why": "Zero-result searches on regional words show where understanding fails."
+            },
+            {
+              "type": "order",
+              "prompt": "Improve search. Put the steps in order.",
+              "steps": [
+                "Find searches with no results or no clicks",
+                "Group them by cause: spelling, language, missing items",
+                "Fix the biggest group first",
+                "Measure search success again"
+              ],
+              "why": "Find failures, group, fix, measure."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does voice search matter for Bharat users?",
+              "options": [
+                {
+                  "text": "Many users find speaking in their language easier than typing",
+                  "grade": "best",
+                  "why": "It opens the product to people who struggle with typing."
+                },
+                {
+                  "text": "It doesn't",
+                  "grade": "weak",
+                  "why": "It can widen access a lot."
+                },
+                {
+                  "text": "Voice is only for fun",
+                  "grade": "weak",
+                  "why": "It's a real accessibility feature."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17-u3",
+      "lessons": [
+        {
+          "id": "s17-u3-l1",
+          "title": "Precision and recall",
+          "teach": [
+            "Precision: of everything the model flagged, how much was really positive? Recall: of everything really positive, how much did the model catch?",
+            "Raising one usually lowers the other. That's the trade-off you saw with fraud thresholds."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A spam filter flags 100 reviews; 80 are really spam. What is its precision?",
+              "options": [
+                {
+                  "text": "80%",
+                  "grade": "best",
+                  "why": "80 of the 100 flagged were correct."
+                },
+                {
+                  "text": "20%",
+                  "grade": "weak",
+                  "why": "That's the share flagged wrongly."
+                },
+                {
+                  "text": "100%",
+                  "grade": "weak",
+                  "why": "20 were wrongly flagged."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "There were 200 spam reviews in total, and the filter caught 80. What is its recall?",
+              "options": [
+                {
+                  "text": "40%",
+                  "grade": "best",
+                  "why": "It caught 80 of 200 real spam reviews."
+                },
+                {
+                  "text": "80%",
+                  "grade": "weak",
+                  "why": "That's precision, from the earlier question."
+                },
+                {
+                  "text": "20%",
+                  "grade": "weak",
+                  "why": "80 ÷ 200 is 40%."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which matters more here, precision or recall?",
+              "buckets": [
+                "Precision matters more",
+                "Recall matters more"
+              ],
+              "items": [
+                {
+                  "text": "Auto-banning sellers (a wrong ban is very harmful)",
+                  "bucket": 0
+                },
+                {
+                  "text": "Flagging possible fraud for a human to review",
+                  "bucket": 1
+                },
+                {
+                  "text": "Sending a \"you won\" prize message",
+                  "bucket": 0
+                },
+                {
+                  "text": "Screening for a dangerous product listing",
+                  "bucket": 1
+                }
+              ],
+              "why": "When false alarms are costly, favour precision. When misses are costly, favour recall."
+            },
+            {
+              "type": "threshold",
+              "prompt": "A model flags fake product listings to a small human review team that can check only a limited number per day. Too many false flags will overwhelm them. Choose the setting.",
+              "good": "Fake listings caught (recall)",
+              "bad": "Flags that are actually genuine",
+              "points": [
+                {
+                  "label": "Very selective",
+                  "good": 30,
+                  "bad": 5
+                },
+                {
+                  "label": "Selective",
+                  "good": 50,
+                  "bad": 10
+                },
+                {
+                  "label": "Balanced",
+                  "good": 65,
+                  "bad": 20
+                },
+                {
+                  "label": "Broad",
+                  "good": 80,
+                  "bad": 40
+                },
+                {
+                  "label": "Very broad",
+                  "good": 92,
+                  "bad": 65
+                }
+              ],
+              "accept": [
+                1,
+                2
+              ],
+              "why": "With limited reviewers, keep flags mostly accurate (higher precision) while still catching a good share."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the misleading claim.",
+              "lines": [
+                "Our fraud model has 95% precision",
+                "So 95% of flagged payments are really fraud",
+                "We still need to check how much fraud it misses",
+                "So it catches 95% of all fraud"
+              ],
+              "wrong": 3,
+              "why": "That's recall, a different number. High precision can come with low recall."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is \"accuracy\" misleading when fraud is rare?",
+              "options": [
+                {
+                  "text": "If 1% is fraud, a model that says \"never fraud\" is 99% accurate but useless",
+                  "grade": "best",
+                  "why": "Use precision and recall for rare events."
+                },
+                {
+                  "text": "Accuracy is always the best measure",
+                  "grade": "weak",
+                  "why": "Not for rare events."
+                },
+                {
+                  "text": "It isn't misleading",
+                  "grade": "weak",
+                  "why": "It hides failure on rare cases."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u3-l2",
+          "title": "Which mistake hurts more?",
+          "teach": [
+            "Every classifier makes two kinds of mistakes. A false positive flags something that's fine. A false negative misses something that's really a problem.",
+            "The PM's job is to understand which mistake hurts users and the business more, and design around it."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "False positive or false negative?",
+              "buckets": [
+                "False positive (false alarm)",
+                "False negative (missed it)"
+              ],
+              "items": [
+                {
+                  "text": "An honest payment is blocked as fraud",
+                  "bucket": 0
+                },
+                {
+                  "text": "A fake seller passes verification",
+                  "bucket": 1
+                },
+                {
+                  "text": "A genuine review is hidden as spam",
+                  "bucket": 0
+                },
+                {
+                  "text": "A risky loan is approved",
+                  "bucket": 1
+                }
+              ],
+              "why": "False alarms hurt good users; misses let bad things through."
+            },
+            {
+              "type": "pick",
+              "prompt": "For a medical test-booking app, the model warns of urgent symptoms. Which mistake is worse?",
+              "options": [
+                {
+                  "text": "Missing an urgent case (false negative)",
+                  "grade": "best",
+                  "why": "Missing a real emergency can cause serious harm."
+                },
+                {
+                  "text": "A false alarm",
+                  "grade": "okay",
+                  "why": "Annoying and costly, but less dangerous than a miss."
+                },
+                {
+                  "text": "Both are equal",
+                  "grade": "weak",
+                  "why": "Their consequences differ a lot."
+                }
+              ]
+            },
+            {
+              "type": "threshold",
+              "prompt": "A food app's model predicts which orders will be very late, to proactively send a ₹50 apology credit. Credits cost money; missing a late order means an angry customer. Late orders are rare. Choose the setting.",
+              "good": "Very late orders caught",
+              "bad": "On-time orders given a credit anyway",
+              "points": [
+                {
+                  "label": "Only near-certain cases",
+                  "good": 35,
+                  "bad": 1
+                },
+                {
+                  "label": "Strong signals",
+                  "good": 55,
+                  "bad": 3
+                },
+                {
+                  "label": "Moderate signals",
+                  "good": 72,
+                  "bad": 7
+                },
+                {
+                  "label": "Weak signals",
+                  "good": 85,
+                  "bad": 18
+                },
+                {
+                  "label": "Any hint of delay",
+                  "good": 95,
+                  "bad": 40
+                }
+              ],
+              "accept": [
+                1,
+                2
+              ],
+              "why": "Catching a good share of late orders at a small cost in wasted credits balances customer goodwill and spend."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the design that reduces the harm of false positives.",
+              "lines": [
+                "Block payments silently",
+                "Ban sellers with no explanation",
+                "Hide reviews without telling anyone",
+                "Let users appeal a block with one tap and get a quick answer"
+              ],
+              "wrong": 3,
+              "why": "A fast, clear appeal path softens the damage of inevitable false alarms."
+            },
+            {
+              "type": "pick",
+              "prompt": "How can product design reduce the cost of false negatives in fraud?",
+              "options": [
+                {
+                  "text": "Buyer protection and quick refunds, so a missed fraud doesn't ruin the customer's experience",
+                  "grade": "best",
+                  "why": "Design can limit damage when the model misses."
+                },
+                {
+                  "text": "It can't",
+                  "grade": "weak",
+                  "why": "Safety nets are powerful product tools."
+                },
+                {
+                  "text": "Hide fraud from users",
+                  "grade": "weak",
+                  "why": "That destroys trust."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Design around model errors. Put the steps in order.",
+              "steps": [
+                "List both kinds of mistakes",
+                "Estimate the cost of each to users and the business",
+                "Choose the threshold based on those costs",
+                "Add product safety nets for the remaining errors"
+              ],
+              "why": "Know the errors, price them, pick the point, soften the impact."
+            }
+          ]
+        },
+        {
+          "id": "s17-u3-l3",
+          "title": "Offline vs online metrics",
+          "teach": [
+            "Offline metrics are measured on past data before launch, like precision or prediction error. Online metrics are measured on real users after launch, like orders or retention.",
+            "A model can win offline and still lose online. Online results decide."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Offline or online metric?",
+              "buckets": [
+                "Offline (past data)",
+                "Online (live users)"
+              ],
+              "items": [
+                {
+                  "text": "Precision on last month's held-back data",
+                  "bucket": 0
+                },
+                {
+                  "text": "Orders per user in an A/B test",
+                  "bucket": 1
+                },
+                {
+                  "text": "Average prediction error on test data",
+                  "bucket": 0
+                },
+                {
+                  "text": "Complaints after launch",
+                  "bucket": 1
+                }
+              ],
+              "why": "Offline checks are cheap and fast; online tests show real impact."
+            },
+            {
+              "type": "pick",
+              "prompt": "A new recommendation model is 5% more accurate offline, but the A/B test shows no change in purchases. What do you trust?",
+              "options": [
+                {
+                  "text": "The online result: it didn't help users buy more",
+                  "grade": "best",
+                  "why": "Real behaviour beats offline scores."
+                },
+                {
+                  "text": "The offline result",
+                  "grade": "weak",
+                  "why": "It didn't translate into value."
+                },
+                {
+                  "text": "Neither",
+                  "grade": "weak",
+                  "why": "The online result is meaningful."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why might offline gains not show up online?",
+              "options": [
+                {
+                  "text": "The offline metric doesn't match what users value, or the improvement is too small to notice",
+                  "grade": "best",
+                  "why": "Better predictions don't always mean a better experience."
+                },
+                {
+                  "text": "Online tests are always wrong",
+                  "grade": "weak",
+                  "why": "They measure what really matters."
+                },
+                {
+                  "text": "The model forgot what it learned",
+                  "grade": "weak",
+                  "why": "Models don't forget."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Launch a new model. Put the steps in order.",
+              "steps": [
+                "Check offline metrics beat the current model",
+                "A/B test with a small share of users",
+                "Compare online business and guardrail metrics",
+                "Roll out if it wins, roll back if it doesn't"
+              ],
+              "why": "Offline to filter, online to decide."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risky decision.",
+              "lines": [
+                "Use offline metrics to pick promising models",
+                "A/B test before full launch",
+                "Watch guardrails like complaints during the test",
+                "Skip the A/B test because offline accuracy improved a lot"
+              ],
+              "wrong": 3,
+              "why": "Offline gains are hypotheses. Test them on real users."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is a PM's main job in model launches?",
+              "options": [
+                {
+                  "text": "Define the online success and guardrail metrics, and make the launch decision with the team",
+                  "grade": "best",
+                  "why": "PMs connect model quality to user and business outcomes."
+                },
+                {
+                  "text": "Tune the model",
+                  "grade": "weak",
+                  "why": "Data scientists usually do that."
+                },
+                {
+                  "text": "Nothing",
+                  "grade": "weak",
+                  "why": "PMs own whether it helps users."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u3-l4",
+          "title": "Model metric vs business metric",
+          "teach": [
+            "Data scientists optimise model metrics like error or precision. The business cares about orders, revenue, retention and trust.",
+            "The PM's job is to connect the two: which model improvement moves which business metric?"
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Model metric or business metric?",
+              "buckets": [
+                "Model metric",
+                "Business metric"
+              ],
+              "items": [
+                {
+                  "text": "Delivery time prediction error in minutes",
+                  "bucket": 0
+                },
+                {
+                  "text": "Order cancellations",
+                  "bucket": 1
+                },
+                {
+                  "text": "Recall of the fraud model",
+                  "bucket": 0
+                },
+                {
+                  "text": "Chargeback losses in rupees",
+                  "bucket": 1
+                }
+              ],
+              "why": "Each model metric should map to a business metric it's meant to improve."
+            },
+            {
+              "type": "order",
+              "prompt": "Link a model improvement to business value. Put it in order.",
+              "steps": [
+                "Model: delivery estimates get 3 minutes more accurate",
+                "User: fewer surprises about when food arrives",
+                "Behaviour: fewer cancellations and complaints",
+                "Business: more completed orders and repeat customers"
+              ],
+              "why": "Every model project should have this chain."
+            },
+            {
+              "type": "pick",
+              "prompt": "A data scientist wants to spend two months improving model precision from 92% to 93%. What should you ask?",
+              "options": [
+                {
+                  "text": "What business metric would this move, and by how much?",
+                  "grade": "best",
+                  "why": "Small model gains may not be worth two months."
+                },
+                {
+                  "text": "Nothing, higher is better",
+                  "grade": "weak",
+                  "why": "Not if it doesn't change outcomes."
+                },
+                {
+                  "text": "Can you make it 100%?",
+                  "grade": "weak",
+                  "why": "Perfect is rarely possible or needed."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the goal that's purely a model metric.",
+              "lines": [
+                "Cut stock-outs at dark stores by 20%",
+                "Reduce wasted fresh produce by 15%",
+                "Raise repeat orders from improved recommendations",
+                "Get the lowest error score on the test set"
+              ],
+              "wrong": 3,
+              "why": "Test-set scores matter only if they translate into a business result."
+            },
+            {
+              "type": "pick",
+              "prompt": "How should you write a goal for an ML project?",
+              "options": [
+                {
+                  "text": "As a business outcome with a model metric as an input, like \"cut stock-outs by 20% by improving forecast error\"",
+                  "grade": "best",
+                  "why": "Keeps everyone focused on what matters."
+                },
+                {
+                  "text": "Only as a model metric",
+                  "grade": "weak",
+                  "why": "Can drift from business value."
+                },
+                {
+                  "text": "Only as \"use AI\"",
+                  "grade": "weak",
+                  "why": "\"Use AI\" says nothing about the outcome you want."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do AI PMs need to be good at this translation?",
+              "options": [
+                {
+                  "text": "It helps leaders fund the right ML work and helps data scientists focus on what matters",
+                  "grade": "best",
+                  "why": "Bridging model and business is a core AI PM skill."
+                },
+                {
+                  "text": "It isn't needed",
+                  "grade": "weak",
+                  "why": "Without it, ML work drifts."
+                },
+                {
+                  "text": "To sound technical",
+                  "grade": "weak",
+                  "why": "It's about value, not jargon."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u3-l5",
+          "title": "Thresholds are product decisions",
+          "teach": [
+            "Most models output a score. A threshold turns that score into an action: block or allow, show or hide, approve or review.",
+            "Where you set it, and what happens on each side, is product design."
+          ],
+          "cards": [
+            {
+              "type": "threshold",
+              "prompt": "A lending app's model scores loan applications for risk. Bad loans are expensive, but rejecting good borrowers loses revenue and hurts first-time borrowers. Rejected applicants can apply again later. Choose where to approve.",
+              "good": "Bad loans avoided",
+              "bad": "Good borrowers rejected",
+              "points": [
+                {
+                  "label": "Approve almost everyone",
+                  "good": 20,
+                  "bad": 2
+                },
+                {
+                  "label": "Reject only very high risk",
+                  "good": 45,
+                  "bad": 6
+                },
+                {
+                  "label": "Reject high risk",
+                  "good": 65,
+                  "bad": 12
+                },
+                {
+                  "label": "Reject medium and high risk",
+                  "good": 80,
+                  "bad": 25
+                },
+                {
+                  "label": "Approve only very low risk",
+                  "good": 92,
+                  "bad": 50
+                }
+              ],
+              "accept": [
+                2,
+                3
+              ],
+              "why": "A middle setting avoids most bad loans without turning away a large share of good borrowers. Lending decisions also need fairness checks."
+            },
+            {
+              "type": "pick",
+              "prompt": "Instead of a single block/allow threshold, what else can you design?",
+              "options": [
+                {
+                  "text": "Bands: auto-approve low risk, ask for extra checks in the middle, decline only the highest risk",
+                  "grade": "best",
+                  "why": "Middle bands with softer actions reduce harm from errors."
+                },
+                {
+                  "text": "Nothing; it must be one cut-off",
+                  "grade": "weak",
+                  "why": "Multiple bands are common and useful."
+                },
+                {
+                  "text": "Random decisions in the middle",
+                  "grade": "weak",
+                  "why": "Use softer actions, not randomness."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Risk score band: which action fits?",
+              "buckets": [
+                "Low risk",
+                "Medium risk",
+                "High risk"
+              ],
+              "items": [
+                {
+                  "text": "Let it through instantly",
+                  "bucket": 0
+                },
+                {
+                  "text": "Ask for one extra verification step",
+                  "bucket": 1
+                },
+                {
+                  "text": "Hold for human review",
+                  "bucket": 2
+                },
+                {
+                  "text": "Show a short warning message",
+                  "bucket": 1
+                }
+              ],
+              "why": "Match the response to the risk."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the threshold decision made the wrong way.",
+              "lines": [
+                "We estimated the cost of each kind of error",
+                "We set different thresholds for small and large payments",
+                "We review the threshold monthly",
+                "We kept the default threshold the model came with"
+              ],
+              "wrong": 3,
+              "why": "Defaults ignore your business costs. Choose deliberately."
+            },
+            {
+              "type": "order",
+              "prompt": "Set a threshold. Put the steps in order.",
+              "steps": [
+                "Ask data science for the trade-off at different thresholds",
+                "Estimate the cost of each error type",
+                "Pick the threshold and any middle bands",
+                "Test, monitor and adjust over time"
+              ],
+              "why": "Data, costs, decision, review."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why might the right threshold change over time?",
+              "options": [
+                {
+                  "text": "Fraud patterns, costs and user expectations change, and the model gets retrained",
+                  "grade": "best",
+                  "why": "Thresholds need regular review."
+                },
+                {
+                  "text": "It never changes",
+                  "grade": "weak",
+                  "why": "Conditions change."
+                },
+                {
+                  "text": "Only if the app is redesigned",
+                  "grade": "weak",
+                  "why": "Many factors can shift it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17-u4",
+      "lessons": [
+        {
+          "id": "s17-u4-l1",
+          "title": "Cold start",
+          "teach": [
+            "Models struggle with things they've never seen: a new user, a new restaurant, a new dark store. This is the cold start problem.",
+            "Products handle it with sensible defaults, popular items, quick questions, or rules until enough data builds up."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A new user opens a food app for the first time. What should the home screen show?",
+              "options": [
+                {
+                  "text": "Popular and highly rated restaurants nearby, then personalise as they order",
+                  "grade": "best",
+                  "why": "Good defaults bridge the gap until the model learns."
+                },
+                {
+                  "text": "Nothing until they order",
+                  "grade": "weak",
+                  "why": "An empty screen loses new users."
+                },
+                {
+                  "text": "Random restaurants",
+                  "grade": "weak",
+                  "why": "Popular nearby options are far better."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Cold start or not?",
+              "buckets": [
+                "Cold start problem",
+                "Not a cold start"
+              ],
+              "items": [
+                {
+                  "text": "A restaurant joined yesterday and has no ratings",
+                  "bucket": 0
+                },
+                {
+                  "text": "A user with 200 past orders",
+                  "bucket": 1
+                },
+                {
+                  "text": "A brand new city launch",
+                  "bucket": 0
+                },
+                {
+                  "text": "A product sold daily for a year",
+                  "bucket": 1
+                }
+              ],
+              "why": "No history means the model has little to go on."
+            },
+            {
+              "type": "pick",
+              "prompt": "A new restaurant never appears in recommendations because it has no orders. What's the fix?",
+              "options": [
+                {
+                  "text": "Give new restaurants some guaranteed visibility so they can collect early orders and ratings",
+                  "grade": "best",
+                  "why": "Otherwise new supply never gets a chance."
+                },
+                {
+                  "text": "Nothing; they should advertise",
+                  "grade": "weak",
+                  "why": "Marketplaces need new supply to grow."
+                },
+                {
+                  "text": "Remove them",
+                  "grade": "weak",
+                  "why": "That shrinks choice."
+                }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the cold start solution that hurts the user experience.",
+              "lines": [
+                "Ask two quick taste questions at sign-up",
+                "Show popular items nearby",
+                "Use simple rules until data builds up",
+                "Force a 20-question survey before using the app"
+              ],
+              "wrong": 3,
+              "why": "Long forms make users quit before they see any value."
+            },
+            {
+              "type": "order",
+              "prompt": "Handle a new dark store's demand forecast. Put the steps in order.",
+              "steps": [
+                "Start with forecasts from similar nearby stores",
+                "Adjust for this area's size and type",
+                "Update quickly as real sales come in",
+                "Switch fully to its own data once there's enough"
+              ],
+              "why": "Borrow from similar cases, then learn fast."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should PMs plan for cold start before launching an ML feature?",
+              "options": [
+                {
+                  "text": "New users, items and cities are where first impressions happen",
+                  "grade": "best",
+                  "why": "A bad first experience can lose users before the model learns."
+                },
+                {
+                  "text": "It solves itself",
+                  "grade": "weak",
+                  "why": "It needs design."
+                },
+                {
+                  "text": "Only big apps need to",
+                  "grade": "weak",
+                  "why": "Every product has new users."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u4-l2",
+          "title": "When the world changes (drift)",
+          "teach": [
+            "Models learn from the past. When behaviour changes, like a festival, a heatwave, a pandemic or a new competitor, predictions drift away from reality.",
+            "Monitoring catches drift early so models can be fixed or retrained."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A demand model suddenly under-predicts ice cream for two weeks. What's a likely cause?",
+              "options": [
+                {
+                  "text": "A heatwave changed behaviour beyond what the model learned",
+                  "grade": "best",
+                  "why": "Unusual conditions create drift."
+                },
+                {
+                  "text": "The model is lazy",
+                  "grade": "weak",
+                  "why": "Models don't get lazy; the world changed."
+                },
+                {
+                  "text": "Users forgot ice cream exists",
+                  "grade": "weak",
+                  "why": "The opposite: demand jumped."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Likely to cause model drift?",
+              "buckets": [
+                "Likely drift",
+                "Unlikely"
+              ],
+              "items": [
+                {
+                  "text": "A new competitor with huge discounts",
+                  "bucket": 0
+                },
+                {
+                  "text": "A big change in the app's checkout flow",
+                  "bucket": 0
+                },
+                {
+                  "text": "An ordinary Tuesday",
+                  "bucket": 1
+                },
+                {
+                  "text": "A sudden lockdown or curfew",
+                  "bucket": 0
+                }
+              ],
+              "why": "Big shifts in behaviour or the product break past patterns."
+            },
+            {
+              "type": "order",
+              "prompt": "Catch and fix drift. Put the steps in order.",
+              "steps": [
+                "Monitor prediction errors daily",
+                "Alert when errors rise above normal",
+                "Find what changed",
+                "Retrain or add new signals, then watch again"
+              ],
+              "why": "Monitor, alert, diagnose, fix."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak monitoring plan.",
+              "lines": [
+                "Track prediction error every day",
+                "Compare predicted vs actual by city",
+                "Alert the team on big jumps",
+                "Check the model once a year"
+              ],
+              "wrong": 3,
+              "why": "Yearly checks miss drift that happens in days."
+            },
+            {
+              "type": "pick",
+              "prompt": "Your own product change (a new checkout) caused drift in a conversion model. What does that teach?",
+              "options": [
+                {
+                  "text": "Product changes can break models, so coordinate launches with data science",
+                  "grade": "best",
+                  "why": "Teams should warn each other about changes that affect model inputs."
+                },
+                {
+                  "text": "Never change the product",
+                  "grade": "weak",
+                  "why": "Change is needed; coordinate it."
+                },
+                {
+                  "text": "Models are useless",
+                  "grade": "weak",
+                  "why": "They need maintenance."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "During a sudden event, what can a PM do while the model is wrong?",
+              "options": [
+                {
+                  "text": "Switch to simpler rules or manual overrides temporarily",
+                  "grade": "best",
+                  "why": "Fallbacks protect users while models catch up."
+                },
+                {
+                  "text": "Trust the model anyway",
+                  "grade": "weak",
+                  "why": "It's working from outdated patterns."
+                },
+                {
+                  "text": "Shut down the app",
+                  "grade": "weak",
+                  "why": "Far too drastic; a targeted fallback protects users."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u4-l3",
+          "title": "Feedback loops and popularity bias",
+          "teach": [
+            "Models shape the data they later learn from. If a feed only shows popular items, those items get more clicks, look even more popular, and get shown even more.",
+            "This feedback loop can bury good new items and narrow what users see."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put the popularity loop in order.",
+              "steps": [
+                "The model shows popular items more",
+                "They get more clicks because they're shown more",
+                "The model learns they're even more popular",
+                "Other items get shown less and less"
+              ],
+              "why": "The model's own choices feed its next lesson."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which fix best breaks a popularity loop?",
+              "options": [
+                {
+                  "text": "Give a small share of slots to new or less-shown items, and measure fairly",
+                  "grade": "best",
+                  "why": "Exploration lets hidden gems prove themselves."
+                },
+                {
+                  "text": "Show only the top items",
+                  "grade": "weak",
+                  "why": "That strengthens the loop."
+                },
+                {
+                  "text": "Remove popular items",
+                  "grade": "weak",
+                  "why": "Users want them too; balance is the goal."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Healthy or harmful for a marketplace's sellers?",
+              "buckets": [
+                "Healthy",
+                "Harmful"
+              ],
+              "items": [
+                {
+                  "text": "New sellers get some early visibility",
+                  "bucket": 0
+                },
+                {
+                  "text": "The same 20 sellers get almost all orders forever",
+                  "bucket": 1
+                },
+                {
+                  "text": "Rankings consider quality, not just past clicks",
+                  "bucket": 0
+                },
+                {
+                  "text": "Good new products never get shown",
+                  "bucket": 1
+                }
+              ],
+              "why": "A healthy marketplace lets new supply compete."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the sign of a harmful feedback loop.",
+              "lines": [
+                "Sales are spread across many sellers",
+                "New items reach customers within days",
+                "Users find a variety of products",
+                "Top 1% of items get 90% of views, and it rises every month"
+              ],
+              "wrong": 3,
+              "why": "Growing concentration is a classic loop warning sign."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should PMs care about this, not just data scientists?",
+              "options": [
+                {
+                  "text": "It affects user choice, seller fairness and long-term marketplace health",
+                  "grade": "best",
+                  "why": "These are product and business outcomes."
+                },
+                {
+                  "text": "They shouldn't",
+                  "grade": "weak",
+                  "why": "It's a product risk."
+                },
+                {
+                  "text": "Only for legal reasons",
+                  "grade": "weak",
+                  "why": "It also affects growth and trust."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which metric would warn you about a popularity loop?",
+              "options": [
+                {
+                  "text": "Share of views going to the top 1% of items, tracked over time",
+                  "grade": "best",
+                  "why": "Concentration rising steadily signals the loop."
+                },
+                {
+                  "text": "Total app opens",
+                  "grade": "weak",
+                  "why": "Doesn't show concentration."
+                },
+                {
+                  "text": "Server speed",
+                  "grade": "weak",
+                  "why": "Server speed says nothing about concentration."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u4-l4",
+          "title": "Bias and fairness",
+          "teach": [
+            "Models can treat some groups unfairly, often because past data reflects unfair patterns, or some groups are under-represented.",
+            "In lending, hiring and pricing, unfair models can harm people and break rules. Check how models perform for different groups."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A loan model approves far fewer applicants from small towns, even with similar repayment history. What should you do?",
+              "options": [
+                {
+                  "text": "Investigate why, check whether features act as unfair proxies, and fix before relying on it",
+                  "grade": "best",
+                  "why": "Unfair outcomes harm people and expose the company to risk."
+                },
+                {
+                  "text": "Accept it; the model knows best",
+                  "grade": "weak",
+                  "why": "Models can learn unfair patterns from data."
+                },
+                {
+                  "text": "Hide the results",
+                  "grade": "weak",
+                  "why": "That makes the harm worse."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Possible source of bias?",
+              "buckets": [
+                "Possible bias source",
+                "Unlikely"
+              ],
+              "items": [
+                {
+                  "text": "Training data mostly from big-city users",
+                  "bucket": 0
+                },
+                {
+                  "text": "A feature like PIN code that mirrors income or community",
+                  "bucket": 0
+                },
+                {
+                  "text": "Past decisions made by biased human reviewers",
+                  "bucket": 0
+                },
+                {
+                  "text": "Model checked across user groups before launch",
+                  "bucket": 1
+                }
+              ],
+              "why": "Data, proxies and past human choices can carry bias."
+            },
+            {
+              "type": "order",
+              "prompt": "Check a model for fairness. Put the steps in order.",
+              "steps": [
+                "Decide which groups to compare",
+                "Measure error rates and outcomes for each group",
+                "Investigate big gaps and their causes",
+                "Fix data, features or thresholds, then re-check"
+              ],
+              "why": "Compare, measure, investigate, fix."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risky feature for a lending model.",
+              "lines": [
+                "Past repayment history",
+                "Current income (verified)",
+                "Existing loan obligations",
+                "The applicant's religion"
+              ],
+              "wrong": 3,
+              "why": "Using protected characteristics is unfair and often illegal."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why can removing a sensitive feature still leave bias?",
+              "options": [
+                {
+                  "text": "Other features, like location, can act as stand-ins for it",
+                  "grade": "best",
+                  "why": "Check outcomes across groups, not just the feature list."
+                },
+                {
+                  "text": "It can't",
+                  "grade": "weak",
+                  "why": "Proxies often carry the same signal."
+                },
+                {
+                  "text": "Models invent bias randomly",
+                  "grade": "weak",
+                  "why": "Bias comes from data and features."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should be involved in fairness reviews for high-stakes models?",
+              "options": [
+                {
+                  "text": "Product, data science, legal and compliance together",
+                  "grade": "best",
+                  "why": "Fairness is technical, ethical and legal."
+                },
+                {
+                  "text": "Only data scientists",
+                  "grade": "weak",
+                  "why": "It needs wider perspectives."
+                },
+                {
+                  "text": "Nobody, it's optional",
+                  "grade": "weak",
+                  "why": "High-stakes models need checks."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u4-l5",
+          "title": "Explaining model decisions",
+          "teach": [
+            "When a model affects someone, like a blocked payment or a rejected loan, people want to know why and what they can do.",
+            "Clear explanations and next steps build trust, even when the answer is no."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which message is best when a payment is held for a security check?",
+              "options": [
+                {
+                  "text": "\"We've paused this payment to keep your account safe. Verify with an OTP to continue.\"",
+                  "grade": "best",
+                  "why": "Explains why and gives a clear next step."
+                },
+                {
+                  "text": "\"Error 403\"",
+                  "grade": "weak",
+                  "why": "Confusing and scary."
+                },
+                {
+                  "text": "\"Payment failed\" with nothing else",
+                  "grade": "weak",
+                  "why": "No reason, no next step."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good or poor explanation for a rejected loan?",
+              "buckets": [
+                "Good",
+                "Poor"
+              ],
+              "items": [
+                {
+                  "text": "Main reasons in plain words and what could improve the outcome",
+                  "bucket": 0
+                },
+                {
+                  "text": "\"The algorithm said no\"",
+                  "bucket": 1
+                },
+                {
+                  "text": "When they can apply again",
+                  "bucket": 0
+                },
+                {
+                  "text": "A wall of technical model details",
+                  "bucket": 1
+                }
+              ],
+              "why": "Plain reasons plus a path forward."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that would hurt trust.",
+              "lines": [
+                "This was flagged because of an unusual login location",
+                "Confirm it was you with one tap",
+                "Contact support if you need help",
+                "We can't tell you anything about why"
+              ],
+              "wrong": 3,
+              "why": "Total silence feels unfair. Share what you safely can."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why not reveal every detail of the fraud model to users?",
+              "options": [
+                {
+                  "text": "Fraudsters could learn how to get around it; share helpful reasons without the exact rules",
+                  "grade": "best",
+                  "why": "Balance transparency with security."
+                },
+                {
+                  "text": "Users don't deserve explanations",
+                  "grade": "weak",
+                  "why": "They deserve clear, safe explanations."
+                },
+                {
+                  "text": "It's too boring",
+                  "grade": "weak",
+                  "why": "Security is the real reason."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Design an explanation. Put the parts in order.",
+              "steps": [
+                "What happened",
+                "Why, in plain words",
+                "What the user can do now",
+                "How to get help if they disagree"
+              ],
+              "why": "What, why, next step, appeal."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do explanations matter for ops and support teams too?",
+              "options": [
+                {
+                  "text": "Support needs to understand decisions to help users and spot model mistakes",
+                  "grade": "best",
+                  "why": "Internal explanations make errors visible and fixable."
+                },
+                {
+                  "text": "They don't",
+                  "grade": "weak",
+                  "why": "Support handles the fallout."
+                },
+                {
+                  "text": "Only for audits",
+                  "grade": "weak",
+                  "why": "They help daily operations too."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17-u5",
+      "lessons": [
+        {
+          "id": "s17-u5-l1",
+          "title": "Framing an ML problem",
+          "teach": [
+            "Data scientists need a clear problem: what decision the model supports, what it predicts, how success is measured, and what happens when it's wrong.",
+            "Framing well is the PM's biggest contribution to an ML project."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Frame an ML problem. Put the parts in order.",
+              "steps": [
+                "The user or business decision it supports",
+                "What exactly to predict",
+                "How success is measured in business terms",
+                "What happens when the model is wrong"
+              ],
+              "why": "Decision, prediction, measure, error handling."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is the best-framed ML problem?",
+              "options": [
+                {
+                  "text": "Predict tomorrow's demand per item per dark store, to cut stock-outs by 20% without raising waste",
+                  "grade": "best",
+                  "why": "Clear prediction, clear unit, clear business goal and guardrail."
+                },
+                {
+                  "text": "Use AI for inventory",
+                  "grade": "weak",
+                  "why": "Not a problem statement."
+                },
+                {
+                  "text": "Build the most accurate model possible",
+                  "grade": "weak",
+                  "why": "No link to a decision or business goal."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Part of a good ML brief, or not needed?",
+              "buckets": [
+                "Include",
+                "Not needed"
+              ],
+              "items": [
+                {
+                  "text": "The decision the model supports",
+                  "bucket": 0
+                },
+                {
+                  "text": "Business success and guardrail metrics",
+                  "bucket": 0
+                },
+                {
+                  "text": "Which neural network layers to use",
+                  "bucket": 1
+                },
+                {
+                  "text": "Cost of each kind of mistake",
+                  "bucket": 0
+                }
+              ],
+              "why": "PMs define the problem; data scientists choose the technique."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak part of this ML brief.",
+              "lines": [
+                "Goal: fewer cancelled rides due to long waits",
+                "Predict: driver arrival time for each request",
+                "Success: arrival estimate within 2 minutes for 80% of rides",
+                "Errors: we'll figure that out after launch"
+              ],
+              "wrong": 3,
+              "why": "Plan for errors upfront: what users see when estimates are wrong."
+            },
+            {
+              "type": "pick",
+              "prompt": "Blinkit runs out of milk in 20% of dark stores each morning. How would you frame this?",
+              "options": [
+                {
+                  "text": "Forecast each store's milk demand for the next morning, aiming to cut stock-outs without more waste",
+                  "grade": "best",
+                  "why": "It ties a prediction to a clear decision (how much to stock) and outcome."
+                },
+                {
+                  "text": "Buy more milk everywhere",
+                  "grade": "weak",
+                  "why": "That raises waste and isn't a framing."
+                },
+                {
+                  "text": "Use AI to fix milk",
+                  "grade": "weak",
+                  "why": "Too vague to give anyone a clear problem to solve."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Should every problem become an ML problem?",
+              "options": [
+                {
+                  "text": "No; first check whether simple rules or a process fix would work",
+                  "grade": "best",
+                  "why": "ML adds cost and complexity. Use it when it clearly beats simpler options."
+                },
+                {
+                  "text": "Yes, AI is always better",
+                  "grade": "weak",
+                  "why": "Often a rule is enough."
+                },
+                {
+                  "text": "Only if competitors use it",
+                  "grade": "weak",
+                  "why": "Decide on your problem, not theirs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u5-l2",
+          "title": "Data and labelling",
+          "teach": [
+            "Models need labelled examples: past cases with the right answer. Sometimes labels come free from the product (was the order late?); sometimes people must label data by hand.",
+            "Label quality matters as much as quantity."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Label comes free from the product, or needs human labelling?",
+              "buckets": [
+                "Free from the product",
+                "Needs human labelling"
+              ],
+              "items": [
+                {
+                  "text": "Was the order delivered late?",
+                  "bucket": 0
+                },
+                {
+                  "text": "Is this product photo misleading?",
+                  "bucket": 1
+                },
+                {
+                  "text": "Did the user buy after clicking?",
+                  "bucket": 0
+                },
+                {
+                  "text": "Is this review abusive?",
+                  "bucket": 1
+                }
+              ],
+              "why": "Behaviour often gives labels; judgment calls need people."
+            },
+            {
+              "type": "pick",
+              "prompt": "Human labellers disagree a lot about what counts as an \"abusive\" review. What should you do first?",
+              "options": [
+                {
+                  "text": "Write clear labelling guidelines with examples, then check agreement again",
+                  "grade": "best",
+                  "why": "Unclear definitions create noisy labels and confused models."
+                },
+                {
+                  "text": "Collect more labels anyway",
+                  "grade": "weak",
+                  "why": "More noisy labels don't help."
+                },
+                {
+                  "text": "Let the model decide",
+                  "grade": "weak",
+                  "why": "It learns from those same confused labels."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Set up a labelling project. Put the steps in order.",
+              "steps": [
+                "Define each label clearly with examples",
+                "Label a small batch and check agreement",
+                "Fix unclear guidelines",
+                "Scale up labelling with quality checks"
+              ],
+              "why": "Define, pilot, fix, scale."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the labelling risk.",
+              "lines": [
+                "Labellers follow written guidelines",
+                "Some items are labelled twice to check agreement",
+                "Labels cover all languages users write in",
+                "Only English reviews are labelled for an app used across India"
+              ],
+              "wrong": 3,
+              "why": "A model trained only on English will struggle with other languages."
+            },
+            {
+              "type": "pick",
+              "prompt": "How can product design reduce labelling costs?",
+              "options": [
+                {
+                  "text": "Add simple feedback like \"Was this helpful?\" or \"Report\" that create labels as users act",
+                  "grade": "best",
+                  "why": "Users generate signals naturally."
+                },
+                {
+                  "text": "It can't",
+                  "grade": "weak",
+                  "why": "Product feedback is a major label source."
+                },
+                {
+                  "text": "Hide feedback buttons",
+                  "grade": "weak",
+                  "why": "That removes signals."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does label definition need a PM's input?",
+              "options": [
+                {
+                  "text": "What counts as \"good\" or \"bad\" is a product and policy decision",
+                  "grade": "best",
+                  "why": "The label defines what the model is trying to achieve."
+                },
+                {
+                  "text": "It doesn't",
+                  "grade": "weak",
+                  "why": "Labels encode product judgment."
+                },
+                {
+                  "text": "Only for the dashboard",
+                  "grade": "weak",
+                  "why": "It shapes the model itself."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u5-l3",
+          "title": "Model, rules, or people?",
+          "teach": [
+            "Not every decision needs a model. Rules are simple and clear. People handle rare, complex judgment calls. Models handle large volumes of patterns.",
+            "Many good systems combine all three."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Best fit: rules, a model, or people?",
+              "buckets": [
+                "Simple rule",
+                "ML model",
+                "Human review"
+              ],
+              "items": [
+                {
+                  "text": "Free delivery above ₹199",
+                  "bucket": 0
+                },
+                {
+                  "text": "Ranking 10,000 products for each user",
+                  "bucket": 1
+                },
+                {
+                  "text": "Deciding a complex legal complaint",
+                  "bucket": 2
+                },
+                {
+                  "text": "Scoring millions of payments for fraud risk",
+                  "bucket": 1
+                },
+                {
+                  "text": "Block sign-ups from known fake phone number ranges",
+                  "bucket": 0
+                }
+              ],
+              "why": "Rules for clear logic, models for scale and patterns, people for nuance."
+            },
+            {
+              "type": "pick",
+              "prompt": "A startup with 500 orders a day wants an ML fraud model. What might be better at first?",
+              "options": [
+                {
+                  "text": "Simple rules plus manual review of risky orders",
+                  "grade": "best",
+                  "why": "Too little data to train a good model yet; rules and people work at small scale."
+                },
+                {
+                  "text": "A complex deep learning model",
+                  "grade": "weak",
+                  "why": "Needs far more data and effort."
+                },
+                {
+                  "text": "No fraud checks",
+                  "grade": "weak",
+                  "why": "Leaving fraud unchecked invites losses from day one."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "A common hybrid setup. Put it in order.",
+              "steps": [
+                "Rules catch obvious cases instantly",
+                "The model scores everything else",
+                "People review the uncertain middle",
+                "Their decisions become new labels for the model"
+              ],
+              "why": "Each part does what it's best at, and people improve the model over time."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the poor reason to use ML.",
+              "lines": [
+                "The pattern is too complex for rules",
+                "We have millions of labelled examples",
+                "Decisions need to happen at huge scale",
+                "Our investors like the word AI"
+              ],
+              "wrong": 3,
+              "why": "Hype isn't a reason. Use ML where it clearly helps users."
+            },
+            {
+              "type": "pick",
+              "prompt": "When should you buy an ML service instead of building a model?",
+              "options": [
+                {
+                  "text": "When a vendor already solves it well, like identity document checks, and it isn't your edge",
+                  "grade": "best",
+                  "why": "Build where you're different; buy common capabilities."
+                },
+                {
+                  "text": "Never",
+                  "grade": "weak",
+                  "why": "Vendors can save months."
+                },
+                {
+                  "text": "Always",
+                  "grade": "weak",
+                  "why": "Core differentiators are worth building."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What's a big advantage of rules over models?",
+              "options": [
+                {
+                  "text": "They're easy to understand, explain and change",
+                  "grade": "best",
+                  "why": "Clarity is valuable, especially early and in regulated areas."
+                },
+                {
+                  "text": "They're always more accurate",
+                  "grade": "weak",
+                  "why": "Not for complex patterns."
+                },
+                {
+                  "text": "They learn by themselves",
+                  "grade": "weak",
+                  "why": "Learning from data is what models do, not rules."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u5-l4",
+          "title": "Testing models with users",
+          "teach": [
+            "Model changes are tested like features: an A/B test compares users who get the new model with users who get the old one.",
+            "Watch business metrics and guardrails, not just model scores."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Test a new ranking model. Put the steps in order.",
+              "steps": [
+                "Agree success and guardrail metrics",
+                "Send a small share of users to the new model",
+                "Run long enough to see stable results",
+                "Decide: launch, iterate or roll back"
+              ],
+              "why": "Same discipline as any A/B test."
+            },
+            {
+              "type": "pick",
+              "prompt": "A new ranking model raises clicks 8% but also raises returns 10%. What should you do?",
+              "options": [
+                {
+                  "text": "Don't launch as is; it may be promoting items that disappoint",
+                  "grade": "best",
+                  "why": "Guardrails reveal hidden costs of a model change."
+                },
+                {
+                  "text": "Launch, clicks are up",
+                  "grade": "weak",
+                  "why": "Returns cost money and trust."
+                },
+                {
+                  "text": "Ignore returns",
+                  "grade": "weak",
+                  "why": "That's exactly what guardrails are for."
+                }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Success metric or guardrail for a new delivery-time model?",
+              "buckets": [
+                "Success metric",
+                "Guardrail"
+              ],
+              "items": [
+                {
+                  "text": "Fewer cancellations",
+                  "bucket": 0
+                },
+                {
+                  "text": "Rider wait time at restaurants",
+                  "bucket": 1
+                },
+                {
+                  "text": "More completed orders",
+                  "bucket": 0
+                },
+                {
+                  "text": "Complaints about late food",
+                  "bucket": 1
+                }
+              ],
+              "why": "Success shows the goal; guardrails catch side effects."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the testing mistake.",
+              "lines": [
+                "Random assignment of users to old and new model",
+                "Metrics agreed before the test starts",
+                "Test runs for a full week to cover weekdays and weekends",
+                "Stopping the test on day one because clicks looked great"
+              ],
+              "wrong": 3,
+              "why": "Early peeks are noisy, and weekly patterns matter."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why test models on a small share of users first?",
+              "options": [
+                {
+                  "text": "If the model behaves badly, only a few users are affected",
+                  "grade": "best",
+                  "why": "Limit risk while learning."
+                },
+                {
+                  "text": "Models only work for small groups",
+                  "grade": "weak",
+                  "why": "It's about risk, not capability."
+                },
+                {
+                  "text": "No reason",
+                  "grade": "weak",
+                  "why": "Gradual exposure protects users."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What should a PM write before a model test starts?",
+              "options": [
+                {
+                  "text": "The hypothesis, metrics, guardrails, test length, and what result means launch",
+                  "grade": "best",
+                  "why": "Deciding in advance keeps the result honest."
+                },
+                {
+                  "text": "Nothing; just watch",
+                  "grade": "weak",
+                  "why": "Leads to cherry-picking results."
+                },
+                {
+                  "text": "Only the launch date",
+                  "grade": "weak",
+                  "why": "The plan matters more."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s17-u5-l5",
+          "title": "Launching and monitoring models",
+          "teach": [
+            "Launching a model is the start, not the end. It needs monitoring for errors, drift and unfair outcomes, plus a plan to switch back if something goes wrong.",
+            "Good ML products have dashboards, alerts and fallbacks."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Part of a good model launch plan?",
+              "buckets": [
+                "Include",
+                "Skip"
+              ],
+              "items": [
+                {
+                  "text": "Gradual rollout",
+                  "bucket": 0
+                },
+                {
+                  "text": "Alerts when prediction errors jump",
+                  "bucket": 0
+                },
+                {
+                  "text": "A fallback to rules or the old model",
+                  "bucket": 0
+                },
+                {
+                  "text": "Removing the old model's code on day one",
+                  "bucket": 1
+                }
+              ],
+              "why": "Plan to watch closely and switch back fast if needed."
+            },
+            {
+              "type": "pick",
+              "prompt": "A week after launch, the model's errors double in one city. What should happen?",
+              "options": [
+                {
+                  "text": "An alert fires; the team investigates and falls back for that city if needed",
+                  "grade": "best",
+                  "why": "Monitoring plus fallbacks limit damage."
+                },
+                {
+                  "text": "Nobody notices for a month",
+                  "grade": "weak",
+                  "why": "That's what monitoring prevents."
+                },
+                {
+                  "text": "Shut down the app",
+                  "grade": "weak",
+                  "why": "Far too drastic; a targeted fallback protects users."
+                }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a healthy model lifecycle in order.",
+              "steps": [
+                "Launch gradually with monitoring",
+                "Watch errors, business metrics and fairness",
+                "Retrain when data or behaviour changes",
+                "Review the model's value regularly"
+              ],
+              "why": "Models need ongoing care."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the missing safeguard.",
+              "lines": [
+                "Daily dashboard of prediction quality",
+                "Alerts to the on-call engineer",
+                "Monthly fairness review",
+                "No way to switch back if the model fails"
+              ],
+              "wrong": 3,
+              "why": "Without a fallback, a broken model keeps hurting users until it's fixed."
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should get alerted when a model misbehaves?",
+              "options": [
+                {
+                  "text": "The engineers on call, the data scientist, and the PM for user-facing impact",
+                  "grade": "best",
+                  "why": "Fixing it and communicating about it both matter."
+                },
+                {
+                  "text": "Only the CEO",
+                  "grade": "weak",
+                  "why": "They can't fix it directly."
+                },
+                {
+                  "text": "Nobody",
+                  "grade": "weak",
+                  "why": "Then problems linger."
+                }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You've finished Machine learning for PMs. What's the best next practice?",
+              "options": [
+                {
+                  "text": "Pick an app you use, name one ML problem it solves, and frame it: prediction, metric, errors and fallback",
+                  "grade": "best",
+                  "why": "Framing real ML problems out loud is exactly what AI PM interviews test."
+                },
+                {
+                  "text": "Learn to code neural networks",
+                  "grade": "okay",
+                  "why": "Interesting, but framing and judgment matter more for PMs."
+                },
+                {
+                  "text": "Skip practice",
+                  "grade": "weak",
+                  "why": "Practice makes it stick."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

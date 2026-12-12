@@ -8,6 +8,7 @@ import { celebrate } from "./celebrate";
 import EstimateCard, { estimateOf, fmtIN } from "./EstimateCard";
 import PlanCard, { planTotals } from "./PlanCard";
 import SqlCard from "./SqlCard";
+import ThresholdCard from "./ThresholdCard";
 import { bestPlan } from "@/lib/path/plan";
 import { runSql, sameResult, sqlReady } from "./sqlEngine";
 import { addReview, addXp } from "./useLearn";
@@ -38,6 +39,10 @@ function correctText(c: Card): string {
     case "spot": return `The weak line: ${c.lines[c.wrong]}`;
     case "tree": return c.correct.map((i) => c.options[i]).join(", ");
     case "sql": return c.solution;
+    case "threshold": {
+      const [lo, hi] = c.accept;
+      return `a setting from ${c.points[lo].label}${hi > lo ? ` to ${c.points[hi].label}` : ""}`;
+    }
     case "plan": {
       const b = bestPlan(c.items, c.capacity);
       return `${b.picks.map((i) => c.items[i].text).join(" + ")} (impact ${b.impact})`;
@@ -74,6 +79,13 @@ function grade(c: Card, a: Answer): Result {
       const ok = pick.size === c.correct.length && c.correct.every((i) => pick.has(i));
       return { verdict: ok ? "right" : "wrong", why: c.why, correct: ok ? undefined : `True drivers: ${correctText(c)}` };
     }
+    case "threshold": {
+      const i = a as number;
+      const [lo, hi] = c.accept;
+      const verdict: Verdict = i >= lo && i <= hi ? "right" : i === lo - 1 || i === hi + 1 ? "close" : "wrong";
+      const lead = verdict === "right" ? "That setting fits this situation." : i < lo ? "Too lenient for this situation." : "Too strict for this situation.";
+      return { verdict, why: `${lead} ${c.why}`, correct: verdict === "right" ? undefined : `Better: ${correctText(c)}` };
+    }
     case "plan": {
       const got = planTotals(c, a as number[]).impact;
       const best = bestPlan(c.items, c.capacity).impact;
@@ -103,6 +115,7 @@ const ready = (c: Card, a: Answer | null) => {
   if (c.type === "order") return (a as number[]).length === c.steps.length;
   if (c.type === "sort") return (a as number[]).every((b) => b >= 0);
   if (c.type === "tree") return (a as number[]).length > 0;
+  if (c.type === "threshold") return typeof a === "number";
   if (c.type === "plan") return (a as number[]).length > 0 && planTotals(c, a as number[]).effort <= c.capacity;
   if (c.type === "estimate") return (a as number[]).every((p) => p >= 0);
   if (c.type === "sql") return typeof a === "string" && a.trim().length > 0 && sqlReady();
@@ -118,6 +131,7 @@ const HINT: Record<Card["type"], string> = {
   spot: "Tap the weak line.",
   tree: "Select every true driver.",
   sql: "Write a query, run it to see the result, then press Check.",
+  threshold: "Drag the slider and watch both numbers change. Pick the setting that fits the situation.",
   plan: "Tap requests to add them to the sprint. Stay within capacity and aim for the most impact.",
   estimate: "Pick one assumption for each step. Your estimate updates as you go.",
 };
@@ -344,6 +358,8 @@ function CardView({ card, perm, answer, setAnswer, checked }: { card: Card; perm
           })}
         </div>
       );
+    case "threshold":
+      return <ThresholdCard card={card} value={typeof answer === "number" ? answer : null} setValue={setAnswer} checked={checked} />;
     case "plan":
       return <PlanCard card={card} picks={list} setPicks={setAnswer} checked={checked} />;
     case "estimate":

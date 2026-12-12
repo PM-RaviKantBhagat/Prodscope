@@ -50,6 +50,10 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
           if (total <= c.capacity) problems.push(`${at}: everything fits, so there is no trade-off`);
           if (bestPlan(c.items, c.capacity).picks.length < 2) problems.push(`${at}: best plan should include at least 2 items`);
         }
+        if (c.type === "threshold") {
+          if (c.accept[0] > c.accept[1] || c.accept[1] >= c.points.length) problems.push(`${at}: accept range out of bounds`);
+          if (c.accept[1] - c.accept[0] >= c.points.length - 2) problems.push(`${at}: accept range too wide to be a decision`);
+        }
         if (c.type === "sql") {
           try {
             const r = db.exec(c.solution);
