@@ -1,5 +1,6 @@
 import s01 from "./content/s01.json";
 import s02 from "./content/s02.json";
+import s03 from "./content/s03.json";
 import s07 from "./content/s07.json";
 import s08 from "./content/s08.json";
 import s09 from "./content/s09.json";
@@ -12,7 +13,7 @@ import { STAGES } from "./curriculum";
 import { SegmentContentSchema, type Lesson, type SegmentContent } from "./schema";
 
 /** Written content, by segment number. Add a file in lib/path/content and list it here. */
-const CONTENT: SegmentContent[] = [s01, s02, s07, s08, s09, s10, s11, s17, s18, s19].map((c) => SegmentContentSchema.parse(c));
+const CONTENT: SegmentContent[] = [s01, s02, s03, s07, s08, s09, s10, s11, s17, s18, s19].map((c) => SegmentContentSchema.parse(c));
 
 import type { LessonRef, StageView } from "./shared";
 export * from "./shared";

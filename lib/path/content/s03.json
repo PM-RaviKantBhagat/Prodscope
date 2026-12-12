@@ -1,0 +1,1394 @@
+{
+  "segment": 3,
+  "units": [
+    {
+      "id": "s03-u1",
+      "lessons": [
+        {
+          "id": "s03-u1-l1",
+          "title": "Users, customers and buyers",
+          "teach": [
+            "The user uses the product. The customer pays for it. The buyer decides to buy it. Sometimes they're one person; often they're not.",
+            "A school app's user is the student, the customer may be the parent, and the buyer may be the school principal. Each wants different things."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Practice scenario: a company buys a team chat tool for its staff. Who is who?",
+              "buckets": ["User", "Buyer"],
+              "items": [
+                { "text": "Employees who chat every day", "bucket": 0 },
+                { "text": "IT head who signs the contract", "bucket": 1 },
+                { "text": "Team leads who share updates", "bucket": 0 },
+                { "text": "Finance head who approves the budget", "bucket": 1 }
+              ],
+              "why": "In B2B, the people who use a product are often not the ones who choose it."
+            },
+            {
+              "type": "pick",
+              "prompt": "On a food delivery app, who are the main groups the product must serve?",
+              "options": [
+                { "text": "Customers who order, restaurants who cook, and riders who deliver", "grade": "best", "why": "A marketplace has several sides, and each needs to win." },
+                { "text": "Only customers", "grade": "weak", "why": "Without restaurants and riders there's nothing to order." },
+                { "text": "Only investors", "grade": "weak", "why": "Investors fund the business but don't use the product." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A kids' learning app is used by children but paid for by parents. What should the PM care about?",
+              "options": [
+                { "text": "Kids enjoying and learning, and parents seeing progress worth paying for", "grade": "best", "why": "Both the user and the customer need a reason to stay." },
+                { "text": "Only what kids want", "grade": "weak", "why": "If parents don't see value, they stop paying." },
+                { "text": "Only what parents want", "grade": "weak", "why": "If kids won't use it, parents won't pay for long." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the mistake in this B2B product plan.",
+              "lines": [
+                "Interview the employees who use it daily",
+                "Understand what the IT team needs for security",
+                "Show the finance head the cost savings",
+                "Only talk to the buyer; users will use whatever they're given"
+              ],
+              "wrong": 3,
+              "why": "Unused tools get cancelled at renewal. Users matter even when they don't buy."
+            },
+            {
+              "type": "order",
+              "prompt": "Map who matters for a new product. Put the steps in order.",
+              "steps": ["List everyone who touches the product", "Mark who uses, who pays and who decides", "Write what each one needs to say yes", "Check the product gives each a reason"],
+              "why": "Different roles need different reasons."
+            },
+            {
+              "type": "pick",
+              "prompt": "On a free app funded by ads, who is the paying customer?",
+              "options": [
+                { "text": "The advertisers", "grade": "best", "why": "They pay; users pay with attention. Both must be kept happy." },
+                { "text": "The users", "grade": "weak", "why": "Users don't pay money in an ad-funded model." },
+                { "text": "Nobody", "grade": "weak", "why": "Someone always pays; here it's advertisers." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u1-l2",
+          "title": "Segmenting by behaviour",
+          "teach": [
+            "A segment is a group of users who behave or need things in a similar way. Segmenting helps you stop designing for an imaginary average user.",
+            "Behaviour and needs (how often, why, how much) usually tell you more than age or gender alone."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Behaviour-based segment, or a demographic one?",
+              "buckets": ["Behaviour or need", "Demographic only"],
+              "items": [
+                { "text": "Users who order groceries every day", "bucket": 0 },
+                { "text": "Men aged 25 to 34", "bucket": 1 },
+                { "text": "Investors who stopped after one investment", "bucket": 0 },
+                { "text": "People living in Pune", "bucket": 1 },
+                { "text": "Riders who only work weekends", "bucket": 0 }
+              ],
+              "why": "Behaviour shows what people need from the product."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which segmentation helps a quick-commerce PM most?",
+              "options": [
+                { "text": "Daily top-up shoppers, weekly stock-up shoppers, and emergency-only users", "grade": "best", "why": "Each group has a different need you can design for." },
+                { "text": "Users by star sign", "grade": "weak", "why": "Says nothing about shopping needs." },
+                { "text": "Users by phone colour", "grade": "weak", "why": "Unrelated to how they shop." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is designing for the average user risky?",
+              "options": [
+                { "text": "The average often describes nobody, so the design fits no group well", "grade": "best", "why": "Real users cluster into groups with different needs." },
+                { "text": "It isn't risky", "grade": "weak", "why": "Averages hide very different users." },
+                { "text": "Averages are hard to calculate", "grade": "weak", "why": "The problem is meaning, not maths." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weakest segment definition.",
+              "lines": [
+                "Sellers who list more than 50 products a month",
+                "Buyers who return more than 30% of orders",
+                "Users who only open the app during sales",
+                "People who like nice things"
+              ],
+              "wrong": 3,
+              "why": "Too vague to find, measure or design for."
+            },
+            {
+              "type": "order",
+              "prompt": "Create useful segments. Put the steps in order.",
+              "steps": ["Look at how users actually behave in the data", "Group users with similar behaviour and needs", "Name each group and size it", "Check each group needs something different from you"],
+              "why": "Data, groups, size, then check it's useful."
+            },
+            {
+              "type": "pick",
+              "prompt": "How do you know a segmentation is useful?",
+              "options": [
+                { "text": "Different segments need different product decisions", "grade": "best", "why": "If every segment gets the same design, the split isn't helping." },
+                { "text": "It has many segments", "grade": "weak", "why": "More segments isn't better; usefulness is." },
+                { "text": "It looks good in slides", "grade": "weak", "why": "Looks don't make it actionable." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u1-l3",
+          "title": "Personas that help",
+          "teach": [
+            "A persona is a short, evidence-based description of a key user segment: their goal, situation, frustrations and behaviour.",
+            "Good personas are built from research and change decisions. Bad ones are made-up stories with a stock photo."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which persona is most useful?",
+              "options": [
+                { "text": "Asha, 29, runs a home saree business on WhatsApp; lists 20 items a week; struggles to write descriptions; checks orders between chores", "grade": "best", "why": "Specific goal, behaviour and pain, drawn from real patterns." },
+                { "text": "Asha likes coffee and sunsets and is very ambitious", "grade": "weak", "why": "Personal details that don't affect product decisions." },
+                { "text": "Asha is a user", "grade": "weak", "why": "Says nothing useful." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Useful persona detail, or decoration?",
+              "buckets": ["Useful", "Decoration"],
+              "items": [
+                { "text": "Uses a low-cost Android phone with patchy data", "bucket": 0 },
+                { "text": "Favourite film is a romantic comedy", "bucket": 1 },
+                { "text": "Prefers voice notes to typing", "bucket": 0 },
+                { "text": "Has a pet cat named Bunty", "bucket": 1 }
+              ],
+              "why": "Keep details that change how you'd design."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the sign this persona was made up.",
+              "lines": [
+                "Based on 12 interviews with small sellers",
+                "Behaviour matches our app data for this segment",
+                "Main pain was raised by 9 of 12 sellers",
+                "We imagined her in a brainstorm and nobody checked"
+              ],
+              "wrong": 3,
+              "why": "Personas must come from evidence, not imagination."
+            },
+            {
+              "type": "order",
+              "prompt": "Put the sections of a good persona in order.",
+              "steps": ["Who they are and their situation", "What they're trying to get done", "What frustrates them today", "How they behave with products like ours"],
+              "why": "Situation, goal, pains, behaviour."
+            },
+            {
+              "type": "pick",
+              "prompt": "How should a team use personas day to day?",
+              "options": [
+                { "text": "Ask \"would this help Asha with her goal?\" when choosing between options", "grade": "best", "why": "Personas earn their keep when they settle decisions." },
+                { "text": "Print them and never look again", "grade": "weak", "why": "Unused personas waste effort." },
+                { "text": "Replace research with them", "grade": "weak", "why": "Personas summarise research; they don't replace it." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How many personas should a product team focus on?",
+              "options": [
+                { "text": "A few key ones, with one clearly primary", "grade": "best", "why": "Focus beats trying to please everyone." },
+                { "text": "Twenty, to cover everyone", "grade": "weak", "why": "Too many to design for at once." },
+                { "text": "None", "grade": "weak", "why": "Then decisions drift toward the team's own taste." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u1-l4",
+          "title": "Choosing a target segment",
+          "teach": [
+            "You can't serve every segment well at once. Choose one to focus on, based on how painful their problem is, how big the group is, and whether you can reach and win them.",
+            "Winning one segment well often opens the door to the next."
+          ],
+          "cards": [
+            {
+              "type": "estimate",
+              "prompt": "Practice scenario: an app has 40 lakh monthly users. About 30% are in tier 2 and 3 cities, and about a quarter of those use the app mainly in Hindi. Estimate the size of that segment.",
+              "unit": "users",
+              "steps": [
+                {
+                  "label": "Monthly users",
+                  "options": [
+                    { "text": "4 lakh", "value": 400000, "grade": "weak", "why": "Ten times fewer than the 40 lakh stated." },
+                    { "text": "40 lakh", "value": 4000000, "grade": "best", "why": "Given in the scenario." }
+                  ]
+                },
+                {
+                  "label": "Share in tier 2 and 3 cities",
+                  "options": [
+                    { "text": "30%", "value": 0.3, "grade": "best", "why": "Given in the scenario." },
+                    { "text": "3%", "value": 0.03, "grade": "weak", "why": "Ten times smaller than stated." }
+                  ]
+                },
+                {
+                  "label": "Of those, share using Hindi",
+                  "options": [
+                    { "text": "A quarter", "value": 0.25, "grade": "best", "why": "Given in the scenario." },
+                    { "text": "Four times", "value": 4, "grade": "weak", "why": "A share can't be more than the whole group." }
+                  ]
+                }
+              ],
+              "range": [200000, 500000],
+              "why": "40 lakh x 30% x 25% = 3 lakh users. Big enough to matter, specific enough to design for."
+            },
+            {
+              "type": "sort",
+              "prompt": "Reason to target a segment, or reason to wait?",
+              "buckets": ["Reason to target", "Reason to wait"],
+              "items": [
+                { "text": "Their problem is painful and frequent", "bucket": 0 },
+                { "text": "We have no way to reach them yet", "bucket": 1 },
+                { "text": "Competitors serve them badly", "bucket": 0 },
+                { "text": "Tiny group with little to spend", "bucket": 1 }
+              ],
+              "why": "Pain, size, reach and competition decide where to focus."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which segment should a new investing app target first?",
+              "options": [
+                { "text": "First-time investors from smaller cities who find existing apps confusing", "grade": "best", "why": "Large, growing, underserved, with a clear pain." },
+                { "text": "Everyone in India", "grade": "weak", "why": "Too broad to design or market for." },
+                { "text": "Professional traders already loyal to other platforms", "grade": "weak", "why": "Hard to win and well served already." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Pick a target segment. Put the steps in order.",
+              "steps": ["List candidate segments", "Score each on pain, size, reach and competition", "Pick one to focus on", "Define what winning that segment looks like"],
+              "why": "Options, scoring, choice, goal."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak argument for a segment.",
+              "lines": [
+                "They hit this problem every week",
+                "There are about 3 lakh of them on our app",
+                "We can reach them through existing notifications",
+                "Our founder personally likes this group"
+              ],
+              "wrong": 3,
+              "why": "Personal taste isn't evidence of opportunity."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why focus on one segment first rather than many?",
+              "options": [
+                { "text": "Deep fit for one group beats a shallow fit for everyone", "grade": "best", "why": "Users love products built for them, then tell others." },
+                { "text": "It's always cheaper", "grade": "okay", "why": "Often, but the main reason is fit, not cost." },
+                { "text": "Other segments don't matter", "grade": "weak", "why": "They matter later; focus is about sequence." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u1-l5",
+          "title": "India is many markets",
+          "teach": [
+            "Indian users differ hugely by language, city size, income, device, payment habits and digital comfort. A design that works in Bengaluru may fail in Bareilly.",
+            "Strong Indian PMs check their assumptions against users unlike themselves."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Assumption that may not hold beyond big metros?",
+              "buckets": ["Risky assumption", "Safer assumption"],
+              "items": [
+                { "text": "Everyone is comfortable typing in English", "bucket": 0 },
+                { "text": "Users want clear prices before paying", "bucket": 1 },
+                { "text": "Everyone has fast, unlimited data", "bucket": 0 },
+                { "text": "Users want their order to arrive as promised", "bucket": 1 }
+              ],
+              "why": "Basic needs are shared; language, data and device habits vary a lot."
+            },
+            {
+              "type": "pick",
+              "prompt": "A checkout flow works well in metros but drops sharply in smaller towns. What should you check first?",
+              "options": [
+                { "text": "Language, payment options like cash on delivery, and page weight on slow networks", "grade": "best", "why": "These commonly differ between metros and smaller towns." },
+                { "text": "Nothing; smaller towns don't matter", "grade": "weak", "why": "They're a huge share of India's growth." },
+                { "text": "The logo colour", "grade": "weak", "why": "Unlikely to explain a large drop." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risky product decision.",
+              "lines": [
+                "Offer the app in Hindi and two regional languages",
+                "Keep cash on delivery as an option",
+                "Test on a low-cost phone before launch",
+                "Remove cash on delivery everywhere because our team never uses it"
+              ],
+              "wrong": 3,
+              "why": "The team's habits aren't the users' habits."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why might trust matter more for a first-time online shopper in a small town?",
+              "options": [
+                { "text": "They may have less experience with online returns and payments, so fear of losing money is higher", "grade": "best", "why": "Trust signals and easy returns lower that fear." },
+                { "text": "It doesn't", "grade": "weak", "why": "Experience shapes trust." },
+                { "text": "They don't care about money", "grade": "weak", "why": "Most people care a lot about losing money." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Check a feature works beyond metros. Put the steps in order.",
+              "steps": ["Split your data by city tier and language", "Find where results differ most", "Talk to users in those places", "Adjust and re-test with them"],
+              "why": "Data shows where; users show why."
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should you include in research for a mass-market Indian app?",
+              "options": [
+                { "text": "Users across city tiers, languages, ages and digital comfort", "grade": "best", "why": "A mass-market product needs mass-market evidence." },
+                { "text": "Only colleagues and friends", "grade": "weak", "why": "They usually resemble the team, not the market." },
+                { "text": "Only power users", "grade": "weak", "why": "They miss the needs of newer users." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03-u2",
+      "lessons": [
+        {
+          "id": "s03-u2-l1",
+          "title": "The job, not the product",
+          "teach": [
+            "Jobs to be done is a way of thinking: people \"hire\" a product to make progress in their life. Nobody wants a drill; they want a hole, or really, a shelf on the wall.",
+            "Understanding the job reveals what users truly value and who you really compete with."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "What job does someone hire a quick-commerce app for at 10 pm?",
+              "options": [
+                { "text": "Fix a small, urgent gap without leaving home, like missing milk for tomorrow's tea", "grade": "best", "why": "The job is speed and convenience for a small, urgent need." },
+                { "text": "Browse a huge catalogue", "grade": "weak", "why": "That's not the late-night urgent job." },
+                { "text": "Download an app", "grade": "weak", "why": "That's an action, not the progress they want." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "A job, or a product feature?",
+              "buckets": ["Job (progress wanted)", "Feature (a solution)"],
+              "items": [
+                { "text": "Feel confident my savings are growing", "bucket": 0 },
+                { "text": "A portfolio chart", "bucket": 1 },
+                { "text": "Get to the office on time without stress", "bucket": 0 },
+                { "text": "Live driver tracking", "bucket": 1 }
+              ],
+              "why": "Jobs describe progress; features are one way to deliver it."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is thinking in jobs useful for a PM?",
+              "options": [
+                { "text": "It points to what users really value, so you build what helps rather than what's asked for", "grade": "best", "why": "Features change; jobs stay stable." },
+                { "text": "It replaces all research", "grade": "weak", "why": "Finding the job takes research." },
+                { "text": "It's just a buzzword", "grade": "weak", "why": "It changes how you see users and competitors." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that confuses a feature with a job.",
+              "lines": [
+                "Users want to send money to family quickly and safely",
+                "Users want to split bills without awkwardness",
+                "Users want to pay at shops without carrying cash",
+                "Users want a blue button on the home screen"
+              ],
+              "wrong": 3,
+              "why": "A button is a design detail, not progress in someone's life."
+            },
+            {
+              "type": "order",
+              "prompt": "Uncover a job. Put the interview questions in order.",
+              "steps": ["When did you last do this?", "What were you trying to get done?", "What did you use, and why that?", "What was frustrating about it?"],
+              "why": "Real moment, goal, choice, pain."
+            },
+            {
+              "type": "pick",
+              "prompt": "A user says they want \"more filters\" on a food app. What job might be underneath?",
+              "options": [
+                { "text": "Quickly find something healthy they'll enjoy without scrolling forever", "grade": "best", "why": "The request is a solution; the job is fast, confident choice." },
+                { "text": "They love filters", "grade": "weak", "why": "Few people love filters for their own sake." },
+                { "text": "There is no job", "grade": "weak", "why": "Every request hides some progress wanted." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u2-l2",
+          "title": "Functional, emotional and social jobs",
+          "teach": [
+            "Jobs have layers. Functional: the practical task. Emotional: how people want to feel. Social: how they want to be seen.",
+            "Products that serve all three layers are hard to replace."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Which kind of job is each?",
+              "buckets": ["Functional", "Emotional", "Social"],
+              "items": [
+                { "text": "Pay my electricity bill before the due date", "bucket": 0 },
+                { "text": "Feel safe that my money isn't lost", "bucket": 1 },
+                { "text": "Look generous when gifting to relatives", "bucket": 2 },
+                { "text": "Book a cab to the airport", "bucket": 0 },
+                { "text": "Stop worrying about missing my flight", "bucket": 1 }
+              ],
+              "why": "The same purchase can serve all three layers."
+            },
+            {
+              "type": "pick",
+              "prompt": "For a first-time investor, what emotional job matters most?",
+              "options": [
+                { "text": "Feel confident they're not making a foolish mistake with hard-earned money", "grade": "best", "why": "Fear and confusion are big barriers for beginners." },
+                { "text": "Feel entertained", "grade": "weak", "why": "Not the core emotional need here." },
+                { "text": "There's no emotional job in finance", "grade": "weak", "why": "Money decisions are deeply emotional." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which feature serves a social job on a gifting app?",
+              "options": [
+                { "text": "A beautiful personalised message card the recipient sees", "grade": "best", "why": "Helps the giver look thoughtful in front of others." },
+                { "text": "Faster checkout", "grade": "okay", "why": "Useful, but that's a functional job." },
+                { "text": "Lower server costs", "grade": "weak", "why": "Not a user job at all." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the product that ignores the emotional job.",
+              "lines": [
+                "Insurance app confirms instantly: \"Your family is covered\"",
+                "Payment app shows a clear success tick and receipt",
+                "Travel app sends gate changes early",
+                "Loan app shows rejection as \"Error 402\" with no explanation"
+              ],
+              "wrong": 3,
+              "why": "A rejection is emotional; clear, respectful wording matters."
+            },
+            {
+              "type": "order",
+              "prompt": "Design for all job layers. Put the steps in order.",
+              "steps": ["Make the functional task work reliably", "Find the main worry or feeling around it", "Add reassurance where worry peaks", "Consider how the user wants to be seen"],
+              "why": "Function first, then feelings, then social image."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why can emotional jobs be a competitive advantage?",
+              "options": [
+                { "text": "Features get copied, but feeling safe and understood builds loyalty", "grade": "best", "why": "Trust and comfort are hard to copy quickly." },
+                { "text": "They can't", "grade": "weak", "why": "Many loyal users stay for how a product makes them feel." },
+                { "text": "Only for luxury brands", "grade": "weak", "why": "Every product has an emotional side." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u2-l3",
+          "title": "Your real competition",
+          "teach": [
+            "If you think in jobs, competition includes anything people hire for the same job: other apps, offline habits, a friend, or doing nothing.",
+            "A food app competes with home cooking and the dhaba downstairs, not only other apps."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Job: \"get dinner on a tired weekday\". Which are real competitors?",
+              "buckets": ["Competes for the job", "Not really"],
+              "items": [
+                { "text": "Another food delivery app", "bucket": 0 },
+                { "text": "Cooking simple dal-chawal at home", "bucket": 0 },
+                { "text": "Instant noodles in the cupboard", "bucket": 0 },
+                { "text": "A movie ticket booking app", "bucket": 1 }
+              ],
+              "why": "Anything that does the same job competes, including habits."
+            },
+            {
+              "type": "pick",
+              "prompt": "What's the biggest competitor for a new budgeting app in India?",
+              "options": [
+                { "text": "Doing nothing, or a mental tally and a notebook", "grade": "best", "why": "Most people don't budget with apps; habits are the real rival." },
+                { "text": "Only other budgeting apps", "grade": "weak", "why": "Misses how most people actually manage." },
+                { "text": "Social media apps", "grade": "weak", "why": "They compete for time, not this job." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the competitor list that misses something big.",
+              "lines": [
+                "Bike taxi apps",
+                "Auto rickshaws hailed on the street",
+                "Public buses and metro",
+                "Only other bike taxi apps, nothing else"
+              ],
+              "wrong": 3,
+              "why": "Street autos, buses and the metro do the same commute job."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does it matter that \"doing nothing\" is a competitor?",
+              "options": [
+                { "text": "You must make switching worth the effort, not just beat other apps", "grade": "best", "why": "Inertia is often the hardest thing to beat." },
+                { "text": "It doesn't matter", "grade": "weak", "why": "Many products lose to inaction." },
+                { "text": "Doing nothing is free, so you can't win", "grade": "weak", "why": "You can win by making progress easy and clear." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Map competition by job. Put the steps in order.",
+              "steps": ["Write the job in the user's words", "List everything people use for it today", "Note why they choose each one", "Find where all of them fall short"],
+              "why": "The gaps are your opportunity."
+            },
+            {
+              "type": "pick",
+              "prompt": "A kirana store delivers to regulars on WhatsApp. How should a quick-commerce PM see it?",
+              "options": [
+                { "text": "As a strong competitor with trust, credit and personal service to learn from", "grade": "best", "why": "Local relationships solve the job in ways apps must match." },
+                { "text": "As irrelevant", "grade": "weak", "why": "It does the same job for many households." },
+                { "text": "As something to ignore until it disappears", "grade": "weak", "why": "Kiranas remain a big part of Indian shopping." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u2-l4",
+          "title": "Writing job stories",
+          "teach": [
+            "A job story captures the situation, motivation and outcome: \"When [situation], I want to [motivation], so I can [outcome].\"",
+            "Unlike persona-based user stories, it focuses on the moment and the goal, which makes it easier to design for."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which is the best job story?",
+              "options": [
+                { "text": "When my train is delayed and I'll miss my connection, I want to see other options quickly, so I can still reach home tonight", "grade": "best", "why": "Clear situation, motivation and outcome." },
+                { "text": "As a user, I want a button", "grade": "weak", "why": "No situation or real outcome." },
+                { "text": "Users like trains", "grade": "weak", "why": "Not a story about progress." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the parts of a job story in order.",
+              "steps": ["When (the situation)", "I want to (the motivation)", "So I can (the outcome)"],
+              "why": "Situation, motivation, outcome."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the job story that sneaks in a solution.",
+              "lines": [
+                "When I run out of milk late at night, I want it quickly, so I can make tea in the morning",
+                "When my salary arrives, I want to save a part of it, so I feel secure",
+                "When a delivery is late, I want to know why, so I can plan my evening",
+                "When I shop, I want a purple carousel, so I can use a purple carousel"
+              ],
+              "wrong": 3,
+              "why": "Job stories describe needs, not specific UI."
+            },
+            {
+              "type": "sort",
+              "prompt": "Which part of the job story is each?",
+              "buckets": ["Situation", "Motivation", "Outcome"],
+              "items": [
+                { "text": "When guests arrive unexpectedly", "bucket": 0 },
+                { "text": "I want snacks delivered in minutes", "bucket": 1 },
+                { "text": "So I can serve them without leaving home", "bucket": 2 },
+                { "text": "When I'm paid on the 1st", "bucket": 0 }
+              ],
+              "why": "Each part tells the designer something different."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does the situation part matter so much?",
+              "options": [
+                { "text": "The same person needs different things in different moments", "grade": "best", "why": "Late-night urgency and weekend planning need different designs." },
+                { "text": "It doesn't", "grade": "weak", "why": "Context changes what good looks like." },
+                { "text": "It makes stories longer", "grade": "weak", "why": "It adds meaning, not length." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Where should job stories come from?",
+              "options": [
+                { "text": "Patterns in real interviews and behaviour data", "grade": "best", "why": "Evidence-based stories lead to real value." },
+                { "text": "The team's imagination", "grade": "weak", "why": "Imagined stories often describe the team, not users." },
+                { "text": "Competitors' marketing", "grade": "weak", "why": "That's their framing, not your users' needs." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u2-l5",
+          "title": "Why people switch, or don't",
+          "teach": [
+            "Switching to a new product depends on four forces. Push: frustration with today. Pull: attraction of the new. Anxiety: fear of the new. Habit: comfort with today.",
+            "To win users, increase push and pull, and reduce anxiety and habit."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Switching from cash to UPI for a small shopkeeper. Which force is each?",
+              "buckets": ["Helps switching", "Blocks switching"],
+              "items": [
+                { "text": "Tired of not having change for customers", "bucket": 0 },
+                { "text": "Customers increasingly ask to pay by QR", "bucket": 0 },
+                { "text": "Worry that money might not arrive", "bucket": 1 },
+                { "text": "Years of counting cash at day end", "bucket": 1 }
+              ],
+              "why": "Push and pull help; anxiety and habit hold people back."
+            },
+            {
+              "type": "pick",
+              "prompt": "Shopkeepers worry payments might not arrive. Which feature reduces that anxiety best?",
+              "options": [
+                { "text": "An instant audio confirmation for every payment received", "grade": "best", "why": "Immediate, clear proof calms the main fear." },
+                { "text": "A monthly summary email", "grade": "weak", "why": "Too late to calm the worry at the counter." },
+                { "text": "A new app logo", "grade": "weak", "why": "Doesn't address the fear." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Use the four forces. Put the steps in order.",
+              "steps": ["Interview people who recently switched", "Note their push, pull, anxiety and habit", "Find the biggest blocker", "Design to reduce it"],
+              "why": "Recent switchers remember the forces clearly."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the idea that ignores habit.",
+              "lines": [
+                "Let users import their contacts in one tap",
+                "Keep familiar steps from the old method",
+                "Offer a guided first use",
+                "Force users to learn a totally new flow on day one"
+              ],
+              "wrong": 3,
+              "why": "Familiarity lowers the cost of switching."
+            },
+            {
+              "type": "pick",
+              "prompt": "A great new feature gets little use. Which force is most likely the problem?",
+              "options": [
+                { "text": "Anxiety or habit is stronger than the pull", "grade": "best", "why": "Attractive features can still lose to fear and routine." },
+                { "text": "Too much pull", "grade": "weak", "why": "Pull helps adoption." },
+                { "text": "Forces don't apply to features", "grade": "weak", "why": "They apply to any behaviour change." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should you interview to understand switching?",
+              "options": [
+                { "text": "People who switched recently, and people who tried but went back", "grade": "best", "why": "Both reveal what tips the balance." },
+                { "text": "Only loyal long-time users", "grade": "okay", "why": "Useful, but they've forgotten the switch." },
+                { "text": "People who've never heard of you", "grade": "weak", "why": "They can't describe switching forces for your product." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03-u3",
+      "lessons": [
+        {
+          "id": "s03-u3-l1",
+          "title": "Picking a research method",
+          "teach": [
+            "Interviews explain why. Data and surveys show how many. Usability tests show where people get stuck. Support tickets show what breaks.",
+            "Pick the method that answers your question, not the one you're used to."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Best method for each question?",
+              "buckets": ["Interviews", "Product data", "Usability test"],
+              "items": [
+                { "text": "Why do first-time investors stop after one investment?", "bucket": 0 },
+                { "text": "What share of users drop off at the payment step?", "bucket": 1 },
+                { "text": "Can users find the return button?", "bucket": 2 },
+                { "text": "How often do sellers list new products?", "bucket": 1 }
+              ],
+              "why": "Why needs conversations; how many needs data; can they needs testing."
+            },
+            {
+              "type": "pick",
+              "prompt": "Data shows 40% drop off at checkout. What's the best next step?",
+              "options": [
+                { "text": "Watch and talk to users at checkout to learn why", "grade": "best", "why": "Data shows where; people show why." },
+                { "text": "Redesign checkout immediately", "grade": "weak", "why": "You don't know the cause yet." },
+                { "text": "Send a survey asking \"Is checkout bad?\"", "grade": "weak", "why": "Leading and too shallow." }
+              ]
+            },
+            {
+              "type": "plan",
+              "prompt": "You have 5 days to understand why new sellers don't list a second product. Pick research activities within the time.",
+              "capacity": 5,
+              "items": [
+                { "text": "Interview 8 sellers who stopped after one listing", "effort": 2, "impact": 10 },
+                { "text": "Analyse listing funnel data", "effort": 1, "impact": 8 },
+                { "text": "Read 100 recent seller support tickets", "effort": 1, "impact": 6 },
+                { "text": "Nationwide survey of 10,000 sellers", "effort": 4, "impact": 4 },
+                { "text": "Build a full prototype of a new listing flow", "effort": 3, "impact": 2, "note": "Too early" }
+              ],
+              "why": "Interviews, data and tickets together answer why, fast. Big surveys and prototypes come later."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the method that won't answer \"why\".",
+              "lines": [
+                "One-on-one interviews",
+                "Watching users try the product",
+                "Reading support conversations",
+                "A dashboard of daily active users"
+              ],
+              "wrong": 3,
+              "why": "Dashboards show what happens, not why."
+            },
+            {
+              "type": "order",
+              "prompt": "Plan research. Put the steps in order.",
+              "steps": ["Write the decision you need to make", "Write the questions you must answer", "Pick methods that answer them", "Recruit the right participants"],
+              "why": "Decision first; methods follow."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why combine methods rather than use just one?",
+              "options": [
+                { "text": "Each has blind spots; together they confirm or challenge each other", "grade": "best", "why": "Data plus conversations gives a fuller picture." },
+                { "text": "To make the report longer", "grade": "weak", "why": "The point is better evidence." },
+                { "text": "One method is always enough", "grade": "weak", "why": "Single methods miss things." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u3-l2",
+          "title": "Writing interview questions",
+          "teach": [
+            "Good interview questions ask about real past behaviour, are open, and don't hint at the answer. \"Tell me about the last time you...\" beats \"Would you use...?\"",
+            "People are bad at predicting their future behaviour but good at describing what they did."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Good interview question, or a bad one?",
+              "buckets": ["Good", "Bad"],
+              "items": [
+                { "text": "Tell me about the last time you invested money", "bucket": 0 },
+                { "text": "Would you use an app that makes investing easy?", "bucket": 1 },
+                { "text": "What happened after that first investment?", "bucket": 0 },
+                { "text": "Don't you think investing apps are confusing?", "bucket": 1 },
+                { "text": "How did you decide how much to put in?", "bucket": 0 }
+              ],
+              "why": "Past behaviour, open and neutral. Avoid hypotheticals and leading questions."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is \"Would you pay for this?\" a weak question?",
+              "options": [
+                { "text": "People say yes to be polite, and predictions about the future are unreliable", "grade": "best", "why": "Ask what they've already spent on similar problems instead." },
+                { "text": "It's too short", "grade": "weak", "why": "Length isn't the issue." },
+                { "text": "It's a great question", "grade": "weak", "why": "It produces false positives." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which question best uncovers real pain?",
+              "options": [
+                { "text": "What have you tried to solve this, and what did it cost you?", "grade": "best", "why": "Effort and money spent show how much it really hurts." },
+                { "text": "Is this a big problem for you?", "grade": "weak", "why": "Invites a polite yes." },
+                { "text": "Do you like our idea?", "grade": "weak", "why": "Seeks approval, not evidence." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the leading question.",
+              "lines": [
+                "Walk me through how you ordered groceries last week",
+                "What was the hardest part?",
+                "What did you do after that?",
+                "Wasn't the delivery fee annoying?"
+              ],
+              "wrong": 3,
+              "why": "It plants the answer. Ask \"What did you think of the costs?\" instead."
+            },
+            {
+              "type": "order",
+              "prompt": "Put an interview guide in a sensible order.",
+              "steps": ["Warm-up: their background and routine", "The last time they faced the problem", "What they tried and why", "Wrap-up: anything else, and thanks"],
+              "why": "Comfort first, then the real story, then close."
+            },
+            {
+              "type": "pick",
+              "prompt": "A user gives a vague answer: \"It's fine.\" What's a good follow-up?",
+              "options": [
+                { "text": "\"Can you tell me about a time it wasn't fine?\"", "grade": "best", "why": "Asking for a specific moment brings out real detail." },
+                { "text": "Move to the next question", "grade": "weak", "why": "You miss what might be underneath." },
+                { "text": "\"So you love it?\"", "grade": "weak", "why": "Leading, and puts words in their mouth." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u3-l3",
+          "title": "Running an interview",
+          "teach": [
+            "In interviews, listen far more than you talk. Ask, then stay quiet. Follow interesting answers with \"why\" and \"tell me more\".",
+            "Don't pitch, don't defend your idea, and don't correct the user."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Good interviewer behaviour, or bad?",
+              "buckets": ["Good", "Bad"],
+              "items": [
+                { "text": "Pausing after an answer to let them add more", "bucket": 0 },
+                { "text": "Explaining how great your product is", "bucket": 1 },
+                { "text": "Asking \"why was that hard?\"", "bucket": 0 },
+                { "text": "Telling the user they used it wrong", "bucket": 1 }
+              ],
+              "why": "Your job is to learn, not to sell or correct."
+            },
+            {
+              "type": "pick",
+              "prompt": "A user criticises your feature harshly. What do you do?",
+              "options": [
+                { "text": "Thank them and ask what happened that made it frustrating", "grade": "best", "why": "Criticism is the most useful data you'll get." },
+                { "text": "Explain why they're wrong", "grade": "weak", "why": "Defending shuts down honest feedback." },
+                { "text": "End the interview", "grade": "weak", "why": "You'd lose the insight." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the interviewing mistake.",
+              "lines": [
+                "Got consent to record and take notes",
+                "Asked about their last real experience",
+                "Took notes of their exact words",
+                "Talked for most of the interview to explain our plans"
+              ],
+              "wrong": 3,
+              "why": "Aim for the user speaking most of the time."
+            },
+            {
+              "type": "order",
+              "prompt": "Prepare for and run an interview. Put the steps in order.",
+              "steps": ["Recruit someone who matches the target segment", "Explain the purpose and get consent to record", "Ask open questions and follow up", "Write up key notes right after"],
+              "why": "Right person, consent, listening, quick write-up."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why write notes immediately after each interview?",
+              "options": [
+                { "text": "Details fade fast, and interviews blur together", "grade": "best", "why": "Fresh notes keep exact words and context." },
+                { "text": "It isn't necessary", "grade": "weak", "why": "Memory is unreliable." },
+                { "text": "To impress the manager", "grade": "weak", "why": "It's for accuracy." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How many interviews do you need to spot the main patterns?",
+              "options": [
+                { "text": "Often 6 to 10 per segment, stopping when you hear little new", "grade": "best", "why": "Patterns usually repeat after a handful of interviews." },
+                { "text": "1 is enough", "grade": "weak", "why": "One person can be unusual." },
+                { "text": "At least 500", "grade": "weak", "why": "Far more than needed for qualitative patterns." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u3-l4",
+          "title": "Surveys done right",
+          "teach": [
+            "Surveys measure how common something is across many people. They're good for \"how many\", weak for \"why\".",
+            "Write neutral questions, one idea per question, and survey the right people."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Good survey question, or flawed?",
+              "buckets": ["Good", "Flawed"],
+              "items": [
+                { "text": "How many times did you order groceries online last week?", "bucket": 0 },
+                { "text": "How much do you love our fast and cheap delivery?", "bucket": 1 },
+                { "text": "Was delivery fast and the packaging good?", "bucket": 1 },
+                { "text": "Which of these did you use last month? (list)", "bucket": 0 }
+              ],
+              "why": "Neutral, specific and one idea per question."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the double-barrelled question.",
+              "lines": [
+                "How satisfied are you with delivery speed?",
+                "How satisfied are you with the price?",
+                "How easy was checkout?",
+                "Was the app fast and easy to use?"
+              ],
+              "wrong": 3,
+              "why": "Fast and easy are two ideas; one answer can't cover both."
+            },
+            {
+              "type": "pick",
+              "prompt": "When is a survey the right tool?",
+              "options": [
+                { "text": "After interviews, to check how common the patterns you found are", "grade": "best", "why": "Interviews find themes; surveys size them." },
+                { "text": "To discover why users behave a certain way", "grade": "weak", "why": "Surveys are shallow on why." },
+                { "text": "Never", "grade": "weak", "why": "They're useful for measuring scale." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You email a survey only to your most active users. What's the risk?",
+              "options": [
+                { "text": "Results won't reflect casual or churned users, so conclusions skew positive", "grade": "best", "why": "Who answers shapes what you learn." },
+                { "text": "No risk", "grade": "weak", "why": "A biased sample gives biased results." },
+                { "text": "Too many replies", "grade": "weak", "why": "The problem is who replies, not how many." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Run a survey. Put the steps in order.",
+              "steps": ["Decide what you need to measure", "Write neutral, single-idea questions", "Test it with a few people first", "Send to a representative group and analyse"],
+              "why": "Purpose, questions, pilot, launch."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why keep surveys short?",
+              "options": [
+                { "text": "Long surveys get fewer, more careless answers", "grade": "best", "why": "Respect people's time to get better data." },
+                { "text": "Short surveys are always useless", "grade": "weak", "why": "Short, focused surveys work well." },
+                { "text": "No reason", "grade": "weak", "why": "Length affects completion and quality." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u3-l5",
+          "title": "Evidence hiding in plain sight",
+          "teach": [
+            "You already have lots of user evidence: support tickets, app store reviews, sales call notes, search queries, and returns reasons.",
+            "Mining these is fast, cheap and shows real problems in users' own words."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "What can each source tell you best?",
+              "buckets": ["What's breaking", "What people want"],
+              "items": [
+                { "text": "Support tickets about failed refunds", "bucket": 0 },
+                { "text": "Searches that return no results", "bucket": 1 },
+                { "text": "One-star reviews about app crashes", "bucket": 0 },
+                { "text": "Feature requests from sales calls", "bucket": 1 }
+              ],
+              "why": "Existing data covers both pains and unmet needs."
+            },
+            {
+              "type": "pick",
+              "prompt": "Searches for \"paneer\" often return no results on a grocery app. What does this tell you?",
+              "options": [
+                { "text": "Users want paneer and either it's missing or search can't match their spelling", "grade": "best", "why": "Failed searches are direct evidence of unmet demand." },
+                { "text": "Nothing", "grade": "weak", "why": "It's a strong, specific signal." },
+                { "text": "Users are typing wrong", "grade": "weak", "why": "Search should handle how users actually type." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weakest way to use app store reviews.",
+              "lines": [
+                "Group reviews by theme and count them",
+                "Compare themes before and after a release",
+                "Read the exact words users use for problems",
+                "Read three reviews and decide what users want"
+              ],
+              "wrong": 3,
+              "why": "A few reviews can mislead. Look for patterns across many."
+            },
+            {
+              "type": "order",
+              "prompt": "Mine support tickets. Put the steps in order.",
+              "steps": ["Pull a recent sample of tickets", "Tag each by problem type", "Count which problems are most common", "Read examples of the top ones to understand them"],
+              "why": "Sample, tag, count, understand."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are support tickets especially valuable evidence?",
+              "options": [
+                { "text": "Users wrote them when the problem was real and painful enough to act", "grade": "best", "why": "Tickets reflect real behaviour, not hypotheticals." },
+                { "text": "They represent all users equally", "grade": "weak", "why": "Only users who contact support write them." },
+                { "text": "They're always polite", "grade": "weak", "why": "Politeness isn't the point." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What's a limitation of using only support tickets?",
+              "options": [
+                { "text": "Many unhappy users quietly leave without writing in", "grade": "best", "why": "Silent churners need other methods, like exit surveys or data." },
+                { "text": "No limitations", "grade": "weak", "why": "Every source has blind spots." },
+                { "text": "Tickets are always fake", "grade": "weak", "why": "They're real, just incomplete." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03-u4",
+      "lessons": [
+        {
+          "id": "s03-u4-l1",
+          "title": "Observations vs insights",
+          "teach": [
+            "An observation is what you saw or heard: \"7 of 10 sellers wrote descriptions in WhatsApp first.\" An insight explains why it matters: \"Sellers trust their own drafting space more than our form, so they copy-paste.\"",
+            "Insights connect facts to a reason and a design opportunity."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Observation or insight?",
+              "buckets": ["Observation", "Insight"],
+              "items": [
+                { "text": "6 of 8 users checked delivery time before adding items", "bucket": 0 },
+                { "text": "Users decide whether to shop based on delivery time, so showing it late loses carts", "bucket": 1 },
+                { "text": "Most refund tickets arrive on Mondays", "bucket": 0 },
+                { "text": "Weekend orders pile up, so refunds wait until Monday staff return, frustrating users", "bucket": 1 }
+              ],
+              "why": "Insights explain the why and point to action."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is the strongest insight?",
+              "options": [
+                { "text": "First-time investors stop because a small early loss feels like proof they made a mistake, and nobody explains it's normal", "grade": "best", "why": "Explains behaviour and suggests what to design." },
+                { "text": "Users stop investing", "grade": "weak", "why": "An observation, with no why." },
+                { "text": "Investing is hard", "grade": "weak", "why": "Too general to act on." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that's an opinion, not evidence.",
+              "lines": [
+                "5 of 8 users abandoned checkout at the address step",
+                "Users said entering landmarks was confusing",
+                "Two users typed their address in Hindi",
+                "Users are lazy and don't like forms"
+              ],
+              "wrong": 3,
+              "why": "Labelling users isn't evidence or insight."
+            },
+            {
+              "type": "order",
+              "prompt": "Go from raw notes to an insight. Put the steps in order.",
+              "steps": ["Write down what you observed", "Notice the pattern across users", "Ask why the pattern happens", "State the insight and what it suggests"],
+              "why": "Observe, pattern, why, implication."
+            },
+            {
+              "type": "pick",
+              "prompt": "What makes an insight actionable?",
+              "options": [
+                { "text": "It points clearly to something the team could change", "grade": "best", "why": "Insights should open design options." },
+                { "text": "It's surprising, even if nothing can be done", "grade": "okay", "why": "Surprise is nice; action is the point." },
+                { "text": "It uses big words", "grade": "weak", "why": "Clarity beats jargon." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "One user said something striking. Is it an insight?",
+              "options": [
+                { "text": "Not yet; check if others share it before treating it as a pattern", "grade": "best", "why": "One quote is a lead, not a finding." },
+                { "text": "Yes, build on it immediately", "grade": "weak", "why": "One person may be unusual." },
+                { "text": "Ignore it", "grade": "weak", "why": "It may be worth investigating." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u4-l2",
+          "title": "Grouping notes into themes",
+          "teach": [
+            "After research, you'll have many notes. Affinity mapping means writing each observation on its own note and grouping similar ones until themes appear.",
+            "Group by underlying need, not by surface words."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Group these seller interview notes into themes.",
+              "buckets": ["Trouble writing listings", "Worry about payments"],
+              "items": [
+                { "text": "Doesn't know what to write in the description", "bucket": 0 },
+                { "text": "Unsure when money will reach the bank", "bucket": 1 },
+                { "text": "Copies titles from other sellers", "bucket": 0 },
+                { "text": "Calls support to check payouts", "bucket": 1 },
+                { "text": "Spends 20 minutes on each listing", "bucket": 0 }
+              ],
+              "why": "Grouping by need reveals the big themes."
+            },
+            {
+              "type": "order",
+              "prompt": "Run an affinity mapping session. Put the steps in order.",
+              "steps": ["Write one observation per note", "Group similar notes silently", "Name each group by the need it shows", "Count notes and pick the strongest themes"],
+              "why": "Atomise, cluster, name, prioritise."
+            },
+            {
+              "type": "pick",
+              "prompt": "Two notes use the word \"slow\": one about the app loading, one about payout timing. Should they be grouped?",
+              "options": [
+                { "text": "No; they're different needs, so group by meaning, not word", "grade": "best", "why": "Shared words can hide different problems." },
+                { "text": "Yes; they both say slow", "grade": "weak", "why": "Surface words mislead." },
+                { "text": "Delete both", "grade": "weak", "why": "Both are useful evidence." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak theme name.",
+              "lines": [
+                "Sellers struggle to describe products",
+                "Sellers worry about payout timing",
+                "Sellers want to reach more buyers",
+                "Miscellaneous stuff"
+              ],
+              "wrong": 3,
+              "why": "Theme names should state the need clearly."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why involve the team in grouping notes?",
+              "options": [
+                { "text": "Shared sense-making builds agreement on what matters", "grade": "best", "why": "People commit more to findings they helped shape." },
+                { "text": "To save the PM time", "grade": "okay", "why": "A bonus, but alignment is the main value." },
+                { "text": "It's not useful", "grade": "weak", "why": "Different views catch different patterns." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "One theme has 22 notes from 9 users; another has 3 notes from 1 user. What does that suggest?",
+              "options": [
+                { "text": "The first is a broad pattern; the second may be a one-off to watch", "grade": "best", "why": "Breadth across users shows how common a need is." },
+                { "text": "They're equally important", "grade": "weak", "why": "Breadth matters." },
+                { "text": "Delete the smaller one", "grade": "weak", "why": "Keep it; it may grow." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u4-l3",
+          "title": "Writing insight statements",
+          "teach": [
+            "A clear insight statement names the user, the behaviour, the reason, and the tension: \"[User] does [behaviour] because [reason], but [tension].\"",
+            "Good statements are specific enough to argue with."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which insight statement is clearest?",
+              "options": [
+                { "text": "New sellers copy competitors' titles because they don't know what buyers search for, but copied titles make their products blend in", "grade": "best", "why": "User, behaviour, reason and tension, all specific." },
+                { "text": "Sellers have issues", "grade": "weak", "why": "Too vague to act on." },
+                { "text": "We should build an AI title tool", "grade": "weak", "why": "That's a solution, not an insight." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put the parts of an insight statement in order.",
+              "steps": ["The user", "What they do", "Why they do it", "The tension or cost it creates"],
+              "why": "Who, what, why, so what."
+            },
+            {
+              "type": "sort",
+              "prompt": "Insight statement, or solution in disguise?",
+              "buckets": ["Insight", "Solution in disguise"],
+              "items": [
+                { "text": "Riders reject far pickups because fuel costs eat their earnings", "bucket": 0 },
+                { "text": "Riders need a new bonus scheme", "bucket": 1 },
+                { "text": "Parents check homework apps at night because that's their only free time", "bucket": 0 },
+                { "text": "Users need a dark mode", "bucket": 1 }
+              ],
+              "why": "Insights describe why; solutions describe what to build."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the insight that lacks a reason.",
+              "lines": [
+                "Shoppers abandon carts at delivery fees because the fee appears only at the end",
+                "Investors stop after one SIP because early dips feel like failure",
+                "Sellers call support about payouts because there's no payout tracker",
+                "Users open the app at 9 pm"
+              ],
+              "wrong": 3,
+              "why": "Behaviour without a reason is only an observation."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why should an insight include a tension?",
+              "options": [
+                { "text": "The tension shows the problem worth solving", "grade": "best", "why": "No tension, no reason to change anything." },
+                { "text": "To sound dramatic", "grade": "weak", "why": "It's about clarity, not drama." },
+                { "text": "It's optional decoration", "grade": "weak", "why": "It's what makes the insight useful." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How should you check an insight statement?",
+              "options": [
+                { "text": "Make sure several users' evidence supports it and a teammate can't easily poke holes", "grade": "best", "why": "Evidence and challenge make it solid." },
+                { "text": "If it sounds good, it's right", "grade": "weak", "why": "Sounding right isn't evidence." },
+                { "text": "Ask the CEO", "grade": "weak", "why": "Authority isn't evidence either." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u4-l4",
+          "title": "From insights to opportunities",
+          "teach": [
+            "An insight becomes an opportunity when you frame it as a question: \"How might we help new sellers write titles buyers search for?\"",
+            "Opportunities open many possible solutions, so you don't jump to the first idea."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Insight: first-time investors stop after an early dip because it feels like failure. Which is the best opportunity?",
+              "options": [
+                { "text": "How might we help first-time investors understand that early dips are normal?", "grade": "best", "why": "Open enough for many solutions, focused on the real cause." },
+                { "text": "Build a stock-tip chatbot", "grade": "weak", "why": "Jumps to a risky solution." },
+                { "text": "How might we get more downloads?", "grade": "weak", "why": "Not connected to the insight." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Well-framed opportunity, or poorly framed?",
+              "buckets": ["Well framed", "Poorly framed"],
+              "items": [
+                { "text": "How might we make payout timing clear to sellers?", "bucket": 0 },
+                { "text": "How might we build a payout dashboard with 12 charts?", "bucket": 1 },
+                { "text": "How might we make address entry easier in local languages?", "bucket": 0 },
+                { "text": "How might we fix everything?", "bucket": 1 }
+              ],
+              "why": "Not too narrow (a single solution), not too broad (everything)."
+            },
+            {
+              "type": "order",
+              "prompt": "Go from research to solution ideas. Put the steps in order.",
+              "steps": ["Insight from research", "\"How might we\" opportunity", "Brainstorm several possible solutions", "Pick the most promising to test"],
+              "why": "Understand, frame, explore, test."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the solution that doesn't address the insight.",
+              "lines": [
+                "Insight: sellers worry because they can't see when payouts arrive.",
+                "Idea: a payout tracker with expected dates",
+                "Idea: a notification when money is sent",
+                "Idea: a new seller logo design"
+              ],
+              "wrong": 3,
+              "why": "A logo does nothing for payout worry."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why brainstorm several solutions before picking one?",
+              "options": [
+                { "text": "The first idea is rarely the best; options let you compare cost and impact", "grade": "best", "why": "Exploring first leads to better choices." },
+                { "text": "To delay work", "grade": "weak", "why": "It's quick and improves outcomes." },
+                { "text": "Only one solution ever exists", "grade": "weak", "why": "Most problems have many possible fixes." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You have five opportunities and capacity for one. How should you choose?",
+              "options": [
+                { "text": "Compare how many users each affects, how painful it is, and how it links to your goal", "grade": "best", "why": "Reach, pain and goal fit guide focus." },
+                { "text": "Pick the most fun to build", "grade": "weak", "why": "Fun doesn't mean impact." },
+                { "text": "Pick randomly", "grade": "weak", "why": "You have evidence to use." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s03-u4-l5",
+          "title": "Sharing research so it sticks",
+          "teach": [
+            "Research only matters if it changes decisions. Share findings in a short, clear way: the top insights, the evidence, and what you recommend.",
+            "Real user quotes and clips make findings memorable."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put a research readout in order.",
+              "steps": ["The question we set out to answer", "Top three insights with evidence", "What we recommend doing", "Open questions and next steps"],
+              "why": "Question, findings, action, what's next."
+            },
+            {
+              "type": "sort",
+              "prompt": "Makes research stick, or makes it forgettable?",
+              "buckets": ["Makes it stick", "Forgettable"],
+              "items": [
+                { "text": "A 30-second clip of a user struggling", "bucket": 0 },
+                { "text": "A 60-slide deck with every note", "bucket": 1 },
+                { "text": "Three clear insights on one page", "bucket": 0 },
+                { "text": "Findings shared six weeks later", "bucket": 1 }
+              ],
+              "why": "Short, vivid and timely findings shape decisions."
+            },
+            {
+              "type": "pick",
+              "prompt": "Leadership has 5 minutes for your research. What do you share?",
+              "options": [
+                { "text": "The single most important insight, the evidence, and your recommendation", "grade": "best", "why": "Lead with what changes the decision." },
+                { "text": "Every interview summary", "grade": "weak", "why": "Too much detail for 5 minutes." },
+                { "text": "Your research method in detail", "grade": "weak", "why": "Method matters less than findings here." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the privacy mistake when sharing research.",
+              "lines": [
+                "Quotes are anonymised",
+                "Clips shared only with consent",
+                "Personal details removed from notes",
+                "A user's full name and phone number shown on a slide"
+              ],
+              "wrong": 3,
+              "why": "Protect participants' identity and keep their trust."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why include a recommendation, not just findings?",
+              "options": [
+                { "text": "It turns research into a decision people can act on", "grade": "best", "why": "Findings without a so-what often get ignored." },
+                { "text": "Research should never recommend", "grade": "weak", "why": "PMs are expected to connect evidence to action." },
+                { "text": "To make it longer", "grade": "weak", "why": "It's about action, not length." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You've finished User and customer thinking. What's the best next practice?",
+              "options": [
+                { "text": "Interview 5 people about how they use a product you like, then write 3 insight statements and one opportunity", "grade": "best", "why": "Doing real research builds the skill and gives you proof of work." },
+                { "text": "Read about personas", "grade": "okay", "why": "Useful, but practice teaches more." },
+                { "text": "Skip research and build", "grade": "weak", "why": "Building without understanding wastes effort." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
