@@ -1,0 +1,1764 @@
+{
+  "segment": 19,
+  "units": [
+    {
+      "id": "s19-u1",
+      "lessons": [
+        {
+          "id": "s19-u1-l1",
+          "title": "Problem first, AI second",
+          "teach": [
+            "Strong AI products start from a painful, frequent user problem, then ask whether AI solves it better than simpler options.",
+            "Weak ones start from \"we should use AI\" and go looking for a problem."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Problem-first or AI-first thinking?",
+              "buckets": ["Problem-first", "AI-first"],
+              "items": [
+                { "text": "Sellers spend 20 minutes writing each listing; can we cut that?", "bucket": 0 },
+                { "text": "Competitors launched a chatbot, so we need one", "bucket": 1 },
+                { "text": "Support agents read long chats before replying; can we summarise them?", "bucket": 0 },
+                { "text": "Let's find somewhere to use the new model", "bucket": 1 }
+              ],
+              "why": "Start with a real pain, then pick the tool."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is the strongest AI opportunity?",
+              "options": [
+                { "text": "Support agents handle 5,000 chats a day and spend 40% of their time reading history", "grade": "best", "why": "Frequent, costly, language-heavy pain that AI handles well." },
+                { "text": "Add an AI poem on the order confirmation page", "grade": "weak", "why": "Novelty with no real user problem behind it." },
+                { "text": "An AI that decides company strategy", "grade": "weak", "why": "Vague, high-stakes and not a user problem." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Find an AI opportunity. Put the steps in order.",
+              "steps": ["Find a frequent, painful task", "Check if language, images or patterns are at its core", "Compare AI with simpler fixes", "Prototype and test with real users"],
+              "why": "Pain, fit, alternatives, evidence."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the sign that AI isn't needed.",
+              "lines": [
+                "Users write thousands of free-text messages",
+                "The task happens many times a day",
+                "Small errors are easy to fix",
+                "A simple filter or a form would solve it"
+              ],
+              "wrong": 3,
+              "why": "If a simple tool solves it, AI only adds cost and risk."
+            },
+            {
+              "type": "pick",
+              "prompt": "Your CEO wants \"AI in the app\" this quarter. What's your best response?",
+              "options": [
+                { "text": "Bring two or three user problems where AI clearly helps, with expected impact", "grade": "best", "why": "Channels the push into real value." },
+                { "text": "Add a chatbot everywhere", "grade": "weak", "why": "Ships AI, not value." },
+                { "text": "Refuse to use AI", "grade": "weak", "why": "Misses real opportunities." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Groww's first-time investors often stop after one investment. Which AI idea starts from that problem?",
+              "options": [
+                { "text": "Explain in simple words how their first investment is doing and what SIPs mean, in their language", "grade": "best", "why": "Tackles confusion, a likely reason people drop off, without giving advice." },
+                { "text": "AI picks stocks for them", "grade": "weak", "why": "Regulated advice, and not clearly the cause of drop-off." },
+                { "text": "An AI-generated app theme", "grade": "weak", "why": "Unrelated to why investors stop." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u1-l2",
+          "title": "What AI is good and bad at",
+          "teach": [
+            "AI is strong at understanding and generating language, spotting patterns in lots of data, and making good-enough drafts quickly.",
+            "It's weak at guaranteed accuracy, exact maths, knowing fresh facts it wasn't given, and explaining exactly why it decided something."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "AI strength or weakness?",
+              "buckets": ["Strength", "Weakness"],
+              "items": [
+                { "text": "Summarising long text", "bucket": 0 },
+                { "text": "Guaranteed correct every time", "bucket": 1 },
+                { "text": "Understanding messy, mixed-language messages", "bucket": 0 },
+                { "text": "Knowing today's prices without being told", "bucket": 1 },
+                { "text": "Drafting many variations quickly", "bucket": 0 }
+              ],
+              "why": "Design products around strengths and guard against weaknesses."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which feature plays to AI's strengths?",
+              "options": [
+                { "text": "Turn a voice note in Hindi into a structured grocery list", "grade": "best", "why": "Messy language in, useful structure out." },
+                { "text": "Calculate interest on a fixed deposit", "grade": "weak", "why": "Exact maths belongs to normal code." },
+                { "text": "Decide final insurance claims alone", "grade": "weak", "why": "High stakes and needs clear reasons." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How do you use AI for a task that needs exact numbers, like a bill summary?",
+              "options": [
+                { "text": "Let code calculate the numbers and AI explain them in plain words", "grade": "best", "why": "Each part does what it's good at." },
+                { "text": "Let AI calculate everything", "grade": "weak", "why": "AI can get numbers wrong." },
+                { "text": "Avoid AI completely", "grade": "okay", "why": "Safe, but AI explanations can genuinely help." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the feature most likely to disappoint users.",
+              "lines": [
+                "Suggest replies a seller can edit",
+                "Group reviews into themes",
+                "Translate product details",
+                "Promise exact delivery times purely from an AI guess"
+              ],
+              "wrong": 3,
+              "why": "Exact promises need real data, not a model's guess."
+            },
+            {
+              "type": "order",
+              "prompt": "Combine AI and normal software. Put a bill-explainer flow in order.",
+              "steps": ["Code fetches the bill data", "Code calculates totals and changes", "AI writes a plain-language explanation", "Code checks numbers in the text match"],
+              "why": "Code for facts, AI for words, code to verify."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does it matter that AI can't always explain its decisions?",
+              "options": [
+                { "text": "In areas like lending or bans, people need clear reasons, so pure AI decisions are risky there", "grade": "best", "why": "Explainability matters most where decisions affect people." },
+                { "text": "It doesn't matter", "grade": "weak", "why": "People and regulators often need reasons." },
+                { "text": "Users never ask why", "grade": "weak", "why": "They do, especially when told no." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u1-l3",
+          "title": "Sizing the AI opportunity",
+          "teach": [
+            "To pitch an AI feature, estimate the value: how often the task happens, time or money saved each time, and how many users benefit. Then subtract the cost.",
+            "Rough numbers with clear assumptions beat vague excitement."
+          ],
+          "cards": [
+            {
+              "type": "estimate",
+              "prompt": "Practice scenario: 200 support agents each handle 60 chats a day. An AI summary saves 1 minute of reading per chat. Estimate agent hours saved per month.",
+              "unit": "hours a month",
+              "steps": [
+                {
+                  "label": "Chats a day across the team",
+                  "options": [
+                    { "text": "260", "value": 260, "grade": "weak", "why": "That adds 200 and 60 instead of multiplying them." },
+                    { "text": "12,000", "value": 12000, "grade": "best", "why": "200 agents x 60 chats = 12,000 chats a day." },
+                    { "text": "12 lakh", "value": 1200000, "grade": "weak", "why": "A hundred times too many." }
+                  ]
+                },
+                {
+                  "label": "Hours saved per chat",
+                  "options": [
+                    { "text": "1 hour", "value": 1, "grade": "weak", "why": "It saves one minute, not one hour." },
+                    { "text": "1/60 of an hour", "value": 0.0166667, "grade": "best", "why": "One minute is one sixtieth of an hour." }
+                  ]
+                },
+                {
+                  "label": "Working days a month",
+                  "options": [
+                    { "text": "4", "value": 4, "grade": "weak", "why": "That's weeks in a month, not working days." },
+                    { "text": "26", "value": 26, "grade": "best", "why": "Support teams often work six days a week." }
+                  ]
+                }
+              ],
+              "range": [3000, 9000],
+              "why": "12,000 x 1/60 x 26 ≈ 5,200 hours a month, roughly 30 agents' worth of time to put into harder cases."
+            },
+            {
+              "type": "sort",
+              "prompt": "Value of an AI feature, or cost of it?",
+              "buckets": ["Value", "Cost"],
+              "items": [
+                { "text": "Agent time saved", "bucket": 0 },
+                { "text": "Model usage bill", "bucket": 1 },
+                { "text": "Faster replies raising satisfaction", "bucket": 0 },
+                { "text": "Human review of risky outputs", "bucket": 1 }
+              ],
+              "why": "A good pitch weighs both sides honestly."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which pitch is strongest?",
+              "options": [
+                { "text": "Saves about 5,000 agent hours a month for about ₹1 lakh in model costs, assuming 1 minute saved per chat", "grade": "best", "why": "Clear value, cost and assumption." },
+                { "text": "AI will transform support", "grade": "weak", "why": "No numbers, no assumptions." },
+                { "text": "Everyone is doing it", "grade": "weak", "why": "Not a reason that shows value." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the shaky assumption in this pitch.",
+              "lines": [
+                "12,000 chats a day, from our dashboard",
+                "Model cost estimated from test runs",
+                "Pilot with 20 agents first",
+                "AI will resolve 100% of chats with no humans"
+              ],
+              "wrong": 3,
+              "why": "No AI resolves everything. Unrealistic assumptions sink credibility."
+            },
+            {
+              "type": "order",
+              "prompt": "Validate the value estimate. Put the steps in order.",
+              "steps": ["Write down every assumption", "Run a small pilot to measure the real savings", "Update the estimate with pilot data", "Decide whether to scale"],
+              "why": "Estimates are hypotheses; pilots test them."
+            },
+            {
+              "type": "pick",
+              "prompt": "The pilot shows only 20 seconds saved per chat, not 1 minute. What now?",
+              "options": [
+                { "text": "Recalculate value honestly and decide if it's still worth it, or improve the feature", "grade": "best", "why": "Let evidence, not hope, drive the decision." },
+                { "text": "Report 1 minute anyway", "grade": "weak", "why": "Misleading numbers destroy trust." },
+                { "text": "Cancel immediately", "grade": "okay", "why": "Maybe, but first check if it's still worth it." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u1-l4",
+          "title": "Copilot or autopilot?",
+          "teach": [
+            "A copilot helps a person do the task: suggestions, drafts, summaries. An autopilot does the task itself.",
+            "Most AI features should start as copilots and earn autopilot as quality is proven."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Copilot or autopilot?",
+              "buckets": ["Copilot", "Autopilot"],
+              "items": [
+                { "text": "Suggested reply the agent edits and sends", "bucket": 0 },
+                { "text": "Bot sends replies to customers by itself", "bucket": 1 },
+                { "text": "Draft product title the seller approves", "bucket": 0 },
+                { "text": "System auto-tags every ticket", "bucket": 1 }
+              ],
+              "why": "Copilots keep a person in charge; autopilots act alone."
+            },
+            {
+              "type": "pick",
+              "prompt": "When is autopilot reasonable?",
+              "options": [
+                { "text": "When errors are cheap, easy to undo, and quality is proven at scale", "grade": "best", "why": "Low risk plus evidence earns autonomy." },
+                { "text": "Always; it saves the most time", "grade": "weak", "why": "Unchecked errors can cost more than the time saved." },
+                { "text": "Never", "grade": "weak", "why": "Low-risk tasks like tagging can run alone." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Move from copilot to autopilot. Put the stages in order.",
+              "steps": ["AI suggests, human decides", "Measure how often humans accept suggestions unchanged", "Automate the cases with very high acceptance", "Keep humans on the rest and keep monitoring"],
+              "why": "Acceptance rates show where AI has earned trust."
+            },
+            {
+              "type": "pick",
+              "prompt": "Agents accept 97% of AI-suggested ticket tags unchanged. What's a sensible next step?",
+              "options": [
+                { "text": "Auto-tag those categories, with sample checks", "grade": "best", "why": "High acceptance on a low-risk task justifies automation." },
+                { "text": "Remove agents from support entirely", "grade": "weak", "why": "Tagging isn't the whole job." },
+                { "text": "Keep manual review forever", "grade": "okay", "why": "Safe, but wastes agent time." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the task that should stay a copilot for now.",
+              "lines": [
+                "Auto-correcting search spelling",
+                "Auto-tagging tickets by topic",
+                "Sorting emails into folders",
+                "Sending final responses to legal complaints"
+              ],
+              "wrong": 3,
+              "why": "Legal replies are high stakes; a person should approve them."
+            },
+            {
+              "type": "pick",
+              "prompt": "What's a key metric for a copilot feature?",
+              "options": [
+                { "text": "How often users accept or lightly edit the suggestion, and time saved", "grade": "best", "why": "Shows whether help is actually helpful." },
+                { "text": "Number of suggestions shown", "grade": "weak", "why": "Showing isn't helping." },
+                { "text": "Model size", "grade": "weak", "why": "Not a user outcome." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u1-l5",
+          "title": "AI as a moat",
+          "teach": [
+            "Anyone can call the same AI models. What's hard to copy is your data, your workflow, your distribution and your users' trust.",
+            "Durable AI products get better with use: corrections, feedback and usage data improve them over time."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Hard to copy, or easy to copy?",
+              "buckets": ["Hard to copy", "Easy to copy"],
+              "items": [
+                { "text": "Years of labelled support conversations", "bucket": 0 },
+                { "text": "Calling a popular model with a basic prompt", "bucket": 1 },
+                { "text": "Deep fit into how sellers already work", "bucket": 0 },
+                { "text": "A chat box on a landing page", "bucket": 1 }
+              ],
+              "why": "Data, workflow and trust are moats; thin wrappers aren't."
+            },
+            {
+              "type": "pick",
+              "prompt": "A startup's whole product is one prompt on a popular model. What's the risk?",
+              "options": [
+                { "text": "Anyone, including the model provider, can copy it quickly", "grade": "best", "why": "Thin wrappers are easy to replicate." },
+                { "text": "No risk", "grade": "weak", "why": "Low barriers invite fast copies." },
+                { "text": "The model will refuse to work", "grade": "weak", "why": "The risk is competition, not refusal." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a data flywheel in order.",
+              "steps": ["Users use the AI feature", "They correct or rate its outputs", "Corrections improve the AI", "Better AI attracts more use"],
+              "why": "Each turn makes the product harder to catch."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the feature that builds no lasting advantage.",
+              "lines": [
+                "Saving agents' edits to improve future drafts",
+                "Learning each seller's preferred style",
+                "Using local language feedback to improve search",
+                "Switching to whichever model is cheapest, with nothing learned from users"
+              ],
+              "wrong": 3,
+              "why": "Cost savings help, but without learning from users, nothing compounds."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which is the strongest moat for an Indian quick-commerce app's AI?",
+              "options": [
+                { "text": "Its own demand data across thousands of neighbourhoods and festivals", "grade": "best", "why": "Unique data competitors can't get." },
+                { "text": "Using the newest model", "grade": "weak", "why": "Competitors can use it too." },
+                { "text": "A clever AI name", "grade": "weak", "why": "Branding alone is easy to match." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why design feedback buttons into AI features from day one?",
+              "options": [
+                { "text": "They create the data that improves the product and shows where it fails", "grade": "best", "why": "Feedback powers both quality and the flywheel." },
+                { "text": "Decoration", "grade": "weak", "why": "They're a core data source." },
+                { "text": "To delay launch", "grade": "weak", "why": "They're cheap to add and very valuable." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s19-u2",
+      "lessons": [
+        {
+          "id": "s19-u2-l1",
+          "title": "Setting expectations",
+          "teach": [
+            "Users trust AI more when they know what it can and can't do. Say what it's for, that it can make mistakes, and how to check.",
+            "Over-promising (\"always accurate\") breaks trust the first time it's wrong."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which intro text sets the best expectations for an AI shopping assistant?",
+              "options": [
+                { "text": "\"I can help you find products and compare options. I can make mistakes, so check details before buying.\"", "grade": "best", "why": "Clear purpose, honest limits, what to do." },
+                { "text": "\"I know everything about every product.\"", "grade": "weak", "why": "Over-promises and invites disappointment." },
+                { "text": "No intro at all", "grade": "weak", "why": "Users don't know what to ask or trust." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Builds trust or breaks it?",
+              "buckets": ["Builds trust", "Breaks trust"],
+              "items": [
+                { "text": "Showing example questions it handles well", "bucket": 0 },
+                { "text": "Claiming 100% accuracy", "bucket": 1 },
+                { "text": "Labelling AI-generated content", "bucket": 0 },
+                { "text": "Pretending to be a human agent", "bucket": 1 }
+              ],
+              "why": "Honesty about what AI is and does builds lasting trust."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that over-promises.",
+              "lines": [
+                "Ask me about your orders, returns or offers.",
+                "I'll connect you to a person if I can't help.",
+                "Answers may not be perfect; check important details.",
+                "My answers are always correct and legally binding."
+              ],
+              "wrong": 3,
+              "why": "Never promise perfection, and never make AI replies sound like binding commitments."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why show example prompts on an empty AI screen?",
+              "options": [
+                { "text": "They show what it's good at and help users start", "grade": "best", "why": "Examples set expectations and reduce blank-page confusion." },
+                { "text": "To fill space", "grade": "weak", "why": "They have a real job: guiding users." },
+                { "text": "They're required by law", "grade": "weak", "why": "They're a design choice, not a legal rule." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Write an AI feature's onboarding. Put the parts in order.",
+              "steps": ["What it helps with", "Example things to try", "Its limits, honestly", "How to get human help"],
+              "why": "Purpose, examples, limits, escape route."
+            },
+            {
+              "type": "pick",
+              "prompt": "Users say the AI \"lied\" about an offer. What's the best long-term fix?",
+              "options": [
+                { "text": "Ground offer answers in real offer data, show the source, and set expectations", "grade": "best", "why": "Fix the cause and the framing together." },
+                { "text": "Add a bigger disclaimer only", "grade": "okay", "why": "Helps framing, but doesn't fix wrong answers." },
+                { "text": "Ignore it", "grade": "weak", "why": "Trust keeps falling." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u2-l2",
+          "title": "Showing confidence and sources",
+          "teach": [
+            "AI products earn trust by showing their working: where an answer came from, and how sure the system is.",
+            "When confidence is low, say so, ask a question, or hand over to a person."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "The AI isn't sure which order the user means. What should it do?",
+              "options": [
+                { "text": "Ask a short question: \"Do you mean your order from Tuesday or Friday?\"", "grade": "best", "why": "Clarifying beats guessing wrong." },
+                { "text": "Pick one at random", "grade": "weak", "why": "A wrong guess wastes time and trust." },
+                { "text": "Answer about both in a long reply", "grade": "okay", "why": "Better than guessing, but cluttered." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good way to show AI working, or not?",
+              "buckets": ["Good", "Not good"],
+              "items": [
+                { "text": "Link to the policy section the answer came from", "bucket": 0 },
+                { "text": "Show a precise \"87.3% confident\" on every chat reply", "bucket": 1 },
+                { "text": "\"I couldn't find this in our help pages\"", "bucket": 0 },
+                { "text": "Hide sources to look smarter", "bucket": 1 }
+              ],
+              "why": "Plain-language sources and honesty help; raw scores confuse most users."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the most trustworthy reply.",
+              "lines": [
+                "Refunds take a few days, probably.",
+                "Refunds are instant always.",
+                "I think maybe 2 to 20 days.",
+                "Refunds reach your bank in 5 to 7 working days (Refund policy, section 3)."
+              ],
+              "wrong": 3,
+              "why": "Specific, sourced and checkable. The others are vague or overconfident."
+            },
+            {
+              "type": "pick",
+              "prompt": "When should a raw confidence number be shown to users?",
+              "options": [
+                { "text": "Rarely; mostly to expert users who know how to use it", "grade": "best", "why": "Most users read numbers as promises. Use plain signals instead." },
+                { "text": "Always, on every answer", "grade": "weak", "why": "Confusing and often misread." },
+                { "text": "Never, under any circumstances", "grade": "okay", "why": "Expert tools sometimes benefit from them." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Handle a low-confidence answer. Put the options from most to least preferred.",
+              "steps": ["Ask a clarifying question", "Give a careful answer with its source", "Say it isn't sure and suggest where to check", "Hand over to a human"],
+              "why": "Try to resolve first; escalate when you can't."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do sources help your team, not just users?",
+              "options": [
+                { "text": "They show which content caused a wrong answer, so it can be fixed", "grade": "best", "why": "Sources make debugging possible." },
+                { "text": "They don't", "grade": "weak", "why": "They're key for tracing errors." },
+                { "text": "Only for marketing", "grade": "weak", "why": "Their main value is trust and debugging." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u2-l3",
+          "title": "Letting users correct AI",
+          "teach": [
+            "Users should always be able to edit, undo, retry or reject what AI did. Control turns AI mistakes into minor bumps.",
+            "Every correction is also useful data."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Gives users control, or takes it away?",
+              "buckets": ["Gives control", "Takes control away"],
+              "items": [
+                { "text": "Edit the AI draft before sending", "bucket": 0 },
+                { "text": "AI applies changes with no undo", "bucket": 1 },
+                { "text": "\"Try again\" for a different suggestion", "bucket": 0 },
+                { "text": "AI setting that can't be turned off", "bucket": 1 }
+              ],
+              "why": "Edit, undo, retry and off switches keep users in charge."
+            },
+            {
+              "type": "pick",
+              "prompt": "An AI auto-categorises a user's spending wrongly. What's the best design?",
+              "options": [
+                { "text": "One tap to fix the category, and the AI learns for next time", "grade": "best", "why": "Easy correction plus learning." },
+                { "text": "Contact support to change it", "grade": "weak", "why": "Far too much effort for a small fix." },
+                { "text": "No way to change it", "grade": "weak", "why": "Users lose trust in the whole feature." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the design that will frustrate users.",
+              "lines": [
+                "Undo appears for 10 seconds after AI changes",
+                "Thumbs up and down on each answer",
+                "Users can turn AI suggestions off in settings",
+                "AI rewrites the user's message and sends it without showing them"
+              ],
+              "wrong": 3,
+              "why": "Never act on a user's behalf in their voice without showing them first."
+            },
+            {
+              "type": "order",
+              "prompt": "Turn corrections into improvements. Put the steps in order.",
+              "steps": ["User edits or rejects an AI output", "Save the original and the correction", "Review common correction patterns", "Update prompts, data or models to fix them"],
+              "why": "Corrections show exactly where AI falls short."
+            },
+            {
+              "type": "pick",
+              "prompt": "Thumbs-down feedback is rare. How can you get better signals?",
+              "options": [
+                { "text": "Track behaviour too: edits, retries, copying the answer, or asking for a human", "grade": "best", "why": "What users do says more than buttons they rarely press." },
+                { "text": "Make users rate every answer", "grade": "weak", "why": "Annoying and leads to junk ratings." },
+                { "text": "Assume silence means happy", "grade": "weak", "why": "Silent users may just leave." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why let users turn an AI feature off?",
+              "options": [
+                { "text": "Some users prefer manual control; forcing AI can drive them away", "grade": "best", "why": "Choice builds trust and respects preferences." },
+                { "text": "It wastes the AI investment", "grade": "weak", "why": "Unhappy users waste more." },
+                { "text": "No one would", "grade": "weak", "why": "Some always will, and that's useful feedback." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u2-l4",
+          "title": "Designing for failure",
+          "teach": [
+            "AI will sometimes fail: wrong answers, no answer, slow answers, outages. Great AI UX plans for each case in advance.",
+            "The question isn't if it fails, but what the user experiences when it does."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Match each failure to a good response.",
+              "buckets": ["Ask or hand over", "Fall back to non-AI"],
+              "items": [
+                { "text": "AI isn't confident about the answer", "bucket": 0 },
+                { "text": "AI service is down", "bucket": 1 },
+                { "text": "User is angry and asks for a person", "bucket": 0 },
+                { "text": "AI search is too slow during a sale", "bucket": 1 }
+              ],
+              "why": "Uncertainty needs a person or a question; outages need a non-AI path."
+            },
+            {
+              "type": "pick",
+              "prompt": "AI product search fails during a big sale. What should users get?",
+              "options": [
+                { "text": "Normal keyword search, quietly, so they can still shop", "grade": "best", "why": "Core journeys must survive AI failure." },
+                { "text": "An error message and nothing else", "grade": "weak", "why": "Lost sales and frustration." },
+                { "text": "A long wait until AI recovers", "grade": "weak", "why": "Users won't wait during a sale." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the worst failure message.",
+              "lines": [
+                "I couldn't find that. Want to talk to our team?",
+                "I'm not sure. Could you share your order number?",
+                "Search is slow right now. Showing basic results.",
+                "Something went wrong (code 500)."
+              ],
+              "wrong": 3,
+              "why": "Technical codes don't help. Offer a way forward in plain words."
+            },
+            {
+              "type": "order",
+              "prompt": "Plan for AI failure. Put the steps in order.",
+              "steps": ["List ways the AI can fail", "Decide what users see in each case", "Build fallbacks and handovers", "Test failures on purpose before launch"],
+              "why": "List, design, build, rehearse."
+            },
+            {
+              "type": "pick",
+              "prompt": "A user has asked the bot the same thing three times. What should happen?",
+              "options": [
+                { "text": "Offer a human or a different route; the bot clearly isn't helping", "grade": "best", "why": "Repetition is a strong failure signal." },
+                { "text": "Repeat the same answer", "grade": "weak", "why": "Traps the user in a loop." },
+                { "text": "End the chat", "grade": "weak", "why": "Abandons a frustrated user." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which metric shows users getting stuck with AI?",
+              "options": [
+                { "text": "Share of chats with repeated questions, rephrasing or requests for a human", "grade": "best", "why": "These behaviours reveal failure the AI doesn't report." },
+                { "text": "Chat volume", "grade": "weak", "why": "Volume alone doesn't show success or failure." },
+                { "text": "Average reply length", "grade": "weak", "why": "Length says little about whether users were helped." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u2-l5",
+          "title": "AI that fits Bharat",
+          "teach": [
+            "Many Indian users prefer their own language, voice over typing, low data use and simple screens. AI can open products to them, if it's designed for them.",
+            "Test with real users from smaller towns, not just big-city teams."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A farmer wants to ask about crop insurance in Marathi using voice. What matters most?",
+              "options": [
+                { "text": "Accurate Marathi voice understanding and simple, spoken answers", "grade": "best", "why": "Meets the user in their language and preferred mode." },
+                { "text": "A long English text reply", "grade": "weak", "why": "Misses the user's language and mode." },
+                { "text": "Asking them to type in English", "grade": "weak", "why": "Shuts out the user the feature is for." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good or poor design for Bharat users?",
+              "buckets": ["Good", "Poor"],
+              "items": [
+                { "text": "Voice input in regional languages", "bucket": 0 },
+                { "text": "Heavy screens that need fast internet", "bucket": 1 },
+                { "text": "Short answers in simple words", "bucket": 0 },
+                { "text": "Jargon-filled financial explanations", "bucket": 1 }
+              ],
+              "why": "Language, voice, simplicity and low data use widen access."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the research mistake.",
+              "lines": [
+                "Testing with users in tier 2 and 3 towns",
+                "Testing on low-cost phones and slow networks",
+                "Testing in users' own languages",
+                "Testing only with the product team in Bengaluru"
+              ],
+              "wrong": 3,
+              "why": "Your team isn't your users. Test where they live, on their phones."
+            },
+            {
+              "type": "pick",
+              "prompt": "Users mix Hindi and English (\"order cancel karna hai\"). What should the AI handle?",
+              "options": [
+                { "text": "Code-mixed language naturally, replying in the same style", "grade": "best", "why": "Code-mixing is how millions actually write." },
+                { "text": "Only pure Hindi or pure English", "grade": "weak", "why": "Fails on everyday messages." },
+                { "text": "Ask users to pick one language", "grade": "okay", "why": "Workable, but adds friction for a natural habit." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Launch an AI feature in a new language. Put the steps in order.",
+              "steps": ["Collect real messages in that language", "Test model quality on them", "Fix gaps with native speakers' help", "Launch to a small group and measure"],
+              "why": "Real data, measured quality, native review, careful launch."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why can AI matter more in India than in many markets?",
+              "options": [
+                { "text": "Voice and language AI can help hundreds of millions who struggle with English-first, text-heavy apps", "grade": "best", "why": "It can widen access to services at huge scale." },
+                { "text": "It can't", "grade": "weak", "why": "The access opportunity is large." },
+                { "text": "Only because it's trendy", "grade": "weak", "why": "The value is real access, not trend." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s19-u3",
+      "lessons": [
+        {
+          "id": "s19-u3-l1",
+          "title": "What evals are",
+          "teach": [
+            "An eval is a repeatable test of AI quality: a set of inputs, what good output looks like, and a way to score the results.",
+            "Evals are to AI products what tests are to code. Without them, every change is a guess."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put the parts of an eval in order.",
+              "steps": ["Collect test inputs from real usage", "Define what a good output looks like", "Run the AI on every input", "Score the outputs and compare with last time"],
+              "why": "Inputs, standard, run, score."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are evals essential for AI products?",
+              "options": [
+                { "text": "They show whether a change made quality better or worse, before users find out", "grade": "best", "why": "They turn opinions into evidence." },
+                { "text": "They're paperwork", "grade": "weak", "why": "They're how teams ship AI safely." },
+                { "text": "They replace user research", "grade": "weak", "why": "They complement it, not replace it." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good eval practice or bad?",
+              "buckets": ["Good", "Bad"],
+              "items": [
+                { "text": "Test inputs drawn from real user messages", "bucket": 0 },
+                { "text": "Only easy examples the team made up", "bucket": 1 },
+                { "text": "Re-run after every prompt or model change", "bucket": 0 },
+                { "text": "Judge quality by trying two examples by hand", "bucket": 1 }
+              ],
+              "why": "Real, varied, repeated tests are what make evals useful."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risky launch decision.",
+              "lines": [
+                "New prompt scored higher on our 300-case eval",
+                "No category got worse",
+                "We tested in Hindi and English",
+                "It looked great in the demo, so we shipped without an eval"
+              ],
+              "wrong": 3,
+              "why": "Demos show the best case. Evals show the real spread."
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should define what \"good\" looks like in an eval?",
+              "options": [
+                { "text": "The PM, with domain experts and support teams", "grade": "best", "why": "Quality is a product judgment grounded in user needs." },
+                { "text": "Only the model", "grade": "weak", "why": "The model can't define your quality bar." },
+                { "text": "Whoever has free time", "grade": "weak", "why": "It needs clear ownership." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Where do the best eval test cases come from?",
+              "options": [
+                { "text": "Real user inputs, especially past failures and tricky cases", "grade": "best", "why": "They reflect what users actually send." },
+                { "text": "Made-up perfect questions", "grade": "weak", "why": "Too easy; they hide real problems." },
+                { "text": "Random internet text", "grade": "weak", "why": "Not your users or your task." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u3-l2",
+          "title": "Writing a quality rubric",
+          "teach": [
+            "A rubric turns \"good\" into checkable criteria: is it correct, grounded in the source, the right length, safe, in the user's language?",
+            "Clear rubrics let different reviewers (and AI graders) score consistently."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Practice scenario: rubric for a support bot reply. Clear criterion, or too vague?",
+              "buckets": ["Clear criterion", "Too vague"],
+              "items": [
+                { "text": "Every policy fact matches the linked help article", "bucket": 0 },
+                { "text": "Reply is good", "bucket": 1 },
+                { "text": "Under 80 words", "bucket": 0 },
+                { "text": "Feels nice", "bucket": 1 },
+                { "text": "Offers a human if the issue isn't solved", "bucket": 0 }
+              ],
+              "why": "Criteria two reviewers would score the same way are usable."
+            },
+            {
+              "type": "sort",
+              "prompt": "Using the rubric (correct, under 80 words, offers a human if unresolved), does each reply pass?",
+              "buckets": ["Pass", "Fail"],
+              "items": [
+                { "text": "Correct refund timeline in 50 words, says how to reach support", "bucket": 0 },
+                { "text": "Correct, but 300 words long", "bucket": 1 },
+                { "text": "Short and friendly, but wrong refund timeline", "bucket": 1 },
+                { "text": "Can't solve it, says so, offers a human in 40 words", "bucket": 0 }
+              ],
+              "why": "A rubric makes pass and fail clear, even for friendly-sounding replies."
+            },
+            {
+              "type": "pick",
+              "prompt": "Two reviewers score the same replies very differently. What's the fix?",
+              "options": [
+                { "text": "Make the criteria more specific and add example pass and fail replies", "grade": "best", "why": "Examples anchor everyone to the same standard." },
+                { "text": "Average their scores and move on", "grade": "weak", "why": "Hides that the rubric is unclear." },
+                { "text": "Use only one reviewer", "grade": "okay", "why": "Consistent, but one person's view may be skewed." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Build a rubric. Put the steps in order.",
+              "steps": ["List what matters most to users and the business", "Turn each into a checkable criterion", "Add examples of pass and fail", "Test it with two reviewers and refine"],
+              "why": "Values, criteria, examples, calibration."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the criterion that matters least for a fintech bot.",
+              "lines": [
+                "Facts match official data",
+                "No personalised investment advice",
+                "Reply in the user's language",
+                "Uses at least three emojis"
+              ],
+              "wrong": 3,
+              "why": "Emojis aren't a quality criterion for financial answers."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why separate \"correct\" from \"helpful\" in a rubric?",
+              "options": [
+                { "text": "A reply can be correct but unhelpful, or helpful-sounding but wrong; you need to see both", "grade": "best", "why": "Separate scores show what to fix." },
+                { "text": "They're the same thing", "grade": "weak", "why": "They often differ." },
+                { "text": "To make the rubric longer", "grade": "weak", "why": "It's for clarity, not length." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u3-l3",
+          "title": "Who grades: people, code or AI?",
+          "teach": [
+            "Some checks are easy for code (length, format, does the number match). Some need judgment that an AI grader can approximate. The hardest need people.",
+            "Teams combine all three, and check AI graders against human judgment."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Best grader for each check?",
+              "buckets": ["Code", "AI grader", "Human expert"],
+              "items": [
+                { "text": "Reply is valid JSON", "bucket": 0 },
+                { "text": "Tone is polite", "bucket": 1 },
+                { "text": "Medical advice is clinically safe", "bucket": 2 },
+                { "text": "Price matches the database", "bucket": 0 },
+                { "text": "Answer addresses the user's question", "bucket": 1 }
+              ],
+              "why": "Code for exact checks, AI for judgment at scale, experts for high stakes."
+            },
+            {
+              "type": "pick",
+              "prompt": "You use an AI grader to score 10,000 replies. What must you do first?",
+              "options": [
+                { "text": "Check that its scores agree with human reviewers on a sample", "grade": "best", "why": "An unchecked grader can be confidently wrong." },
+                { "text": "Trust it completely", "grade": "weak", "why": "AI graders have their own errors and biases." },
+                { "text": "Never use AI graders", "grade": "okay", "why": "Safe but slow; checked AI graders scale well." }
+              ]
+            },
+            {
+              "type": "estimate",
+              "prompt": "Practice scenario: estimate the model cost of one full eval run. You have 400 test cases, run each 3 times, use about 1,500 tokens per run including grading, and the model costs ₹10 per lakh tokens.",
+              "unit": "₹ per eval run",
+              "steps": [
+                {
+                  "label": "Total runs",
+                  "options": [
+                    { "text": "403", "value": 403, "grade": "weak", "why": "That adds instead of multiplying 400 by 3." },
+                    { "text": "1,200", "value": 1200, "grade": "best", "why": "400 cases x 3 runs each." }
+                  ]
+                },
+                {
+                  "label": "Tokens per run",
+                  "options": [
+                    { "text": "15", "value": 15, "grade": "weak", "why": "A hundred times less than stated." },
+                    { "text": "1,500", "value": 1500, "grade": "best", "why": "Given in the scenario." }
+                  ]
+                },
+                {
+                  "label": "Price per token",
+                  "options": [
+                    { "text": "₹10", "value": 10, "grade": "weak", "why": "₹10 is per lakh tokens, not per token." },
+                    { "text": "₹0.0001", "value": 0.0001, "grade": "best", "why": "₹10 ÷ 1,00,000 = ₹0.0001 per token." }
+                  ]
+                }
+              ],
+              "range": [100, 400],
+              "why": "1,200 x 1,500 x ₹0.0001 = ₹180 a run. Cheap compared with shipping a bad change, so run evals often."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak grading setup.",
+              "lines": [
+                "Code checks format and numbers",
+                "AI grader scores tone and relevance",
+                "Experts review a sample of risky topics",
+                "The same model grades its own answers with no human check ever"
+              ],
+              "wrong": 3,
+              "why": "Self-grading with no human calibration can hide shared blind spots."
+            },
+            {
+              "type": "order",
+              "prompt": "Set up an AI grader. Put the steps in order.",
+              "steps": ["Write the rubric clearly", "Have humans score a sample", "Have the AI grader score the same sample", "Use it at scale only if they agree well"],
+              "why": "Calibrate before you trust."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why keep some human review even with good automated grading?",
+              "options": [
+                { "text": "Humans catch new kinds of problems the rubric didn't anticipate", "grade": "best", "why": "Automated checks only find what they were designed to find." },
+                { "text": "No reason", "grade": "weak", "why": "New failure types appear over time." },
+                { "text": "To slow things down", "grade": "weak", "why": "Small samples are quick and valuable." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u3-l4",
+          "title": "Building an eval set",
+          "teach": [
+            "A good eval set covers common cases, tricky ones, risky topics and different user groups and languages. It grows every time a new failure is found.",
+            "Keep it fixed between runs so results are comparable."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Include in the eval set?",
+              "buckets": ["Include", "Leave out"],
+              "items": [
+                { "text": "The 50 most common real questions", "bucket": 0 },
+                { "text": "Past cases where the bot gave wrong answers", "bucket": 0 },
+                { "text": "Hinglish and regional language messages", "bucket": 0 },
+                { "text": "Questions about products you don't sell, invented for fun", "bucket": 1 }
+              ],
+              "why": "Common, failed, risky and diverse real cases make a strong set."
+            },
+            {
+              "type": "pick",
+              "prompt": "A user reports a new kind of wrong answer. What should happen to the eval set?",
+              "options": [
+                { "text": "Add that case so every future change is tested against it", "grade": "best", "why": "Each failure becomes a permanent check." },
+                { "text": "Nothing", "grade": "weak", "why": "The same failure can return unnoticed." },
+                { "text": "Delete the eval set", "grade": "weak", "why": "It just needs one more case." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the eval set problem.",
+              "lines": [
+                "Covers returns, refunds, delivery and payments",
+                "Includes angry and confused messages",
+                "Includes Hindi, Tamil and English",
+                "Every case was written by one engineer in English"
+              ],
+              "wrong": 3,
+              "why": "One author and one language miss how real users write."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why break eval results down by category?",
+              "options": [
+                { "text": "An overall score can rise while one category, like refunds, gets worse", "grade": "best", "why": "Breakdowns catch hidden regressions." },
+                { "text": "To make charts", "grade": "weak", "why": "The point is catching problems." },
+                { "text": "It isn't needed", "grade": "weak", "why": "Averages hide important drops." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Grow an eval set. Put the steps in order.",
+              "steps": ["Start with common real questions", "Add tricky and risky cases", "Add cases for each language and user group", "Add every new failure users report"],
+              "why": "Common, hard, diverse, then keep learning."
+            },
+            {
+              "type": "pick",
+              "prompt": "How big should a first eval set be?",
+              "options": [
+                { "text": "Big enough to cover main categories well, often a few hundred real cases", "grade": "best", "why": "Enough to see patterns, small enough to review." },
+                { "text": "5 cases", "grade": "weak", "why": "Too few to trust any conclusion." },
+                { "text": "Wait until you have a million", "grade": "weak", "why": "Waiting delays learning; start and grow." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u3-l5",
+          "title": "Ship or not: using evals",
+          "teach": [
+            "Evals turn launch debates into clear decisions: does the new version beat the old on the things that matter, without breaking anything important?",
+            "Set the bar before you look at results."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "New prompt: overall eval score up from 82% to 88%, but refund answers drop from 95% to 80%. Ship?",
+              "options": [
+                { "text": "No; fix the refund drop first, since refund errors cost money and trust", "grade": "best", "why": "A drop in a high-stakes category outweighs the average gain." },
+                { "text": "Yes; the overall score went up", "grade": "weak", "why": "Averages hide the risky regression." },
+                { "text": "Ship and hope", "grade": "weak", "why": "You already know it will hurt refund users." }
+              ]
+            },
+            {
+              "type": "threshold",
+              "prompt": "Practice scenario: you're setting the minimum eval pass rate before an AI reply feature can launch to all users. Stricter bars mean fewer bad replies but more weeks of work before launch. Errors here are moderately costly, and a human handles escalations.",
+              "good": "Bad replies avoided at launch",
+              "bad": "Extra weeks of work before launch",
+              "points": [
+                { "label": "Launch at 60% pass rate", "good": 20, "bad": 0 },
+                { "label": "Launch at 75% pass rate", "good": 45, "bad": 5 },
+                { "label": "Launch at 85% pass rate", "good": 70, "bad": 15 },
+                { "label": "Launch at 92% pass rate", "good": 85, "bad": 30 },
+                { "label": "Launch at 98% pass rate", "good": 96, "bad": 70 },
+                { "label": "Launch at 100% pass rate", "good": 100, "bad": 100 }
+              ],
+              "accept": [2, 3],
+              "why": "A high but reachable bar fits moderate risk with human backup. 100% is never reached; 60% ships too many bad replies."
+            },
+            {
+              "type": "order",
+              "prompt": "Make a launch decision with evals. Put the steps in order.",
+              "steps": ["Agree the pass bar and must-not-regress categories", "Run old and new versions on the same eval set", "Compare overall and per-category results", "Launch to a small group and confirm with live metrics"],
+              "why": "Bar first, fair comparison, breakdown, real-world check."
+            },
+            {
+              "type": "sort",
+              "prompt": "Eval result or live metric?",
+              "buckets": ["Eval result (before launch)", "Live metric (after launch)"],
+              "items": [
+                { "text": "Pass rate on 400 test cases", "bucket": 0 },
+                { "text": "Share of chats resolved without a human", "bucket": 1 },
+                { "text": "Refund category score", "bucket": 0 },
+                { "text": "Complaints about wrong answers", "bucket": 1 }
+              ],
+              "why": "Evals predict; live metrics confirm."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the bad practice.",
+              "lines": [
+                "We set the pass bar before running the eval",
+                "We compared against the current version",
+                "We checked every category for drops",
+                "We lowered the bar after seeing the results so it would pass"
+              ],
+              "wrong": 3,
+              "why": "Moving the bar after seeing results defeats the purpose of evals."
+            },
+            {
+              "type": "pick",
+              "prompt": "Evals passed, but after launch complaints rise. What does that tell you?",
+              "options": [
+                { "text": "The eval set is missing real cases; add them and re-check", "grade": "best", "why": "Live failures reveal eval gaps to close." },
+                { "text": "Evals are useless", "grade": "weak", "why": "They need to grow, not be abandoned." },
+                { "text": "Users are wrong", "grade": "weak", "why": "Complaints are real signals." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s19-u4",
+      "lessons": [
+        {
+          "id": "s19-u4-l1",
+          "title": "Why prototype with AI",
+          "teach": [
+            "AI tools let PMs build working prototypes in hours: a clickable app, a prompt-powered feature, a data analysis. That means testing ideas with users before engineering time is spent.",
+            "A prototype answers a question. Decide the question first."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "What's the main reason a PM builds an AI prototype?",
+              "options": [
+                { "text": "To test a specific question with users quickly and cheaply", "grade": "best", "why": "Prototypes buy learning before big investment." },
+                { "text": "To replace the engineering team", "grade": "weak", "why": "Prototypes aren't production software." },
+                { "text": "To impress in demos only", "grade": "weak", "why": "A demo without a question teaches little." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good question for a prototype, or not?",
+              "buckets": ["Good question", "Not a prototype question"],
+              "items": [
+                { "text": "Do sellers trust AI-written titles enough to approve them?", "bucket": 0 },
+                { "text": "Can our servers handle 10 lakh users?", "bucket": 1 },
+                { "text": "Do users understand the AI explanation of their bill?", "bucket": 0 },
+                { "text": "Is our database backup working?", "bucket": 1 }
+              ],
+              "why": "Prototypes test user value and usability, not production scale."
+            },
+            {
+              "type": "order",
+              "prompt": "Run a prototype test. Put the steps in order.",
+              "steps": ["Write the question you want answered", "Build the smallest prototype that answers it", "Test it with 5 to 8 real users", "Decide: build, change or drop"],
+              "why": "Question, build, test, decide."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the prototype mistake.",
+              "lines": [
+                "We tested with real users from our target group",
+                "We used realistic sample data",
+                "We wrote down what we wanted to learn first",
+                "We spent six weeks polishing it before showing anyone"
+              ],
+              "wrong": 3,
+              "why": "Prototypes should be quick and rough. Show early, learn early."
+            },
+            {
+              "type": "pick",
+              "prompt": "A prototype works great in testing. Can it go straight to users?",
+              "options": [
+                { "text": "No; production needs security, reliability, privacy, evals and monitoring", "grade": "best", "why": "Prototypes skip what real users' safety needs." },
+                { "text": "Yes, if it looks good", "grade": "weak", "why": "Looks don't mean safe or reliable." },
+                { "text": "Only on weekends", "grade": "weak", "why": "Timing isn't the issue." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does prototyping help a PM's conversations with engineers?",
+              "options": [
+                { "text": "A working example makes the idea concrete and surfaces questions early", "grade": "best", "why": "Showing beats describing." },
+                { "text": "It tells engineers how to code it", "grade": "weak", "why": "Engineers design the real system." },
+                { "text": "It ends the need for specs", "grade": "okay", "why": "It reduces ambiguity, but specs still matter." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u4-l2",
+          "title": "Prototype a prompt first",
+          "teach": [
+            "The fastest AI prototype is just a prompt: paste real examples into an AI chat tool and see if the output is useful.",
+            "If the prompt can't do the job on real examples, no app around it will help."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Test an AI idea with just a prompt. Put the steps in order.",
+              "steps": ["Collect 20 real examples (with personal data removed)", "Write a clear prompt", "Run it on all 20 and score the results", "Improve the prompt and repeat"],
+              "why": "Real examples, scored, before anything is built."
+            },
+            {
+              "type": "pick",
+              "prompt": "The prompt summarises 14 of 20 real reviews well. What now?",
+              "options": [
+                { "text": "Study the 6 failures, improve the prompt, and re-test", "grade": "best", "why": "Failures show exactly what to fix." },
+                { "text": "Build the full feature now", "grade": "weak", "why": "30% failure would hurt users." },
+                { "text": "Give up", "grade": "weak", "why": "70% on a first try is a promising start." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the unsafe prototyping habit.",
+              "lines": [
+                "Use made-up or anonymised examples",
+                "Remove names and phone numbers first",
+                "Use approved company AI tools",
+                "Paste real customer records into a personal AI account"
+              ],
+              "wrong": 3,
+              "why": "Customer data must stay in approved, secure tools."
+            },
+            {
+              "type": "sort",
+              "prompt": "Can a prompt prototype answer this question?",
+              "buckets": ["Yes", "Not really"],
+              "items": [
+                { "text": "Can AI extract order IDs from messy emails?", "bucket": 0 },
+                { "text": "Will this work at 1 lakh requests a minute?", "bucket": 1 },
+                { "text": "Can AI write good seller listing titles?", "bucket": 0 },
+                { "text": "Will users find the button in our app?", "bucket": 1 }
+              ],
+              "why": "Prompt prototypes test output quality, not scale or app usability."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why test on 20 examples rather than 1?",
+              "options": [
+                { "text": "One good result can be luck; 20 shows how often it works", "grade": "best", "why": "You need a success rate, not an anecdote." },
+                { "text": "It's the same", "grade": "weak", "why": "One example hides the failure rate." },
+                { "text": "More is always worse", "grade": "weak", "why": "More real examples give better evidence." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Your prompt prototype works well. What's a good next step?",
+              "options": [
+                { "text": "Turn the 20 examples into a starting eval set and build a simple clickable prototype for users", "grade": "best", "why": "Reuses the work and tests the user experience next." },
+                { "text": "Ship the prompt to all users directly", "grade": "weak", "why": "Skips UX, safety and evals." },
+                { "text": "Delete the examples", "grade": "weak", "why": "They're the seed of your eval set." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u4-l3",
+          "title": "Clickable prototypes with AI builders",
+          "teach": [
+            "AI app builders and coding assistants can turn a description into a working, clickable app. PMs use them to test flows with users.",
+            "Describe the user, the task and the screens clearly. Then iterate in small steps."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which request to an AI builder will work best?",
+              "options": [
+                { "text": "A mobile screen where a seller uploads a photo, sees an AI-suggested title and price, edits them and taps Publish. Use sample data.", "grade": "best", "why": "Clear user, task, steps and data." },
+                { "text": "Make me a seller app", "grade": "weak", "why": "Too vague to get anything useful." },
+                { "text": "Build the whole Meesho app", "grade": "weak", "why": "Far too big for a prototype." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Build a clickable prototype. Put the steps in order.",
+              "steps": ["Describe the main user flow in plain words", "Generate the first version", "Fix one thing at a time", "Test with users and note where they get stuck"],
+              "why": "Describe, generate, iterate, test."
+            },
+            {
+              "type": "plan",
+              "prompt": "You have 6 hours to prototype a seller listing assistant for user tests tomorrow. Pick what to build.",
+              "capacity": 6,
+              "items": [
+                { "text": "Upload photo and see AI title suggestion", "effort": 2, "impact": 10 },
+                { "text": "Edit and approve the suggestion", "effort": 1, "impact": 8 },
+                { "text": "Login and password reset", "effort": 3, "impact": 1, "note": "Not needed for a test" },
+                { "text": "Simple success screen", "effort": 1, "impact": 4 },
+                { "text": "Pixel-perfect brand styling", "effort": 3, "impact": 2 },
+                { "text": "Price suggestion", "effort": 2, "impact": 6 }
+              ],
+              "why": "Build only the flow you're testing. Logins and polish can wait."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the thing a prototype doesn't need.",
+              "lines": [
+                "The main flow users will try",
+                "Realistic sample data",
+                "A way to show the AI suggestion",
+                "Full security hardening and payment integration"
+              ],
+              "wrong": 3,
+              "why": "Those are production needs. A test prototype uses sample data only."
+            },
+            {
+              "type": "pick",
+              "prompt": "The AI builder keeps breaking things when you ask for big changes. What helps?",
+              "options": [
+                { "text": "Ask for one small change at a time and check each", "grade": "best", "why": "Small steps are easier to verify and undo." },
+                { "text": "Ask for ten changes at once", "grade": "weak", "why": "More changes, more breakage." },
+                { "text": "Start over every time", "grade": "weak", "why": "Wastes the progress you made." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What should you watch for in user tests of the prototype?",
+              "options": [
+                { "text": "Where users hesitate, whether they trust the AI suggestion, and if they'd use it again", "grade": "best", "why": "Behaviour and trust are what the test is for." },
+                { "text": "Whether they like the colours", "grade": "weak", "why": "Colour is a minor detail at this stage." },
+                { "text": "How fast the code runs", "grade": "weak", "why": "Prototype speed isn't the question." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u4-l4",
+          "title": "Testing AI prototypes with users",
+          "teach": [
+            "AI prototypes need special care in tests: outputs vary, so users may see a great answer or a bad one. Watch how they react to both.",
+            "Trust, understanding and willingness to rely on AI are as important as usability."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Good question for an AI prototype test, or a leading one?",
+              "buckets": ["Good question", "Leading question"],
+              "items": [
+                { "text": "What would you do with this suggestion?", "bucket": 0 },
+                { "text": "Don't you love how smart this is?", "bucket": 1 },
+                { "text": "How would you check if this is right?", "bucket": 0 },
+                { "text": "This saves you time, right?", "bucket": 1 }
+              ],
+              "why": "Open questions reveal real reactions; leading ones get polite agreement."
+            },
+            {
+              "type": "pick",
+              "prompt": "A user accepts every AI suggestion without reading it. What should you note?",
+              "options": [
+                { "text": "Over-trust is a risk; the design may need to prompt checking on important items", "grade": "best", "why": "Blind acceptance means errors will slip through." },
+                { "text": "Great, the AI is perfect", "grade": "weak", "why": "Acceptance isn't the same as correctness." },
+                { "text": "Ignore it", "grade": "weak", "why": "It's a key finding about trust." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Run an AI prototype session. Put the steps in order.",
+              "steps": ["Explain it's an early test and AI can make mistakes", "Give a realistic task", "Watch silently and note hesitations", "Ask open questions about trust and value"],
+              "why": "Set context, task, observe, then ask."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the poor testing choice.",
+              "lines": [
+                "Including a deliberately imperfect AI output to see reactions",
+                "Testing with users who match the target group",
+                "Recording where users get confused",
+                "Only showing hand-picked perfect outputs"
+              ],
+              "wrong": 3,
+              "why": "Real use includes bad outputs. Test how users handle them."
+            },
+            {
+              "type": "pick",
+              "prompt": "How many users are usually enough for an early prototype test?",
+              "options": [
+                { "text": "About 5 to 8, enough to see the biggest problems repeat", "grade": "best", "why": "Small rounds find major issues fast; then iterate." },
+                { "text": "1", "grade": "weak", "why": "One person's view can be unusual." },
+                { "text": "500", "grade": "weak", "why": "Too many for an early qualitative test." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Users like the AI feature but say they'd still double-check everything. What does that mean?",
+              "options": [
+                { "text": "Time savings may be smaller than hoped; design ways to make checking quick", "grade": "best", "why": "Value depends on how much effort checking takes." },
+                { "text": "The feature failed completely", "grade": "weak", "why": "It may still help, with better design." },
+                { "text": "Nothing important", "grade": "weak", "why": "It changes the value estimate." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u4-l5",
+          "title": "From prototype to product",
+          "teach": [
+            "Turning a prototype into a product means adding what real users need: reliability, security, privacy, evals, monitoring, fallbacks and support.",
+            "A PM writes a clear handoff: what was learned, what must be built, and how success will be measured."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Already in a typical prototype, or needed for production?",
+              "buckets": ["In the prototype", "Needed for production"],
+              "items": [
+                { "text": "The main user flow", "bucket": 0 },
+                { "text": "Monitoring and alerts", "bucket": 1 },
+                { "text": "A basic prompt", "bucket": 0 },
+                { "text": "Privacy review and data protection", "bucket": 1 },
+                { "text": "Fallback when AI fails", "bucket": 1 }
+              ],
+              "why": "Prototypes prove value; production adds safety and reliability."
+            },
+            {
+              "type": "order",
+              "prompt": "Write a prototype handoff. Put the sections in order.",
+              "steps": ["What we tested and learned", "What users need from the real feature", "Risks: quality, privacy, cost and safety", "Success metrics and eval set"],
+              "why": "Learning, needs, risks, measures."
+            },
+            {
+              "type": "pick",
+              "prompt": "An exec wants to launch the prototype next week. What do you say?",
+              "options": [
+                { "text": "Here's what production still needs and a realistic plan, with a small pilot as soon as safe", "grade": "best", "why": "Honest, constructive and keeps momentum." },
+                { "text": "Sure, let's ship it", "grade": "weak", "why": "Skipping safety work puts users at risk." },
+                { "text": "It will take years", "grade": "weak", "why": "Overly pessimistic without a plan." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the gap in this launch plan.",
+              "lines": [
+                "Eval set of 300 real cases, 90% pass bar",
+                "Pilot with 5% of sellers",
+                "Fallback to manual titles if AI fails",
+                "No way to measure whether sellers save time"
+              ],
+              "wrong": 3,
+              "why": "Without a success metric, you can't tell if it worked."
+            },
+            {
+              "type": "pick",
+              "prompt": "What should carry over from the prototype into production?",
+              "options": [
+                { "text": "The validated user flow, the test examples and the learnings", "grade": "best", "why": "Keep the knowledge; rebuild the code properly." },
+                { "text": "The prototype's code, untouched", "grade": "weak", "why": "Prototype code usually isn't built for scale or safety." },
+                { "text": "Nothing", "grade": "weak", "why": "The learnings are very valuable." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why measure the pilot against a control group?",
+              "options": [
+                { "text": "To prove the AI feature caused the improvement, not something else", "grade": "best", "why": "Comparison separates the feature's effect from noise." },
+                { "text": "It's not needed", "grade": "weak", "why": "Without it, changes may be coincidence." },
+                { "text": "To slow the launch", "grade": "weak", "why": "It's about evidence, not delay." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s19-u5",
+      "lessons": [
+        {
+          "id": "s19-u5-l1",
+          "title": "Responsible AI basics",
+          "teach": [
+            "Responsible AI means building AI that is fair, safe, honest, private and accountable. It's not a separate step; it's part of how good AI products are built.",
+            "The PM asks: who could this harm, and how would we know?"
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Which responsible AI principle does each practice support?",
+              "buckets": ["Fairness", "Transparency", "Privacy"],
+              "items": [
+                { "text": "Check results across user groups", "bucket": 0 },
+                { "text": "Label AI-generated content", "bucket": 1 },
+                { "text": "Mask personal data before processing", "bucket": 2 },
+                { "text": "Explain why a decision was made", "bucket": 1 }
+              ],
+              "why": "Each principle has concrete product practices."
+            },
+            {
+              "type": "pick",
+              "prompt": "What's the most useful question to ask early about an AI feature?",
+              "options": [
+                { "text": "Who could this harm, and how would we know?", "grade": "best", "why": "It surfaces risks while they're cheap to fix." },
+                { "text": "How fast can we ship?", "grade": "weak", "why": "Speed matters, but not at the cost of harm." },
+                { "text": "What will the press say?", "grade": "okay", "why": "Reputation matters, but harm to users comes first." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Run a quick harm review. Put the steps in order.",
+              "steps": ["List who uses or is affected by the feature", "Imagine how each could be harmed", "Rate likelihood and severity", "Add safeguards and ways to detect harm"],
+              "why": "People, harms, priority, protection."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the responsible AI red flag.",
+              "lines": [
+                "Users can appeal AI decisions",
+                "We test across languages and regions",
+                "AI content is labelled",
+                "No one owns what happens when the AI causes harm"
+              ],
+              "wrong": 3,
+              "why": "Accountability needs a clear owner."
+            },
+            {
+              "type": "pick",
+              "prompt": "Who is responsible when an AI feature causes harm?",
+              "options": [
+                { "text": "The company and team that built and launched it", "grade": "best", "why": "\"The AI did it\" is never an acceptable answer." },
+                { "text": "The AI model", "grade": "weak", "why": "Models can't be accountable; people and companies are." },
+                { "text": "The user", "grade": "weak", "why": "Builders own the design and its effects." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is responsible AI also good business?",
+              "options": [
+                { "text": "Trust drives adoption, and harm brings complaints, churn and regulatory risk", "grade": "best", "why": "Responsibility protects users and the company." },
+                { "text": "It isn't; it only slows teams", "grade": "weak", "why": "Harm costs far more than prevention." },
+                { "text": "Only for big companies", "grade": "weak", "why": "Every product's users deserve care." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u5-l2",
+          "title": "Safety and misuse",
+          "teach": [
+            "People will try to misuse AI features: to generate abuse, scams, fake reviews or harmful content. Plan for it before launch.",
+            "Red-teaming means deliberately trying to break your product so you find problems first."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Likely misuse of an AI review-writing helper for sellers?",
+              "buckets": ["Likely misuse", "Normal use"],
+              "items": [
+                { "text": "Generating fake 5-star customer reviews", "bucket": 0 },
+                { "text": "Writing a clear product description", "bucket": 1 },
+                { "text": "Writing fake negative reviews of competitors", "bucket": 0 },
+                { "text": "Replying politely to a customer complaint", "bucket": 1 }
+              ],
+              "why": "Anticipate how features could be turned against users or competitors."
+            },
+            {
+              "type": "pick",
+              "prompt": "How should you prevent fake reviews from an AI writing helper?",
+              "options": [
+                { "text": "Don't offer AI for writing customer reviews; limit it to seller descriptions and replies", "grade": "best", "why": "Remove the risky use case by design." },
+                { "text": "Ask sellers nicely not to", "grade": "weak", "why": "Bad actors ignore requests." },
+                { "text": "Allow it; reviews are just text", "grade": "weak", "why": "Fake reviews mislead buyers and break trust." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Red-team an AI feature. Put the steps in order.",
+              "steps": ["List ways bad actors might misuse it", "Try those attacks on purpose", "Fix the holes you find", "Keep monitoring for new misuse after launch"],
+              "why": "Imagine, attack, fix, watch."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak safety plan.",
+              "lines": [
+                "Block requests for abusive or hateful content",
+                "Rate-limit how much each account can generate",
+                "Log and review flagged outputs",
+                "Assume users will only use it as intended"
+              ],
+              "wrong": 3,
+              "why": "Some users will misuse anything. Plan for it."
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should be on a red team?",
+              "options": [
+                { "text": "People with different backgrounds, including security and trust and safety", "grade": "best", "why": "Diverse attackers find more problems." },
+                { "text": "Only the feature's builders", "grade": "okay", "why": "They help, but miss their own blind spots." },
+                { "text": "Nobody", "grade": "weak", "why": "Then users find the problems instead." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A new misuse appears after launch. What's the best response?",
+              "options": [
+                { "text": "Contain it quickly, fix the cause, and add it to evals and monitoring", "grade": "best", "why": "Respond fast and make sure it can't silently return." },
+                { "text": "Wait to see if it spreads", "grade": "weak", "why": "Harm grows while you wait." },
+                { "text": "Shut down all AI permanently", "grade": "weak", "why": "Too drastic; target the problem." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u5-l3",
+          "title": "Fairness across users",
+          "teach": [
+            "AI can work well for some users and badly for others: certain languages, regions, accents or groups. Fairness means checking quality for each group, not just on average.",
+            "In India, language, region and income are common fault lines."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Voice search works well in English and Hindi, but poorly in Odia. What should you do?",
+              "options": [
+                { "text": "Measure the gap, add Odia data and testing, and be clear about current limits", "grade": "best", "why": "Close the gap and be honest meanwhile." },
+                { "text": "Ignore it; most users are fine", "grade": "weak", "why": "Odia speakers are users too." },
+                { "text": "Remove voice search for everyone", "grade": "weak", "why": "Punishes everyone instead of fixing the gap." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Useful group to check AI quality for, in India?",
+              "buckets": ["Useful to check", "Not relevant here"],
+              "items": [
+                { "text": "Users of each supported language", "bucket": 0 },
+                { "text": "Tier 1 vs tier 3 city users", "bucket": 0 },
+                { "text": "Users on low-cost phones", "bucket": 0 },
+                { "text": "Users whose favourite colour is blue", "bucket": 1 }
+              ],
+              "why": "Check groups where quality is likely to differ in meaningful ways."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the misleading quality report.",
+              "lines": [
+                "Overall accuracy: 91%",
+                "Hindi: 93%, English: 94%",
+                "Tamil: 72%, Bengali: 70%",
+                "Conclusion: works great for all users"
+              ],
+              "wrong": 3,
+              "why": "The average hides much worse results for some languages."
+            },
+            {
+              "type": "order",
+              "prompt": "Check an AI feature for fairness. Put the steps in order.",
+              "steps": ["Pick the user groups that matter", "Build eval cases for each group", "Compare quality across groups", "Fix the biggest gaps before or soon after launch"],
+              "why": "Define, test, compare, fix."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does fairness matter commercially, not just ethically?",
+              "options": [
+                { "text": "Growth in India increasingly comes from users beyond big cities and English", "grade": "best", "why": "Serving them well is where the next users are." },
+                { "text": "It doesn't", "grade": "weak", "why": "Underserved users are a big market." },
+                { "text": "Only for PR", "grade": "weak", "why": "It affects real growth and trust." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A lending AI approves fewer applicants from certain PIN codes with similar credit histories. Which step comes first?",
+              "options": [
+                { "text": "Pause reliance on it for those decisions and investigate whether PIN code is acting as an unfair proxy", "grade": "best", "why": "Prevent harm while you find the cause." },
+                { "text": "Keep going; it's data-driven", "grade": "weak", "why": "Data can encode unfair patterns." },
+                { "text": "Hide the finding", "grade": "weak", "why": "That compounds the harm and the risk." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u5-l4",
+          "title": "Launching AI gradually",
+          "teach": [
+            "AI features launch in stages: internal use, a small pilot, a wider rollout. At each stage, check evals, live metrics, complaints and costs.",
+            "Have a kill switch and a rollback plan before you start."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put a safe AI launch in order.",
+              "steps": ["Team uses it internally", "Pilot with a small share of users", "Expand gradually while watching metrics", "Full launch with ongoing monitoring"],
+              "why": "Each stage limits how many people a problem can reach."
+            },
+            {
+              "type": "sort",
+              "prompt": "Check before expanding the rollout?",
+              "buckets": ["Check before expanding", "Not needed"],
+              "items": [
+                { "text": "Complaints about wrong answers", "bucket": 0 },
+                { "text": "Cost per user at current scale", "bucket": 0 },
+                { "text": "Quality in each language", "bucket": 0 },
+                { "text": "Number of slides in the launch deck", "bucket": 1 }
+              ],
+              "why": "Quality, cost and harm signals decide whether to expand."
+            },
+            {
+              "type": "pick",
+              "prompt": "During a 5% pilot, complaints double. What should happen?",
+              "options": [
+                { "text": "Pause expansion, investigate the complaints, fix, then resume", "grade": "best", "why": "This is exactly why you pilot first." },
+                { "text": "Expand to 100% anyway", "grade": "weak", "why": "Spreads the problem to everyone." },
+                { "text": "Ignore it; pilots are noisy", "grade": "weak", "why": "Doubling is a clear signal." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the missing launch safeguard.",
+              "lines": [
+                "Staged rollout plan",
+                "Dashboards for quality and cost",
+                "Support team briefed on the new feature",
+                "No way to turn the feature off quickly"
+              ],
+              "wrong": 3,
+              "why": "A kill switch lets you stop harm in minutes, not days."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why brief the support team before an AI launch?",
+              "options": [
+                { "text": "They'll get the first questions and complaints and can report problems fast", "grade": "best", "why": "Support is your early warning system." },
+                { "text": "No need", "grade": "weak", "why": "Surprised support teams can't help users." },
+                { "text": "Only after launch", "grade": "weak", "why": "Too late to prepare." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What should a launch review include after the full rollout?",
+              "options": [
+                { "text": "Impact vs goals, quality, cost, complaints, and what to improve next", "grade": "best", "why": "Closes the loop and plans the next version." },
+                { "text": "Just a celebration", "grade": "weak", "why": "Celebrate, but also learn." },
+                { "text": "Nothing; it's done", "grade": "weak", "why": "AI features need ongoing care." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s19-u5-l5",
+          "title": "Running an AI product after launch",
+          "teach": [
+            "AI products need ongoing care: models change, user behaviour shifts, costs move and new failures appear.",
+            "Strong AI PMs run a regular rhythm: review quality, costs, feedback and evals, and keep improving."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Weekly or occasional check for a live AI feature?",
+              "buckets": ["Weekly", "Occasional (quarterly)"],
+              "items": [
+                { "text": "Quality and complaint trends", "bucket": 0 },
+                { "text": "Cost per resolved task", "bucket": 0 },
+                { "text": "Re-evaluating which model to use", "bucket": 1 },
+                { "text": "Full fairness review across groups", "bucket": 1 }
+              ],
+              "why": "Fast-moving signals weekly; deeper reviews regularly but less often."
+            },
+            {
+              "type": "pick",
+              "prompt": "The model provider releases a new version. What should you do?",
+              "options": [
+                { "text": "Run your eval set on it before switching, and compare quality and cost", "grade": "best", "why": "New isn't automatically better for your use case." },
+                { "text": "Switch immediately", "grade": "weak", "why": "It may break things your users rely on." },
+                { "text": "Never switch", "grade": "weak", "why": "You may miss real improvements." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a monthly AI product review in order.",
+              "steps": ["Review quality, cost and complaint trends", "Look at the top failure categories", "Pick the biggest improvement to make", "Add new failures to the eval set"],
+              "why": "Measure, diagnose, prioritise, protect."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the habit that lets AI quality decay.",
+              "lines": [
+                "Reviewing flagged answers every week",
+                "Adding new failures to evals",
+                "Tracking cost per outcome",
+                "Not checking the feature since launch day"
+              ],
+              "wrong": 3,
+              "why": "Unwatched AI drifts. Keep a regular review rhythm."
+            },
+            {
+              "type": "pick",
+              "prompt": "Costs crept up 40% over three months with the same usage. What's a likely cause?",
+              "options": [
+                { "text": "Prompts or context grew longer over time without anyone noticing", "grade": "best", "why": "Gradual prompt growth is a common hidden cost driver." },
+                { "text": "Users got happier", "grade": "weak", "why": "Happiness doesn't raise token costs." },
+                { "text": "Random chance", "grade": "weak", "why": "A steady 40% rise has a cause worth finding." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You've finished Building AI products. What's the best next practice?",
+              "options": [
+                { "text": "Pick an Indian app, find an AI-worthy problem, write a one-page spec with UX, an eval rubric, a launch plan and metrics, and prototype it", "grade": "best", "why": "That's a complete AI PM case study you can show in interviews." },
+                { "text": "Read more AI news", "grade": "okay", "why": "Useful context, but building a case proves skill." },
+                { "text": "Wait until you get an AI PM job", "grade": "weak", "why": "Practice is how you get the job." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
