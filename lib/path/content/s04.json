@@ -1,0 +1,1369 @@
+{
+  "segment": 4,
+  "units": [
+    {
+      "id": "s04-u1",
+      "lessons": [
+        {
+          "id": "s04-u1-l1",
+          "title": "Lead with the point",
+          "teach": [
+            "Busy readers decide in the first two lines whether to keep reading. Put the conclusion, decision or ask first, then the reasons.",
+            "This is often called bottom line up front. It's the single biggest upgrade to most PM writing."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which opening line is best for an update to your VP?",
+              "options": [
+                { "text": "We'll launch the new checkout on 15 Jan, a week late, because payment testing found two bugs. No decision needed.", "grade": "best", "why": "Date, change, reason and ask, all in the first line." },
+                { "text": "As you know, the team has been working very hard on many things this month...", "grade": "weak", "why": "Warm-up with no information; the point is buried." },
+                { "text": "There were some issues.", "grade": "weak", "why": "Vague and worrying with no detail." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a bottom-line-up-front message in order.",
+              "steps": ["The point or ask", "Why, in two or three reasons", "Supporting detail", "What happens next"],
+              "why": "Readers can stop at any point and still have the essentials."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that should come first in this message.",
+              "lines": [
+                "We tested three onboarding flows with 40 users.",
+                "Flow A was faster to complete.",
+                "Flow C confused most users.",
+                "I recommend we ship Flow B: it had the highest completion rate."
+              ],
+              "wrong": 3,
+              "why": "The recommendation is the point; put it first and support it after."
+            },
+            {
+              "type": "sort",
+              "prompt": "Strong first line or weak first line?",
+              "buckets": ["Strong", "Weak"],
+              "items": [
+                { "text": "Need your approval by Friday for ₹2 lakh of user research", "bucket": 0 },
+                { "text": "Hope you're doing well!", "bucket": 1 },
+                { "text": "Sign-ups fell 12% last week; cause is a broken OTP flow, fix ships today", "bucket": 0 },
+                { "text": "I wanted to touch base about a few things", "bucket": 1 }
+              ],
+              "why": "Strong openers carry information or a clear ask."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does leading with the point help engineers and executives alike?",
+              "options": [
+                { "text": "Everyone is busy; it lets each reader get what they need and stop", "grade": "best", "why": "Respecting attention makes your messages read and acted on." },
+                { "text": "It sounds rude", "grade": "weak", "why": "Clear isn't rude; polite tone can stay." },
+                { "text": "Only executives like it", "grade": "weak", "why": "Every busy reader benefits." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Your message needs a decision. Where should the ask go?",
+              "options": [
+                { "text": "In the first line, with the deadline", "grade": "best", "why": "If the ask is at the end, readers may never reach it." },
+                { "text": "At the very end, after all the context", "grade": "weak", "why": "Asks buried at the end get missed." },
+                { "text": "Hint at it and hope they notice", "grade": "weak", "why": "Unclear asks lead to no decision." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u1-l2",
+          "title": "Plain words, short sentences",
+          "teach": [
+            "Plain words beat jargon. Short sentences beat long ones. Your goal is to be understood quickly, not to sound clever.",
+            "If a sentence has more than one idea, split it."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which sentence is clearest?",
+              "options": [
+                { "text": "Users drop off at the address step. Most don't know their PIN code.", "grade": "best", "why": "Two short sentences, plain words, one idea each." },
+                { "text": "We are seeing suboptimal conversion efficacy at the address capture juncture owing to PIN-related cognitive load.", "grade": "weak", "why": "Jargon hides a simple point." },
+                { "text": "So basically there's like an issue where people kind of stop.", "grade": "weak", "why": "Filler words and vague." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Plain word or jargon?",
+              "buckets": ["Plain", "Jargon"],
+              "items": [
+                { "text": "Use", "bucket": 0 },
+                { "text": "Leverage", "bucket": 1 },
+                { "text": "Help", "bucket": 0 },
+                { "text": "Operationalise synergies", "bucket": 1 },
+                { "text": "Start", "bucket": 0 }
+              ],
+              "why": "Plain words are understood faster by everyone."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the sentence that needs splitting.",
+              "lines": [
+                "Delivery times rose last week.",
+                "Rain slowed riders in Mumbai.",
+                "We added rain bonuses on Friday.",
+                "Orders fell and riders complained and support was overloaded and we also had a payment outage that nobody expected on Thursday evening."
+              ],
+              "wrong": 3,
+              "why": "Four ideas in one sentence. Split it so each lands."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why avoid acronyms your reader may not know?",
+              "options": [
+                { "text": "They force readers to guess or stop reading", "grade": "best", "why": "Spell it out the first time, or use plain words." },
+                { "text": "Acronyms are always banned", "grade": "weak", "why": "Common ones are fine when the reader knows them." },
+                { "text": "They make writing longer", "grade": "weak", "why": "They're shorter; the issue is understanding." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Edit a confusing paragraph. Put the steps in order.",
+              "steps": ["Find the main point", "Split long sentences", "Replace jargon with plain words", "Read it aloud to check it flows"],
+              "why": "Point, structure, words, ear test."
+            },
+            {
+              "type": "pick",
+              "prompt": "Your reader's first language may not be English. What helps most?",
+              "options": [
+                { "text": "Short sentences, common words and no idioms", "grade": "best", "why": "Clear for everyone, easier to translate." },
+                { "text": "Fancy vocabulary to show respect", "grade": "weak", "why": "Harder to understand." },
+                { "text": "Long paragraphs with lots of detail", "grade": "weak", "why": "Hard to follow." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u1-l3",
+          "title": "Cut what doesn't help",
+          "teach": [
+            "Most first drafts can lose a third of their words and get better. Cut filler, repetition, hedging and anything the reader doesn't need to decide or act.",
+            "Short isn't the goal; useful is. But useful is usually shorter."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Keep or cut?",
+              "buckets": ["Keep", "Cut"],
+              "items": [
+                { "text": "Launch date moved to 15 Jan", "bucket": 0 },
+                { "text": "I just wanted to quickly mention that", "bucket": 1 },
+                { "text": "Cause: two payment bugs", "bucket": 0 },
+                { "text": "As I said earlier, and as mentioned above", "bucket": 1 }
+              ],
+              "why": "Keep information; cut throat-clearing and repetition."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which version is best?",
+              "options": [
+                { "text": "We'll test the new flow with 5% of users next week.", "grade": "best", "why": "Says the same thing in a third of the words." },
+                { "text": "We are thinking that we might possibly look into potentially testing the new flow with maybe around 5% of users at some point next week, if that works.", "grade": "weak", "why": "Hedging buries the plan." },
+                { "text": "Testing.", "grade": "weak", "why": "Too short to be useful." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that adds nothing.",
+              "lines": [
+                "Cancellations rose 8% this week.",
+                "Most came from orders delayed over 20 minutes.",
+                "We're adding a delay warning at checkout.",
+                "It is important to note that this is an important point to note."
+              ],
+              "wrong": 3,
+              "why": "Pure filler. Delete it."
+            },
+            {
+              "type": "pick",
+              "prompt": "When is hedging (\"might\", \"possibly\") right?",
+              "options": [
+                { "text": "When you're genuinely unsure, and you say how unsure", "grade": "best", "why": "Honest uncertainty is useful; habitual hedging isn't." },
+                { "text": "In every sentence, to be safe", "grade": "weak", "why": "Readers can't tell what you actually believe." },
+                { "text": "Never", "grade": "okay", "why": "Sometimes real uncertainty needs saying." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Shorten a long draft. Put the steps in order.",
+              "steps": ["Delete warm-up sentences at the start", "Remove repeated points", "Cut hedges you don't mean", "Check nothing needed was lost"],
+              "why": "Start, repeats, hedges, check."
+            },
+            {
+              "type": "pick",
+              "prompt": "Your update is 900 words. Your manager reads 100. What should you do?",
+              "options": [
+                { "text": "Put a 3-line summary on top, then the detail for anyone who wants it", "grade": "best", "why": "Serves the skimmer and the deep reader." },
+                { "text": "Send it as is", "grade": "weak", "why": "The key points may be missed." },
+                { "text": "Make the font smaller", "grade": "weak", "why": "Doesn't help anyone read it." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u1-l4",
+          "title": "Built for skimming",
+          "teach": [
+            "People skim before they read. Clear headings, short paragraphs, bullet lists for parallel items, and bold for the one thing that matters help readers find what they need.",
+            "Don't format everything. Format what helps navigation."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Good formatting choice or bad?",
+              "buckets": ["Good", "Bad"],
+              "items": [
+                { "text": "Headings like Problem, Goal, Plan", "bucket": 0 },
+                { "text": "Bolding half the document", "bucket": 1 },
+                { "text": "Bullets for a list of three options", "bucket": 0 },
+                { "text": "One 20-line paragraph", "bucket": 1 }
+              ],
+              "why": "Formatting should guide the eye, not shout everywhere."
+            },
+            {
+              "type": "pick",
+              "prompt": "When should you use a bullet list?",
+              "options": [
+                { "text": "For parallel items, like options, steps or risks", "grade": "best", "why": "Bullets suit lists; arguments read better as sentences." },
+                { "text": "For every sentence", "grade": "weak", "why": "Breaks reasoning into disconnected fragments." },
+                { "text": "Never", "grade": "weak", "why": "Lists help scanning when content is parallel." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak heading for a one-pager.",
+              "lines": [
+                "Problem",
+                "Goal and success metric",
+                "Proposed solution",
+                "Some thoughts and other stuff"
+              ],
+              "wrong": 3,
+              "why": "Headings should tell readers what's in the section."
+            },
+            {
+              "type": "pick",
+              "prompt": "Where does a table beat paragraphs?",
+              "options": [
+                { "text": "Comparing several options on the same criteria", "grade": "best", "why": "Tables make side-by-side comparison instant." },
+                { "text": "Telling the story of why a decision was made", "grade": "weak", "why": "Reasoning reads better in sentences." },
+                { "text": "Writing a greeting", "grade": "weak", "why": "No structure needed." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Make a document skimmable. Put the steps in order.",
+              "steps": ["Add a short summary at the top", "Add clear headings", "Break long paragraphs", "Bold only the most important line"],
+              "why": "Summary, sections, paragraphs, emphasis."
+            },
+            {
+              "type": "pick",
+              "prompt": "How long should a paragraph usually be in a PM doc?",
+              "options": [
+                { "text": "Two to four sentences, one idea", "grade": "best", "why": "Short paragraphs are easy to scan and follow." },
+                { "text": "A full page", "grade": "weak", "why": "Walls of text get skipped." },
+                { "text": "One word", "grade": "weak", "why": "Too fragmented to carry ideas." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u1-l5",
+          "title": "Write for your reader",
+          "teach": [
+            "The same news reads differently for an engineer, a designer, a sales lead and a VP. Ask: what does this reader care about, know already, and need to do?",
+            "Adjust detail, words and the ask to fit."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "A launch slips a week. What does each reader care about most?",
+              "buckets": ["Engineering lead", "Sales lead"],
+              "items": [
+                { "text": "Which bugs caused it and who's fixing them", "bucket": 0 },
+                { "text": "What to tell clients expecting the feature", "bucket": 1 },
+                { "text": "Whether the test plan changes", "bucket": 0 },
+                { "text": "New date they can promise", "bucket": 1 }
+              ],
+              "why": "Same news, different needs."
+            },
+            {
+              "type": "pick",
+              "prompt": "Writing to your CEO about a churn spike, how much technical detail?",
+              "options": [
+                { "text": "Very little: impact, cause in one line, what you're doing, any decision needed", "grade": "best", "why": "Executives need the business picture and the ask." },
+                { "text": "Full database query logs", "grade": "weak", "why": "Too much detail for this reader." },
+                { "text": "Nothing at all", "grade": "weak", "why": "They need enough to trust the plan." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Before writing, ask these questions. Put them in order.",
+              "steps": ["Who is reading this?", "What do they already know?", "What do they need from me?", "What should they do after reading?"],
+              "why": "Reader, knowledge, need, action."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the message that doesn't fit its reader. Reader: a new designer on day one.",
+              "lines": [
+                "Welcome! Here's the product, in one paragraph.",
+                "These are our three main user types.",
+                "Here's where our design files live.",
+                "Pls sync w/ PM re: P0 OKR KR2 for Q3 MAU uplift ASAP."
+              ],
+              "wrong": 3,
+              "why": "Acronym soup confuses a newcomer."
+            },
+            {
+              "type": "pick",
+              "prompt": "One update goes to many audiences. What's a good structure?",
+              "options": [
+                { "text": "A short summary for everyone, then sections for each team's details", "grade": "best", "why": "Everyone gets the headline; each team finds its part." },
+                { "text": "Write only for the most senior reader", "grade": "okay", "why": "Leaves teams without details they need." },
+                { "text": "Write only for engineers", "grade": "weak", "why": "Others miss the business picture." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why check what your reader already knows?",
+              "options": [
+                { "text": "So you don't bore them with basics or lose them with missing context", "grade": "best", "why": "The right starting point saves everyone time." },
+                { "text": "To show off", "grade": "weak", "why": "It's about clarity for them." },
+                { "text": "It doesn't matter", "grade": "weak", "why": "Wrong assumptions cause confusion." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04-u2",
+      "lessons": [
+        {
+          "id": "s04-u2-l1",
+          "title": "The one-pager",
+          "teach": [
+            "A one-pager pitches a problem worth solving: the user, the problem, the evidence, the goal, a rough idea, and what you're asking for.",
+            "If you can't fit it on one page, the thinking usually isn't clear yet."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put the sections of a one-pager in order.",
+              "steps": ["Problem and who has it", "Evidence it matters", "Goal and success metric", "Proposed approach and the ask"],
+              "why": "Why, proof, target, then how and what you need."
+            },
+            {
+              "type": "pick",
+              "prompt": "Which problem statement belongs in a one-pager?",
+              "options": [
+                { "text": "35% of new sellers never list a second product; interviews show they don't know what to write", "grade": "best", "why": "Specific user, scale and cause." },
+                { "text": "Sellers could be better", "grade": "weak", "why": "Too vague to act on." },
+                { "text": "We need an AI listing tool", "grade": "weak", "why": "A solution, not a problem." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the missing piece in this one-pager.",
+              "lines": [
+                "Problem: riders reject 30% of far pickups",
+                "Evidence: data plus 10 rider interviews",
+                "Idea: show pickup distance and a small bonus upfront",
+                "Success metric: we'll see how it feels"
+              ],
+              "wrong": 3,
+              "why": "A one-pager needs a measurable goal, like rejection rate down to 20%."
+            },
+            {
+              "type": "sort",
+              "prompt": "Belongs in a one-pager, or in a later, detailed spec?",
+              "buckets": ["One-pager", "Detailed spec later"],
+              "items": [
+                { "text": "Why this problem matters now", "bucket": 0 },
+                { "text": "Every edge case for error messages", "bucket": 1 },
+                { "text": "The success metric", "bucket": 0 },
+                { "text": "Exact API field names", "bucket": 1 }
+              ],
+              "why": "One-pagers win agreement on the problem; specs handle detail."
+            },
+            {
+              "type": "pick",
+              "prompt": "What's the main job of a one-pager?",
+              "options": [
+                { "text": "Get agreement that the problem is worth solving and the direction makes sense", "grade": "best", "why": "It's a decision tool, not a full spec." },
+                { "text": "Describe every screen", "grade": "weak", "why": "That's for later." },
+                { "text": "Look impressive", "grade": "weak", "why": "Clarity beats polish." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Your one-pager runs to three pages. What should you do?",
+              "options": [
+                { "text": "Sharpen the core argument and move details to an appendix", "grade": "best", "why": "Length often signals unclear thinking." },
+                { "text": "Shrink the font", "grade": "weak", "why": "Same content, harder to read." },
+                { "text": "Call it a three-pager", "grade": "weak", "why": "Busy readers still won't read it." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u2-l2",
+          "title": "PRD: problem, goals, non-goals",
+          "teach": [
+            "A product requirements document (PRD) explains what to build and why. Its foundation is the problem, the goals, and the non-goals: what you're deliberately not doing.",
+            "Non-goals prevent scope creep and arguments later."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Practice scenario: a payout tracker for sellers. Goal or non-goal?",
+              "buckets": ["Goal", "Non-goal"],
+              "items": [
+                { "text": "Sellers can see when each payout will arrive", "bucket": 0 },
+                { "text": "Changing how often payouts happen", "bucket": 1 },
+                { "text": "Cut payout-related support tickets by 40%", "bucket": 0 },
+                { "text": "Full accounting reports for sellers", "bucket": 1 }
+              ],
+              "why": "Non-goals keep the team focused on the real problem."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why write non-goals in a PRD?",
+              "options": [
+                { "text": "They make clear what's out of scope, so nobody expects or builds it", "grade": "best", "why": "Explicit limits prevent scope creep." },
+                { "text": "To fill space", "grade": "weak", "why": "They're one of the most useful sections." },
+                { "text": "They're not needed", "grade": "weak", "why": "Without them, scope quietly grows." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak goal.",
+              "lines": [
+                "Reduce payout tickets from 2,000 to 1,200 a month",
+                "90% of sellers can find payout dates in under 10 seconds",
+                "No increase in app crashes",
+                "Make sellers happier"
+              ],
+              "wrong": 3,
+              "why": "Not measurable. Tie happiness to a metric like satisfaction score."
+            },
+            {
+              "type": "order",
+              "prompt": "Put the opening sections of a PRD in order.",
+              "steps": ["Background and problem", "Goals and success metrics", "Non-goals", "User stories or key scenarios"],
+              "why": "Why, what success means, limits, then who does what."
+            },
+            {
+              "type": "pick",
+              "prompt": "Who is the main reader of a PRD?",
+              "options": [
+                { "text": "Engineers, designers and QA who will build and test it", "grade": "best", "why": "It must be clear enough for them to build the right thing." },
+                { "text": "Only the CEO", "grade": "weak", "why": "Leaders may read the summary, but builders need the detail." },
+                { "text": "Customers", "grade": "weak", "why": "PRDs are internal documents." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A stakeholder asks to add accounting reports mid-project. The PRD lists them as a non-goal. What do you do?",
+              "options": [
+                { "text": "Point to the non-goal, explain the trade-off, and offer to consider it for a later phase", "grade": "best", "why": "The PRD makes the conversation easy and fair." },
+                { "text": "Add it quietly", "grade": "weak", "why": "Delays the launch and surprises the team." },
+                { "text": "Refuse to discuss it", "grade": "weak", "why": "Listen; it may matter later." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u2-l3",
+          "title": "Requirements and acceptance criteria",
+          "teach": [
+            "Requirements say what the product must do. Acceptance criteria say how you'll know each one is done: specific, testable conditions.",
+            "Good criteria cover the normal case, edge cases and errors."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which acceptance criterion is testable?",
+              "options": [
+                { "text": "When a payout is scheduled, the seller sees the expected date within 1 second of opening the payouts tab", "grade": "best", "why": "Clear trigger, outcome and limit that QA can check." },
+                { "text": "Payouts should be visible", "grade": "weak", "why": "Too vague to test." },
+                { "text": "The page should be nice", "grade": "weak", "why": "Nice is a feeling, not something QA can test." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Normal case, edge case, or error case?",
+              "buckets": ["Normal case", "Edge case", "Error case"],
+              "items": [
+                { "text": "Seller has one scheduled payout", "bucket": 0 },
+                { "text": "Seller has 300 payouts in a month", "bucket": 1 },
+                { "text": "Bank details are invalid", "bucket": 2 },
+                { "text": "Seller is brand new with no payouts yet", "bucket": 1 },
+                { "text": "Payout service is down", "bucket": 2 }
+              ],
+              "why": "Covering all three avoids surprises after launch."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the missing case in these criteria for a coupon field.",
+              "lines": [
+                "Valid coupon applies the discount",
+                "Discount shows in the order total",
+                "Coupon can be removed",
+                "(No criterion for expired or invalid coupons)"
+              ],
+              "wrong": 3,
+              "why": "Invalid input is common; say what should happen."
+            },
+            {
+              "type": "order",
+              "prompt": "Write criteria in a common format. Put the parts in order.",
+              "steps": ["Given (the starting situation)", "When (the user action)", "Then (the expected result)"],
+              "why": "Given, when, then makes criteria clear and testable."
+            },
+            {
+              "type": "pick",
+              "prompt": "What should the error message criterion say for a failed payment?",
+              "options": [
+                { "text": "Then the user sees what went wrong in plain words, money isn't deducted twice, and a retry option appears", "grade": "best", "why": "Covers clarity, safety and recovery." },
+                { "text": "Then show an error", "grade": "weak", "why": "Which error? What next?" },
+                { "text": "Errors won't happen", "grade": "weak", "why": "They always do eventually." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should review acceptance criteria before building?",
+              "options": [
+                { "text": "Engineering, design and QA together", "grade": "best", "why": "Each spots gaps the others miss." },
+                { "text": "Nobody; the PM knows best", "grade": "weak", "why": "Gaps found late cost more." },
+                { "text": "Only after launch", "grade": "weak", "why": "Too late to prevent problems." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u2-l4",
+          "title": "Status updates people read",
+          "teach": [
+            "A good status update says: overall status, what changed, risks, and what you need. Same structure every time so readers know where to look.",
+            "Bad news early is always better than bad news late."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put a weekly status update in order.",
+              "steps": ["Overall status: on track, at risk or off track", "What got done and what changed", "Risks and blockers", "Decisions or help needed"],
+              "why": "Headline, progress, risks, asks."
+            },
+            {
+              "type": "pick",
+              "prompt": "Your project will slip two weeks. When should you say so?",
+              "options": [
+                { "text": "As soon as you know, with the cause and a plan", "grade": "best", "why": "Early warning lets others adjust; surprises destroy trust." },
+                { "text": "On the original launch day", "grade": "weak", "why": "Too late for anyone to react." },
+                { "text": "Only if someone asks", "grade": "weak", "why": "Hiding problems backfires." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weakest status update line.",
+              "lines": [
+                "Status: at risk, payment testing found 2 bugs",
+                "Fix ETA: Thursday, then 2 days of retesting",
+                "Need: QA support from the payments team",
+                "Things are going okay, generally, mostly"
+              ],
+              "wrong": 3,
+              "why": "Vague status hides real risk."
+            },
+            {
+              "type": "sort",
+              "prompt": "On track, at risk, or off track?",
+              "buckets": ["On track", "At risk", "Off track"],
+              "items": [
+                { "text": "All milestones met, no open blockers", "bucket": 0 },
+                { "text": "One dependency is late but may recover", "bucket": 1 },
+                { "text": "Launch date will definitely be missed", "bucket": 2 },
+                { "text": "A key engineer is out; plan B in progress", "bucket": 1 }
+              ],
+              "why": "Honest labels help leaders focus where help is needed."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why use the same structure every week?",
+              "options": [
+                { "text": "Readers learn where to look, so updates take seconds to scan", "grade": "best", "why": "Consistency saves everyone time." },
+                { "text": "It's boring", "grade": "weak", "why": "Predictable is a feature here." },
+                { "text": "To save the PM thinking", "grade": "okay", "why": "A bonus, but the reader is the main benefit." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What makes \"help needed\" effective?",
+              "options": [
+                { "text": "A specific ask, a specific person and a deadline", "grade": "best", "why": "\"Need 2 days of payments QA from Priya's team by Tuesday\" gets action." },
+                { "text": "\"Any help appreciated\"", "grade": "weak", "why": "Nobody knows what to do." },
+                { "text": "Leave it out", "grade": "weak", "why": "Then nobody helps." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u2-l5",
+          "title": "Decision documents",
+          "teach": [
+            "When a team must choose between options, a decision doc lays out the context, the options with trade-offs, a recommendation, and who decides by when.",
+            "It turns long debates into a clear, recorded choice."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put a decision doc in order.",
+              "steps": ["The decision needed and the deadline", "Context in brief", "Options with pros, cons and costs", "Recommendation and who decides"],
+              "why": "Ask, context, options, recommendation."
+            },
+            {
+              "type": "pick",
+              "prompt": "How many options should a decision doc usually present?",
+              "options": [
+                { "text": "Two to four real options, including \"do nothing\" if it's viable", "grade": "best", "why": "Enough to compare, few enough to decide." },
+                { "text": "Only your preferred option", "grade": "weak", "why": "Looks like you've hidden alternatives." },
+                { "text": "Fifteen options", "grade": "weak", "why": "Too many to compare well." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the unfair option description.",
+              "lines": [
+                "Option A: build in-house, 8 weeks, full control",
+                "Option B: use a vendor, 2 weeks, ₹3 lakh a year",
+                "Option C: delay to next quarter, no cost now, sellers keep complaining",
+                "Option D: the obviously stupid idea nobody would pick"
+              ],
+              "wrong": 3,
+              "why": "Present every option fairly, or drop it."
+            },
+            {
+              "type": "sort",
+              "prompt": "Belongs in a decision doc, or not?",
+              "buckets": ["Include", "Leave out"],
+              "items": [
+                { "text": "Cost and time for each option", "bucket": 0 },
+                { "text": "Risks of each option", "bucket": 0 },
+                { "text": "Who must make the final call", "bucket": 0 },
+                { "text": "Gossip about who dislikes which option", "bucket": 1 }
+              ],
+              "why": "Facts and trade-offs, not politics."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why write down the final decision and its reasons?",
+              "options": [
+                { "text": "So the team doesn't reopen it later, and new people understand why", "grade": "best", "why": "Records prevent repeat debates." },
+                { "text": "To blame someone if it goes wrong", "grade": "weak", "why": "It's about clarity, not blame." },
+                { "text": "No need", "grade": "weak", "why": "Memories fade and people change." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Should the PM include a recommendation?",
+              "options": [
+                { "text": "Yes, clearly labelled, after presenting the options fairly", "grade": "best", "why": "Decision makers value a clear, reasoned view." },
+                { "text": "No, stay neutral always", "grade": "okay", "why": "Sometimes appropriate, but usually a recommendation helps." },
+                { "text": "Hide it inside option descriptions", "grade": "weak", "why": "Bias in options damages trust." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04-u3",
+      "lessons": [
+        {
+          "id": "s04-u3-l1",
+          "title": "Structuring a spoken answer",
+          "teach": [
+            "When asked a question in a meeting or interview, give the answer first, then two or three supporting points, then an example.",
+            "Signposting (\"three reasons: first...\") helps listeners follow."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Your VP asks, \"Should we expand to Pune next quarter?\" Which answer is best?",
+              "options": [
+                { "text": "\"Not yet. Two reasons: our Bengaluru retention isn't stable, and Pune's rider supply is thin. I'd revisit in two quarters.\"", "grade": "best", "why": "Answer first, signposted reasons, clear next step." },
+                { "text": "\"Well, there are many factors, and it depends on lots of things, like the market, and...\"", "grade": "weak", "why": "No answer, hard to follow." },
+                { "text": "\"Yes.\"", "grade": "weak", "why": "An answer with no reasons." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a structured spoken answer in order.",
+              "steps": ["The answer in one line", "\"Here's why\": two or three reasons", "A quick example or number", "What you'd do next"],
+              "why": "Answer, reasons, evidence, action."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the habit that makes answers hard to follow.",
+              "lines": [
+                "Giving the answer first",
+                "Saying how many points you'll make",
+                "Using one concrete example",
+                "Thinking out loud for two minutes before reaching a point"
+              ],
+              "wrong": 3,
+              "why": "Pause, organise, then answer. Silence for 5 seconds is fine."
+            },
+            {
+              "type": "pick",
+              "prompt": "You don't know the answer to a question. What's best?",
+              "options": [
+                { "text": "Say you don't know, share what you do know, and say when you'll find out", "grade": "best", "why": "Honest and still useful." },
+                { "text": "Make something up confidently", "grade": "weak", "why": "Gets found out and damages trust." },
+                { "text": "Change the subject", "grade": "weak", "why": "Listeners notice." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Helps listeners follow, or loses them?",
+              "buckets": ["Helps", "Loses them"],
+              "items": [
+                { "text": "\"Three things. First...\"", "bucket": 0 },
+                { "text": "Jumping between topics without links", "bucket": 1 },
+                { "text": "\"So, to sum up...\"", "bucket": 0 },
+                { "text": "Reading a dense slide aloud word for word", "bucket": 1 }
+              ],
+              "why": "Signposts and summaries guide the ear."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is it fine to pause before answering?",
+              "options": [
+                { "text": "A few seconds to organise gives a much clearer answer", "grade": "best", "why": "Thoughtful beats fast and rambling." },
+                { "text": "It isn't; always answer instantly", "grade": "weak", "why": "Rushing leads to rambling." },
+                { "text": "To make people wait", "grade": "weak", "why": "It's for clarity, not drama." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u3-l2",
+          "title": "Explaining trade-offs",
+          "teach": [
+            "Most product decisions trade one good thing for another: speed vs quality, growth vs margin, simplicity vs power. Say the trade-off out loud.",
+            "Name what you gain, what you give up, and why the trade is worth it."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which explains a trade-off best?",
+              "options": [
+                { "text": "\"Launching without saved addresses gets us live 3 weeks earlier. Repeat users will type their address again, so we'll add it in the next sprint.\"", "grade": "best", "why": "Gain, cost and plan, all clear." },
+                { "text": "\"We're launching soon.\"", "grade": "weak", "why": "Hides what's given up." },
+                { "text": "\"There are no downsides.\"", "grade": "weak", "why": "Rarely true, and people won't believe it." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Gain or cost in this trade-off: adding a delivery fee for orders under ₹199?",
+              "buckets": ["Gain", "Cost"],
+              "items": [
+                { "text": "Better margin on small orders", "bucket": 0 },
+                { "text": "Some users order less often", "bucket": 1 },
+                { "text": "Larger average basket size", "bucket": 0 },
+                { "text": "More complaints at checkout", "bucket": 1 }
+              ],
+              "why": "Honest trade-offs show both sides."
+            },
+            {
+              "type": "order",
+              "prompt": "Explain a trade-off. Put the parts in order.",
+              "steps": ["The decision", "What we gain", "What we give up", "Why it's worth it and how we'll limit the cost"],
+              "why": "Decision, gain, cost, justification."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the trade-off explanation that hides the cost.",
+              "lines": [
+                "Faster checkout, but fewer upsell suggestions",
+                "Lower prices, but thinner margins for six months",
+                "Simpler app, but some power features move to settings",
+                "Everything gets better with no downside at all"
+              ],
+              "wrong": 3,
+              "why": "Hidden costs surface later and hurt credibility."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why does naming the cost build trust?",
+              "options": [
+                { "text": "It shows you've thought it through and aren't overselling", "grade": "best", "why": "Leaders trust PMs who see both sides." },
+                { "text": "It makes the idea look weak", "grade": "weak", "why": "Honesty makes it more credible." },
+                { "text": "It doesn't matter", "grade": "weak", "why": "People spot hidden costs eventually." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Engineering wants two more weeks for quality; sales wants launch now. What's your role?",
+              "options": [
+                { "text": "Lay out the trade-off clearly with data, recommend, and make or escalate the call", "grade": "best", "why": "PMs frame trade-offs and drive decisions." },
+                { "text": "Let them argue it out", "grade": "weak", "why": "Leaves the decision stuck." },
+                { "text": "Always side with whoever is louder", "grade": "weak", "why": "Volume isn't evidence." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u3-l3",
+          "title": "Talking about numbers",
+          "teach": [
+            "Numbers persuade only when people understand them. Round them, compare them to something familiar, and say what they mean.",
+            "\"Cancellations rose from 4% to 6%, that's 3,000 more cancelled orders a day\" lands better than \"cancellation rate delta was 2 points.\""
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which sentence uses numbers best?",
+              "options": [
+                { "text": "Cancellations rose from 4% to 6%, about 3,000 extra cancelled orders a day", "grade": "best", "why": "Rounded, compared, and translated into real impact." },
+                { "text": "Cancellation rate moved by 0.0213 basis points units", "grade": "weak", "why": "Confusing and over-precise." },
+                { "text": "Cancellations went up a lot", "grade": "weak", "why": "No number at all." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Clear way to share a number, or confusing?",
+              "buckets": ["Clear", "Confusing"],
+              "items": [
+                { "text": "About 1 in 5 users", "bucket": 0 },
+                { "text": "19.8734% of users", "bucket": 1 },
+                { "text": "Up from 40% to 52% in three months", "bucket": 0 },
+                { "text": "52% (no comparison, no time frame)", "bucket": 1 }
+              ],
+              "why": "Round numbers with a comparison are easiest to grasp."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the misleading way to present this result.",
+              "lines": [
+                "Conversion rose from 2.0% to 2.2%",
+                "That's about 400 extra orders a week",
+                "The change was tested on 50,000 users",
+                "Conversion rose 10%! (no mention it's 2.0% to 2.2%)"
+              ],
+              "wrong": 3,
+              "why": "Relative changes without the base can mislead. Give both."
+            },
+            {
+              "type": "pick",
+              "prompt": "When should you say percentage points rather than percent?",
+              "options": [
+                { "text": "When comparing two percentages, like 4% to 6% being 2 percentage points", "grade": "best", "why": "4% to 6% is a 50% rise but a 2-point change; be precise." },
+                { "text": "Never; they're the same", "grade": "weak", "why": "They mean very different things." },
+                { "text": "Only in finance", "grade": "weak", "why": "Any percentage comparison needs it." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Present a metric change. Put the parts in order.",
+              "steps": ["The metric and the change", "Compared to what (last week, target)", "What it means in real terms", "What we're doing about it"],
+              "why": "Number, context, meaning, action."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why translate numbers into real terms like orders or rupees?",
+              "options": [
+                { "text": "People act on impact they can picture, not abstract rates", "grade": "best", "why": "Concrete impact drives decisions." },
+                { "text": "To make numbers bigger", "grade": "weak", "why": "It's for understanding, not inflation." },
+                { "text": "It's not needed", "grade": "weak", "why": "Rates alone often fail to land." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u3-l4",
+          "title": "Presenting to leadership",
+          "teach": [
+            "Leaders have little time and many decisions. Start with what you need from them, give only the evidence that supports it, and leave time for questions.",
+            "Expect to be interrupted. Have your key point ready in one sentence."
+          ],
+          "cards": [
+            {
+              "type": "plan",
+              "prompt": "You have 10 minutes with leadership to get approval for a seller payout tracker. Pick what to cover, by minutes needed.",
+              "capacity": 10,
+              "items": [
+                { "text": "The ask and expected impact", "effort": 2, "impact": 10 },
+                { "text": "Key evidence: tickets and interview quotes", "effort": 2, "impact": 8 },
+                { "text": "Cost, timeline and risks", "effort": 2, "impact": 7 },
+                { "text": "Time for questions", "effort": 3, "impact": 9 },
+                { "text": "Full history of the payout system since 2019", "effort": 4, "impact": 1 },
+                { "text": "Walkthrough of every screen", "effort": 4, "impact": 3 }
+              ],
+              "why": "Ask, evidence, cost and questions fit in 10 minutes. History and screen tours don't help the decision."
+            },
+            {
+              "type": "pick",
+              "prompt": "The CEO interrupts on slide 2: \"So what do you need from us?\" What do you do?",
+              "options": [
+                { "text": "Answer directly in one sentence, then offer the supporting detail they want", "grade": "best", "why": "Follow their attention; the slides are a backup." },
+                { "text": "Say you'll get there on slide 14", "grade": "weak", "why": "Ignores what they asked." },
+                { "text": "Restart from slide 1", "grade": "weak", "why": "Wastes their time." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak opening slide title.",
+              "lines": [
+                "Approve ₹15 lakh to cut payout tickets 40%",
+                "Payout confusion drives our top seller complaint",
+                "Three options to fix it",
+                "Agenda"
+              ],
+              "wrong": 3,
+              "why": "Slide titles should state the point, not just a label."
+            },
+            {
+              "type": "order",
+              "prompt": "Prepare a leadership review. Put the steps in order.",
+              "steps": ["Write the ask in one sentence", "Pick the 2 or 3 strongest pieces of evidence", "List the hard questions you'll likely get", "Pre-share a short doc with key stakeholders"],
+              "why": "Ask, evidence, rehearse objections, no surprises."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why pre-share with key stakeholders before the meeting?",
+              "options": [
+                { "text": "Objections surface early and the meeting can focus on deciding", "grade": "best", "why": "No one likes being surprised in front of their boss." },
+                { "text": "It spoils the reveal", "grade": "weak", "why": "Leadership reviews aren't about surprise." },
+                { "text": "It's not allowed", "grade": "weak", "why": "It's a common, good practice." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A leader asks a question you can't answer. What's best?",
+              "options": [
+                { "text": "Say you'll find out and follow up by a specific time", "grade": "best", "why": "Honest and reliable." },
+                { "text": "Guess", "grade": "weak", "why": "Wrong guesses cost credibility." },
+                { "text": "Blame the data team", "grade": "weak", "why": "Unprofessional and unhelpful." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u3-l5",
+          "title": "Running a useful meeting",
+          "teach": [
+            "Good meetings have a purpose, the right people, an agenda shared beforehand, and clear outcomes: decisions made, owners named, next steps written down.",
+            "If it can be an update message, it shouldn't be a meeting."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Needs a meeting, or a written message?",
+              "buckets": ["Meeting", "Written message"],
+              "items": [
+                { "text": "Weekly status with no decisions", "bucket": 1 },
+                { "text": "Resolving a disagreement between design and engineering", "bucket": 0 },
+                { "text": "Sharing launch metrics", "bucket": 1 },
+                { "text": "Brainstorming solutions to a new problem", "bucket": 0 }
+              ],
+              "why": "Meet for discussion and decisions; write for information."
+            },
+            {
+              "type": "order",
+              "prompt": "Run a decision meeting. Put the steps in order.",
+              "steps": ["Share the purpose and pre-read a day before", "Start by stating the decision needed", "Discuss options and make the call", "Send notes: decision, owners, deadlines"],
+              "why": "Prepare, focus, decide, record."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the sign of a wasted meeting.",
+              "lines": [
+                "Agenda shared the day before",
+                "Decision made in the meeting",
+                "Notes sent with owners and dates",
+                "Ended with \"let's meet again to discuss\" and no decision"
+              ],
+              "wrong": 3,
+              "why": "Meetings without outcomes multiply meetings."
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should be invited to a decision meeting?",
+              "options": [
+                { "text": "The decider and the people whose input is essential", "grade": "best", "why": "Small groups decide faster." },
+                { "text": "Everyone who might be interested", "grade": "weak", "why": "Big groups rarely decide." },
+                { "text": "Only people who agree with you", "grade": "weak", "why": "You need real input, including disagreement." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "The discussion drifts to an unrelated topic. What do you do?",
+              "options": [
+                { "text": "Note it for later and steer back to the decision", "grade": "best", "why": "Protects the meeting's purpose without dismissing the topic." },
+                { "text": "Follow the new topic", "grade": "weak", "why": "The original decision doesn't get made." },
+                { "text": "End the meeting", "grade": "weak", "why": "Too abrupt; steer instead." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What should meeting notes always include?",
+              "options": [
+                { "text": "Decisions, action items with owners and dates, and open questions", "grade": "best", "why": "Anyone who missed it knows what happens next." },
+                { "text": "A word-for-word transcript", "grade": "weak", "why": "Too long to be useful." },
+                { "text": "Nothing; everyone remembers", "grade": "weak", "why": "They don't, and people disagree later." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04-u4",
+      "lessons": [
+        {
+          "id": "s04-u4-l1",
+          "title": "Saying no well",
+          "teach": [
+            "PMs say no far more than yes. A good no is clear, kind, explains the reason (usually priorities), and offers what you can do instead.",
+            "Saying no to most things is how you say yes to what matters."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Sales asks for a custom feature for one client. It's not on the roadmap. Which reply is best?",
+              "options": [
+                { "text": "\"We can't take this on this quarter; our focus is checkout reliability, which affects all clients. I'll log it, and if more clients ask, we'll revisit in planning.\"", "grade": "best", "why": "Clear no, honest reason, and a path forward." },
+                { "text": "\"Sure, we'll try.\"", "grade": "weak", "why": "A fake yes that becomes a broken promise." },
+                { "text": "Ignore the message", "grade": "weak", "why": "Damages the relationship." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a good no in order.",
+              "steps": ["Thank them and show you understand the request", "Say no clearly", "Explain the priority it competes with", "Offer an alternative or a path to revisit"],
+              "why": "Acknowledge, decide, explain, offer."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weakest way to say no.",
+              "lines": [
+                "This won't make this quarter because of our checkout focus.",
+                "Here's a workaround your client can use today.",
+                "I'll bring it to the next planning review.",
+                "Maybe, let me see, we'll probably try to look at it sometime."
+              ],
+              "wrong": 3,
+              "why": "A vague maybe creates false hope. Be clear."
+            },
+            {
+              "type": "sort",
+              "prompt": "Good reason to say no, or poor reason?",
+              "buckets": ["Good reason", "Poor reason"],
+              "items": [
+                { "text": "It helps one client but not our target users", "bucket": 0 },
+                { "text": "I don't like the person asking", "bucket": 1 },
+                { "text": "It would delay a higher-impact launch", "bucket": 0 },
+                { "text": "It sounds boring to build", "bucket": 1 }
+              ],
+              "why": "Say no based on priorities and impact, not feelings."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is a clear no kinder than a vague maybe?",
+              "options": [
+                { "text": "People can plan around a no; a maybe leaves them waiting and disappointed later", "grade": "best", "why": "Clarity respects their time." },
+                { "text": "It isn't", "grade": "weak", "why": "Vague answers often cause more frustration." },
+                { "text": "No is always rude", "grade": "weak", "why": "A well-explained no is respectful." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Your manager asks you to take on a big extra project. Your team is full. What do you do?",
+              "options": [
+                { "text": "Show current commitments and ask which to drop or delay to make room", "grade": "best", "why": "Makes the trade-off visible instead of overloading the team." },
+                { "text": "Say yes and work weekends", "grade": "weak", "why": "Burns out the team and quality drops." },
+                { "text": "Flatly refuse", "grade": "weak", "why": "Discuss priorities instead." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u4-l2",
+          "title": "Handling disagreement",
+          "teach": [
+            "Disagreement is healthy when it's about ideas, backed by evidence, and ends in a decision. Listen first, find the real concern, and look for data that settles it.",
+            "Once decided, commit fully, even if you argued for something else."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "An engineer strongly disagrees with your design. What's your first move?",
+              "options": [
+                { "text": "Ask what concerns them most and listen fully", "grade": "best", "why": "Understanding the real concern often reveals a better path." },
+                { "text": "Repeat your view louder", "grade": "weak", "why": "Escalates without resolving." },
+                { "text": "Go to their manager immediately", "grade": "weak", "why": "Skips a direct conversation." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Resolve a disagreement. Put the steps in order.",
+              "steps": ["Understand each side's concern", "Agree on the goal you share", "Find evidence or a small test to settle it", "Decide, record it, and commit"],
+              "why": "Listen, align, evidence, commit."
+            },
+            {
+              "type": "sort",
+              "prompt": "Healthy disagreement, or unhealthy?",
+              "buckets": ["Healthy", "Unhealthy"],
+              "items": [
+                { "text": "\"The data shows users skip this step, so I disagree\"", "bucket": 0 },
+                { "text": "\"That's a stupid idea\"", "bucket": 1 },
+                { "text": "\"Can we test both with 5% of users?\"", "bucket": 0 },
+                { "text": "Agreeing in the meeting, complaining afterwards", "bucket": 1 }
+              ],
+              "why": "Challenge ideas with evidence; respect people."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the behaviour after a decision that hurts the team.",
+              "lines": [
+                "Supporting the decision publicly",
+                "Raising new evidence if it appears",
+                "Helping make the chosen option succeed",
+                "Quietly slowing work because you disagreed"
+              ],
+              "wrong": 3,
+              "why": "Disagree, then commit. Undermining decisions breaks trust."
+            },
+            {
+              "type": "pick",
+              "prompt": "You and the design lead can't agree after discussion. What now?",
+              "options": [
+                { "text": "Agree on who decides, or run a quick test, rather than debating forever", "grade": "best", "why": "A clear decision process ends stalemates." },
+                { "text": "Keep debating until someone gives up", "grade": "weak", "why": "Wastes time and strains the relationship." },
+                { "text": "Do your version secretly", "grade": "weak", "why": "Destroys trust." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why say \"I might be wrong, but...\" sometimes?",
+              "options": [
+                { "text": "It invites others to share evidence and lowers defensiveness", "grade": "best", "why": "Openness leads to better decisions." },
+                { "text": "It makes you look weak", "grade": "weak", "why": "Confident people can admit uncertainty." },
+                { "text": "Never say it", "grade": "weak", "why": "It helps when you're genuinely unsure." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u4-l3",
+          "title": "Getting stakeholders aligned",
+          "teach": [
+            "Stakeholders are people who are affected by or can affect your work: leaders, partner teams, legal, support, sales. Alignment means they understand and support the plan before it's too late to change.",
+            "Talk to key people one on one before big group meetings."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Practice scenario: launching a new refund policy. Which stakeholders matter?",
+              "buckets": ["Must align", "Inform only"],
+              "items": [
+                { "text": "Finance (refunds cost money)", "bucket": 0 },
+                { "text": "Support (they'll explain it to customers)", "bucket": 0 },
+                { "text": "Legal (policy wording)", "bucket": 0 },
+                { "text": "The office facilities team", "bucket": 1 }
+              ],
+              "why": "Align those who can block or must deliver; inform others."
+            },
+            {
+              "type": "order",
+              "prompt": "Align stakeholders on a big change. Put the steps in order.",
+              "steps": ["List who's affected and who can block", "Meet key people one on one", "Adjust the plan with their input", "Share the final plan in a group review"],
+              "why": "Map, consult, adapt, confirm."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why talk to stakeholders one on one before a big meeting?",
+              "options": [
+                { "text": "They can raise concerns privately, and you can adjust before the group decision", "grade": "best", "why": "Fewer surprises, smoother decisions." },
+                { "text": "To pressure them", "grade": "weak", "why": "It's about understanding, not pressure." },
+                { "text": "It's a waste of time", "grade": "weak", "why": "It often saves time later." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the alignment mistake.",
+              "lines": [
+                "Shared the plan with support two weeks before launch",
+                "Asked finance to review the cost model",
+                "Gave legal time to review policy wording",
+                "Told the sales team about the price change on launch day"
+              ],
+              "wrong": 3,
+              "why": "Sales needed time to prepare clients. Last-minute news causes chaos."
+            },
+            {
+              "type": "pick",
+              "prompt": "A stakeholder keeps blocking your project. What's most useful?",
+              "options": [
+                { "text": "Find out what they're worried about and whether the plan can address it", "grade": "best", "why": "Blockers usually have a real concern behind them." },
+                { "text": "Go around them", "grade": "weak", "why": "Creates enemies and later problems." },
+                { "text": "Give up", "grade": "weak", "why": "Understanding the concern often unblocks things." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How do you keep stakeholders aligned after launch?",
+              "options": [
+                { "text": "Short, regular updates on results and changes", "grade": "best", "why": "Ongoing trust needs ongoing communication." },
+                { "text": "Stop updating once launched", "grade": "weak", "why": "They lose track and trust." },
+                { "text": "Update only when there's bad news", "grade": "weak", "why": "Share wins and learnings too." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u4-l4",
+          "title": "Slack and email that get answers",
+          "teach": [
+            "Async messages work when they stand on their own: the context, the ask, the deadline, and any links, in one message.",
+            "\"Hi\" followed by waiting wastes everyone's time. Say the whole thing upfront."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which Slack message will get the fastest useful reply?",
+              "options": [
+                { "text": "\"Hi Priya, can you confirm by 4 pm whether the payout API returns expected dates? Need it for the tracker spec. Doc: [link]\"", "grade": "best", "why": "Context, ask, deadline and link in one message." },
+                { "text": "\"Hi\"", "grade": "weak", "why": "Forces a back-and-forth before the real question." },
+                { "text": "\"Quick question about something\"", "grade": "weak", "why": "Still no question." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Helps an async message, or hurts it?",
+              "buckets": ["Helps", "Hurts"],
+              "items": [
+                { "text": "A clear deadline", "bucket": 0 },
+                { "text": "Five questions spread over five messages", "bucket": 1 },
+                { "text": "A link to the relevant doc", "bucket": 0 },
+                { "text": "Tagging 20 people \"just in case\"", "bucket": 1 }
+              ],
+              "why": "Complete, focused messages get answered."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the problem with this email subject line.",
+              "lines": [
+                "Decision needed by Fri: launch date for payout tracker",
+                "FYI: refund tickets down 30% this week",
+                "Action: review spec by Wed",
+                "Following up"
+              ],
+              "wrong": 3,
+              "why": "Subject lines should say what's needed and why."
+            },
+            {
+              "type": "order",
+              "prompt": "Write an async request. Put the parts in order.",
+              "steps": ["The ask in one line", "Brief context", "Deadline and why it matters", "Links or attachments"],
+              "why": "Ask first, then support."
+            },
+            {
+              "type": "pick",
+              "prompt": "When should a Slack thread become a call?",
+              "options": [
+                { "text": "When it's gone back and forth many times without resolution, or emotions are rising", "grade": "best", "why": "Some things resolve faster live." },
+                { "text": "Never", "grade": "weak", "why": "Long threads can waste hours." },
+                { "text": "For every message", "grade": "weak", "why": "Most things work fine async." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why reply \"Got it, will do by Thursday\" instead of just a thumbs-up?",
+              "options": [
+                { "text": "It confirms you understood and sets a clear expectation", "grade": "best", "why": "Removes doubt about what happens next." },
+                { "text": "Thumbs-up is always enough", "grade": "okay", "why": "Fine for FYIs, unclear for real asks." },
+                { "text": "To make messages longer", "grade": "weak", "why": "It's about clarity." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s04-u4-l5",
+          "title": "Giving and receiving feedback",
+          "teach": [
+            "Useful feedback is specific, timely, about behaviour (not personality), and explains the impact. \"In today's review, the timeline slide had no dates, so leaders couldn't judge risk\" beats \"your presentation was bad.\"",
+            "When receiving feedback, listen, ask for examples, and thank the person, even if it stings."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which feedback is most useful?",
+              "options": [
+                { "text": "\"In the spec review, the acceptance criteria skipped error cases, so QA had to ask a lot of questions. Could you add them next time?\"", "grade": "best", "why": "Specific moment, behaviour, impact and suggestion." },
+                { "text": "\"Your specs are sloppy.\"", "grade": "weak", "why": "Vague and about the person." },
+                { "text": "\"Good job!\" (when it wasn't)", "grade": "weak", "why": "False praise doesn't help them improve." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put useful feedback in order.",
+              "steps": ["The situation", "The behaviour you saw", "The impact it had", "A suggestion or question"],
+              "why": "Situation, behaviour, impact, next step."
+            },
+            {
+              "type": "sort",
+              "prompt": "Good response to receiving feedback, or poor?",
+              "buckets": ["Good", "Poor"],
+              "items": [
+                { "text": "\"Thanks, can you give me an example?\"", "bucket": 0 },
+                { "text": "\"That's not true, you don't understand\"", "bucket": 1 },
+                { "text": "\"Let me think about how to fix that\"", "bucket": 0 },
+                { "text": "Silent and defensive for the rest of the week", "bucket": 1 }
+              ],
+              "why": "Curiosity turns feedback into growth."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the poor feedback timing.",
+              "lines": [
+                "A quick word right after the meeting",
+                "In your weekly one-on-one",
+                "In a short message the same day",
+                "Six months later in the annual review, for the first time"
+              ],
+              "wrong": 3,
+              "why": "Late feedback can't help anyone improve in time."
+            },
+            {
+              "type": "pick",
+              "prompt": "Should you give positive feedback too?",
+              "options": [
+                { "text": "Yes, specifically, so people know what to keep doing", "grade": "best", "why": "Specific praise reinforces good work." },
+                { "text": "No, only corrections matter", "grade": "weak", "why": "People need to know what works." },
+                { "text": "Only vague praise like \"nice\"", "grade": "okay", "why": "Better than nothing, but specific praise helps more." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You've finished Writing and communication. What's the best next practice?",
+              "options": [
+                { "text": "Write a one-pager for a real problem in an app you use, then cut it by a third and get someone to review it", "grade": "best", "why": "Writing, cutting and feedback build the skill and give you a portfolio piece." },
+                { "text": "Read about writing", "grade": "okay", "why": "Helps, but practice matters more." },
+                { "text": "Skip writing; PMs mostly talk", "grade": "weak", "why": "Clear writing is one of a PM's core tools." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
