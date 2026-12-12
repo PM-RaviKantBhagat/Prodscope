@@ -38,6 +38,12 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
         if (c.type === "sort" && c.items.some((x) => x.bucket >= c.buckets.length)) problems.push(`${at}: bucket out of range`);
         if (c.type === "sort" && new Set(c.items.map((x) => x.bucket)).size < 2) problems.push(`${at}: all items in one bucket`);
         if (c.type === "tree" && c.correct.some((x) => x >= c.options.length)) problems.push(`${at}: tree index out of range`);
+        if (c.type === "estimate") {
+          if (c.range[0] >= c.range[1]) problems.push(`${at}: range low must be below high`);
+          if (c.steps.some((s) => s.options.filter((o) => o.grade === "best").length !== 1)) problems.push(`${at}: each step needs exactly one best option`);
+          const best = c.steps.reduce((p, s) => p * s.options.find((o) => o.grade === "best")!.value, 1);
+          if (best < c.range[0] || best > c.range[1]) problems.push(`${at}: best assumptions give ${best}, outside ${c.range[0]}-${c.range[1]}`);
+        }
         if (c.type === "sql") {
           try {
             const r = db.exec(c.solution);

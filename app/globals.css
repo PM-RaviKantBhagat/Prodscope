@@ -1926,3 +1926,19 @@ button.kg-next:not(:disabled):active, a.kg-next.as-link:active { transform: scal
 .lp-sql-out th, .lp-sql-out td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lp-sql-out th { font-weight: 600; background: var(--surface); }
 .lp-sql-err { margin: 0; color: var(--high); font-size: 14px; }
+.lp-est { display: grid; gap: 14px; }
+.lp-est-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.lp-est-steps li { display: grid; gap: 8px; padding: 12px; border-radius: 12px; border: 2px solid var(--border); }
+.lp-est-label { font-weight: 600; }
+.lp-est-why { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.lp-seg button.good { border-color: var(--low); background: var(--low-soft); color: var(--text); }
+.lp-seg button.close { border-color: var(--med); background: var(--med-soft); color: var(--text); }
+.lp-seg button.bad { border-color: var(--high); background: var(--high-soft); color: var(--text); }
+.lp-est-total { padding: 14px 16px; border-radius: 12px; background: var(--surface); font-size: 17px; }
+.lp-est-total b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.lp-est-meter { display: grid; gap: 6px; }
+.lp-est-track { position: relative; height: 14px; border-radius: 999px; background: var(--high-soft); }
+.lp-est-band { position: absolute; top: 0; bottom: 0; background: var(--low); border-radius: 999px; opacity: 0.85; }
+.lp-est-pin { position: absolute; top: -5px; width: 4px; height: 24px; margin-left: -2px; border-radius: 2px; background: var(--text); }
+.lp-est-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); gap: 8px; }
+.lp-seg button.on.good:disabled, .lp-seg button.on.close:disabled, .lp-seg button.on.bad:disabled { color: var(--text); font-weight: 600; }
