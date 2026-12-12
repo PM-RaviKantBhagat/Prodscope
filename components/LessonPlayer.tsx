@@ -6,7 +6,9 @@ import { lessonKey } from "@/lib/path/shared";
 import type { Card, Lesson } from "@/lib/path/schema";
 import { celebrate } from "./celebrate";
 import EstimateCard, { estimateOf, fmtIN } from "./EstimateCard";
+import PlanCard, { planTotals } from "./PlanCard";
 import SqlCard from "./SqlCard";
+import { bestPlan } from "@/lib/path/plan";
 import { runSql, sameResult, sqlReady } from "./sqlEngine";
 import { addReview, addXp } from "./useLearn";
 
@@ -36,6 +38,10 @@ function correctText(c: Card): string {
     case "spot": return `The weak line: ${c.lines[c.wrong]}`;
     case "tree": return c.correct.map((i) => c.options[i]).join(", ");
     case "sql": return c.solution;
+    case "plan": {
+      const b = bestPlan(c.items, c.capacity);
+      return `${b.picks.map((i) => c.items[i].text).join(" + ")} (impact ${b.impact})`;
+    }
     case "estimate": {
       const best = c.steps.map((s) => s.options.find((o) => o.grade === "best")!);
       return `${best.map((o) => o.text).join(" x ")} ≈ ${fmtIN(best.reduce((p, o) => p * o.value, 1))} ${c.unit}`;
@@ -68,6 +74,14 @@ function grade(c: Card, a: Answer): Result {
       const ok = pick.size === c.correct.length && c.correct.every((i) => pick.has(i));
       return { verdict: ok ? "right" : "wrong", why: c.why, correct: ok ? undefined : `True drivers: ${correctText(c)}` };
     }
+    case "plan": {
+      const got = planTotals(c, a as number[]).impact;
+      const best = bestPlan(c.items, c.capacity).impact;
+      const ratio = got / best;
+      const verdict: Verdict = ratio >= 0.9 ? "right" : ratio >= 0.7 ? "close" : "wrong";
+      const lead = verdict === "right" ? "That's as good as the best plan, or very close." : `Your plan gets ${Math.round(ratio * 100)}% of the best possible impact.`;
+      return { verdict, why: `${lead} ${c.why}`, correct: verdict === "right" ? undefined : `Best plan: ${correctText(c)}` };
+    }
     case "estimate": {
       const v = estimateOf(c, a as number[]);
       const [lo, hi] = c.range;
@@ -89,12 +103,13 @@ const ready = (c: Card, a: Answer | null) => {
   if (c.type === "order") return (a as number[]).length === c.steps.length;
   if (c.type === "sort") return (a as number[]).every((b) => b >= 0);
   if (c.type === "tree") return (a as number[]).length > 0;
+  if (c.type === "plan") return (a as number[]).length > 0 && planTotals(c, a as number[]).effort <= c.capacity;
   if (c.type === "estimate") return (a as number[]).every((p) => p >= 0);
   if (c.type === "sql") return typeof a === "string" && a.trim().length > 0 && sqlReady();
   return true;
 };
 
-const initial = (c: Card): Answer | null => (c.type === "order" || c.type === "tree" ? [] : c.type === "sort" ? c.items.map(() => -1) : c.type === "sql" ? c.starter ?? "" : c.type === "estimate" ? c.steps.map(() => -1) : null);
+const initial = (c: Card): Answer | null => (c.type === "order" || c.type === "tree" ? [] : c.type === "sort" ? c.items.map(() => -1) : c.type === "sql" ? c.starter ?? "" : c.type === "estimate" ? c.steps.map(() => -1) : c.type === "plan" ? [] : null);
 
 const HINT: Record<Card["type"], string> = {
   pick: "Choose the best answer.",
@@ -103,6 +118,7 @@ const HINT: Record<Card["type"], string> = {
   spot: "Tap the weak line.",
   tree: "Select every true driver.",
   sql: "Write a query, run it to see the result, then press Check.",
+  plan: "Tap requests to add them to the sprint. Stay within capacity and aim for the most impact.",
   estimate: "Pick one assumption for each step. Your estimate updates as you go.",
 };
 
@@ -328,6 +344,8 @@ function CardView({ card, perm, answer, setAnswer, checked }: { card: Card; perm
           })}
         </div>
       );
+    case "plan":
+      return <PlanCard card={card} picks={list} setPicks={setAnswer} checked={checked} />;
     case "estimate":
       return <EstimateCard card={card} picks={list} setPicks={setAnswer} checked={checked} />;
     case "sql":
