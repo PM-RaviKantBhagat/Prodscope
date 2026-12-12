@@ -12,6 +12,7 @@ const why = z.string().min(15);
  * tree: choose every true driver of a metric.
  * estimate: pick one assumption per step; the product must land in a realistic range.
  * plan: pick requests that fit team capacity; graded against the best achievable impact.
+ * threshold: slide a model threshold to the right trade-off for the scenario.
  * sql: write a query against the sample database; graded by comparing results with the solution.
  */
 export const CardSchema = z.discriminatedUnion("type", [
@@ -57,6 +58,18 @@ export const CardSchema = z.discriminatedUnion("type", [
     /** Team capacity in effort points. */
     capacity: z.number().int().positive(),
     items: z.array(z.object({ text: z.string(), effort: z.number().int().positive(), impact: z.number().int().positive(), note: z.string().optional() })).min(4).max(10),
+    why,
+  }),
+  z.object({
+    type: z.literal("threshold"),
+    prompt: z.string(),
+    /** Names of the two numbers that trade off as the threshold moves, e.g. "Fraud caught" and "Good customers blocked". */
+    good: z.string(),
+    bad: z.string(),
+    /** Settings from least to most strict: the threshold label and both numbers as percentages. */
+    points: z.array(z.object({ label: z.string(), good: z.number().min(0).max(100), bad: z.number().min(0).max(100) })).min(4).max(9),
+    /** Index range of acceptable settings for this scenario (inclusive). */
+    accept: z.tuple([z.number().int().min(0), z.number().int().min(0)]),
     why,
   }),
   z.object({ type: z.literal("tree"), prompt: z.string(), root: z.string(), options: z.array(z.string()).min(4).max(6), correct: z.array(z.number().int().min(0).max(5)).min(2).max(4), why }),
