@@ -1942,3 +1942,14 @@ button.kg-next:not(:disabled):active, a.kg-next.as-link:active { transform: scal
 .lp-est-pin { position: absolute; top: -5px; width: 4px; height: 24px; margin-left: -2px; border-radius: 2px; background: var(--text); }
 .lp-est-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); gap: 8px; }
 .lp-seg button.on.good:disabled, .lp-seg button.on.close:disabled, .lp-seg button.on.bad:disabled { color: var(--text); font-weight: 600; }
+.lp-plan { display: grid; gap: 12px; }
+.lp-plan-cap { display: grid; gap: 6px; padding: 12px 16px; border-radius: 12px; background: var(--surface); }
+.lp-plan-cap small { color: var(--muted); }
+.lp-plan-cap.over { background: var(--high-soft); }
+.lp-plan-cap.over small { color: var(--high); font-weight: 600; }
+.lp-plan-cap.over .pth-bar i { background: var(--high); }
+.lp-plan-item { flex-wrap: wrap; }
+.lp-plan-text { display: grid; gap: 2px; flex: 1 1 60%; }
+.lp-plan-text small { color: var(--muted); font-size: 13px; }
+.lp-plan-nums { display: flex; gap: 8px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lp-plan-nums span { padding: 2px 8px; border-radius: 999px; background: var(--surface); }

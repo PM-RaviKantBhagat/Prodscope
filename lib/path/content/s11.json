@@ -1,0 +1,1410 @@
+{
+  "segment": 11,
+  "units": [
+    {
+      "id": "s11-u1",
+      "lessons": [
+        {
+          "id": "s11-u1-l1",
+          "title": "Impact vs effort",
+          "teach": [
+            "Every team has more ideas than time. The simplest way to choose is to compare each idea's impact (how much it moves the goal) with its effort (how much work it takes).",
+            "High impact, low effort first. Low impact, high effort last, or never."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Place each idea on the impact vs effort grid.",
+              "buckets": ["Quick win (high impact, low effort)", "Big bet (high impact, high effort)", "Avoid (low impact, high effort)"],
+              "items": [
+                { "text": "Fix a checkout bug losing 5% of orders, two days of work", "bucket": 0 },
+                { "text": "Build a new grocery category from scratch", "bucket": 1 },
+                { "text": "Rebuild the settings page nobody visits", "bucket": 2 },
+                { "text": "Add saved addresses, one week, cuts checkout time", "bucket": 0 },
+                { "text": "Custom animations on the about page, a month of work", "bucket": 2 }
+              ],
+              "why": "Quick wins go first, big bets get planned carefully, and low-impact heavy work gets dropped."
+            },
+            {
+              "type": "plan",
+              "prompt": "Your team has 10 points this sprint. The goal is more completed orders. Choose what to build.",
+              "capacity": 10,
+              "items": [
+                { "text": "Fix payment failures on older Android phones", "effort": 3, "impact": 8 },
+                { "text": "Saved addresses for faster checkout", "effort": 3, "impact": 6 },
+                { "text": "Redesign the app's logo", "effort": 4, "impact": 1, "note": "The design lead is keen on this" },
+                { "text": "Show delivery time before checkout", "effort": 2, "impact": 5 },
+                { "text": "New loyalty programme", "effort": 8, "impact": 7 }
+              ],
+              "why": "Payment fix, saved addresses and delivery time together use 8 points for 19 impact. The loyalty programme alone eats almost the whole sprint for less."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do quick wins usually go first?",
+              "options": [
+                { "text": "They deliver value fast and build momentum, at low risk", "grade": "best", "why": "Early, cheap wins also free up time and trust for bigger bets." },
+                { "text": "They're the only thing that matters", "grade": "weak", "why": "Big bets matter too; they just need more planning." },
+                { "text": "They're more fun", "grade": "weak", "why": "Fun isn't the reason." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risky assumption in this grid.",
+              "lines": [
+                "Impact estimates are based on data where possible",
+                "Effort estimates come from the engineers",
+                "We review the grid when new information arrives",
+                "Impact scores are whatever the loudest person says"
+              ],
+              "wrong": 3,
+              "why": "A 2x2 is only as good as its estimates. Base impact on evidence, not volume."
+            },
+            {
+              "type": "pick",
+              "prompt": "Who should estimate effort?",
+              "options": [
+                { "text": "The engineers and designers who'll do the work", "grade": "best", "why": "They know what's hard. PMs estimate impact with data." },
+                { "text": "The PM alone", "grade": "weak", "why": "PMs often underestimate technical effort." },
+                { "text": "The CEO", "grade": "weak", "why": "Not the right person for effort estimates." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "What's the main weakness of impact vs effort?",
+              "options": [
+                { "text": "Both are estimates, and teams tend to be overconfident about impact", "grade": "best", "why": "Treat scores as rough and revisit them." },
+                { "text": "It's too complicated", "grade": "weak", "why": "It's one of the simplest tools." },
+                { "text": "It ignores effort", "grade": "weak", "why": "Effort is half of it." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u1-l2",
+          "title": "RICE scoring",
+          "teach": [
+            "RICE adds detail to impact vs effort: Reach (how many users), Impact (how much for each), Confidence (how sure you are), divided by Effort.",
+            "Score = Reach x Impact x Confidence ÷ Effort. It helps compare very different ideas on one scale."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put the RICE parts in order.",
+              "steps": ["Reach", "Impact", "Confidence", "Effort"],
+              "why": "Reach x Impact x Confidence, divided by Effort."
+            },
+            {
+              "type": "pick",
+              "prompt": "Idea A reaches 10,000 users, impact 2, confidence 80%, effort 4. What is its RICE score?",
+              "options": [
+                { "text": "4,000", "grade": "best", "why": "10,000 x 2 x 0.8 ÷ 4 = 4,000." },
+                { "text": "16,000", "grade": "weak", "why": "That forgets to divide by effort." },
+                { "text": "40", "grade": "weak", "why": "Check the multiplication: 10,000 x 2 x 0.8 = 16,000, then ÷ 4." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Which RICE part is each statement about?",
+              "buckets": ["Reach", "Confidence", "Effort"],
+              "items": [
+                { "text": "This affects all 2 lakh weekly users", "bucket": 0 },
+                { "text": "We have survey data but no test yet", "bucket": 1 },
+                { "text": "Engineers say about three weeks", "bucket": 2 },
+                { "text": "Only users in two cities will see it", "bucket": 0 }
+              ],
+              "why": "Separating these stops one exciting factor from hiding the others."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why include Confidence?",
+              "options": [
+                { "text": "It lowers the score of ideas based on guesses, rewarding evidence", "grade": "best", "why": "A big impact estimate with little evidence shouldn't win automatically." },
+                { "text": "To make the maths harder", "grade": "weak", "why": "It's there to discount guesses." },
+                { "text": "Confidence doesn't matter", "grade": "weak", "why": "It protects you from overconfident bets." }
+              ]
+            },
+            {
+              "type": "plan",
+              "prompt": "You have 8 effort points. Each item shows its RICE-style value as impact. Pick the best set.",
+              "capacity": 8,
+              "items": [
+                { "text": "Onboarding checklist for new users", "effort": 2, "impact": 6 },
+                { "text": "Push reminders for abandoned carts", "effort": 2, "impact": 5 },
+                { "text": "Complete app redesign", "effort": 8, "impact": 9 },
+                { "text": "Better search spelling correction", "effort": 3, "impact": 6 },
+                { "text": "Dark mode", "effort": 3, "impact": 2 }
+              ],
+              "why": "Onboarding, cart reminders and search together use 7 points for 17 value. The redesign alone uses all 8 for 9."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the misuse of RICE.",
+              "lines": [
+                "Scoring all ideas with the same scales",
+                "Using data for reach where possible",
+                "Revisiting scores when new evidence arrives",
+                "Tweaking numbers until your favourite idea wins"
+              ],
+              "wrong": 3,
+              "why": "RICE is for honest comparison. Gaming it defeats the purpose."
+            }
+          ]
+        },
+        {
+          "id": "s11-u1-l3",
+          "title": "MoSCoW for scope",
+          "teach": [
+            "MoSCoW sorts the parts of one project: Must have, Should have, Could have, and Won't have (this time).",
+            "It's useful when a deadline is fixed and scope has to give."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Launching UPI payments in your app next month. Sort the features.",
+              "buckets": ["Must have", "Should have", "Won't have this time"],
+              "items": [
+                { "text": "Pay with UPI and see success or failure", "bucket": 0 },
+                { "text": "Refund to the same UPI account", "bucket": 0 },
+                { "text": "Save favourite UPI apps", "bucket": 1 },
+                { "text": "Split bill with friends", "bucket": 2 },
+                { "text": "UPI payment animations", "bucket": 2 }
+              ],
+              "why": "Musts make the feature work and keep it safe. Nice-to-haves wait."
+            },
+            {
+              "type": "pick",
+              "prompt": "What makes something a \"Must have\"?",
+              "options": [
+                { "text": "Without it, the release doesn't work, isn't safe, or isn't legal", "grade": "best", "why": "If you could launch without it, it's not a must." },
+                { "text": "Someone senior asked for it", "grade": "weak", "why": "Seniority doesn't make it essential." },
+                { "text": "It's the most exciting part", "grade": "weak", "why": "Exciting isn't the same as essential." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is \"Won't have (this time)\" useful?",
+              "options": [
+                { "text": "It records what's out of scope, so nobody is surprised later", "grade": "best", "why": "Saying no clearly prevents scope creep." },
+                { "text": "It means never", "grade": "weak", "why": "It means not in this release." },
+                { "text": "It's a polite way to ignore people", "grade": "weak", "why": "It's an honest, visible decision." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the sign that MoSCoW isn't working.",
+              "lines": [
+                "Musts are a small core set",
+                "Shoulds will ship if time allows",
+                "Won'ts are written down and shared",
+                "Every feature is labelled a Must"
+              ],
+              "wrong": 3,
+              "why": "If everything is a must, nothing is prioritised."
+            },
+            {
+              "type": "order",
+              "prompt": "Use MoSCoW on a deadline. Put the steps in order.",
+              "steps": ["List every requested feature", "Agree the Musts with the team", "Sort the rest into Should, Could, Won't", "Build Musts first and add others as time allows"],
+              "why": "Protect the core, flex the rest."
+            },
+            {
+              "type": "pick",
+              "prompt": "Halfway through, the team is behind. What does MoSCoW tell you to do?",
+              "options": [
+                { "text": "Cut Coulds and Shoulds first, keep the Musts and the date", "grade": "best", "why": "That's exactly what MoSCoW is for." },
+                { "text": "Cut a Must", "grade": "weak", "why": "Then the release won't work." },
+                { "text": "Work everyone overtime", "grade": "weak", "why": "Short-term fix, long-term damage." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u1-l4",
+          "title": "Basics, performance and delight",
+          "teach": [
+            "Features affect users differently. Basics are expected; missing them makes people angry. Performance features make people happier the better they are. Delighters surprise people, but aren't expected.",
+            "This view (often called the Kano model) stops teams polishing delighters while basics are broken."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Basic, performance or delighter? (Food delivery)",
+              "buckets": ["Basic", "Performance", "Delighter"],
+              "items": [
+                { "text": "The order arrives and is correct", "bucket": 0 },
+                { "text": "Faster delivery", "bucket": 1 },
+                { "text": "A handwritten thank-you note from the restaurant", "bucket": 2 },
+                { "text": "Payment works reliably", "bucket": 0 },
+                { "text": "Lower delivery fees", "bucket": 1 }
+              ],
+              "why": "Fix basics first, invest in performance, add delighters when the rest is solid."
+            },
+            {
+              "type": "pick",
+              "prompt": "Orders often arrive wrong, and a team wants to build fun animations. What should come first?",
+              "options": [
+                { "text": "Fixing wrong orders, a broken basic", "grade": "best", "why": "No delighter makes up for a broken basic." },
+                { "text": "The animations", "grade": "weak", "why": "Users won't enjoy animations while their food is wrong." },
+                { "text": "Both equally", "grade": "weak", "why": "Basics come first." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why do delighters become basics over time?",
+              "options": [
+                { "text": "Once common, users start to expect them", "grade": "best", "why": "Live order tracking was once a delight; now it's expected." },
+                { "text": "They never do", "grade": "weak", "why": "Expectations rise over time." },
+                { "text": "Because they get more expensive", "grade": "weak", "why": "It's about expectations, not cost." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the misjudged feature.",
+              "lines": [
+                "Basic: login works",
+                "Performance: search results get more relevant",
+                "Delighter: a birthday surprise discount",
+                "Delighter: the app doesn't crash"
+              ],
+              "wrong": 3,
+              "why": "Not crashing is a basic. Nobody is delighted by it, but everyone is angry without it."
+            },
+            {
+              "type": "plan",
+              "prompt": "10 points. Basics are broken and users are complaining. Pick the best set.",
+              "capacity": 10,
+              "items": [
+                { "text": "Fix wrong items in orders", "effort": 4, "impact": 9 },
+                { "text": "Fix app crashes at checkout", "effort": 3, "impact": 8 },
+                { "text": "Confetti animation after ordering", "effort": 2, "impact": 1 },
+                { "text": "Faster restaurant search", "effort": 3, "impact": 5 },
+                { "text": "Custom app themes", "effort": 4, "impact": 2 }
+              ],
+              "why": "Fix the two broken basics, then add a performance improvement. Delighters can wait."
+            },
+            {
+              "type": "pick",
+              "prompt": "When is the right time to invest in delighters?",
+              "options": [
+                { "text": "When basics are solid and performance is competitive", "grade": "best", "why": "Then delight can help you stand out." },
+                { "text": "Always first", "grade": "weak", "why": "Not while basics are broken." },
+                { "text": "Never", "grade": "weak", "why": "Delighters can build love and word of mouth." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u1-l5",
+          "title": "When frameworks mislead",
+          "teach": [
+            "Frameworks help you think, but they don't think for you. Scores hide assumptions, and some things matter that no score captures: strategy, risk, trust, or legal needs.",
+            "Use frameworks to structure the conversation, then apply judgment."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "A security fix scores low on RICE because few users notice it. What should you do?",
+              "options": [
+                { "text": "Prioritise it anyway; security and trust aren't captured well by reach-based scores", "grade": "best", "why": "Some work is essential regardless of score." },
+                { "text": "Skip it, the score is low", "grade": "weak", "why": "A breach would cost far more than any score shows." },
+                { "text": "Change the score until it wins", "grade": "weak", "why": "Just state why it's an exception." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Captured well by a scoring framework, or needs judgment on top?",
+              "buckets": ["Score captures it", "Needs judgment"],
+              "items": [
+                { "text": "Two small checkout improvements", "bucket": 0 },
+                { "text": "A legal requirement with a deadline", "bucket": 1 },
+                { "text": "A bet that supports next year's strategy", "bucket": 1 },
+                { "text": "Two similar onboarding tweaks", "bucket": 0 }
+              ],
+              "why": "Scores work best when comparing similar things. Strategy, law and risk need judgment."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that shows framework misuse.",
+              "lines": [
+                "We scored ideas with RICE",
+                "We discussed the top five as a team",
+                "We added a security fix as an exception, with a reason",
+                "The spreadsheet decided; nobody discussed the results"
+              ],
+              "wrong": 3,
+              "why": "Frameworks should start the discussion, not replace it."
+            },
+            {
+              "type": "pick",
+              "prompt": "What's the best way to present prioritisation to leaders?",
+              "options": [
+                { "text": "The top choices, the reasoning and evidence, and what you're saying no to", "grade": "best", "why": "Clear trade-offs build trust." },
+                { "text": "Just the spreadsheet", "grade": "weak", "why": "Numbers without reasoning are hard to trust." },
+                { "text": "Only the items that will ship", "grade": "okay", "why": "Better with the no's included, so nobody is surprised." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "A healthy prioritisation process. Put the steps in order.",
+              "steps": ["Start from the goal", "Score ideas with a simple framework", "Discuss, adding strategy, risk and dependencies", "Decide, write down the reasons, and share them"],
+              "why": "Goal, structure, judgment, transparency."
+            },
+            {
+              "type": "pick",
+              "prompt": "In an interview, how should you use frameworks?",
+              "options": [
+                { "text": "Name one briefly if it helps, then reason in your own words about the specific situation", "grade": "best", "why": "Interviewers want judgment, not memorised acronyms." },
+                { "text": "List as many frameworks as possible", "grade": "weak", "why": "It sounds memorised." },
+                { "text": "Never mention frameworks", "grade": "okay", "why": "Fine, as long as your reasoning is structured." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11-u2",
+      "lessons": [
+        {
+          "id": "s11-u2-l1",
+          "title": "Speed vs quality",
+          "teach": [
+            "Shipping fast lets you learn sooner. Shipping well protects trust. The right balance depends on the cost of being wrong.",
+            "Move fast on things that are easy to undo; slow down on payments, privacy, safety and anything hard to reverse."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Move fast, or slow down?",
+              "buckets": ["Move fast", "Slow down"],
+              "items": [
+                { "text": "Testing a new banner text", "bucket": 0 },
+                { "text": "Changing how payments are processed", "bucket": 1 },
+                { "text": "Trying a new home page layout for 5% of users", "bucket": 0 },
+                { "text": "Changing how user data is stored", "bucket": 1 },
+                { "text": "Launching a feature for children", "bucket": 1 }
+              ],
+              "why": "Easy to undo → move fast. Hard to undo or risky → take care."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is an MVP?",
+              "options": [
+                { "text": "The smallest version that lets you learn whether the idea works", "grade": "best", "why": "Minimum viable product: enough to test the core value." },
+                { "text": "A low-quality product", "grade": "weak", "why": "Small doesn't mean broken. It should still work." },
+                { "text": "The final product", "grade": "weak", "why": "It's a first step." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A team wants to launch a payment feature without testing refunds, to hit a date. What should you say?",
+              "options": [
+                { "text": "Refunds are a must for payments; cut other scope or move the date", "grade": "best", "why": "Money mistakes destroy trust and can break regulations." },
+                { "text": "Ship it, fix refunds later", "grade": "weak", "why": "Failed refunds hurt real users immediately." },
+                { "text": "Cancel the feature", "grade": "weak", "why": "Too drastic; adjust scope or timing." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the risky shortcut.",
+              "lines": [
+                "Launching a new layout to 5% of users first",
+                "Using a simple version to test demand",
+                "Collecting feedback before polishing",
+                "Skipping security review for a login change"
+              ],
+              "wrong": 3,
+              "why": "Login and security changes are high-risk. Never skip their review."
+            },
+            {
+              "type": "order",
+              "prompt": "Decide how fast to move. Put the questions in order.",
+              "steps": ["What happens if we're wrong?", "How easily can we undo it?", "Can we limit who sees it first?", "Then choose the pace and the safety checks"],
+              "why": "Cost of error and reversibility set the pace."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are \"two-way door\" decisions safe to make quickly?",
+              "options": [
+                { "text": "You can walk back through: easy to reverse if it doesn't work", "grade": "best", "why": "Save slow, careful decisions for one-way doors." },
+                { "text": "They're always right", "grade": "weak", "why": "They're reversible, not always right." },
+                { "text": "Nobody notices them", "grade": "weak", "why": "Reversibility is the point." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u2-l2",
+          "title": "New users vs existing users",
+          "teach": [
+            "Growth teams often push for new users; core teams protect existing ones. Both matter, and they sometimes pull in different directions.",
+            "If existing users leave, new users just refill a leaking bucket."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Retention is falling, and a team wants a big new-user campaign. What should you raise?",
+              "options": [
+                { "text": "Fix why existing users leave first, or the new users will leave too", "grade": "best", "why": "Acquisition into a leaky product wastes money." },
+                { "text": "Launch the campaign immediately", "grade": "weak", "why": "New users would hit the same problems." },
+                { "text": "Stop all marketing forever", "grade": "weak", "why": "Too extreme; sequence it." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Mainly helps new users or existing users?",
+              "buckets": ["New users", "Existing users"],
+              "items": [
+                { "text": "A simpler sign-up", "bucket": 0 },
+                { "text": "Order history and one-tap reorder", "bucket": 1 },
+                { "text": "First-order discount", "bucket": 0 },
+                { "text": "Loyalty rewards", "bucket": 1 },
+                { "text": "Guided first-time tour", "bucket": 0 }
+              ],
+              "why": "A balanced roadmap usually has some of each."
+            },
+            {
+              "type": "plan",
+              "prompt": "12 points. 40% of new users leave in week one, and loyal users complain about slow reorders. Pick the best set.",
+              "capacity": 12,
+              "items": [
+                { "text": "Fix the confusing first-order flow", "effort": 4, "impact": 8 },
+                { "text": "One-tap reorder for loyal users", "effort": 3, "impact": 6 },
+                { "text": "Big TV ad campaign", "effort": 8, "impact": 4, "note": "Brings more new users into the same leaky first week" },
+                { "text": "Week-one reminder with a helpful tip", "effort": 2, "impact": 5 },
+                { "text": "New app icon", "effort": 2, "impact": 1 }
+              ],
+              "why": "Fix the first-week leak and help loyal users before pouring more people in."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the change likely to upset existing users most.",
+              "lines": [
+                "Adding a new optional feature",
+                "Improving search results",
+                "Moving the reorder button users rely on, without warning",
+                "Speeding up the app"
+              ],
+              "wrong": 2,
+              "why": "Changing habits without warning frustrates loyal users. Communicate and test first."
+            },
+            {
+              "type": "pick",
+              "prompt": "How can you protect existing users when testing big changes?",
+              "options": [
+                { "text": "Test with a small group first, and watch retention as a guardrail", "grade": "best", "why": "Limits harm while you learn." },
+                { "text": "Launch to everyone at once", "grade": "weak", "why": "If it goes wrong, everyone is affected." },
+                { "text": "Never change anything", "grade": "weak", "why": "Products have to evolve." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Which metric shows whether you're balancing both well?",
+              "options": [
+                { "text": "Active users growing, with healthy retention in each new cohort", "grade": "best", "why": "Growth that sticks shows both sides are working." },
+                { "text": "Total sign-ups", "grade": "weak", "why": "Ignores whether anyone stays." },
+                { "text": "App store downloads", "grade": "weak", "why": "Also ignores retention." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u2-l3",
+          "title": "Short term vs long term",
+          "teach": [
+            "Some choices boost numbers now but hurt later: heavy discounts, spammy notifications, dark patterns.",
+            "Good PMs ask: will this still look like a good idea in a year?"
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Short-term boost with long-term risk, or long-term builder?",
+              "buckets": ["Short-term boost, long-term risk", "Long-term builder"],
+              "items": [
+                { "text": "50% off every order indefinitely", "bucket": 0 },
+                { "text": "Faster, more reliable delivery", "bucket": 1 },
+                { "text": "Five push notifications a day", "bucket": 0 },
+                { "text": "Hiding the cancel button for subscriptions", "bucket": 0 },
+                { "text": "Better product quality and selection", "bucket": 1 }
+              ],
+              "why": "Tricks lift numbers briefly; real value keeps users."
+            },
+            {
+              "type": "pick",
+              "prompt": "Hiding the subscription cancel button cuts cancellations this month. What is the long-term risk?",
+              "options": [
+                { "text": "Angry users, bad reviews, loss of trust, and possible regulatory trouble", "grade": "best", "why": "Dark patterns damage trust and can break consumer rules." },
+                { "text": "None, cancellations are down", "grade": "weak", "why": "The cost shows up later." },
+                { "text": "It makes the app faster", "grade": "weak", "why": "Hiding a button has nothing to do with speed." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Discounts drove a huge spike in orders. What should you check before celebrating?",
+              "options": [
+                { "text": "Whether those users keep ordering without discounts, and the profit per order", "grade": "best", "why": "Bought growth often disappears when the discount ends." },
+                { "text": "Nothing, orders are up", "grade": "weak", "why": "Up today doesn't mean healthy." },
+                { "text": "The ad's colour", "grade": "weak", "why": "Not the question." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that trades long-term health for a short-term number.",
+              "lines": [
+                "Improve delivery reliability",
+                "Make returns easier",
+                "Send a reminder when an item is back in stock",
+                "Pre-tick an expensive add-on so more users pay for it by mistake"
+              ],
+              "wrong": 3,
+              "why": "Tricking users into paying is a dark pattern that destroys trust."
+            },
+            {
+              "type": "order",
+              "prompt": "Judge a growth idea. Put the questions in order.",
+              "steps": ["Does it create real value for users?", "What happens to the metric when the push stops?", "What could get worse: trust, profit, retention?", "Would we be comfortable explaining it to users?"],
+              "why": "Value, durability, side effects, honesty."
+            },
+            {
+              "type": "pick",
+              "prompt": "How should guardrails help with this trade-off?",
+              "options": [
+                { "text": "Track retention, complaints and profit alongside the short-term metric", "grade": "best", "why": "Guardrails reveal long-term costs early." },
+                { "text": "Guardrails slow teams down", "grade": "weak", "why": "They prevent expensive mistakes." },
+                { "text": "Only track the main metric", "grade": "weak", "why": "That hides the damage." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u2-l4",
+          "title": "Build, buy or partner",
+          "teach": [
+            "Not everything should be built in-house. Build what makes you different; buy or partner for the rest.",
+            "Payments, maps, SMS and chat are often bought; your core experience is usually built."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "For a food delivery startup: build, buy or partner?",
+              "buckets": ["Build", "Buy a tool or service", "Partner"],
+              "items": [
+                { "text": "The restaurant ranking and ordering experience", "bucket": 0 },
+                { "text": "Payment processing", "bucket": 1 },
+                { "text": "SMS for OTPs", "bucket": 1 },
+                { "text": "Offering a bank's credit card to customers", "bucket": 2 },
+                { "text": "Delivery partner matching logic", "bucket": 0 }
+              ],
+              "why": "Build your edge; buy commodities; partner where another company has the licence or reach."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why buy a payment gateway instead of building one?",
+              "options": [
+                { "text": "Payments need licences, security and bank links that take years to build; it's not your edge", "grade": "best", "why": "Focus engineering on what makes you different." },
+                { "text": "Buying is always cheaper", "grade": "weak", "why": "Not always; here it's about focus and risk." },
+                { "text": "Payments don't matter", "grade": "weak", "why": "They matter a lot; that's why you use experts." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "When does building make sense even if a tool exists?",
+              "options": [
+                { "text": "When it's core to your advantage and off-the-shelf tools can't do what you need", "grade": "best", "why": "Own what differentiates you." },
+                { "text": "Whenever engineers find it fun", "grade": "weak", "why": "Fun isn't a business reason." },
+                { "text": "Never", "grade": "weak", "why": "Your core product usually needs to be built." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weakest reason to build in-house.",
+              "lines": [
+                "It's the core of how we win customers",
+                "No vendor handles our regional languages well",
+                "We need full control over sensitive data for compliance",
+                "We've never built one, so it'll be a good learning project"
+              ],
+              "wrong": 3,
+              "why": "Learning is nice, but it's not a reason to spend months on a commodity."
+            },
+            {
+              "type": "order",
+              "prompt": "Decide build vs buy. Put the questions in order.",
+              "steps": ["Is this part of our competitive edge?", "Do good tools or partners already exist?", "What do they cost vs building and maintaining it?", "What are the risks: lock-in, data, reliability?"],
+              "why": "Edge, options, cost, risk."
+            },
+            {
+              "type": "pick",
+              "prompt": "For an AI feature, when might you use an existing AI model through an API instead of training your own?",
+              "options": [
+                { "text": "When the model is good enough and your edge is in the product and data, not the model itself", "grade": "best", "why": "Most teams build on existing models; you'll see this in the AI segments." },
+                { "text": "Never, always train your own", "grade": "weak", "why": "Training is costly and rarely needed at first." },
+                { "text": "Only if it's free", "grade": "weak", "why": "Cost matters, but fit matters more." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u2-l5",
+          "title": "Tech debt vs features",
+          "teach": [
+            "Tech debt is the cost of past shortcuts in code. Ignore it too long and every new feature gets slower and buggier.",
+            "Good teams reserve regular capacity for paying it down, and link the work to user and business outcomes."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Engineers say every feature takes twice as long because of old code. What should you do?",
+              "options": [
+                { "text": "Plan time to fix the worst areas, and explain the payoff in faster delivery", "grade": "best", "why": "Paying down debt speeds up future work." },
+                { "text": "Ignore it and push features", "grade": "weak", "why": "Things will only get slower." },
+                { "text": "Stop all features for a year", "grade": "weak", "why": "Too extreme for most businesses." }
+              ]
+            },
+            {
+              "type": "plan",
+              "prompt": "15 points. The app crashes often because of old code, and leaders want new features. Pick the best set.",
+              "capacity": 15,
+              "items": [
+                { "text": "Fix the crash-prone checkout code", "effort": 5, "impact": 9 },
+                { "text": "New wishlist feature", "effort": 5, "impact": 5 },
+                { "text": "Speed up slow search code", "effort": 4, "impact": 7 },
+                { "text": "Rewrite the whole app in a new framework", "effort": 15, "impact": 8, "note": "Engineers are excited about it" },
+                { "text": "Referral badge on profiles", "effort": 3, "impact": 2 }
+              ],
+              "why": "Targeted fixes to the worst debt plus one feature beat a full rewrite that uses the whole sprint."
+            },
+            {
+              "type": "sort",
+              "prompt": "Healthy debt habit or unhealthy?",
+              "buckets": ["Healthy", "Unhealthy"],
+              "items": [
+                { "text": "Reserving about a fifth of capacity for maintenance", "bucket": 0 },
+                { "text": "Taking a shortcut to test demand, then cleaning it up", "bucket": 0 },
+                { "text": "Never fixing anything until it breaks in production", "bucket": 1 },
+                { "text": "Rewriting everything from scratch every year", "bucket": 1 }
+              ],
+              "why": "Steady, targeted maintenance beats both neglect and endless rewrites."
+            },
+            {
+              "type": "pick",
+              "prompt": "How do you explain tech debt work to business leaders?",
+              "options": [
+                { "text": "In outcomes: fewer crashes, faster releases, fewer support tickets", "grade": "best", "why": "Leaders fund outcomes, not code clean-ups." },
+                { "text": "In technical terms only", "grade": "weak", "why": "Hard for non-engineers to weigh." },
+                { "text": "Don't mention it", "grade": "weak", "why": "Then it never gets prioritised." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the sign that debt is out of control.",
+              "lines": [
+                "Releases go out weekly",
+                "Bugs are fixed within days",
+                "New engineers get productive in a few weeks",
+                "Every small change breaks something unrelated"
+              ],
+              "wrong": 3,
+              "why": "When small changes cause surprising breaks, the code has become fragile."
+            },
+            {
+              "type": "order",
+              "prompt": "Prioritise debt sensibly. Put the steps in order.",
+              "steps": ["Ask engineers where debt slows them most", "Link each area to user or business pain", "Rank by pain removed per effort", "Reserve regular capacity and track the payoff"],
+              "why": "Treat debt like any other investment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11-u3",
+      "lessons": [
+        {
+          "id": "s11-u3-l1",
+          "title": "Feature roadmaps vs outcome roadmaps",
+          "teach": [
+            "A feature roadmap lists things to build by date. An outcome roadmap lists problems to solve and goals to reach, leaving room to find the best solution.",
+            "Outcome roadmaps adapt better when you learn something new."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Feature roadmap item or outcome roadmap item?",
+              "buckets": ["Feature roadmap", "Outcome roadmap"],
+              "items": [
+                { "text": "Launch a chatbot in March", "bucket": 0 },
+                { "text": "Cut \"where is my order\" tickets by 30% this quarter", "bucket": 1 },
+                { "text": "Build a loyalty programme", "bucket": 0 },
+                { "text": "Raise 60-day retention from 35% to 40%", "bucket": 1 }
+              ],
+              "why": "Outcomes describe the change you want; features are guesses at how."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are outcome roadmaps more flexible?",
+              "options": [
+                { "text": "If one solution doesn't work, the team can try another without changing the goal", "grade": "best", "why": "The goal stays; the path can change." },
+                { "text": "They have no deadlines", "grade": "weak", "why": "They still have timeframes." },
+                { "text": "They're vaguer", "grade": "weak", "why": "Good outcome goals are specific and measurable." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A stakeholder asks \"When will feature X ship?\" on an outcome roadmap. Best reply?",
+              "options": [
+                { "text": "Explain the goal X serves, the options being tested, and when you'll decide", "grade": "best", "why": "Keeps focus on the outcome while being transparent." },
+                { "text": "Promise a date for X", "grade": "weak", "why": "That locks in a solution before you know it works." },
+                { "text": "Refuse to answer", "grade": "weak", "why": "Stakeholders deserve clarity." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the outcome that's too vague.",
+              "lines": [
+                "Cut checkout drop-off from 30% to 22%",
+                "Raise first-week orders per new user from 1.1 to 1.4",
+                "Halve payment failure rate on Android",
+                "Make users happier"
+              ],
+              "wrong": 3,
+              "why": "Outcomes need a measure and a target."
+            },
+            {
+              "type": "order",
+              "prompt": "Turn a feature request into an outcome. Put the steps in order.",
+              "steps": ["Hear the request: \"build a chatbot\"", "Ask what problem it solves: too many support calls", "Set the outcome: cut support calls by 30%", "List options: chatbot, better order tracking, clearer FAQs"],
+              "why": "From a fixed solution to a goal with several paths."
+            },
+            {
+              "type": "pick",
+              "prompt": "When is a feature on the roadmap fine?",
+              "options": [
+                { "text": "When you're confident it's the right solution, like a legal requirement or proven need", "grade": "best", "why": "Some work is truly known. Name it, but link it to its outcome." },
+                { "text": "Always", "grade": "weak", "why": "Most items benefit from outcome framing." },
+                { "text": "Never", "grade": "weak", "why": "Known, required work belongs on roadmaps." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u3-l2",
+          "title": "Now, next, later",
+          "teach": [
+            "A now-next-later roadmap avoids fake precise dates. Now is being worked on; Next is coming soon; Later is directional.",
+            "Certainty drops the further out you look, and the roadmap should show that honestly."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "Where does each item belong?",
+              "buckets": ["Now", "Next", "Later"],
+              "items": [
+                { "text": "Fixing payment failures (in progress)", "bucket": 0 },
+                { "text": "Improving search, starting after this", "bucket": 1 },
+                { "text": "Exploring a new city launch next year", "bucket": 2 },
+                { "text": "Onboarding test currently running", "bucket": 0 },
+                { "text": "Idea: voice ordering, still being researched", "bucket": 2 }
+              ],
+              "why": "Now is committed, Next is likely, Later is a direction."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why avoid exact dates for \"Later\" items?",
+              "options": [
+                { "text": "You'll learn things that change plans, so precise dates would be misleading", "grade": "best", "why": "Honest uncertainty builds more trust than broken promises." },
+                { "text": "Dates are never useful", "grade": "weak", "why": "They're useful for committed work." },
+                { "text": "To hide plans", "grade": "weak", "why": "The roadmap stays visible; it's just honest." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that makes this roadmap less honest.",
+              "lines": [
+                "Now: checkout fixes (shipping in two weeks)",
+                "Next: search improvements",
+                "Later: international expansion (exploring)",
+                "Later: AI assistant, guaranteed launch on 14 August"
+              ],
+              "wrong": 3,
+              "why": "\"Later\" items shouldn't carry guaranteed dates."
+            },
+            {
+              "type": "order",
+              "prompt": "Move an idea through the roadmap. Put the stages in order.",
+              "steps": ["Later: an idea worth exploring", "Next: evidence supports it, team will start soon", "Now: being built", "Shipped: measuring the outcome"],
+              "why": "Items move forward as confidence grows."
+            },
+            {
+              "type": "pick",
+              "prompt": "How often should a now-next-later roadmap be updated?",
+              "options": [
+                { "text": "Regularly, such as monthly or after big learnings", "grade": "best", "why": "It's a living document." },
+                { "text": "Once a year", "grade": "weak", "why": "Too slow; it will go stale." },
+                { "text": "Every hour", "grade": "weak", "why": "Too often; it loses stability." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Sales wants dates to promise customers. What helps most?",
+              "options": [
+                { "text": "Give firm dates only for Now items, and share direction (not promises) for later ones", "grade": "best", "why": "Protects customer trust and the team." },
+                { "text": "Give dates for everything", "grade": "weak", "why": "Broken promises hurt customer relationships." },
+                { "text": "Share nothing", "grade": "weak", "why": "Sales needs some visibility." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u3-l3",
+          "title": "OKRs that work",
+          "teach": [
+            "OKRs are Objectives and Key Results. The objective is the qualitative goal; key results are 2-4 measurable outcomes that show you reached it.",
+            "Key results should be outcomes, not tasks."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which is the best key result for the objective \"Make first orders effortless\"?",
+              "options": [
+                { "text": "Raise first-order completion from 55% to 70%", "grade": "best", "why": "Measurable outcome that shows the objective was met." },
+                { "text": "Launch a new onboarding flow", "grade": "weak", "why": "That's a task, not a result." },
+                { "text": "Make users love onboarding", "grade": "weak", "why": "Not measurable as written." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Good key result or a task in disguise?",
+              "buckets": ["Good key result", "Task in disguise"],
+              "items": [
+                { "text": "Cut payment failures from 4% to 2%", "bucket": 0 },
+                { "text": "Ship the new payment page", "bucket": 1 },
+                { "text": "Reduce average delivery time to under 25 minutes", "bucket": 0 },
+                { "text": "Hold 10 user interviews", "bucket": 1 }
+              ],
+              "why": "Key results describe the change; tasks are what you do to get there."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the weak part of this OKR.",
+              "lines": [
+                "Objective: Become the go-to app for weekly groceries",
+                "KR1: Weekly active shoppers from 2 lakh to 2.6 lakh",
+                "KR2: Average basket size from ₹600 to ₹700",
+                "KR3: Have lots of meetings about groceries"
+              ],
+              "wrong": 3,
+              "why": "Meetings are activity, not results."
+            },
+            {
+              "type": "pick",
+              "prompt": "How ambitious should key results be?",
+              "options": [
+                { "text": "Stretching but achievable; hitting about 70% is often considered good", "grade": "best", "why": "Ambition drives creativity, but impossible targets demotivate." },
+                { "text": "Easy, so you always hit 100%", "grade": "weak", "why": "Then they don't push the team." },
+                { "text": "Impossible, to motivate", "grade": "weak", "why": "Impossible goals get ignored." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Write an OKR. Put the steps in order.",
+              "steps": ["Write an inspiring objective", "Pick 2-4 measurable outcomes that prove it", "Set a starting point and target for each", "Plan the work that might move them"],
+              "why": "Goal, measures, targets, then tasks."
+            },
+            {
+              "type": "pick",
+              "prompt": "How do OKRs connect to the KPI tree?",
+              "options": [
+                { "text": "Key results are often the L1, L2 or input metrics a team owns", "grade": "best", "why": "Your tree tells you which outcomes ladder up to the company goal." },
+                { "text": "They're unrelated", "grade": "weak", "why": "They work best together." },
+                { "text": "OKRs replace KPI trees", "grade": "weak", "why": "The tree informs which OKRs to set." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u3-l4",
+          "title": "Opportunity-solution trees",
+          "teach": [
+            "An opportunity-solution tree starts with one outcome, branches into opportunities (user problems that could move it), then into solutions for each, then into tests.",
+            "It keeps teams from jumping from a goal straight to one favourite feature."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Put the levels of an opportunity-solution tree in order, top to bottom.",
+              "steps": ["Outcome: raise repeat orders", "Opportunity: reordering is slow", "Solution: one-tap reorder", "Test: show it to 10% of users"],
+              "why": "Outcome, user problem, idea, experiment."
+            },
+            {
+              "type": "sort",
+              "prompt": "Opportunity (user problem) or solution (idea)?",
+              "buckets": ["Opportunity", "Solution"],
+              "items": [
+                { "text": "Users forget what they ordered last time", "bucket": 0 },
+                { "text": "Order history on the home screen", "bucket": 1 },
+                { "text": "Delivery fees feel unpredictable", "bucket": 0 },
+                { "text": "Show the fee before adding items", "bucket": 1 }
+              ],
+              "why": "Opportunities come from research; solutions are bets on them."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why list several solutions under each opportunity?",
+              "options": [
+                { "text": "Comparing options avoids falling for the first idea", "grade": "best", "why": "The first idea is rarely the best one." },
+                { "text": "To build all of them", "grade": "weak", "why": "You test and pick, not build everything." },
+                { "text": "It looks more thorough", "grade": "weak", "why": "It's about better choices." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that skips the opportunity level.",
+              "lines": [
+                "Outcome: more first-time investors complete a SIP",
+                "Opportunity: users fear picking the wrong fund",
+                "Solution: a beginner-friendly fund shortlist",
+                "Outcome: more SIPs → Solution: launch crypto trading"
+              ],
+              "wrong": 3,
+              "why": "Jumping from outcome to solution skips the user problem it's meant to fix."
+            },
+            {
+              "type": "pick",
+              "prompt": "Where do opportunities come from?",
+              "options": [
+                { "text": "User research, support tickets, data and reviews", "grade": "best", "why": "They're real user problems, not internal wishes." },
+                { "text": "Competitors' feature lists", "grade": "weak", "why": "Their users and problems may differ." },
+                { "text": "The roadmap from last year", "grade": "weak", "why": "Start from current evidence." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "How do you choose which opportunity to work on?",
+              "options": [
+                { "text": "Pick the one that most moves the outcome, based on how many users it affects and how much", "grade": "best", "why": "Size and evidence guide the choice." },
+                { "text": "The easiest to understand", "grade": "weak", "why": "Easy isn't the same as important." },
+                { "text": "Randomly", "grade": "weak", "why": "Random picks ignore the evidence you have." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u3-l5",
+          "title": "Sequencing and dependencies",
+          "teach": [
+            "Order matters. Some work unlocks other work: you can't launch payments in a new city before the payment provider is set up there.",
+            "Map dependencies early so the roadmap doesn't stall."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Launching grocery delivery in a new city. Put the work in a sensible order.",
+              "steps": ["Sign suppliers and set up a dark store", "Hire and train delivery partners", "Soft-launch to a small area", "Marketing push across the city"],
+              "why": "Supply before demand: marketing before you can deliver creates angry customers."
+            },
+            {
+              "type": "pick",
+              "prompt": "A feature depends on another team's API that isn't ready. What should you do?",
+              "options": [
+                { "text": "Agree a date with that team, plan around it, and build what you can in parallel", "grade": "best", "why": "Manage dependencies actively, don't wait passively." },
+                { "text": "Wait and do nothing", "grade": "weak", "why": "Your team's time is wasted." },
+                { "text": "Build your own copy of their API", "grade": "weak", "why": "Duplicated work and likely conflicts." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Must come before, or can happen in parallel?",
+              "buckets": ["Must come first", "Can run in parallel"],
+              "items": [
+                { "text": "Legal approval before a lending feature launches", "bucket": 0 },
+                { "text": "Design and marketing copy for the same feature", "bucket": 1 },
+                { "text": "Payment integration before checkout testing", "bucket": 0 },
+                { "text": "Two unrelated bug fixes", "bucket": 1 }
+              ],
+              "why": "Spot true blockers; run the rest side by side."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the sequencing mistake.",
+              "lines": [
+                "Test the new flow with 5% of users",
+                "Fix issues found in the test",
+                "Roll out to everyone",
+                "Announce the launch on social media before testing"
+              ],
+              "wrong": 3,
+              "why": "Announcing before testing risks a public failure."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why sequence learning-heavy work early?",
+              "options": [
+                { "text": "What you learn can change what's worth building next", "grade": "best", "why": "Reduce the biggest uncertainties first." },
+                { "text": "It's always easiest", "grade": "weak", "why": "It's about reducing risk, not ease." },
+                { "text": "No reason", "grade": "weak", "why": "Early learning saves wasted work." }
+              ]
+            },
+            {
+              "type": "plan",
+              "prompt": "10 points. Payments in the new city aren't set up yet, so marketing won't convert until they are. Pick the best set for this sprint.",
+              "capacity": 10,
+              "items": [
+                { "text": "Set up payments in the new city", "effort": 4, "impact": 8, "note": "Unblocks everything else" },
+                { "text": "Train delivery partners there", "effort": 3, "impact": 6 },
+                { "text": "City-wide billboard campaign", "effort": 6, "impact": 2, "note": "Users can't pay yet, so few will order" },
+                { "text": "Soft-launch to one neighbourhood", "effort": 3, "impact": 6 },
+                { "text": "New city-themed app icon", "effort": 2, "impact": 1 }
+              ],
+              "why": "Unblock payments, train partners and soft-launch. Marketing comes once people can actually order."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11-u4",
+      "lessons": [
+        {
+          "id": "s11-u4-l1",
+          "title": "Mapping stakeholders",
+          "teach": [
+            "Stakeholders are people affected by or influencing your work: leaders, other teams, sales, support, legal, partners.",
+            "Map them by influence and interest, and decide how to keep each one involved."
+          ],
+          "cards": [
+            {
+              "type": "sort",
+              "prompt": "How should you engage each stakeholder for a payments change?",
+              "buckets": ["Work closely together", "Keep informed", "Light touch updates"],
+              "items": [
+                { "text": "Legal and compliance (high influence, high interest)", "bucket": 0 },
+                { "text": "Support team (needs to know what's changing)", "bucket": 1 },
+                { "text": "Finance head (high influence, high interest)", "bucket": 0 },
+                { "text": "A distant team that only uses reports", "bucket": 2 }
+              ],
+              "why": "Spend most time with those who can block or shape the work, and keep others informed."
+            },
+            {
+              "type": "pick",
+              "prompt": "Why involve legal early in a lending feature?",
+              "options": [
+                { "text": "They can stop the launch if rules aren't met, and early input avoids rework", "grade": "best", "why": "Late surprises from legal can kill launches." },
+                { "text": "To get their approval at the last minute", "grade": "weak", "why": "Last-minute reviews often force big changes." },
+                { "text": "They aren't relevant", "grade": "weak", "why": "Financial features are heavily regulated." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the stakeholder mistake.",
+              "lines": [
+                "Sharing the plan with support before launch",
+                "Inviting engineering to early problem discussions",
+                "Giving sales a heads-up on what's coming",
+                "Telling the ops team about a change on launch day"
+              ],
+              "wrong": 3,
+              "why": "Ops needs time to prepare. Surprising them causes failures for customers."
+            },
+            {
+              "type": "order",
+              "prompt": "Map stakeholders for a project. Put the steps in order.",
+              "steps": ["List everyone affected or influential", "Rate their influence and interest", "Decide how to engage each group", "Share updates on a regular rhythm"],
+              "why": "List, rate, plan, communicate."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is the best way to handle a stakeholder who keeps changing requirements?",
+              "options": [
+                { "text": "Write down agreed goals and scope, and discuss trade-offs when they ask for changes", "grade": "best", "why": "Clear, shared agreements make trade-offs visible." },
+                { "text": "Accept every change", "grade": "weak", "why": "The project never finishes." },
+                { "text": "Avoid them", "grade": "weak", "why": "Problems grow when ignored." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why are ex-sales and ex-hospitality people often good at stakeholder work?",
+              "options": [
+                { "text": "They're used to understanding what different people need and keeping them aligned", "grade": "best", "why": "Relationship skills transfer directly." },
+                { "text": "They know how to code", "grade": "weak", "why": "Not the reason." },
+                { "text": "They avoid conflict", "grade": "weak", "why": "Good stakeholder work handles conflict, not avoids it." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u4-l2",
+          "title": "Saying no without burning bridges",
+          "teach": [
+            "PMs say no far more than yes. A good no explains the reason, shows the request was understood, and offers what is possible.",
+            "\"Not now, because...\" keeps relationships healthy."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Which is the best way to decline a request?",
+              "options": [
+                { "text": "\"I see why this matters for your team. It doesn't fit this quarter's goal of cutting churn, so it's in our later list. Here's what we can do now...\"", "grade": "best", "why": "Understanding, a clear reason, and an alternative." },
+                { "text": "\"No.\"", "grade": "weak", "why": "Clear, but damages the relationship." },
+                { "text": "\"Maybe\" and then ignore it", "grade": "weak", "why": "Vague answers erode trust." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Put a good \"no\" in order.",
+              "steps": ["Show you understand the request and why it matters", "Explain the current goal and trade-off", "Say when it might be reconsidered", "Offer an alternative if you can"],
+              "why": "Empathy, reason, timing, alternative."
+            },
+            {
+              "type": "sort",
+              "prompt": "Good reason or weak reason for saying no?",
+              "buckets": ["Good reason", "Weak reason"],
+              "items": [
+                { "text": "It doesn't move this quarter's goal", "bucket": 0 },
+                { "text": "I don't like the person asking", "bucket": 1 },
+                { "text": "Only one customer needs it and it's costly", "bucket": 0 },
+                { "text": "It sounds boring", "bucket": 1 }
+              ],
+              "why": "Tie no's to goals and evidence, never to personal feelings."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that will damage trust.",
+              "lines": [
+                "This is a great idea for later",
+                "Right now we're focused on payment reliability",
+                "I'll add it to our list and update you next month",
+                "Sure, we'll do it next week (with no plan to)"
+              ],
+              "wrong": 3,
+              "why": "Fake yeses are worse than honest no's."
+            },
+            {
+              "type": "pick",
+              "prompt": "How can data make saying no easier?",
+              "options": [
+                { "text": "Showing impact and effort makes the trade-off objective, not personal", "grade": "best", "why": "People accept decisions more easily when the reasoning is visible." },
+                { "text": "Data replaces conversation", "grade": "weak", "why": "You still need to talk." },
+                { "text": "It doesn't", "grade": "weak", "why": "Evidence helps a lot." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why is saying no part of a PM's job?",
+              "options": [
+                { "text": "Focus on the most important problems requires declining many good ideas", "grade": "best", "why": "Saying yes to everything means doing nothing well." },
+                { "text": "PMs like being in control", "grade": "weak", "why": "It's about focus, not control." },
+                { "text": "Ideas from others are usually bad", "grade": "weak", "why": "Many are good; there just isn't time for all." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u4-l3",
+          "title": "The CEO's pet feature",
+          "teach": [
+            "Sometimes a senior leader insists on a feature. Treat it with respect: there may be context you lack.",
+            "Understand the goal behind it, bring evidence, and propose a cheap way to test it."
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "The CEO wants a social feed in your grocery app. What's your first step?",
+              "options": [
+                { "text": "Ask what goal they hope it achieves, like more engagement or new users", "grade": "best", "why": "Understanding the goal opens up better options and builds trust." },
+                { "text": "Refuse, it's a bad idea", "grade": "weak", "why": "You may be missing context; refusing shuts the conversation." },
+                { "text": "Build it immediately", "grade": "weak", "why": "You'd skip checking whether it serves the goal." }
+              ]
+            },
+            {
+              "type": "order",
+              "prompt": "Handle a senior leader's request. Put the steps in order.",
+              "steps": ["Understand the goal behind it", "Share what the data says about that goal", "Propose the cheapest test of the idea", "Agree what result would mean go or stop"],
+              "why": "Respectful, evidence-based, and testable."
+            },
+            {
+              "type": "pick",
+              "prompt": "What is a cheap way to test the social feed idea?",
+              "options": [
+                { "text": "A simple \"share your basket\" button for a small group, measuring use and repeat orders", "grade": "best", "why": "Tests the core idea in days instead of building a full feed." },
+                { "text": "Build the full feed with comments and likes", "grade": "weak", "why": "Expensive before you know it works." },
+                { "text": "Run a survey only", "grade": "okay", "why": "Some signal, but behaviour is stronger evidence." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the unhelpful response.",
+              "lines": [
+                "That's interesting. What problem are you hoping it solves?",
+                "Here's what our engagement data shows",
+                "Could we test a small version first?",
+                "That will never work, trust me"
+              ],
+              "wrong": 3,
+              "why": "Dismissing without evidence damages trust and helps nobody."
+            },
+            {
+              "type": "pick",
+              "prompt": "The test shows the feature doesn't move the goal. What now?",
+              "options": [
+                { "text": "Share the result clearly and suggest options that might work better for the goal", "grade": "best", "why": "Evidence plus alternatives keeps the conversation constructive." },
+                { "text": "Hide the result", "grade": "weak", "why": "Leaders need honest results." },
+                { "text": "Say \"I told you so\"", "grade": "weak", "why": "Unprofessional and unhelpful." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "Why might the CEO have context you don't?",
+              "options": [
+                { "text": "They see investor views, partnerships and strategy beyond your team's area", "grade": "best", "why": "Ask before assuming they're wrong." },
+                { "text": "They never do", "grade": "weak", "why": "Leaders often have wider context." },
+                { "text": "They're always right", "grade": "weak", "why": "Context helps, but evidence still matters." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u4-l4",
+          "title": "Sales asks for a custom build",
+          "teach": [
+            "B2B sales teams often ask for features to close a big deal. Some are worth it; some pull the product off course.",
+            "Ask: does this help many customers, or only one? What does it cost to build and maintain?"
+          ],
+          "cards": [
+            {
+              "type": "pick",
+              "prompt": "Sales says a big client will sign if you build a custom report. What do you ask first?",
+              "options": [
+                { "text": "What problem the report solves, and whether other clients have the same need", "grade": "best", "why": "One client's need might be many clients' need, or a one-off." },
+                { "text": "When the contract will be signed", "grade": "okay", "why": "Useful, but the need comes first." },
+                { "text": "Nothing, just build it", "grade": "weak", "why": "Custom work for one client can slow the whole product." }
+              ]
+            },
+            {
+              "type": "sort",
+              "prompt": "Worth building or not?",
+              "buckets": ["Likely worth building", "Likely not worth it"],
+              "items": [
+                { "text": "A report 12 clients have asked for", "bucket": 0 },
+                { "text": "A one-off integration with one client's old internal system", "bucket": 1 },
+                { "text": "An export feature that also helps self-serve users", "bucket": 0 },
+                { "text": "A custom colour scheme for one client", "bucket": 1 }
+              ],
+              "why": "Build what generalises; avoid one-offs that you'll maintain forever."
+            },
+            {
+              "type": "plan",
+              "prompt": "10 points. Several deals are waiting on different requests. Pick the best set.",
+              "capacity": 10,
+              "items": [
+                { "text": "Bulk export many clients asked for", "effort": 3, "impact": 8 },
+                { "text": "Custom integration for one client's old system", "effort": 6, "impact": 3, "note": "Only one client, and costly to maintain" },
+                { "text": "Role-based permissions, needed by most large clients", "effort": 4, "impact": 8 },
+                { "text": "Scheduled email reports", "effort": 2, "impact": 5 },
+                { "text": "One client's custom logo colours", "effort": 1, "impact": 1 }
+              ],
+              "why": "Features that help many clients beat one-offs, even when one big deal is waiting."
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the hidden cost of custom builds.",
+              "lines": [
+                "Engineering time to build it",
+                "Time to test it",
+                "Documenting it for support",
+                "Maintaining it for years, even after the client leaves"
+              ],
+              "wrong": 3,
+              "why": "Maintenance is the cost teams forget, and it never stops."
+            },
+            {
+              "type": "pick",
+              "prompt": "How can PMs and sales work well together?",
+              "options": [
+                { "text": "Regularly share customer needs and roadmap plans, so requests are understood early", "grade": "best", "why": "A steady flow beats deal-time emergencies." },
+                { "text": "Only talk when a deal is at risk", "grade": "weak", "why": "Leads to rushed decisions." },
+                { "text": "Let sales decide the roadmap", "grade": "weak", "why": "Sales insight is valuable, but the PM balances all customers." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "A one-off request is declined. What can you offer instead?",
+              "options": [
+                { "text": "A workaround with existing features, or a timeline if it's on the roadmap", "grade": "best", "why": "Helps sales keep the deal alive honestly." },
+                { "text": "Nothing", "grade": "weak", "why": "Try to help within limits." },
+                { "text": "A fake promise", "grade": "weak", "why": "Destroys trust with sales and the client." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s11-u4-l5",
+          "title": "Aligning everyone with data",
+          "teach": [
+            "Alignment comes from a shared goal, shared evidence and visible trade-offs. When everyone sees the same numbers, decisions feel fair.",
+            "Share the reasoning, not just the decision."
+          ],
+          "cards": [
+            {
+              "type": "order",
+              "prompt": "Run an alignment conversation. Put the steps in order.",
+              "steps": ["Restate the shared goal", "Show the evidence for each option", "Make the trade-offs explicit", "Decide and share the reasoning in writing"],
+              "why": "Goal, evidence, trade-offs, transparent decision."
+            },
+            {
+              "type": "pick",
+              "prompt": "Two teams want the same engineering time. How do you decide fairly?",
+              "options": [
+                { "text": "Compare both against the shared goal with the same scoring and evidence", "grade": "best", "why": "One standard for everyone makes the outcome feel fair." },
+                { "text": "Give it to whoever asked first", "grade": "weak", "why": "Timing isn't value." },
+                { "text": "Split it equally regardless of impact", "grade": "weak", "why": "Fair-looking, but wasteful." }
+              ]
+            },
+            {
+              "type": "spot",
+              "prompt": "Tap the line that will hurt alignment.",
+              "lines": [
+                "Here's the goal we all agreed",
+                "Here's the data on each option",
+                "Here's what we're not doing, and why",
+                "I decided this privately; no need to explain"
+              ],
+              "wrong": 3,
+              "why": "Hidden reasoning makes decisions feel arbitrary."
+            },
+            {
+              "type": "sort",
+              "prompt": "Builds alignment or erodes it?",
+              "buckets": ["Builds alignment", "Erodes it"],
+              "items": [
+                { "text": "A written decision with reasons, shared widely", "bucket": 0 },
+                { "text": "Changing priorities without telling teams", "bucket": 1 },
+                { "text": "A shared dashboard everyone can see", "bucket": 0 },
+                { "text": "Different teams using different numbers for the same metric", "bucket": 1 }
+              ],
+              "why": "Shared facts and visible decisions keep people pulling together."
+            },
+            {
+              "type": "pick",
+              "prompt": "Someone disagrees after the decision. What's healthy?",
+              "options": [
+                { "text": "Listen to new evidence; if there's none, ask them to commit while recording their concern", "grade": "best", "why": "Disagree and commit keeps teams moving without silencing people." },
+                { "text": "Reopen the decision every week", "grade": "weak", "why": "Nothing ever gets done." },
+                { "text": "Ignore them", "grade": "weak", "why": "Concerns can hold real insight." }
+              ]
+            },
+            {
+              "type": "pick",
+              "prompt": "You've finished the prioritisation segment. What's the best next practice?",
+              "options": [
+                { "text": "Take a product you use, list 8 improvement ideas, and prioritise them out loud with reasons", "grade": "best", "why": "Explaining trade-offs clearly is exactly what interviews test." },
+                { "text": "Memorise framework acronyms", "grade": "okay", "why": "Helpful, but reasoning matters more." },
+                { "text": "Skip practice", "grade": "weak", "why": "Practice turns frameworks into judgment." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ const why = z.string().min(15);
  * spot: tap the one weak line.
  * tree: choose every true driver of a metric.
  * estimate: pick one assumption per step; the product must land in a realistic range.
+ * plan: pick requests that fit team capacity; graded against the best achievable impact.
  * sql: write a query against the sample database; graded by comparing results with the solution.
  */
 export const CardSchema = z.discriminatedUnion("type", [
@@ -48,6 +49,14 @@ export const CardSchema = z.discriminatedUnion("type", [
       .max(5),
     /** A realistic range for the answer. Inside it is right; within 3x of it is close. */
     range: z.tuple([z.number().positive(), z.number().positive()]),
+    why,
+  }),
+  z.object({
+    type: z.literal("plan"),
+    prompt: z.string(),
+    /** Team capacity in effort points. */
+    capacity: z.number().int().positive(),
+    items: z.array(z.object({ text: z.string(), effort: z.number().int().positive(), impact: z.number().int().positive(), note: z.string().optional() })).min(4).max(10),
     why,
   }),
   z.object({ type: z.literal("tree"), prompt: z.string(), root: z.string(), options: z.array(z.string()).min(4).max(6), correct: z.array(z.number().int().min(0).max(5)).min(2).max(4), why }),

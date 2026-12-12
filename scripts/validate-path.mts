@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import initSqlJs from "sql.js";
 import { SegmentContentSchema } from "../lib/path/schema.ts";
 import { SQL_SETUP } from "../lib/path/sqlData.ts";
+import { bestPlan } from "../lib/path/plan.ts";
 
 const SQL = await initSqlJs();
 const db = new SQL.Database();
@@ -43,6 +44,11 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
           if (c.steps.some((s) => s.options.filter((o) => o.grade === "best").length !== 1)) problems.push(`${at}: each step needs exactly one best option`);
           const best = c.steps.reduce((p, s) => p * s.options.find((o) => o.grade === "best")!.value, 1);
           if (best < c.range[0] || best > c.range[1]) problems.push(`${at}: best assumptions give ${best}, outside ${c.range[0]}-${c.range[1]}`);
+        }
+        if (c.type === "plan") {
+          const total = c.items.reduce((s, it) => s + it.effort, 0);
+          if (total <= c.capacity) problems.push(`${at}: everything fits, so there is no trade-off`);
+          if (bestPlan(c.items, c.capacity).picks.length < 2) problems.push(`${at}: best plan should include at least 2 items`);
         }
         if (c.type === "sql") {
           try {
